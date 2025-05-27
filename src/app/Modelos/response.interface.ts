@@ -1,0 +1,388 @@
+export interface ResponseI {
+  exito: string;
+  mensaje: string;
+  data: any;
+}
+export interface EntidadEncriptado {
+  valor: string;
+}
+
+export interface FiltroCompuesto {
+  tipo: number;
+  gestor: string;
+  estado: string;
+  servicio: string;
+  calificacion: string;
+  exp_calificacion: string;
+  estado_seguimiento: string;
+  fecha_inicial: string;
+  fecha_final: string;
+  todas: boolean;
+  [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+export interface PaisI {
+    pais_id: number;
+    pais_nombre: string;
+    pais_codigo: string;
+    pais_fecha_act: Date;
+    pais_fecha_desact: Date;
+    pais_fecha_in: Date;
+    pais_fecha_mod: Date;
+    pais_esactivo: string;
+}
+
+export interface ProvinciaI {
+    pro_id: number;
+    pais_id: number;
+    pro_nombre: string;
+    pro_codigo: string;
+    pro_fecha_act: Date;
+    pro_fecha_desact: Date;
+    pro_fecha_in: Date;
+    pro_fecha_mod: Date;
+    pro_esactivo: string;
+}
+
+export interface CantonI {
+    cant_id: number;
+    pro_id: number;
+    cant_codigo: string;
+    cant_nombre: string;
+    cant_fecha_act: Date;
+    cant_fecha_desact: Date;
+    cant_fecha_in: Date;
+    cant_fecha_mod: Date;
+    cant_esactivo: string;
+}
+
+export interface ParroquiaI {
+    parr_id: number;
+    cant_id: number;
+    parr_codigo: string;
+    parr_nombre: string;
+    parr_fecha_act: Date;
+    parr_fecha_desact: Date;
+    parr_fecha_in: Date;
+    parr_fecha_up: Date;
+    parr_esactivo: string;
+}
+
+export interface CalificacionI {
+    calf_id: number;
+    calf_nombre: string;
+    calf_rango_inicial: string;
+    calf_rango_final: string;
+    calf_fecha_act: Date;
+    calf_fecha_desact: Date;
+    calf_fecha_in: Date;
+    calf_fecha_up: Date;
+    calf_esactivo: string;
+}
+
+export interface ExpCalificacionI {
+    exp_calf_id: number;
+    exp_calf_descrpcion: string;
+    exp_calf_fecha_act: Date;
+    exp_calf_fecha_desact: Date;
+    exp_calf_fecha_in: Date;
+    exp_calf_fecha_up: Date;
+    exp_calf_esactivo: string;
+}
+
+export interface EstadoSeguimientoI {
+    ests_id: number;
+    ests_descripcion: string;
+    ests_observacion: string;
+    ests_fecha_act: Date;
+    ests_fecha_desact: Date;
+    ests_fecha_in: Date;
+    ests_fecha_mod: Date;
+    ests_esactivo: string;
+}
+
+export interface EstadoI {
+    est_id: number;
+    est_descripcion: string;
+    est_observacion: string;
+    est_fecha_act: Date;
+    est_fecha_desact: Date;
+    est_fecha_in: Date;
+    est_fecha_mod: Date;
+    est_esactivo: string;
+}
+
+export interface RolI {
+    rol_id: number;
+    rol_descripcion: string;
+    rol_observacion: string;
+    rol_fecha_act: Date;
+    rol_fecha_desact: Date;
+    rol_fecha_in: Date;
+    rol_fecha_up: Date;
+    rol_esactivo: string;
+    detalle: any[];
+}
+
+export interface MenuI {
+    men_id: number;
+    men_descripcion: string;
+    men_url: string;
+    men_icono: string;
+    men_fecha_act: Date;
+    men_fecha_desact: Date;
+    men_fecha_in: Date;
+    men_fecha_mod: Date;
+    men_esactivo: string;
+}
+
+export interface Tipo_ServicioI {
+  tippserv_id: number;
+  tippserv_nombre: string;
+  tippserv_fecha_act: Date;
+  tippserv_fecha_desact: Date;
+  tippserv_fecha_in: Date;
+  tippserv_fecha_up: Date;
+  tippserv_esactivo: string;
+}
+
+export interface ServicioI {
+  serv_id: number;
+  tippserv_id: number;
+  serv_nombre: string;
+  serv_descripcion: string;
+  serv_fecha_act: Date;
+  serv_fecha_desact: Date;
+  serv_fecha_in: Date;
+  serv_fecha_mod: Date;
+  serv_esactivo: string;
+}
+
+export interface GestorI {
+  ges_id: number;
+  ges_nombres: string;
+  ges_apellidos: string;
+  ges_esgestor: string;
+  ges_observacion: string;
+  ges_fecha_entrada: string;
+  ges_fecha_salida: string;
+  ges_fecha_act: Date;
+  ges_fecha_desact: Date;
+  ges_fecha_in: Date;
+  ges_fecha_up: Date;
+  ges_esactivo: string;
+  ges_meta: string;
+  detalle: any[];
+}
+
+export interface PersonaI {
+  per_id: number;
+  per_idtipodeidentificacion: number;
+  per_identificacion: string;
+  per_nombrecompleto: string;
+  per_fechanacimiento: Date;
+  per_genero: string;
+  per_idestadocivil: string;
+  per_idprofesion: string;
+  per_esempresa: string;
+  per_idtipodeactividad: string;
+  per_descripcion: string;
+  per_estado: string;
+  per_fecha_in: Date;
+  per_fecha_mod: Date;
+  per_fecha_act: Date;
+  per_fecha_desact: Date;
+  per_esactivo: string;
+}
+
+export interface Persona_Gestor_ServicioI {
+  pgs_id: number;
+  serv_id: number;
+  per_id: number;
+  ges_idasignado: number;
+  pgs_observacion: string;
+  pgs_fecha_act: Date;
+  pgs_fecha_desact: Date;
+  pgs_fecha_in: Date;
+  pgs_fecha_up: Date;  
+  pgs_esactivo: string;
+}
+
+export interface Tipo_CorreoI {
+  corr_tip_id: number;
+  corr_tip_descripcion: string;
+  corr_tip_fecha_act: Date;
+  corr_tip_fecha_desact: Date;
+  corr_tip_fecha_in: Date;
+  corr_tip_fecha_up: Date;
+  corr_tip_esactivo: string;
+}
+
+export interface CorreoI {
+  cor_id: number;
+  per_id: number;
+  corr_tip_id: number;
+  cor_email: string;
+  cor_predeterminado: string;
+  cor_descripcion: string;
+  cor_fecha_in: Date;
+  cor_fecha_up: Date;
+  cor_fecha_act: Date;
+  cor_fecha_desact: Date;
+  cor_esactivo: string;
+  cor_origendatos: string;
+}
+
+export interface Tipo_TelefonoI {
+  tiptelf_id: number;
+  tiptelf_descripcion: string;
+  tiptelf_fecha_act: Date;
+  tiptelf_fecha_desact: Date;
+  tiptelf_fecha_in: Date;
+  tiptelf_fecha_mod: Date;
+  tiptelf_esactivo: string;
+}
+
+export interface TelefonoI {
+  telf_id: number;
+  per_id: number;
+  tiptelf_id: number;
+  idoperadoratelefonica: string;
+  telf_detalleplanoperadoratelefonica: string;
+  telf_numero: string;
+  telf_predeterminado: string;
+  telf_estado: string;
+  telf_descripcion: string;
+  telf_esactivo: string;
+  telf_fecha_in: Date;
+  telf_fecha_mod: Date;
+  telf_fecha_act: Date;
+  telf_fecha_desact: Date;
+  telf_origendatos: string;
+}
+
+export interface Tipo_LeadI {
+  tplea_id: number;
+  tplea_descripcion: string;
+  tplea_observacion: string;
+  tplea_fecha_in: Date;
+  tplea_fecha_mod: Date;
+  tplea_fecha_act: Date;
+  tplea_fecha_desact: Date;
+  tplea_esactivo: string;
+}
+
+export interface Tipo_DireccionI {
+  dir_tip_id: number;
+  dir_tip_descripcion: string;
+  dir_tip_fecha_act: Date;
+  dir_tip_fecha_desact: Date;
+  dir_tip_fecha_in: Date;
+  dir_tip_fecha_up: Date;
+  dir_tip_esactivo: string;
+}
+
+export interface DireccionI {
+  dir_id: number;
+  per_id: number;
+  dir_tip_id: number;
+  dir_completa: string;
+  dir_calle_principal: string;
+  dir_calle_secundaria: string;
+  dir_referencia: string;
+  pais_id: number;
+  pro_id: number;
+  cant_id: number;
+  parr_id: number;
+  dir_observacion: string;
+  dir_fecha_act: Date;
+  dir_fecha_desact: Date;
+  dir_fecha_in: Date;
+  dir_fecha_up: Date;
+  dir_esactivo: string; 
+}
+
+export interface DiasLaboralesI {
+  diab_id: number;
+  usr_id: number;
+  dlab_dia: string;
+  dlab_hora_entra: string;
+  dlab_hora_salid: string;
+  dlab_esactivo: string;
+}
+
+export interface UsuariosI {
+  usr_id: number;
+  rol_id: number;
+  ges_id: number;
+  usr_usuario: string;
+  usr_password: string;
+  usr_correo: string;
+  usr_telefono: string;
+  usr_img_url: string;
+  usr_observacion: string;
+  usr_fraccion_datos: string;
+  usr_rango_datos: string;
+  usr_lectura_escritura: string;
+  usr_esgestor: string;
+  usr_estasesion: string;
+  usr_fecha_act: Date;
+  usr_fecha_desact: Date;
+  usr_fecha_in: Date;
+  usr_fecha_up: Date;
+  usr_esactivo: string;
+  dias_laborales: DiasLaboralesI[];
+}
+
+export interface GestionLlamadasI {
+  gest_id: number;
+  usr_id: number;
+  serv_id: number;
+  per_id: number;
+  gest_estadoruc: string;
+  gest_nombrecomercial: string;
+  gest_nombrereplegal: string;
+  gest_actividadeconomica: string;
+  calf_id: number;
+  gest_score: string;
+  gest_detalleplan: string;
+  gest_contesta: string;
+  gest_califica: string;
+  gest_volverallamar: string;
+  gest_pedientevolverallamar: string;
+  gest_detalle: string;
+  est_id: number;
+  gest_llam_pendiente: string;
+  gest_llam_fecha_gestion: Date;
+  gest_llam_fecha_act: Date;
+  gest_llam_fecha_desact: Date;
+  gest_llam_fecha_in: Date;
+  gest_llam_fecha_up: Date;
+  gest_esactivo: string;
+  gest_id_gestor_asign: number;
+}
+
+////////////////////////////////////////////////  COMPLEMENTOS NECESARIOS ////////////////////////////////////////////////////////////
+export interface AsignacionFiltroI {
+  identificacion: string;
+  nombres_cliente: string;
+  servicio: number;
+  gestor: number;
+  codigo: number;
+  rango: number;
+  [key: string]: string | number | boolean;
+}
+
+export interface UploadFileI {
+  archivo: File;
+  url: string;
+}
+
+export interface GestionarPropio {
+  tipo: number;
+  identificacion: string;
+  servicio: number;
+  [key: string]: string | number | string[] | number[];
+}
