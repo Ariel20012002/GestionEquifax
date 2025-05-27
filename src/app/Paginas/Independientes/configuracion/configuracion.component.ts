@@ -6,8 +6,6 @@ import { ResultadoMenuI, ResultadoPermisosI } from '../../../Modelos/login.inter
 
 @Component({
   selector: 'app-configuracion',
-  standalone: true,
-  imports: [],
   templateUrl: './configuracion.component.html',
   styleUrl: './configuracion.component.css'
 })

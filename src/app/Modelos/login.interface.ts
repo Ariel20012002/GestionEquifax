@@ -1,21 +1,19 @@
 import {InjectionToken} from "@angular/core"
 
-export interface LoginI{
+export interface LoginI {
     usr_usuario?:string | null ,
-    usr_password?:string  | null,
+    usr_password?:string | null,
     cambio?:number
-    
 }
 
-export interface TokenI{
+export interface TokenI {
     token?:string | null
-    
 }
 
 export interface ResultadoPermisosI
 {
      menu: ResultadoMenuI[] ;
-     cartera: ResultadoServicioI[];
+     servicio: ResultadoServicioI[];
      gestor: ResultadoGestorI;
 }
 

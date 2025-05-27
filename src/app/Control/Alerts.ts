@@ -76,7 +76,7 @@ export class Alertas {
     Swal.fire('Informacion', 'No Existen Datos', 'warning');
   }
 
-  CertificadoGenerado() {
+  ContratoGenerado() {
     const alerta = Swal.mixin({
       toast: true,
       position: 'top-end',
@@ -91,7 +91,7 @@ export class Alertas {
 
     alerta.fire({
       icon: 'success',
-      title: 'Certificado Generado',
+      title: 'Contrato Generado',
     });
   }
 
@@ -248,164 +248,181 @@ export class Alertas {
   }
 
 
-// ////////////////////////////////// MENSAJES DE CONFIRMACION ///////////////////////////////////////////////////////////
-ExitoEnLaPeticion(mensaje: string) {
-  Swal.fire({
-      title: "¡Éxito!",
-      text: mensaje,
-      icon: "success",
-      confirmButtonColor: "var(--color-terciario)",
-      confirmButtonText: "OK"
-    });
-}
+  // ////////////////////////////////// MENSAJES DE CONFIRMACION ///////////////////////////////////////////////////////////
+  ExitoEnLaPeticion(mensaje: string) {
+    Swal.fire({
+        title: "¡Éxito!",
+        text: mensaje,
+        icon: "success",
+        confirmButtonColor: "var(--color-terciario)",
+        confirmButtonText: "OK"
+      });
+  }
 
-// ////////////////////////////////// MENSAJES DE CONFIRMACION ///////////////////////////////////////////////////////////
-MensajeConfirmacion(titulo:string,texto:string): Promise<boolean> {
-  return Swal.fire({
-    title: titulo,
-    text: texto,
-    icon: 'warning',
-    showCloseButton:true,
-    showCancelButton: false,
-    confirmButtonText: 'Aceptar',
-    // cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#32c2de',
-    // cancelButtonColor: '#f33734',
-  }).then((result) => {
-    if (result.isConfirmed) {
-      return true;
-    } else {
-      return false;
-    }
-  });
-}
-
-// ////////////////////////////////// MENSAJES DE NOTIFICACION ///////////////////////////////////////////////////////////
-MensajeSuperiorDerechaSuccess(mensaje:string) {
-  const alerta = Swal.mixin({
-    toast: true,
-    position: 'top-end',
-    showConfirmButton: false,
-    timer: 1500,
-    timerProgressBar: true,
-    didOpen: (toast) => {
-      toast.addEventListener('mouseenter', Swal.stopTimer);
-      toast.addEventListener('mouseleave', Swal.resumeTimer);
-    },
-  });
-
-  alerta.fire({
-    icon: 'success',
-    title: mensaje,
-  });
-}
-// ////////////////////////////////// MENSAJES DE NOTIFICACION ///////////////////////////////////////////////////////////
-NotificacionEnviada() {
-  const alerta = Swal.mixin({
-    toast: true,
-    position: 'top-end',
-    showConfirmButton: false,
-    timer: 1500,
-    timerProgressBar: true,
-    didOpen: (toast) => {
-      toast.addEventListener('mouseenter', Swal.stopTimer);
-      toast.addEventListener('mouseleave', Swal.resumeTimer);
-    },
-  });
-
-  alerta.fire({
-    icon: 'success',
-    title: 'Notificación enviada',
-  });
-}
-// ////////////////////////////////// MENSAJES DE ALERTA ///////////////////////////////////////////////////////////
-AlertaEnLaPeticion(mensaje: string) {
-  Swal.fire({
-      title: "Alerta!",
-      text: mensaje,
-      icon: "warning",
-      confirmButtonColor: "var(--color-terciario)",
-      confirmButtonText: "OK"
-    });
-}
-// ////////////////////////////////// MENSAJES DE VERIFICACION ///////////////////////////////////////////////////////////
-PagoVerificado() {
-  const alerta = Swal.mixin({
-    toast: true,
-    position: 'top-end',
-    showConfirmButton: false,
-    timer: 1500,
-    timerProgressBar: true,
-    didOpen: (toast) => {
-      toast.addEventListener('mouseenter', Swal.stopTimer);
-      toast.addEventListener('mouseleave', Swal.resumeTimer);
-    },
-  });
-
-    alerta.fire({
-      icon: 'success',
-      title: 'Pago Verificado',
+  // ////////////////////////////////// MENSAJES DE CONFIRMACION ///////////////////////////////////////////////////////////
+  MensajeConfirmacion(titulo:string,texto:string): Promise<boolean> {
+    return Swal.fire({
+      title: titulo,
+      text: texto,
+      icon: 'warning',
+      showCloseButton:true,
+      showCancelButton: false,
+      confirmButtonText: 'Aceptar',
+      // cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#32c2de',
+      // cancelButtonColor: '#f33734',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        return true;
+      } else {
+        return false;
+      }
     });
   }
 
-///////////////////////////////////////////// MODALES TOP END CON TIME ///////////////////////////////////////////////////////////////////////
-SuccessTop_End(mensaje: string) {
-  Swal.fire({
-    position: 'top-end',
-    icon: 'success',
-    title: mensaje,
-    showConfirmButton: false,
-    timer: 1500,
-  });
-}
-
-// ////////////////////////////////// MODAL CENTRADO SIN TIME   ///////////////////////////////////////////////////////////
-ErrorInesperado(mensaje: string) {
-  Swal.fire({
-      title: "¡Error inesperado!",
-      text: mensaje,
-      icon: "error",
-      confirmButtonColor: "var(--color-terciario)",
-      confirmButtonText: "OK"
-    });
-}
-
-// ////////////////////////////////// MODAL CENTRADO SIN TIME   ///////////////////////////////////////////////////////////
-AlertaConfirmacion(titulo:string,mensaje:string): Promise<boolean> {
-  return Swal.fire({
-    title: titulo,
-    text: mensaje+' '+titulo.toLowerCase()+'?',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Aceptar',
-    cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#32c2de',
-    cancelButtonColor: '#f33734',
-  }).then((result) => {
-    if (result.isConfirmed) {
-      return true;
-    } else {
-      return false;
-    }
-  });
-}
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async DescargaModelo2(valor:string) {
+  // ////////////////////////////////// MENSAJES DE NOTIFICACION ///////////////////////////////////////////////////////////
+  MensajeSuperiorDerechaSuccess(mensaje:string) {
     const alerta = Swal.mixin({
       toast: true,
       position: 'top-end',
       showConfirmButton: false,
-      timer: 2600,
+      timer: 1500,
       timerProgressBar: true,
       didOpen: (toast) => {
         toast.addEventListener('mouseenter', Swal.stopTimer);
         toast.addEventListener('mouseleave', Swal.resumeTimer);
       },
     });
+
     alerta.fire({
       icon: 'success',
-      title: valor,
+      title: mensaje,
+    });
+  }
+  // ////////////////////////////////// MENSAJES DE NOTIFICACION ///////////////////////////////////////////////////////////
+  NotificacionEnviada() {
+    const alerta = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 1500,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      },
+    });
+
+    alerta.fire({
+      icon: 'success',
+      title: 'Notificación enviada',
+    });
+  }
+  // ////////////////////////////////// MENSAJES DE ALERTA ///////////////////////////////////////////////////////////
+  AlertaEnLaPeticion(mensaje: string) {
+    Swal.fire({
+        title: "¡Alerta!",
+        text: mensaje,
+        icon: "warning",
+        confirmButtonColor: "var(--color-terciario)",
+        confirmButtonText: "OK"
+      });
+  }
+  // ////////////////////////////////// MENSAJES DE VERIFICACION ///////////////////////////////////////////////////////////
+  PagoVerificado() {
+    const alerta = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 1500,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      },
+    });
+
+      alerta.fire({
+        icon: 'success',
+        title: 'Pago Verificado',
+      });
+    }
+
+  // ////////////////////////////////// ALERTAS DE SESION ///////////////////////////////////////////////////////////
+  AlertaDeSesion() {
+    Swal.fire({
+      icon: 'error',
+      title: 'Sesión fallida',
+      text: '¡No se encontraron los valores de sesión!',
+    });
+  }
+  AccesoDenegado() {
+    Swal.fire({
+       icon: 'warning',
+       title: 'Acceso denegado',
+      //  text: 'No se encontraron los valores de sesión!',
+     });
+   }
+
+  ///////////////////////////////////////////// MODALES TOP END CON TIME ///////////////////////////////////////////////////////////////////////
+  SuccessTop_End(mensaje: string) {
+    Swal.fire({
+      position: 'top-end',
+      icon: 'success',
+      title: mensaje,
+      showConfirmButton: false,
+      timer: 1500,
+    });
+  }
+
+  // ////////////////////////////////// MODAL CENTRADO SIN TIME   ///////////////////////////////////////////////////////////
+  ErrorInesperado(mensaje: string) {
+    Swal.fire({
+        title: "¡Error inesperado!",
+        text: mensaje,
+        icon: "error",
+        confirmButtonColor: "var(--color-terciario)",
+        confirmButtonText: "OK"
+      });
+  }
+
+  // ////////////////////////////////// MODAL CENTRADO SIN TIME   ///////////////////////////////////////////////////////////
+  AlertaConfirmacion(titulo:string,mensaje:string): Promise<boolean> {
+    return Swal.fire({
+      title: titulo,
+      text: mensaje+' '+titulo.toLowerCase()+'?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Aceptar',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#32c2de',
+      cancelButtonColor: '#f33734',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        return true;
+      } else {
+        return false;
+      }
+    });
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  ArchivoCargado() {
+    const alerta = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 1800,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      },
+    });
+
+    alerta.fire({
+      icon: 'success',
+      title: 'Archivo Cargado',
     });
   }
 }

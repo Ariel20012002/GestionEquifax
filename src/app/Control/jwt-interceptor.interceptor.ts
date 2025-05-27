@@ -42,9 +42,8 @@ export class AuthInterceptorService implements HttpInterceptor {
           this.cookieService.delete('token_cs');
           this.cookieService.delete('usuarioId');
           this.cookieService.delete('token');
-          this.cookieService.delete('usuario_sd');
           this.cookieService.delete('serv_id');
-          this.cookieService.delete('cartera_desc');
+          this.cookieService.delete('servicio_desc');
           localStorage.removeItem('usuario');
           this.router.navigate(['login']);
         }

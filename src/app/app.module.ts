@@ -1,19 +1,53 @@
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AppRoutingModule, routingComponent } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { FooterComponent } from './Plantillas/footer/footer.component';
+import { HeaderComponent } from './Plantillas/header/header.component';
+import { SidebarComponent } from './Plantillas/sidebar/sidebar.component';
+import { CarouselModule } from 'ngx-bootstrap/carousel';
+import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
+import { AuthInterceptorService } from './Control/jwt-interceptor.interceptor';
+import { HashLocationStrategy, LocationStrategy, registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
+import { NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
+registerLocaleData(localeEs);
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    FooterComponent,
+    HeaderComponent,
+    SidebarComponent,
+    routingComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
+    CarouselModule.forRoot(),
+    NgbModule,
+    NgxExtendedPdfViewerModule,
+    NgbDatepickerModule
+  ],
+  exports: [    
+    ReactiveFormsModule,
+    FormsModule,
   ],
   providers: [
-    provideClientHydration()
+    { provide: LOCALE_ID, useValue: 'es' },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptorService,
+      multi: true,
+    },
+
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
+    provideClientHydration(),
+    provideHttpClient()
   ],
   bootstrap: [AppComponent]
 })
