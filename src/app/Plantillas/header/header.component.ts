@@ -26,6 +26,7 @@ export class HeaderComponent implements OnInit {
     private location: Location
   ) {}
 
+  ImgPerfil: string = '';
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
 
   ListaServicios: ResultadoServicioI[] = this.permisos.servicio;
@@ -36,21 +37,29 @@ export class HeaderComponent implements OnInit {
   SubMenu!: any[];
   MenuAdminitCount!: number;
   MenuClienteCount!: number;
-
+  
  async SubMenus() {
   this.SubMenu = this.Menus.filter((elemento: any, index: any) => {
     return (
     elemento.men_url === 'inicio' ||
     elemento.men_url === 'usuarios' ||
-    elemento.men_url === 'gestionllamada' ||
     elemento.men_url === 'gestion'
     );
   }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
   let MenuAdministracion = this.Menus.filter((elemento: any, index: any) => {
     return (
+      elemento.men_url === 'cantones' ||
+      elemento.men_url === 'estado' ||
+      elemento.men_url === 'estadoseguimiento' ||
+      elemento.men_url === 'menus' ||
+      elemento.men_url === 'paises' ||
+      elemento.men_url === 'parroquias' ||
+      elemento.men_url === 'personagestorservicio' ||
+      elemento.men_url === 'provincias' ||
       elemento.men_url === 'tipocorreo' ||
       elemento.men_url === 'tipodireccion' ||
       elemento.men_url === 'tipolead' ||
+      elemento.men_url === 'tiposervicio' ||
       elemento.men_url === 'tipotelefono' 
     );
   }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
@@ -64,7 +73,7 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     this.SubMenus();
-
+    this.ImgPerfil = this.cookeService.get('img').trim();
     // this.startCountdown();
   }
 
@@ -90,6 +99,15 @@ export class HeaderComponent implements OnInit {
       });
   }
 
+
+  ngOnDestroy(): void {
+    // Cancelar la suscripción si el componente se destruye
+    if (this.countdownSubscription) {
+      this.countdownSubscription.unsubscribe();
+    }
+  }
+
+
   SeleccionServicio(servicioId: Number, nombre: string) {
     this.cookeService.delete('serv_id');
     this.cookeService.delete('servicio_desc');
@@ -99,12 +117,6 @@ export class HeaderComponent implements OnInit {
     location.reload();
   }
 
-  ngOnDestroy(): void {
-    // Cancelar la suscripción si el componente se destruye
-    if (this.countdownSubscription) {
-      this.countdownSubscription.unsubscribe();
-    }
-  }
 
   CerrarSesion() {
     Swal.fire({
