@@ -14,6 +14,7 @@ import {
     ExpCalificacionI,
     GestorI,
     GestionLlamadasI,
+    MenuI,
     PaisI,
     ParroquiaI,
     PersonaI,
@@ -44,6 +45,7 @@ export class Encriptacion {
       | ExpCalificacionI
       | GestorI
       | GestionLlamadasI
+      | MenuI
       | PaisI
       | ParroquiaI
       | PersonaI

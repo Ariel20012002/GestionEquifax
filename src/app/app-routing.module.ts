@@ -1,11 +1,21 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './Login/login/login.component';
+import { InicioComponent } from './Vistas/inicio/inicio.component';
+import { PerfilComponent } from './Paginas/Extras/perfil/perfil.component';
 import { TokenGuard } from './Control/token.guard';
+import { AdministracionComponent } from './Paginas/Administracion/administracion/administracion.component';
+import { PeradminComponent } from './Paginas/Persona/peradmin/peradmin.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
+  { path: 'inicio', component: InicioComponent, canActivate: [TokenGuard]},
+  { path: 'inicio/:id/:val', component: InicioComponent, canActivate: [TokenGuard]},
+  { path: 'perfil', component: PerfilComponent, canActivate: [TokenGuard]},
+  { path: 'administracion', component: AdministracionComponent, canActivate: [TokenGuard]},
+  { path: 'peradmin', component: PeradminComponent, canActivate: [TokenGuard]},
+  { path: 'peradmin/:id', component: PeradminComponent, canActivate: [TokenGuard]},
 ];
 
 @NgModule({
@@ -15,5 +25,6 @@ const routes: Routes = [
 export class AppRoutingModule { }
 
 export const routingComponent = [
-  LoginComponent
+  LoginComponent,
+  InicioComponent
 ];

@@ -13,6 +13,8 @@ import { HashLocationStrategy, LocationStrategy, registerLocaleData } from '@ang
 import localeEs from '@angular/common/locales/es';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { PeradminComponent } from './Paginas/Persona/peradmin/peradmin.component';
+import { AdministracionComponent } from './Paginas/Administracion/administracion/administracion.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -21,7 +23,9 @@ registerLocaleData(localeEs);
     FooterComponent,
     HeaderComponent,
     SidebarComponent,
-    routingComponent
+    routingComponent,
+    PeradminComponent,
+    AdministracionComponent
   ],
   imports: [
     BrowserModule,
