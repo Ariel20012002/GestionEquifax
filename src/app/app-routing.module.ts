@@ -26,5 +26,8 @@ export class AppRoutingModule { }
 
 export const routingComponent = [
   LoginComponent,
-  InicioComponent
+  InicioComponent,
+  AdministracionComponent,
+  PerfilComponent,
+  PeradminComponent
 ];

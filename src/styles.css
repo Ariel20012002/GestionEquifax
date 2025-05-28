@@ -1,16 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
-@import '~bootstrap/dist/css/bootstrap.min.css';
-@import '~bootstrap-icons/font/bootstrap-icons.css';
-@import "src/app/Estilos/ColoresMatriz.css";
-@import "src/app/Estilos/UbicacionElementos.css";
-@import "src/app/Estilos/Botones.css";
-@import "src/app/Estilos/ComportamientoElementos.css";
-@import "src/app/Estilos/Spinner.css";
-@import "src/app/Estilos/Modal.css";
-@import "src/app/Estilos/ColorElementosPrincipales.css";
-@import "src/app/Estilos/Animaciones.css";
-@import "src/app/Estilos/ElementosEstilos.css";
-@import "src/app/Estilos/Tablas.css";
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import "./app/Estilos/ColoresMatriz.css";
+@import "./app/Estilos/UbicacionElementos.css";
+@import "./app/Estilos/Botones.css";
+@import "./app/Estilos/ComportamientoElementos.css";
+@import "./app/Estilos/Spinner.css";
+@import "./app/Estilos/Modal.css";
+@import "./app/Estilos/ColorElementosPrincipales.css";
+@import "./app/Estilos/Animaciones.css";
+@import "./app/Estilos/ElementosEstilos.css";
+@import "./app/Estilos/Tablas.css";
 
 .NombrePage{
     display: grid;

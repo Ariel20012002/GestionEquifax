@@ -38,7 +38,7 @@
     "ngx-cookie-service": "^18.0.0",
     "ngx-csv": "^0.3.2",
     "ngx-extended-pdf-viewer": "^23.2.0",
-    "popper": "^1.0.1",
+    "popper.js": "^1.16.1",
     "rxjs": "~7.8.0",
     "sweetalert2": "^11.21.2",
     "tslib": "^2.3.0",

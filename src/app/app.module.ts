@@ -7,14 +7,13 @@ import { FooterComponent } from './Plantillas/footer/footer.component';
 import { HeaderComponent } from './Plantillas/header/header.component';
 import { SidebarComponent } from './Plantillas/sidebar/sidebar.component';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
-import { HTTP_INTERCEPTORS, provideHttpClient } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withFetch } from '@angular/common/http';
 import { AuthInterceptorService } from './Control/jwt-interceptor.interceptor';
 import { HashLocationStrategy, LocationStrategy, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { PeradminComponent } from './Paginas/Persona/peradmin/peradmin.component';
-import { AdministracionComponent } from './Paginas/Administracion/administracion/administracion.component';
+
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -23,9 +22,7 @@ registerLocaleData(localeEs);
     FooterComponent,
     HeaderComponent,
     SidebarComponent,
-    routingComponent,
-    PeradminComponent,
-    AdministracionComponent
+    routingComponent
   ],
   imports: [
     BrowserModule,
@@ -51,7 +48,7 @@ registerLocaleData(localeEs);
 
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     provideClientHydration(),
-    provideHttpClient()
+    provideHttpClient(withFetch())
   ],
   bootstrap: [AppComponent]
 })
