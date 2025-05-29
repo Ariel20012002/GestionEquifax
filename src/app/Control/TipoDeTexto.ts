@@ -186,50 +186,42 @@ export class TipoDeTexto {
   }
 
   ///////////////////////////////////////// VALIDAR FORMATO CORREO  //////////////////////////////////////////////////////////
-  V_Correo(correo: string) {
-    if (
-      correo.includes('@') &&
-      correo.endsWith(
-        '.com' ||
-          '.ec' ||
-          '.co' ||
-          'com' ||
-          'org' ||
-          'net' ||
-          'edu' ||
-          'gov' ||
-          'mil' ||
-          'ec' ||
-          'co' ||
-          'es' ||
-          'mx' ||
-          'ar' ||
-          'cl' ||
-          'br' ||
-          'info' ||
-          'biz' ||
-          'name' ||
-          'pro' ||
-          'xyz'
-      )
-    ) {
-      let partes = correo.split('@');
-      if (partes.length === 2 && partes[1].split('.').length === 2) {
-        return true;
-      }
+ V_Correo(correo: string): boolean {
+  if (!correo.includes('@')) return false;
+
+  const dominiosValidos = [
+    '.com', '.ec', '.co', '.org', '.net', '.edu', '.gov', '.mil',
+    '.es', '.mx', '.ar', '.cl', '.br', '.info', '.biz', '.name',
+    '.pro', '.xyz'
+  ];
+
+  const partes = correo.split('@');
+  if (partes.length !== 2) return false;
+
+  const dominio = partes[1];
+  const tieneDominioValido = dominiosValidos.some((ext) =>
+    dominio.endsWith(ext)
+  );
+
+  if (!tieneDominioValido) return false;
+
+  // Validar que el dominio tenga al menos un punto (como ejemplo.com)
+  const dominioPartes = dominio.split('.');
+  if (dominioPartes.length < 2) return false;
+
+  return true;
+}
+
+VFN_Correo(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (value === '' || value === null || this.V_Correo(value)) {
+      return null;
+    } else {
+      return { TipoCorreo: { value: control.value } };
     }
-    return false;
-  }
-  VFN_Correo(): ValidatorFn {
-    return (control: AbstractControl): ValidationErrors | null => {
-      const value = control.value;
-      if (value === '' || value === null || this.V_Correo(value)) {
-        return null;
-      } else {
-        return { TipoCorreo: { value: control.value } };
-      }
-    };
-  }
+  };
+}
 
   ///////////////////////////////////////// VALIDAR LONGITUD FIJA  //////////////////////////////////////////////////////////
   V_LongitudFija(numero: string, longitud: number) {

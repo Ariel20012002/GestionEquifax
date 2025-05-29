@@ -1,4 +1,4 @@
-export const secretKey: string = 'AAECAwQFBgcICQoLDA0ODw==';
+export const secretKey: string = 'MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI=';
 import * as CryptoJS from 'crypto-js';
 
 import { EditUsuarioI, LoginI } from '../Modelos/login.interface';
@@ -63,8 +63,8 @@ export class Encriptacion {
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);
-        const claveBytes = CryptoJS.enc.Utf8.parse(secretKey);
-        let iv: string = 'unvectordeinicializacion';
+        const claveBytes = CryptoJS.enc.Base64.parse(secretKey);
+        let iv: string = '1234567890abcdef';
         const ivBytes = CryptoJS.enc.Utf8.parse(
         iv.padEnd(16, ' ').substring(0, 16)
         ); // Ajusta el IV al tamaño correcto
@@ -78,8 +78,8 @@ export class Encriptacion {
     }
 
     decrypt(encryptedText: string): string {
-        const key = CryptoJS.enc.Utf8.parse(secretKey);
-        let iv2: string = 'unvectordeinicializacion';
+        const key = CryptoJS.enc.Base64.parse(secretKey);
+        let iv2: string = '1234567890abcdef';
         const iv = CryptoJS.enc.Utf8.parse(iv2);
         const decrypted = CryptoJS.AES.decrypt(encryptedText, key, {
         iv: iv,
