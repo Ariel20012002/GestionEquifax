@@ -6,6 +6,7 @@ import { PerfilComponent } from './Paginas/Extras/perfil/perfil.component';
 import { TokenGuard } from './Control/token.guard';
 import { AdministracionComponent } from './Paginas/Administracion/administracion/administracion.component';
 import { PeradminComponent } from './Paginas/Persona/peradmin/peradmin.component';
+import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'administracion', component: AdministracionComponent, canActivate: [TokenGuard]},
   { path: 'peradmin', component: PeradminComponent, canActivate: [TokenGuard]},
   { path: 'peradmin/:id', component: PeradminComponent, canActivate: [TokenGuard]},
+  { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
 ];
 
 @NgModule({
@@ -29,5 +31,6 @@ export const routingComponent = [
   InicioComponent,
   AdministracionComponent,
   PerfilComponent,
-  PeradminComponent
+  PeradminComponent,
+  UsuariosComponent
 ];

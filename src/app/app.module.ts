@@ -14,6 +14,8 @@ import localeEs from '@angular/common/locales/es';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClientModule } from '@angular/common/http';
+import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.component';
+import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -22,7 +24,9 @@ registerLocaleData(localeEs);
     FooterComponent,
     HeaderComponent,
     SidebarComponent,
-    routingComponent
+    routingComponent,
+    UsuariosComponent,
+    GestoresComponent
   ],
   imports: [
     BrowserModule,
