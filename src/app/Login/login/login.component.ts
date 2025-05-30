@@ -65,6 +65,13 @@ export class LoginComponent implements OnInit {
             const permisos: ResultadoPermisosI = data.Usuario;
 
             this.cookieService.set('token_cs', data.Token);
+            //AÑADIDO 
+            console.log('Token guardado:', data.Token);
+
+            setTimeout(() => {
+                              this.router.navigate(['inicio']);
+                            }, 100);
+            //
             this.cookieService.set('usuarioId', data.UsuarioId);
             localStorage.setItem('usuario', JSON.stringify(data.Usuario));
             this.cookieService.set('img',data.Usuario.gestor.usr_img_url);

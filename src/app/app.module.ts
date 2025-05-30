@@ -13,7 +13,7 @@ import { HashLocationStrategy, LocationStrategy, registerLocaleData } from '@ang
 import localeEs from '@angular/common/locales/es';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
-
+import { HttpClientModule } from '@angular/common/http';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -32,7 +32,8 @@ registerLocaleData(localeEs);
     CarouselModule.forRoot(),
     NgbModule,
     NgxExtendedPdfViewerModule,
-    NgbDatepickerModule
+    NgbDatepickerModule,
+    HttpClientModule
   ],
   exports: [    
     ReactiveFormsModule,
@@ -48,7 +49,7 @@ registerLocaleData(localeEs);
 
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     provideClientHydration(),
-    provideHttpClient(withFetch())
+    //provideHttpClient(withFetch())
   ],
   bootstrap: [AppComponent]
 })

@@ -24,6 +24,9 @@ export class AuthInterceptorService implements HttpInterceptor {
     request: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
+    //
+    console.log('Interceptor activo. Se está agregando el token.');
+    //
     let token: string;
     if (request.url.includes('Familiares')) {
       // Cambiar el token según sea necesario
@@ -31,10 +34,14 @@ export class AuthInterceptorService implements HttpInterceptor {
     } else {
       token = `Bearer ${this.cookieService.get('token_cs')}`;
     }
-
-    const headers = new HttpHeaders({ Authorization: token });
-    const headersClone = request.clone({ headers });
-
+    console.log('Token antes de enviar petición:', token);
+    //const headers = new HttpHeaders({ Authorization: token });
+    //const headersClone = request.clone({ headers });
+      const headersClone = request.clone({
+            setHeaders: {
+                Authorization: token
+      }
+});
     return next.handle(headersClone).pipe(
       catchError((err) => {
         if ([401, 403].indexOf(err.status) !== -1) {
