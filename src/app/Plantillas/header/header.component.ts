@@ -120,7 +120,7 @@ export class HeaderComponent implements OnInit {
 
   CerrarSesion() {
     Swal.fire({
-      title: 'Cerrar Sesión',
+      title: '¿Cerrar Sesión?',
       text: '',
       icon: 'warning',
       showCancelButton: true,
@@ -141,7 +141,7 @@ export class HeaderComponent implements OnInit {
           // this.cookeService.delete('menu');
           // this.cookeService.delete('cartera');
           this.modalSesionCerrada('Sesión Cerrada');
-          this.router.navigate(['nosotros']);
+          this.router.navigate(['login']);
         });
       }
     });

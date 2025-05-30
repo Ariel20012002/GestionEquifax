@@ -127,6 +127,7 @@ export class PerfilComponent implements OnInit {
                     Swal.fire('Error en la base de datos', '', 'error');
                   }
                 });
+                console.log(perfilUsuario);
               } else {
                 Swal.fire('Error al Intentar Subir la Imagen', '', 'error');
               }
@@ -179,5 +180,60 @@ export class PerfilComponent implements OnInit {
         Swal.fire('No se Efectuaron Cambios', '', 'info');
       }
     });
+  }
+
+  TerminosCondiciones() {
+    Swal.fire('No Se Podran Revertir Los Cambios Generados');
+  }
+
+  CambiarClave() {
+    if (this.chkAcepta.value == null || this.chkAcepta.value == false) {
+      Swal.fire('¿Esta de Acuerdo con los terminos y Condiciones?');
+    } else {
+      if (this.txtNueva.value === null && this.txtConfirmar.value === null) {
+        Swal.fire('No Ingreso Ningun Valor');
+      } else if (
+        this.txtNueva.value === this.txtConfirmar.value &&
+        this.txtNueva.value != null
+      ) {
+        Swal.fire({
+          title: '¿Esta Seguro Que Desea Guardar Los Cambios?',
+          showDenyButton: true,
+          showCancelButton: true,
+          confirmButtonText: 'Guardar',
+          denyButtonText: `No Guardar`,
+        }).then((result) => {
+          if (result.isConfirmed) {
+            let PasswordUsuario: EditUsuarioI = {
+              idusuario: this.UsuarioInfo.usr_id,
+              valor: this.txtNueva.value,
+              tipo: 0,
+            };
+            this.api.PutUsuariosEdit(PasswordUsuario).subscribe((data) => {
+              let exito = data['exito'];
+              if (exito === 1) {
+                Swal.fire('Cambios Efectuados Correctamente', '', 'success');
+                localStorage.removeItem('usuario');
+                this.cookeService.delete('token_cs');
+                this.cookeService.delete('usuarioId');
+                this.cookeService.delete('servicio_desc');
+                this.cookeService.delete('serv_id');
+                this.cookeService.delete('token');
+                this.cookeService.delete('usuario_sd');
+                this.cookeService.delete('img');
+                this.alerta.SuccessTop_End('Sesión Cerrada');
+                this.router.navigate(['login']);
+              } else {
+                Swal.fire('No se Efectuaron los Cambios', '', 'error');
+              }
+            });
+          } else if (result.isDenied) {
+            Swal.fire('No se Efectuaron Cambios', '', 'info');
+          }
+        });
+      } else {
+        Swal.fire('Las Contraseñas "No" Coinciden');
+      }
+    }
   }
 }
