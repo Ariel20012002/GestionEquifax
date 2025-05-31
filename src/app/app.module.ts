@@ -16,6 +16,7 @@ import { NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClientModule } from '@angular/common/http';
 import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.component';
 import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
+import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -26,7 +27,8 @@ registerLocaleData(localeEs);
     SidebarComponent,
     routingComponent,
     UsuariosComponent,
-    GestoresComponent
+    GestoresComponent,
+    RolesComponent
   ],
   imports: [
     BrowserModule,

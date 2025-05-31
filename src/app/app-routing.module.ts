@@ -7,6 +7,7 @@ import { TokenGuard } from './Control/token.guard';
 import { AdministracionComponent } from './Paginas/Administracion/administracion/administracion.component';
 import { PeradminComponent } from './Paginas/Persona/peradmin/peradmin.component';
 import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.component';
+import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -17,6 +18,7 @@ const routes: Routes = [
   { path: 'administracion', component: AdministracionComponent, canActivate: [TokenGuard]},
   { path: 'peradmin', component: PeradminComponent, canActivate: [TokenGuard]},
   { path: 'peradmin/:id', component: PeradminComponent, canActivate: [TokenGuard]},
+  { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
 ];
 
@@ -32,5 +34,6 @@ export const routingComponent = [
   AdministracionComponent,
   PerfilComponent,
   PeradminComponent,
+  RolesComponent,
   UsuariosComponent
 ];

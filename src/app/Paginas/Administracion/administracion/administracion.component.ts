@@ -35,6 +35,7 @@ export class AdministracionComponent implements OnInit {
         elemento.men_url === 'parroquias' ||
         elemento.men_url === 'personagestorservicio' ||
         elemento.men_url === 'provincias' ||
+        elemento.men_url === 'roles' ||
         elemento.men_url === 'tipocorreo' ||
         elemento.men_url === 'tipodireccion' ||
         elemento.men_url === 'tipolead' ||
