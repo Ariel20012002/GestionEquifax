@@ -17,6 +17,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.component';
 import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
 import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
+import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -28,7 +29,8 @@ registerLocaleData(localeEs);
     routingComponent,
     UsuariosComponent,
     GestoresComponent,
-    RolesComponent
+    RolesComponent,
+    MenusComponent
   ],
   imports: [
     BrowserModule,

@@ -8,12 +8,14 @@ import { AdministracionComponent } from './Paginas/Administracion/administracion
 import { PeradminComponent } from './Paginas/Persona/peradmin/peradmin.component';
 import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.component';
 import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
+import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'inicio', component: InicioComponent, canActivate: [TokenGuard]},
   { path: 'inicio/:id/:val', component: InicioComponent, canActivate: [TokenGuard]},
+  { path: 'menus', component: MenusComponent, canActivate: [TokenGuard]},
   { path: 'perfil', component: PerfilComponent, canActivate: [TokenGuard]},
   { path: 'administracion', component: AdministracionComponent, canActivate: [TokenGuard]},
   { path: 'peradmin', component: PeradminComponent, canActivate: [TokenGuard]},
@@ -35,5 +37,6 @@ export const routingComponent = [
   PerfilComponent,
   PeradminComponent,
   RolesComponent,
-  UsuariosComponent
+  UsuariosComponent,
+  MenusComponent
 ];
