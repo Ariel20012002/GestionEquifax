@@ -15,6 +15,14 @@ import { DiasLaboralesI, GestorI, RolI, UsuariosI } from 'src/app/Modelos/respon
   styleUrl: './usuarios.component.css'
 })
 export class UsuariosComponent implements OnInit {
+
+  constructor(
+    private api: ApiService,
+    private alerta: Alertas,
+    public Fechas: Fechas,
+    public validar: TipoDeTexto
+  ) {}
+
   ngOnInit(): void {
     throw new Error('Method not implemented.');
   }
