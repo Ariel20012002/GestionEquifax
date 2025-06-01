@@ -200,6 +200,7 @@ constructor(
       })
     );
   }
+
   GetUsuariosFracionadoFiltro(
     variable: string,
     tipo: number
@@ -222,6 +223,7 @@ constructor(
       })
     );
   }
+
   PostUsuarios(elemento: UsuariosI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -243,6 +245,7 @@ constructor(
       })
     );
   }
+
   PutUsuarios(elemento: UsuariosI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -264,6 +267,7 @@ constructor(
       })
     );
   }
+
   PutUsuariosEdit(usuario: EditUsuarioI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(usuario),
@@ -285,6 +289,7 @@ constructor(
       })
     );
   }
+
   //********************* GESTORES *********************** */
   GetGestoresTodos(
     codigo: number,
@@ -308,6 +313,7 @@ constructor(
       })
     );
   }
+
   GetGestoresFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Gestor/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -326,6 +332,7 @@ constructor(
       })
     );
   }
+
   GetGestoresFracionadoDesactivados(
     codigo: number,
     rango: number
@@ -347,6 +354,7 @@ constructor(
       })
     );
   }
+
   GetGestoresFracionadoFiltro(
     variable: string,
     tipo: number
@@ -369,6 +377,7 @@ constructor(
       })
     );
   }
+
   GetGestoresGlobales(
     variable1: string,
     variable2: string
@@ -393,6 +402,7 @@ constructor(
       })
     );
   }
+
   PostGestores(elemento: GestorI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -414,6 +424,7 @@ constructor(
       })
     );
   }
+
   PutGestores(elemento: GestorI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -435,6 +446,7 @@ constructor(
       })
     );
   }
+
   //********************* SUBIR UNA IMAGEN AL BACK_END *********************** */
   PotsSubirImagen(data: any): Observable<any> {
     let direccion = this.url + 'SubirImagen/CargarImg';
@@ -479,6 +491,7 @@ constructor(
       })
     );
   }
+
   GetMenuFracionadoFiltro(
     variable: string,
     tipo: number
@@ -501,6 +514,7 @@ constructor(
       })
     );
   }
+
   PostMenu(elemento: MenuI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -522,6 +536,7 @@ constructor(
       })
     );
   }
+
   PutMenu(elemento: MenuI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -544,7 +559,7 @@ constructor(
     );
   }
 
-   //********************* ROLES *********************** */
+  //********************* ROLES *********************** */
   GetRolesFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Roles/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -563,6 +578,7 @@ constructor(
       })
     );
   }
+
   GetRolesFracionadoFiltro(
     variable: string,
     tipo: number
@@ -585,6 +601,7 @@ constructor(
       })
     );
   }
+
   PostRoles(elemento: RolI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -606,11 +623,122 @@ constructor(
       })
     );
   }
+
   PutRoles(elemento: RolI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
     let direccion = this.url + 'Roles';
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  //********************* TIPO SERVICIO *********************** */
+  GetTipoServicioFracionado(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Tipo_Servicio/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  GetTipoServicioFracionadoDesactivos(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+    let direccion =
+      this.url + 'Tipo_Servicio/Desactivados' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  GetT_S_FracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Tipo_Servicio/Filtro' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  PostTipoServicio(elemento: Tipo_ServicioI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Tipo_Servicio';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PutTipoServicio(elemento: Tipo_ServicioI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Tipo_Servicio';
     return this.http.put<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
