@@ -258,18 +258,25 @@
                                             </button>
                                             <ul class="dropdown-menu" x-placement="top-start">
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Descripcion')">
+                                                    (click)="FiltrarPor('Nombre', 0)">
+                                                    <a>Nombre</a>
+                                                </li>
+
+                                            </ul>
+                                            <ul class="dropdown-menu" x-placement="top-start">
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Descripcion', 0)">
                                                     <a>Descripcion</a>
                                                 </li>
 
                                             </ul>
                                         </div>
 
-                                        <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)"
-                                            [formControl]="TextoFiltro" class="form-control form-control-sm">
+                                        <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0, 0)"
+                                            class="form-control form-control-sm">
 
                                         <div class="input-group-append">
-                                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
+                                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro(0)">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -280,9 +287,9 @@
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion">Nombre</th>
+                                        <th id="ThNombres">Nombre</th>
                                         <th>Tipo</th>
-                                        <th>Observación</th>
+                                        <th id="ThDescripcion">Descripcion</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th>Acciones</th>
@@ -353,7 +360,7 @@
                                         <div class="float-right">
                                             <small>
                                                 <button
-                                                    (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
+                                                    (click)="InicioPaginacion == 0?BtnPreviousUser(0,1):BtnPreviousUser(0)"
                                                     *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
                                                     class="BtnNextPrevious" aria-label=""
                                                     style="display: inline-block;"><i
@@ -362,7 +369,7 @@
 
                                                 <button
                                                     *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
-                                                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
+                                                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(0,1):BtnNextUser(0)"
                                                     type="button" class="BtnNextPrevious ml-2 " aria-label=""
                                                     style="display: inline-block;">Siguiente <i
                                                         class="bi bi-arrow-right-circle"></i></button>
