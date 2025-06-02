@@ -10,6 +10,7 @@ import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.co
 import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
 import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
 import { TipoServicioComponent } from './Paginas/Administracion/tiposervicio/tiposervicio.component';
+import { ServicioComponent } from './Paginas/Administracion/servicio/servicio.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -23,6 +24,7 @@ const routes: Routes = [
   { path: 'tiposervicio', component: TipoServicioComponent, canActivate: [TokenGuard]},
   { path: 'peradmin/:id', component: PeradminComponent, canActivate: [TokenGuard]},
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
+  { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
 ];
 
@@ -41,5 +43,6 @@ export const routingComponent = [
   RolesComponent,
   UsuariosComponent,
   MenusComponent,
+  ServicioComponent,
   TipoServicioComponent
 ];

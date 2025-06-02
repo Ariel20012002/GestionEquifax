@@ -181,6 +181,95 @@ constructor(
     );
   }
 
+  GetServicioFracionadoDesactivos(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Servicio/Desactivados' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  
+  GetServicioFracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Servicio/Filtro' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  
+  PostServicio(elemento: ServicioI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Servicio';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  
+  PutServicio(elemento: ServicioI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Servicio';
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
   //********************* USUARIOS *********************** */
   GetUsuariosFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Usuarios/Todos' + codigo + ',' + rango;
@@ -668,6 +757,7 @@ constructor(
       })
     );
   }
+
   GetTipoServicioFracionadoDesactivos(
     codigo: number,
     rango: number
@@ -690,6 +780,7 @@ constructor(
       })
     );
   }
+
   GetT_S_FracionadoFiltro(
     variable: string,
     tipo: number
@@ -712,6 +803,7 @@ constructor(
       })
     );
   }
+
   PostTipoServicio(elemento: Tipo_ServicioI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),

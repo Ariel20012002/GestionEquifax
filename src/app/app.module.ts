@@ -18,6 +18,7 @@ import { UsuariosComponent } from './Paginas/Administracion/usuarios/usuarios.co
 import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
 import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
 import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
+import { ServicioComponent } from './Paginas/Administracion/servicio/servicio.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -30,7 +31,8 @@ registerLocaleData(localeEs);
     UsuariosComponent,
     GestoresComponent,
     RolesComponent,
-    MenusComponent
+    MenusComponent,
+    ServicioComponent
   ],
   imports: [
     BrowserModule,
