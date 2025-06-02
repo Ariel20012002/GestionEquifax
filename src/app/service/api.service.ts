@@ -758,6 +758,28 @@ constructor(
     );
   }
 
+  GetTipoServicioTodosFracionado(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Tipo_Servicio/TodosObject' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
   GetTipoServicioFracionadoDesactivos(
     codigo: number,
     rango: number
