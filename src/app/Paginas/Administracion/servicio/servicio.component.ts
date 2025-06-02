@@ -103,7 +103,7 @@ export class ServicioComponent implements OnInit {
           } else {
             this.loading = false;
             this.ContadorDatosGeneral = this.ListaServicio.length;
-            this.FraccionarValores(0, this.ListaServicio, this.ConstanteFraccion);
+            this.FraccionarValores(this.ListaServicio, this.ConstanteFraccion);
           }
         }),
         catchError((error) => {
@@ -146,7 +146,7 @@ export class ServicioComponent implements OnInit {
           } else {
             this.loading = false;
             this.ContadorDatosGeneral = this.ListaServicio.length;
-            this.FraccionarValores(0, this.ListaServicio, this.ConstanteFraccion);
+            this.FraccionarValores(this.ListaServicio, this.ConstanteFraccion);
           }
         }),
         catchError((error) => {
@@ -343,7 +343,7 @@ export class ServicioComponent implements OnInit {
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
-              //this.TextoFiltro.patchValue('');
+              this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
@@ -369,7 +369,7 @@ export class ServicioComponent implements OnInit {
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
-              //this.TextoFiltro.patchValue('');
+              this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
@@ -442,164 +442,115 @@ export class ServicioComponent implements OnInit {
   InicioPaginacion: number = 0;
   FinalPaginacion: number = 0;
 
-  FraccionarValores( tipo: number, datos?: any, rango?: number) {
+  FraccionarValores(datos?: any, rango?: number) {
     if (rango != null && datos != null) {
-      if (tipo == 0) {
-        this.EncerarVariablesPaginacion(0);
-        this.ContadorDatos = datos.length;
-        this.DatosTemporales = datos;
-        this.RangoPaginacion = rango;
-        this.FinalPaginacion = rango;
-        this.DatosCargaMasiva = datos.slice(
-          this.InicioPaginacion,
-          this.FinalPaginacion
-        );
-      }
+      this.EncerarVariablesPaginacion();
+      this.ContadorDatos = datos.length;
+      this.DatosTemporales = datos;
+      this.RangoPaginacion = rango;
+      this.FinalPaginacion = rango;
+      this.DatosCargaMasiva = datos.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
     } else {
-      if (tipo == 0) {
-        this.DatosCargaMasiva = this.DatosTemporales.slice(
-          this.InicioPaginacion,
-          this.FinalPaginacion
-        );
-      }
+      this.DatosCargaMasiva = this.DatosTemporales.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
     }
   }
 
-  BtnNextUser(tipo: number, rango?: number) {
-    if (tipo == 0) {
-      if (rango != null) {
-        this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
-        this.ListarElementos(2);
-      }
-      this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
-      this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
-      this.FraccionarValores(0);
+  BtnNextUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
+      this.ListarElementos(2);
+    }
+    this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
+    this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
+    this.FraccionarValores();
+  }
+
+  BtnPreviousUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
+      this.ListarElementos(2);
+    }
+
+    if (this.InicioPaginacion >= this.RangoPaginacion) {
+      this.InicioPaginacion = this.InicioPaginacion - this.RangoPaginacion;
+      this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
+      this.FraccionarValores();
     }
   }
 
-  BtnPreviousUser(tipo: number, rango?: number) {
-    if (tipo == 0) {
-      if (rango != null) {
-        this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
-        this.ListarElementos(2);
-      }
-
-      if (this.InicioPaginacion >= this.RangoPaginacion) {
-        this.InicioPaginacion = this.InicioPaginacion - this.RangoPaginacion;
-        this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
-        this.FraccionarValores(0);
-      }
-    }
-  }
-
-  EncerarVariablesPaginacion(tipo: number) {
-    if (tipo == 0) {
-      this.ContadorDatos = 0;
-      this.RangoPaginacion = 0;
-      this.InicioPaginacion = 0;
-      this.FinalPaginacion = 0;
-      this.DatosTemporales = [];
-    }
+  EncerarVariablesPaginacion() {
+    this.ContadorDatos = 0;
+    this.RangoPaginacion = 0;
+    this.InicioPaginacion = 0;
+    this.FinalPaginacion = 0;
+    this.DatosTemporales = [];
   }
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
+  TextoFiltro = new FormControl({ value: '', disabled: true }, [
+    Validators.required,
+  ]);
 
-  FiltrarPor(filtro: string, etiqueta: number) {
-    const TxtFiltro = document.getElementById(
-      'TxtFiltro' + etiqueta
+  FiltrarPor(filtro: string) {
+    this.FirltroPor = filtro;
+    this.TextoFiltro.patchValue('');
+    const inputElement = document.getElementById(
+      'TxtFiltro'
     ) as HTMLInputElement;
-    const ThNombres = document.getElementById(
-      'ThNombres' + etiqueta
-    ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion' + etiqueta
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
 
-    const lblFiltro = document.getElementById(
-      'lblFiltro' + etiqueta
-    ) as HTMLInputElement;
-    lblFiltro.textContent = filtro;
-    ThNombres.style.color = '';
-    ThDescripcion.style.color = '';
-    TxtFiltro.value = '';
-    TxtFiltro.disabled = false;
-    TxtFiltro.focus();
+    ThNombre.style.color = '';
+    inputElement.disabled = false;
+    inputElement.focus();
   }
-
-  FiltrarLista(num: number, etiqueta: number) {
-    const TxtFiltro = document.getElementById(
-      'TxtFiltro' + etiqueta
+  
+  FiltrarLista(num: number) {
+    const contador = this.TextoFiltro.value!.trim().length!;
+    this.EncerarVariablesPaginacion();
+    this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
-    const lblFiltro = document.getElementById(
-      'lblFiltro' + etiqueta
-    ) as HTMLInputElement;
-    const contador = TxtFiltro.value!.length;
-    this.EncerarVariablesPaginacion(0);
-    TxtFiltro.value = TxtFiltro.value!.toUpperCase();
-    const ThNombres = document.getElementById(
-      'ThNombres' + etiqueta
-    ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion' + etiqueta
-    ) as HTMLInputElement;
-    if (lblFiltro.textContent === 'Nombre') {
-      let nombre = TxtFiltro.value!;
+    if (this.FirltroPor === 'Nombre') {
+      let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaServicio.filter((elemento) => {
           return elemento.serv_nombre.includes(nombre.toUpperCase());
         });
-        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
 
       if (contador != 0) {
-        ThNombres.style.color = 'red';
+        ThNombre.style.color = 'red';
       } else {
-        ThNombres.style.color = '';
-      }
-    }
-    if (lblFiltro.textContent === 'Descripcion') {
-      let nombre = TxtFiltro.value!;
-      if (num === 0) {
-        const resultado = this.ListaServicio.filter((elemento) => {
-          return elemento.serv_descripcion.includes(nombre.toUpperCase());
-        });
-        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
-      }
-
-      if (contador != 0) {
-        ThDescripcion.style.color = 'red';
-      } else {
-        ThDescripcion.style.color = '';
+        ThNombre.style.color = '';
       }
     }
   }
 
-  VaciarFiltro(etiqueta: number) {
-    const TxtFiltro = document.getElementById(
-      'TxtFiltro' + etiqueta
+  VaciarFiltro() {
+    const inputElement = document.getElementById(
+      'TxtFiltro'
     ) as HTMLInputElement;
-    const ThNombres = document.getElementById(
-      'ThNombres' + etiqueta
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion' + etiqueta
-    ) as HTMLInputElement;
-    const lblFiltro = document.getElementById(
-      'lblFiltro' + etiqueta
-    ) as HTMLInputElement;
-    lblFiltro.textContent = '';
-    ThNombres.style.color = '';
-    ThDescripcion.style.color = '';
-    TxtFiltro.disabled = true;
-    TxtFiltro.value = '';
+    ThNombre.style.color = '';
+    inputElement.disabled = true;
     this.FirltroPor = '';
-    if (etiqueta === 0) {
-      this.FraccionarValores(
-        0,
-        this.DatosTemporalesBusqueda,
-        this.ConstanteFraccion
-      );
-    }
+    this.TextoFiltro.patchValue('');
+    this.FraccionarValores(
+      this.DatosTemporalesBusqueda,
+      this.ConstanteFraccion
+    );
   }
 }
