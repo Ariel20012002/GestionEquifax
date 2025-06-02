@@ -12,6 +12,8 @@ import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
 import { TipoServicioComponent } from './Paginas/Administracion/tiposervicio/tiposervicio.component';
 import { ServicioComponent } from './Paginas/Administracion/servicio/servicio.component';
 import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
+import { EstadoComponent } from './Paginas/Administracion/estado/estado.component';
+import { EstadoseguimientoComponent } from './Paginas/Administracion/estadoseguimiento/estadoseguimiento.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -28,6 +30,8 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
+  {path:'estado',component:EstadoComponent,canActivate:[TokenGuard]},
+  {path:'estadoseguimiento',component:EstadoseguimientoComponent,canActivate:[TokenGuard]}
 ];
 
 @NgModule({
@@ -47,5 +51,7 @@ export const routingComponent = [
   UsuariosComponent,
   MenusComponent,
   ServicioComponent,
-  TipoServicioComponent
+  TipoServicioComponent,
+  EstadoComponent,
+  EstadoseguimientoComponent
 ];
