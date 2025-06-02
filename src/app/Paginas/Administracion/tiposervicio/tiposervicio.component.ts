@@ -12,7 +12,6 @@ import { ApiService } from 'src/app/service/api.service';
   providedIn: 'root',
 })
 
-
 @Component({
   selector: 'app-tiposervicio',
   templateUrl: './tiposervicio.component.html',
