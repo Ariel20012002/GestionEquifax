@@ -12,37 +12,37 @@ import { CookieService } from 'ngx-cookie-service';
   providedIn: 'root',
 })
 export class Gestor {
-    constructor(
-        private api: ApiService,
-        private alerta: Alertas,
-        public fechas: Fechas,
-        private cookeService: CookieService
-    ) {}
+  constructor(
+      private api: ApiService,
+      private alerta: Alertas,
+      public fechas: Fechas,
+      private cookeService: CookieService
+  ) {}
 
-    ListarElementos(fraccion: number, rango: number, tipo: number) {
-        return this.api.GetGestoresTodos(fraccion, rango, tipo).pipe(
-            map((tracks) => {
-                let exito = tracks['exito'];
-                let datos = tracks['data'];
-                let mensaje = tracks['mensaje'];
-                if (exito == '1') {
-                if (Array.isArray(datos) && datos.length > 0 || typeof datos === 'object' && datos !== null) {
-                    return datos;
-                } else {
-                    this.alerta.NoExistenDatos();
-                    return [];
-                }
-                } else {
-                this.alerta.ErrorEnLaPeticion(mensaje);
-                return [];
-                }
-            }),
-            catchError((error) => {
-                console.log(error.status);
-                throw this.alerta.ErrorAlRecuperarElementos();
-                // throw new Error(error);
-            })
-        );
+  ListarElementos(fraccion: number, rango: number, tipo: number) {
+    return this.api.GetGestoresTodos(fraccion, rango, tipo).pipe(
+      map((tracks) => {
+          let exito = tracks['exito'];
+          let datos = tracks['data'];
+          let mensaje = tracks['mensaje'];
+          if (exito == '1') {
+          if (Array.isArray(datos) && datos.length > 0 || typeof datos === 'object' && datos !== null) {
+              return datos;
+          } else {
+              this.alerta.NoExistenDatos();
+              return [];
+          }
+          } else {
+          this.alerta.ErrorEnLaPeticion(mensaje);
+          return [];
+          }
+      }),
+      catchError((error) => {
+          console.log(error.status);
+          throw this.alerta.ErrorAlRecuperarElementos();
+          // throw new Error(error);
+      })
+    );
   }
   FiltrarElementos(valor: string, tipo: number) {
     return this.api.GetGestoresFracionadoFiltro(valor, tipo).pipe(
@@ -111,23 +111,23 @@ export class Gestor {
     }
   }
   CambiarMetaGlobal(cartera:string, meta:string) {    
-      return this.api.GetGestoresGlobales(cartera, meta).pipe(
-        map((tracks) => {
-          let exito = tracks['exito'];
-          let datos = tracks['data'];
-          let mensaje = tracks['mensaje'];
-          if (exito == '1') {
-            return exito;
-          } else {
-            this.alerta.ErrorEnLaPeticion(mensaje);
-            return exito;
-          }
-        }),
-        catchError((error) => {
-          console.log(error.status);
-          throw this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      );
+    return this.api.GetGestoresGlobales(cartera, meta).pipe(
+      map((tracks) => {
+        let exito = tracks['exito'];
+        let datos = tracks['data'];
+        let mensaje = tracks['mensaje'];
+        if (exito == '1') {
+          return exito;
+        } else {
+          this.alerta.ErrorEnLaPeticion(mensaje);
+          return exito;
+        }
+      }),
+      catchError((error) => {
+        console.log(error.status);
+        throw this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    );
   }
 }

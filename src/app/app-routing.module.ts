@@ -11,17 +11,19 @@ import { RolesComponent } from './Paginas/Administracion/roles/roles.component';
 import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
 import { TipoServicioComponent } from './Paginas/Administracion/tiposervicio/tiposervicio.component';
 import { ServicioComponent } from './Paginas/Administracion/servicio/servicio.component';
+import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'inicio', component: InicioComponent, canActivate: [TokenGuard]},
   { path: 'inicio/:id/:val', component: InicioComponent, canActivate: [TokenGuard]},
+  { path: 'tiposervicio', component: TipoServicioComponent, canActivate: [TokenGuard]},
   { path: 'menus', component: MenusComponent, canActivate: [TokenGuard]},
   { path: 'perfil', component: PerfilComponent, canActivate: [TokenGuard]},
   { path: 'administracion', component: AdministracionComponent, canActivate: [TokenGuard]},
   { path: 'peradmin', component: PeradminComponent, canActivate: [TokenGuard]},
-  { path: 'tiposervicio', component: TipoServicioComponent, canActivate: [TokenGuard]},
+  { path: 'gestores', component: GestoresComponent, canActivate: [TokenGuard]},
   { path: 'peradmin/:id', component: PeradminComponent, canActivate: [TokenGuard]},
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
@@ -36,6 +38,7 @@ export class AppRoutingModule { }
 
 export const routingComponent = [
   LoginComponent,
+  GestoresComponent,
   InicioComponent,
   AdministracionComponent,
   PerfilComponent,
