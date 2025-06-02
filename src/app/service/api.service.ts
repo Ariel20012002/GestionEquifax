@@ -869,6 +869,7 @@ constructor(
       })
     );
   }
+
   //********************* ESTADO *********************** */
   GetEstadoFracionado(
     codigo: number,
@@ -981,6 +982,7 @@ constructor(
       })
     );
   }
+  
   //********************* ESTADO_SEGUIMIENTO *********************** */
   GetEstado_SeguimientoFracionado(
     codigo: number,
