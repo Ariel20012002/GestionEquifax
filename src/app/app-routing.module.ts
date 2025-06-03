@@ -18,6 +18,7 @@ import { TipocorreoComponent } from './Paginas/Administracion/tipocorreo/tipocor
 import { TipodireccionComponent } from './Paginas/Administracion/tipodireccion/tipodireccion.component';
 import { TipotelefonoComponent } from './Paginas/Administracion/tipotelefono/tipotelefono.component';
 import { TipoleadComponent } from './Paginas/Administracion/tipolead/tipolead.component';
+import { PaisesComponent } from './Paginas/Administracion/paises/paises.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -34,17 +35,18 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
-  {path:'estado', component: EstadoComponent, canActivate: [TokenGuard]},
-  {path:'estadoseguimiento', component: EstadoseguimientoComponent, canActivate:[TokenGuard]},
-  {path:'tipocorreo', component: TipocorreoComponent, canActivate:[TokenGuard]},
-  {path:'tipotelefono', component: TipotelefonoComponent, canActivate:[TokenGuard]},
-  {path:'tipodireccion', component:TipodireccionComponent, canActivate:[TokenGuard]},
-  {path:'estado',component:EstadoComponent,canActivate:[TokenGuard]},
-  {path:'estadoseguimiento',component:EstadoseguimientoComponent,canActivate:[TokenGuard]},
-  {path:'tipocorreo',component:TipocorreoComponent,canActivate:[TokenGuard]},
-  {path:'tipotelefono',component:TipotelefonoComponent,canActivate:[TokenGuard]},
-  {path:'tipodireccion',component:TipodireccionComponent,canActivate:[TokenGuard]},
-  {path:'tipolead',component:TipoleadComponent,canActivate:[TokenGuard]}
+  { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard]},
+  { path: 'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard]},
+  { path: 'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard]},
+  { path: 'tipotelefono', component: TipotelefonoComponent, canActivate: [TokenGuard]},
+  { path: 'tipodireccion', component: TipodireccionComponent, canActivate: [TokenGuard]},
+  { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard]},
+  { path: 'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard]},
+  { path: 'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard]},
+  { path: 'tipotelefono', component: TipotelefonoComponent, canActivate: [TokenGuard]},
+  { path: 'tipodireccion', component: TipodireccionComponent, canActivate: [TokenGuard]},
+  { path: 'tipolead', component: TipoleadComponent, canActivate: [TokenGuard]},
+  { path: 'paises', component: PaisesComponent, canActivate: [TokenGuard]}
 ];
 
 @NgModule({
@@ -70,5 +72,6 @@ export const routingComponent = [
   TipocorreoComponent,
   TipotelefonoComponent,
   TipodireccionComponent,
-  TipoleadComponent
+  TipoleadComponent, 
+  PaisesComponent
 ];
