@@ -164,7 +164,7 @@ export class EstadoseguimientoComponent implements OnInit {
   }
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
-  EstadoForms = new FormGroup({
+  EstadoSegForms = new FormGroup({
     ests_id: new FormControl( 0, Validators.required),
     ests_descripcion: new FormControl('', Validators.required),
     ests_observacion: new FormControl('',),
@@ -176,7 +176,7 @@ export class EstadoseguimientoComponent implements OnInit {
   });
 
   ResetEstadoForms() {
-    this.EstadoForms.reset({
+    this.EstadoSegForms.reset({
       ests_id: 0,
       ests_descripcion: '',
       ests_observacion: '',
@@ -190,29 +190,29 @@ export class EstadoseguimientoComponent implements OnInit {
 
   ActDesControles(num:number){
     if(num === 0){ //inactivos
-      this.EstadoForms.get('ests_id')?.disable()
-      this.EstadoForms.get('ests_descripcion')?.disable()
-      this.EstadoForms.get('ests_observacion')?.disable()
-      this.EstadoForms.get('ests_fecha_act')?.disable()
-      this.EstadoForms.get('ests_fecha_desact')?.disable()
-      this.EstadoForms.get('ests_fecha_in')?.disable()
-      this.EstadoForms.get('ests_fecha_mod')?.disable()
-      this.EstadoForms.get('ests_esactivo')?.disable()
+      this.EstadoSegForms.get('ests_id')?.disable()
+      this.EstadoSegForms.get('ests_descripcion')?.disable()
+      this.EstadoSegForms.get('ests_observacion')?.disable()
+      this.EstadoSegForms.get('ests_fecha_act')?.disable()
+      this.EstadoSegForms.get('ests_fecha_desact')?.disable()
+      this.EstadoSegForms.get('ests_fecha_in')?.disable()
+      this.EstadoSegForms.get('ests_fecha_mod')?.disable()
+      this.EstadoSegForms.get('ests_esactivo')?.disable()
     }
     if(num === 1){ //activos
-      this.EstadoForms.get('ests_id')?.enable()
-      this.EstadoForms.get('ests_descripcion')?.enable()
-      this.EstadoForms.get('ests_observacion')?.enable()
-      this.EstadoForms.get('ests_fecha_act')?.enable()
-      this.EstadoForms.get('ests_fecha_desact')?.enable()
-      this.EstadoForms.get('ests_fecha_in')?.enable()
-      this.EstadoForms.get('ests_fecha_mod')?.enable()
-      this.EstadoForms.get('ests_esactivo')?.enable()
+      this.EstadoSegForms.get('ests_id')?.enable()
+      this.EstadoSegForms.get('ests_descripcion')?.enable()
+      this.EstadoSegForms.get('ests_observacion')?.enable()
+      this.EstadoSegForms.get('ests_fecha_act')?.enable()
+      this.EstadoSegForms.get('ests_fecha_desact')?.enable()
+      this.EstadoSegForms.get('ests_fecha_in')?.enable()
+      this.EstadoSegForms.get('ests_fecha_mod')?.enable()
+      this.EstadoSegForms.get('ests_esactivo')?.enable()
     }
     if(num === 2){ //edicion
-      this.EstadoForms.get('ests_descripcion')?.enable()
-      this.EstadoForms.get('ests_observacion')?.enable()
-      this.EstadoForms.get('ests_esactivo')?.enable()
+      this.EstadoSegForms.get('ests_descripcion')?.enable()
+      this.EstadoSegForms.get('ests_observacion')?.enable()
+      this.EstadoSegForms.get('ests_esactivo')?.enable()
   
     }
   }
@@ -322,7 +322,7 @@ export class EstadoseguimientoComponent implements OnInit {
     });
   }
   CargarElemento(datos: any, num: number) {
-    this.EstadoForms.patchValue({
+    this.EstadoSegForms.patchValue({
       ests_id: datos.ests_id,
       ests_descripcion: datos.ests_descripcion,
       ests_observacion: datos.ests_observacion,
