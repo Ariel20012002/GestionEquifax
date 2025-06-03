@@ -88,7 +88,7 @@
                                     <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
                             </div>
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
-                                <form [formGroup]="EstadoForms">
+                                <form [formGroup]="TipoCorreoForms">
                                     <div class="row">
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
@@ -104,8 +104,8 @@
                                                     placeholder="" formControlName="corr_tip_descripcion">
                                                 <label class="truncate-text" for="corr_tip_descripcion">Descripcion</label>
                                                 <Section>
-                                                    <div class="error-message" *ngIf="EstadoForms.get('corr_tip_descripcion')?.hasError('required') 
-                                                    && EstadoForms.get('corr_tip_descripcion')?.touched">
+                                                    <div class="error-message" *ngIf="TipoCorreoForms.get('corr_tip_descripcion')?.hasError('required') 
+                                                    && TipoCorreoForms.get('corr_tip_descripcion')?.touched">
                                                         <span style="color: brown;">*Este campo es
                                                             obligatorio.</span>
                                                     </div>
@@ -139,9 +139,9 @@
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="corr_tip_fecha_mod"
-                                                    placeholder="" formControlName="corr_tip_fecha_mod">
-                                                <label class="truncate-text" for="corr_tip_fecha_mod">Fecha de Actualización</label>
+                                                <input type="text" class="form-control" id="corr_tip_fecha_up"
+                                                    placeholder="" formControlName="corr_tip_fecha_up">
+                                                <label class="truncate-text" for="corr_tip_fecha_up">Fecha de Actualización</label>
                                             </div>
 
                                         </div>
@@ -156,7 +156,7 @@
                                                                 formControlName="corr_tip_esactivo" name="estado"
                                                                 id="corr_tip_esactivo">
                                                             <label class="custom-control-label"
-                                                                for="corr_tip_esactivo">{{EstadoForms.get('corr_tip_esactivo')!.value
+                                                                for="corr_tip_esactivo">{{TipoCorreoForms.get('corr_tip_esactivo')!.value
                                                                 == false ?
                                                                 'Inactivo' : 'Activo'}}</label>
                                                         </div>
@@ -173,9 +173,9 @@
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
                                     <small>
-                                        <button class="btnAceptar" [disabled]="EstadoForms.invalid"
+                                        <button class="btnAceptar" [disabled]="TipoCorreoForms.invalid"
                                             *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
-                                            (click)="ActDesControles(1);GuardarObjeto(EstadoForms.value);ActDesControles(0)">Guardar</button>
+                                            (click)="ActDesControles(1);GuardarObjeto(TipoCorreoForms.value);ActDesControles(0)">Guardar</button>
                                         <button class="btnCancelar ml-3"
                                             (click)="CerrarAgregarEditarElemento()">Cancelar</button>
                                     </small>

@@ -163,50 +163,50 @@ export class TipocorreoComponent implements OnInit {
   }
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
-  EstadoForms = new FormGroup({
+  TipoCorreoForms = new FormGroup({
     corr_tip_id: new FormControl( 0, Validators.required),
     corr_tip_descripcion: new FormControl('', Validators.required),
     corr_tip_fecha_act: new FormControl(this.Fechas.fecha()),
     corr_tip_fecha_desact: new FormControl(this.Fechas.fecha()),
     corr_tip_fecha_in: new FormControl(this.Fechas.fecha()),
-    corr_tip_fecha_mod: new FormControl(this.Fechas.fecha()),
+    corr_tip_fecha_up: new FormControl(this.Fechas.fecha()),
     corr_tip_esactivo: new FormControl(true),
   });
 
   ResetEstadoForms() {
-    this.EstadoForms.reset({
+    this.TipoCorreoForms.reset({
       corr_tip_id: 0,
       corr_tip_descripcion: '',
       corr_tip_fecha_act: this.Fechas.fecha(),
       corr_tip_fecha_desact: this.Fechas.fecha(),
       corr_tip_fecha_in: this.Fechas.fecha(),
-      corr_tip_fecha_mod: this.Fechas.fecha(),
+      corr_tip_fecha_up: this.Fechas.fecha(),
       corr_tip_esactivo: true,
     });
   }
 
   ActDesControles(num:number){
     if(num === 0){ //inactivos
-      this.EstadoForms.get('corr_tip_id')?.disable()
-      this.EstadoForms.get('corr_tip_descripcion')?.disable()
-      this.EstadoForms.get('corr_tip_fecha_act')?.disable()
-      this.EstadoForms.get('corr_tip_fecha_desact')?.disable()
-      this.EstadoForms.get('corr_tip_fecha_in')?.disable()
-      this.EstadoForms.get('corr_tip_fecha_mod')?.disable()
-      this.EstadoForms.get('corr_tip_esactivo')?.disable()
+      this.TipoCorreoForms.get('corr_tip_id')?.disable()
+      this.TipoCorreoForms.get('corr_tip_descripcion')?.disable()
+      this.TipoCorreoForms.get('corr_tip_fecha_act')?.disable()
+      this.TipoCorreoForms.get('corr_tip_fecha_desact')?.disable()
+      this.TipoCorreoForms.get('corr_tip_fecha_in')?.disable()
+      this.TipoCorreoForms.get('corr_tip_fecha_up')?.disable()
+      this.TipoCorreoForms.get('corr_tip_esactivo')?.disable()
     }
     if(num === 1){ //activos
-      this.EstadoForms.get('corr_tip_id')?.enable()
-      this.EstadoForms.get('corr_tip_descripcion')?.enable()
-      this.EstadoForms.get('corr_tip_fecha_act')?.enable()
-      this.EstadoForms.get('corr_tip_fecha_desact')?.enable()
-      this.EstadoForms.get('corr_tip_fecha_in')?.enable()
-      this.EstadoForms.get('corr_tip_fecha_mod')?.enable()
-      this.EstadoForms.get('corr_tip_esactivo')?.enable()
+      this.TipoCorreoForms.get('corr_tip_id')?.enable()
+      this.TipoCorreoForms.get('corr_tip_descripcion')?.enable()
+      this.TipoCorreoForms.get('corr_tip_fecha_act')?.enable()
+      this.TipoCorreoForms.get('corr_tip_fecha_desact')?.enable()
+      this.TipoCorreoForms.get('corr_tip_fecha_in')?.enable()
+      this.TipoCorreoForms.get('corr_tip_fecha_up')?.enable()
+      this.TipoCorreoForms.get('corr_tip_esactivo')?.enable()
     }
     if(num === 2){ //edicion
-      this.EstadoForms.get('corr_tip_descripcion')?.enable()
-      this.EstadoForms.get('corr_tip_esactivo')?.enable()
+      this.TipoCorreoForms.get('corr_tip_descripcion')?.enable()
+      this.TipoCorreoForms.get('corr_tip_esactivo')?.enable()
   
     }
   }
@@ -319,13 +319,13 @@ export class TipocorreoComponent implements OnInit {
     });
   }
   CargarElemento(datos: any, num: number) {
-    this.EstadoForms.patchValue({
+    this.TipoCorreoForms.patchValue({
       corr_tip_id: datos.corr_tip_id,
       corr_tip_descripcion: datos.corr_tip_descripcion,
       corr_tip_fecha_act: this.Fechas.fechaFormato(datos.corr_tip_fecha_act),
       corr_tip_fecha_desact: this.Fechas.fechaFormato(datos.corr_tip_fecha_desact),
       corr_tip_fecha_in: this.Fechas.fechaFormato(datos.corr_tip_fecha_in),
-      corr_tip_fecha_mod: this.Fechas.fechaFormato(datos.corr_tip_fecha_mod),
+      corr_tip_fecha_up: this.Fechas.fechaFormato(datos.corr_tip_fecha_up),
       corr_tip_esactivo: datos.corr_tip_esactivo === '1' ? true : false,
     });
 
