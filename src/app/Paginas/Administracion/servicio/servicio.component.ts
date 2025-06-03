@@ -48,8 +48,8 @@ export class ServicioComponent implements OnInit {
     // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
-    'Descripción',
-    'Descripción Incompleta',
+    'Nombre',
+    'Nombre Incompleto',
     'Estado',
   ];
   ParametrosEstado: any[] = [
@@ -121,11 +121,11 @@ export class ServicioComponent implements OnInit {
       tipo = 0;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Descripción') {
+    if (this.itemBusqueda.value === 'Nombre') {
       tipo = 1;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Descripción Incompleta') {
+    if (this.itemBusqueda.value === 'Nombre Incompleto') {
       tipo = 3;
       this.GetFiltrarElemento(valor, tipo);
     }

@@ -23,7 +23,7 @@
 
                                 <div class="OcultarMax450px" style="width: 50%;">
                                     <input
-                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' ||itemBusqueda.value === 'Descripción Incompleta')"
+                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Nombre' ||itemBusqueda.value === 'Nombre Incompleto')"
                                         id="txtValorBusqueda" [formControl]="txtBusqueda"
                                         (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                         class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -58,7 +58,7 @@
 
                             <div class="btn-group float-right" role="group">
                                 <input
-                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' ||itemBusqueda.value === 'Descripción Incompleta')"
+                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Nombre' ||itemBusqueda.value === 'Nombre Incompleto')"
                                     id="txtValorBusqueda" style="width: 80%;" [formControl]="txtBusqueda"
                                     (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                     class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
