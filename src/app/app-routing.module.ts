@@ -14,6 +14,9 @@ import { ServicioComponent } from './Paginas/Administracion/servicio/servicio.co
 import { GestoresComponent } from './Paginas/Administracion/gestores/gestores.component';
 import { EstadoComponent } from './Paginas/Administracion/estado/estado.component';
 import { EstadoseguimientoComponent } from './Paginas/Administracion/estadoseguimiento/estadoseguimiento.component';
+import { TipocorreoComponent } from './Paginas/Administracion/tipocorreo/tipocorreo.component';
+import { TipodireccionComponent } from './Paginas/Administracion/tipodireccion/tipodireccion.component';
+import { TipotelefonoComponent } from './Paginas/Administracion/tipotelefono/tipotelefono.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -31,7 +34,10 @@ const routes: Routes = [
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
   {path:'estado',component:EstadoComponent,canActivate:[TokenGuard]},
-  {path:'estadoseguimiento',component:EstadoseguimientoComponent,canActivate:[TokenGuard]}
+  {path:'estadoseguimiento',component:EstadoseguimientoComponent,canActivate:[TokenGuard]},
+  {path:'tipocorreo',component:TipocorreoComponent,canActivate:[TokenGuard]},
+  {path:'tipotelefono',component:TipotelefonoComponent,canActivate:[TokenGuard]},
+  {path:'tipodireccion',component:TipodireccionComponent,canActivate:[TokenGuard]},
 ];
 
 @NgModule({
@@ -53,5 +59,8 @@ export const routingComponent = [
   ServicioComponent,
   TipoServicioComponent,
   EstadoComponent,
-  EstadoseguimientoComponent
+  EstadoseguimientoComponent,
+  TipocorreoComponent,
+  TipotelefonoComponent,
+  TipodireccionComponent
 ];

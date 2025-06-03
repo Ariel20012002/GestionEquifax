@@ -21,6 +21,9 @@ import { MenusComponent } from './Paginas/Administracion/menus/menus.component';
 import { ServicioComponent } from './Paginas/Administracion/servicio/servicio.component';
 import { EstadoComponent } from './Paginas/Administracion/estado/estado.component';
 import { EstadoseguimientoComponent } from './Paginas/Administracion/estadoseguimiento/estadoseguimiento.component';
+import { TipocorreoComponent } from './Paginas/Administracion/tipocorreo/tipocorreo.component';
+import { TipotelefonoComponent } from './Paginas/Administracion/tipotelefono/tipotelefono.component';
+import { TipodireccionComponent } from './Paginas/Administracion/tipodireccion/tipodireccion.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -35,7 +38,10 @@ registerLocaleData(localeEs);
     RolesComponent,
     MenusComponent,
     ServicioComponent,
-    EstadoseguimientoComponent
+    EstadoseguimientoComponent,
+    TipocorreoComponent,
+    TipotelefonoComponent,
+    TipodireccionComponent
   ],
   imports: [
     BrowserModule,
