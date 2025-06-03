@@ -190,7 +190,7 @@ export class TipoServicioComponent implements OnInit {
   }
 
   ActDesControles(num:number){
-    if(num === 0){ //inactivos
+    if(num === 0) { //inactivos
       this.TipoServicioForms.get('tippserv_id')?.disable()
       this.TipoServicioForms.get('tippserv_nombre')?.disable()
       this.TipoServicioForms.get('tippserv_fecha_act')?.disable()
@@ -199,7 +199,7 @@ export class TipoServicioComponent implements OnInit {
       this.TipoServicioForms.get('tippserv_fecha_mod')?.disable()
       this.TipoServicioForms.get('tippserv_esactivo')?.disable()
     }
-    if(num === 1){ //activos
+    if(num === 1) { //activos
       this.TipoServicioForms.get('tippserv_id')?.enable()
       this.TipoServicioForms.get('tippserv_nombre')?.enable()
       this.TipoServicioForms.get('tippserv_fecha_act')?.enable()
@@ -208,10 +208,9 @@ export class TipoServicioComponent implements OnInit {
       this.TipoServicioForms.get('tippserv_fecha_mod')?.enable()
       this.TipoServicioForms.get('tippserv_esactivo')?.enable()
     }
-    if(num === 2){ //edicion
+    if(num === 2) { //edicion
       this.TipoServicioForms.get('tippserv_nombre')?.enable()
       this.TipoServicioForms.get('tippserv_esactivo')?.enable()
-  
     }
   }
 

@@ -258,8 +258,8 @@
                                             </button>
                                             <ul class="dropdown-menu" x-placement="top-start">
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Descripcion')">
-                                                    <a>Descripcion</a>
+                                                    (click)="FiltrarPor('Nombre')">
+                                                    <a>Nombre</a>
                                                 </li>
 
                                             </ul>
@@ -280,9 +280,9 @@
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion">Nombre</th>
+                                        <th id="ThNombre">Nombre</th>
                                         <th>Tipo</th>
-                                        <th>Observación</th>
+                                        <th>Descripcion</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th>Acciones</th>
@@ -291,7 +291,7 @@
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.serv_descripcion}}</th>
+                                        <th>{{datos.serv_nombre}}</th>
                                         <th>{{datos.tippserv_nombre}}</th>
                                         <th class="OcultarMax450px">{{datos.serv_descripcion}}</th>
                                         <th class="OcultarMax450px">{{datos.serv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.serv_fecha_mod)}}

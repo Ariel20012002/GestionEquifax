@@ -53,7 +53,8 @@ export class SidebarComponent implements OnInit{
         elemento.men_url === 'tipolead' ||
         elemento.men_url === 'tiposervicio' ||
         elemento.men_url === 'tipotelefono' ||
-        elemento.men_url === 'servicio' 
+        elemento.men_url === 'servicio' ||
+        elemento.men_url === 'usuarios' 
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 

@@ -504,22 +504,23 @@ export class ServicioComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
 
-    ThDescripcion.style.color = '';
+    ThNombre.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
     this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
-    if (this.FirltroPor === 'Descripcion') {
+    if (this.FirltroPor === 'Nombre') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaServicio.filter((elemento) => {
@@ -529,9 +530,9 @@ export class ServicioComponent implements OnInit {
       }
 
       if (contador != 0) {
-        ThDescripcion.style.color = 'red';
+        ThNombre.style.color = 'red';
       } else {
-        ThDescripcion.style.color = '';
+        ThNombre.style.color = '';
       }
     }
   }
@@ -540,10 +541,10 @@ export class ServicioComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
-    ThDescripcion.style.color = '';
+    ThNombre.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
