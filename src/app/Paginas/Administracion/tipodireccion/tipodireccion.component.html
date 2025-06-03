@@ -222,7 +222,6 @@
                                     <tr>
                                         <th style="width: 10px">#</th>
                                         <th id="ThDescripcion">Descripcion</th>
-                                        <th id="ThObservacion">Observacion</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th class="OcultarMax450px">Activación</th>
@@ -235,7 +234,6 @@
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th>{{InicioPaginacion + i + 1}}</th>
                                         <th>{{datos.dir_tip_descripcion}}</th>
-                                        <th>{{datos.dir_tip_observacion}}</th>
                                         <th class="OcultarMax450px">{{datos.dir_tip_fecha_in == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_in)}}</th>
                                         <th class="OcultarMax450px">{{datos.dir_tip_fecha_up == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_up)}}</th>
                                         <th class="OcultarMax450px">{{datos.dir_tip_fecha_act == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_act)}}</th>
