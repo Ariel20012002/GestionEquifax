@@ -24,7 +24,7 @@ export class UsuariosComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.ListarElementos(1);
   }
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
