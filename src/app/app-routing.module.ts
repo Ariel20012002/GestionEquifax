@@ -17,6 +17,7 @@ import { EstadoseguimientoComponent } from './Paginas/Administracion/estadosegui
 import { TipocorreoComponent } from './Paginas/Administracion/tipocorreo/tipocorreo.component';
 import { TipodireccionComponent } from './Paginas/Administracion/tipodireccion/tipodireccion.component';
 import { TipotelefonoComponent } from './Paginas/Administracion/tipotelefono/tipotelefono.component';
+import { TipoleadComponent } from './Paginas/Administracion/tipolead/tipolead.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -38,6 +39,7 @@ const routes: Routes = [
   {path:'tipocorreo',component:TipocorreoComponent,canActivate:[TokenGuard]},
   {path:'tipotelefono',component:TipotelefonoComponent,canActivate:[TokenGuard]},
   {path:'tipodireccion',component:TipodireccionComponent,canActivate:[TokenGuard]},
+  {path:'tipolead',component:TipoleadComponent,canActivate:[TokenGuard]}
 ];
 
 @NgModule({
@@ -62,5 +64,6 @@ export const routingComponent = [
   EstadoseguimientoComponent,
   TipocorreoComponent,
   TipotelefonoComponent,
-  TipodireccionComponent
+  TipodireccionComponent,
+  TipoleadComponent
 ];
