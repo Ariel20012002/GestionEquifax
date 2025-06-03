@@ -1544,12 +1544,18 @@ constructor(
     );
   }
 
+<<<<<<< HEAD
 //********************* PERSONA *********************** */
   GetPersonaFracionado(
     codigo: number,
     rango: number
   ): Observable<ResponseI> {
     let direccion = this.url + 'Persona/Todos' + codigo + ',' + rango;
+=======
+  //********************* PAIS *********************** */
+  GetPaisFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Pais/Todos' + codigo + ',' + rango;
+>>>>>>> 1d11e65efd2dad90a25a2c1dc71b73c68e2584b9
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -1567,6 +1573,7 @@ constructor(
     );
   }
 
+<<<<<<< HEAD
   GetPersonaFracionadoDesactivos(
     codigo: number,
     rango: number
@@ -1591,11 +1598,18 @@ constructor(
   }
 
   GetPersonaFracionadoFiltro(
+=======
+  GetPaisFracionadoFiltro(
+>>>>>>> 1d11e65efd2dad90a25a2c1dc71b73c68e2584b9
     variable: string,
     tipo: number
   ): Observable<ResponseI> {
     const cod = encodeURIComponent(variable);
+<<<<<<< HEAD
     let direccion = this.url + 'Persona/Filtro' + cod + ',' + tipo;
+=======
+    let direccion = this.url + 'Pais/Filtro' + cod + ',' + tipo;
+>>>>>>> 1d11e65efd2dad90a25a2c1dc71b73c68e2584b9
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -1613,11 +1627,19 @@ constructor(
     );
   }
 
+<<<<<<< HEAD
   PostPersona(elemento:PersonaI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
     let direccion = this.url + 'Tipo_Lead';
+=======
+  PostPais(elemento: PaisI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Pais';
+>>>>>>> 1d11e65efd2dad90a25a2c1dc71b73c68e2584b9
     return this.http.post<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -1635,11 +1657,19 @@ constructor(
     );
   }
 
+<<<<<<< HEAD
   PutPersona(elemento: PersonaI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
     let direccion = this.url + 'Persona';
+=======
+  PutPais(elemento: PaisI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Pais';
+>>>>>>> 1d11e65efd2dad90a25a2c1dc71b73c68e2584b9
     return this.http.put<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -1656,5 +1686,8 @@ constructor(
       })
     );
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 1d11e65efd2dad90a25a2c1dc71b73c68e2584b9
 }

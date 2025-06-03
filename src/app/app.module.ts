@@ -28,6 +28,10 @@ import { TipoleadComponent } from './Paginas/Administracion/tipolead/tipolead.co
 import { PersonaComponent } from './Paginas/Persona/persona/persona.component';
 import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
 import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component';
+import { PaisesComponent } from './Paginas/Administracion/paises/paises.component';
+import { ProvinciasComponent } from './Paginas/Administracion/provincias/provincias.component';
+import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.component';
+import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroquias.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -49,7 +53,11 @@ registerLocaleData(localeEs);
     TipoleadComponent,
     PersonaComponent,
     CorreoComponent,
-    TelefonoComponent
+    TelefonoComponent,
+    PaisesComponent,
+    ProvinciasComponent,
+    CantonesComponent,
+    ParroquiasComponent
   ],
   imports: [
     BrowserModule,
