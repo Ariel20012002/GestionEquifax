@@ -25,6 +25,9 @@ import { TipocorreoComponent } from './Paginas/Administracion/tipocorreo/tipocor
 import { TipotelefonoComponent } from './Paginas/Administracion/tipotelefono/tipotelefono.component';
 import { TipodireccionComponent } from './Paginas/Administracion/tipodireccion/tipodireccion.component';
 import { TipoleadComponent } from './Paginas/Administracion/tipolead/tipolead.component';
+import { PersonaComponent } from './Paginas/Persona/persona/persona.component';
+import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
+import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -43,7 +46,10 @@ registerLocaleData(localeEs);
     TipocorreoComponent,
     TipotelefonoComponent,
     TipodireccionComponent,
-    TipoleadComponent
+    TipoleadComponent,
+    PersonaComponent,
+    CorreoComponent,
+    TelefonoComponent
   ],
   imports: [
     BrowserModule,
