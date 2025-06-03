@@ -88,7 +88,7 @@
                                     <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
                             </div>
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
-                                <form [formGroup]="EstadoForms">
+                                <form [formGroup]="TipoDireccionesForms">
                                     <div class="row">
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
@@ -104,8 +104,8 @@
                                                     placeholder="" formControlName="dir_tip_descripcion">
                                                 <label class="truncate-text" for="dir_tip_descripcion">Descripcion</label>
                                                 <Section>
-                                                    <div class="error-message" *ngIf="EstadoForms.get('dir_tip_descripcion')?.hasError('required') 
-                                                    && EstadoForms.get('dir_tip_descripcion')?.touched">
+                                                    <div class="error-message" *ngIf="TipoDireccionesForms.get('dir_tip_descripcion')?.hasError('required') 
+                                                    && TipoDireccionesForms.get('dir_tip_descripcion')?.touched">
                                                         <span style="color: brown;">*Este campo es
                                                             obligatorio.</span>
                                                     </div>
@@ -138,9 +138,9 @@
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_fecha_mod"
-                                                    placeholder="" formControlName="dir_tip_fecha_mod">
-                                                <label class="truncate-text" for="dir_tip_fecha_mod">Fecha de Actualización</label>
+                                                <input type="text" class="form-control" id="dir_tip_fecha_up"
+                                                    placeholder="" formControlName="dir_tip_fecha_up">
+                                                <label class="truncate-text" for="dir_tip_fecha_up">Fecha de Actualización</label>
                                             </div>
 
                                         </div>
@@ -155,7 +155,7 @@
                                                                 formControlName="dir_tip_esactivo" name="estado"
                                                                 id="dir_tip_esactivo">
                                                             <label class="custom-control-label"
-                                                                for="dir_tip_esactivo">{{EstadoForms.get('dir_tip_esactivo')!.value
+                                                                for="dir_tip_esactivo">{{TipoDireccionesForms.get('dir_tip_esactivo')!.value
                                                                 == false ?
                                                                 'Inactivo' : 'Activo'}}</label>
                                                         </div>
@@ -172,9 +172,9 @@
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
                                     <small>
-                                        <button class="btnAceptar" [disabled]="EstadoForms.invalid"
+                                        <button class="btnAceptar" [disabled]="TipoDireccionesForms.invalid"
                                             *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
-                                            (click)="ActDesControles(1);GuardarObjeto(EstadoForms.value);ActDesControles(0)">Guardar</button>
+                                            (click)="ActDesControles(1);GuardarObjeto(TipoDireccionesForms.value);ActDesControles(0)">Guardar</button>
                                         <button class="btnCancelar ml-3"
                                             (click)="CerrarAgregarEditarElemento()">Cancelar</button>
                                     </small>
@@ -237,7 +237,7 @@
                                         <th>{{datos.dir_tip_descripcion}}</th>
                                         <th>{{datos.dir_tip_observacion}}</th>
                                         <th class="OcultarMax450px">{{datos.dir_tip_fecha_in == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.dir_tip_fecha_mod == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_mod)}}</th>
+                                        <th class="OcultarMax450px">{{datos.dir_tip_fecha_up == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_up)}}</th>
                                         <th class="OcultarMax450px">{{datos.dir_tip_fecha_act == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_act)}}</th>
                                         <th class="OcultarMax450px">{{datos.dir_tip_fecha_desact == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_desact)}}</th>
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">

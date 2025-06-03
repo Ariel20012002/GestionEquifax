@@ -164,50 +164,50 @@ export class TipodireccionComponent implements OnInit {
   }
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
-  EstadoForms = new FormGroup({
-     dir_tip_id: new FormControl( 0, Validators.required),
-     dir_tip_descripcion: new FormControl('', Validators.required),
-     dir_tip_fecha_act: new FormControl(this.Fechas.fecha()),
-     dir_tip_fecha_desact: new FormControl(this.Fechas.fecha()),
-     dir_tip_fecha_in: new FormControl(this.Fechas.fecha()),
-     dir_tip_fecha_mod: new FormControl(this.Fechas.fecha()),
-     dir_tip_esactivo: new FormControl(true),
+  TipoDireccionesForms = new FormGroup({
+    dir_tip_id: new FormControl( 0, Validators.required),
+    dir_tip_descripcion: new FormControl('', Validators.required),
+    dir_tip_fecha_act: new FormControl(this.Fechas.fecha()),
+    dir_tip_fecha_desact: new FormControl(this.Fechas.fecha()),
+    dir_tip_fecha_in: new FormControl(this.Fechas.fecha()),
+    dir_tip_fecha_up: new FormControl(this.Fechas.fecha()),
+    dir_tip_esactivo: new FormControl(true),
   });
 
-  ResetEstadoForms() {
-    this.EstadoForms.reset({
-       dir_tip_id: 0,
-       dir_tip_descripcion: '',
-       dir_tip_fecha_act: this.Fechas.fecha(),
-       dir_tip_fecha_desact: this.Fechas.fecha(),
-       dir_tip_fecha_in: this.Fechas.fecha(),
-       dir_tip_fecha_mod: this.Fechas.fecha(),
-       dir_tip_esactivo: true,
+  ResetTipoDireccionesForms() {
+    this.TipoDireccionesForms.reset({
+      dir_tip_id: 0,
+      dir_tip_descripcion: '',
+      dir_tip_fecha_act: this.Fechas.fecha(),
+      dir_tip_fecha_desact: this.Fechas.fecha(),
+      dir_tip_fecha_in: this.Fechas.fecha(),
+      dir_tip_fecha_up: this.Fechas.fecha(),
+      dir_tip_esactivo: true,
     });
   }
 
   ActDesControles(num:number){
     if(num === 0){ //inactivos
-      this.EstadoForms.get('dir_tip_id')?.disable()
-      this.EstadoForms.get('dir_tip_descripcion')?.disable()
-      this.EstadoForms.get('dir_tip_fecha_act')?.disable()
-      this.EstadoForms.get('dir_tip_fecha_desact')?.disable()
-      this.EstadoForms.get('dir_tip_fecha_in')?.disable()
-      this.EstadoForms.get('dir_tip_fecha_mod')?.disable()
-      this.EstadoForms.get('dir_tip_esactivo')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_id')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_descripcion')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_act')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_desact')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_in')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_up')?.disable()
+      this.TipoDireccionesForms.get('dir_tip_esactivo')?.disable()
     }
     if(num === 1){ //activos
-      this.EstadoForms.get('dir_tip_id')?.enable()
-      this.EstadoForms.get('dir_tip_descripcion')?.enable()
-      this.EstadoForms.get('dir_tip_fecha_act')?.enable()
-      this.EstadoForms.get('dir_tip_fecha_desact')?.enable()
-      this.EstadoForms.get('dir_tip_fecha_in')?.enable()
-      this.EstadoForms.get('dir_tip_fecha_mod')?.enable()
-      this.EstadoForms.get('dir_tip_esactivo')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_id')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_descripcion')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_act')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_desact')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_in')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_fecha_up')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_esactivo')?.enable()
     }
     if(num === 2){ //edicion
-      this.EstadoForms.get('dir_tip_descripcion')?.enable()
-      this.EstadoForms.get('dir_tip_esactivo')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_descripcion')?.enable()
+      this.TipoDireccionesForms.get('dir_tip_esactivo')?.enable()
   
     }
   }
@@ -321,13 +321,13 @@ export class TipodireccionComponent implements OnInit {
   }
   CargarElemento(datos: any, num: number) {
     console.log(datos);
-    this.EstadoForms.patchValue({
+    this.TipoDireccionesForms.patchValue({
        dir_tip_id:datos.dir_tip_id,
        dir_tip_descripcion:datos.dir_tip_descripcion,
        dir_tip_fecha_act:this.Fechas.fechaFormato(datos.dir_tip_fecha_act),
        dir_tip_fecha_desact:this.Fechas.fechaFormato(datos.dir_tip_fecha_desact),
        dir_tip_fecha_in:this.Fechas.fechaFormato(datos.dir_tip_fecha_in),
-       dir_tip_fecha_mod:this.Fechas.fechaFormato(datos.dir_tip_fecha_mod),
+       dir_tip_fecha_up:this.Fechas.fechaFormato(datos.dir_tip_fecha_up),
        dir_tip_esactivo:datos.dir_tip_esactivo === '1' ? true : false,
     });
 
@@ -337,7 +337,7 @@ export class TipodireccionComponent implements OnInit {
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
     // this.UsuarioVista = null;
-    this.ResetEstadoForms();
+    this.ResetTipoDireccionesForms();
     /************ variables de Contenido ********** */
     this.loading = false;
     // this.visible = false;

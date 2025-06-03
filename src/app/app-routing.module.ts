@@ -33,11 +33,11 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
-  {path:'estado',component:EstadoComponent,canActivate:[TokenGuard]},
-  {path:'estadoseguimiento',component:EstadoseguimientoComponent,canActivate:[TokenGuard]},
-  {path:'tipocorreo',component:TipocorreoComponent,canActivate:[TokenGuard]},
-  {path:'tipotelefono',component:TipotelefonoComponent,canActivate:[TokenGuard]},
-  {path:'tipodireccion',component:TipodireccionComponent,canActivate:[TokenGuard]},
+  {path:'estado', component: EstadoComponent, canActivate: [TokenGuard]},
+  {path:'estadoseguimiento', component: EstadoseguimientoComponent, canActivate:[TokenGuard]},
+  {path:'tipocorreo', component: TipocorreoComponent, canActivate:[TokenGuard]},
+  {path:'tipotelefono', component: TipotelefonoComponent, canActivate:[TokenGuard]},
+  {path:'tipodireccion', component:TipodireccionComponent, canActivate:[TokenGuard]},
 ];
 
 @NgModule({
