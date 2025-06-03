@@ -112,6 +112,55 @@ export class UsuariosComponent implements OnInit {
       .subscribe();
   }
 
+  FiltrarElemento() {
+    const valor: any = this.txtBusqueda.value?.toString();
+    let tipo: number;
+    if (this.itemBusqueda.value === 'Estado') {
+      tipo = 0;
+      this.GetFiltrarElemento(valor, tipo);
+    }
+    if (this.itemBusqueda.value === 'Descripción') {
+      tipo = 1;
+      this.GetFiltrarElemento(valor, tipo);
+    }
+    if (this.itemBusqueda.value === 'Descripción Incompleta') {
+      tipo = 3;
+      this.GetFiltrarElemento(valor, tipo);
+    }
+  }
+
+  GetFiltrarElemento(valor: string, tipo: number) {
+    this.ListaUsuarios = [];
+    this.loading = true;
+
+    this.api
+      .GetUsuariosFracionadoFiltro(valor, tipo)
+      .pipe(
+        map((tracks) => {
+          this.ListaUsuarios = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaUsuarios.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaUsuarios.length;
+            this.FraccionarValores(
+              0,
+              this.ListaUsuarios,
+              this.ConstanteFraccion
+            );
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
 
@@ -164,8 +213,425 @@ export class UsuariosComponent implements OnInit {
     });
   }
 
+  ActDesControles(num: number) {
+    if (num === 0) {
+      //inactivos
+      this.UsuarioForms.get('usr_id')?.disable();
+      this.UsuarioForms.get('rol_id')?.disable();
+      this.UsuarioForms.get('ges_id')?.disable();
+      this.UsuarioForms.get('usr_usuario')?.disable();
+      this.UsuarioForms.get('usr_password')?.disable();
+      this.UsuarioForms.get('usr_correo')?.disable();
+      this.UsuarioForms.get('usr_telefono')?.disable();
+      this.UsuarioForms.get('usr_img_url')?.disable();
+      this.UsuarioForms.get('usr_observacion')?.disable();
+      this.UsuarioForms.get('usr_fraccion_datos')?.disable();
+      this.UsuarioForms.get('usr_rango_datos')?.disable();
+      this.UsuarioForms.get('usr_lectura_escritura')?.disable();
+      this.UsuarioForms.get('usr_esgestor')?.disable();
+      this.UsuarioForms.get('usr_estasesion')?.disable();
+      this.UsuarioForms.get('usr_fecha_act')?.disable();
+      this.UsuarioForms.get('usr_fecha_desact')?.disable();
+      this.UsuarioForms.get('usr_fecha_in')?.disable();
+      this.UsuarioForms.get('usr_fecha_up')?.disable();
+      this.UsuarioForms.get('usr_esactivo')?.disable();
+    }
+    if (num === 1) {
+      //activos
+      this.UsuarioForms.get('usr_id')?.enable();
+      this.UsuarioForms.get('rol_id')?.enable();
+      this.UsuarioForms.get('ges_id')?.enable();
+      this.UsuarioForms.get('usr_usuario')?.enable();
+      this.UsuarioForms.get('usr_password')?.enable();
+      this.UsuarioForms.get('usr_correo')?.enable();
+      this.UsuarioForms.get('usr_telefono')?.enable();
+      this.UsuarioForms.get('usr_img_url')?.enable();
+      this.UsuarioForms.get('usr_observacion')?.enable();
+      this.UsuarioForms.get('usr_fraccion_datos')?.enable();
+      this.UsuarioForms.get('usr_rango_datos')?.enable();
+      this.UsuarioForms.get('usr_lectura_escritura')?.enable();
+      this.UsuarioForms.get('usr_esgestor')?.enable();
+      this.UsuarioForms.get('usr_estasesion')?.enable();
+      this.UsuarioForms.get('usr_fecha_act')?.enable();
+      this.UsuarioForms.get('usr_fecha_desact')?.enable();
+      this.UsuarioForms.get('usr_fecha_in')?.enable();
+      this.UsuarioForms.get('usr_fecha_up')?.enable();
+      this.UsuarioForms.get('usr_esactivo')?.enable();
+    }
+    if (num === 2) {
+      //edicion
+      this.UsuarioForms.get('rol_id')?.enable();
+      this.UsuarioForms.get('ges_id')?.enable();
+      this.UsuarioForms.get('usr_usuario')?.enable();
+      this.UsuarioForms.get('usr_password')?.enable();
+      this.UsuarioForms.get('usr_correo')?.enable();
+      this.UsuarioForms.get('usr_telefono')?.enable();
+      this.UsuarioForms.get('usr_observacion')?.enable();
+      this.UsuarioForms.get('usr_fraccion_datos')?.enable();
+      this.UsuarioForms.get('usr_rango_datos')?.enable();
+      this.UsuarioForms.get('usr_esgestor')?.enable();
+      this.UsuarioForms.get('usr_esactivo')?.enable();
+    }
+  }
+
+  AgregarEditarElemento(num: number) {
+    if (num === 1) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Agregar';
+      this.ActDesControles(2);
+    }
+    if (num === 2) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Editar';
+      this.ActDesControles(2);
+    }
+    if (num === 3) {
+      this.TituloFormulario = 'Visualizar';
+      this.ActDesControles(0);
+    }
+  }
+
+   CerrarAgregarEditarElemento() {
+    this.EncerarComponentes();
+  }
+
+  GuardarObjeto(datos: any) {    
+    datos.ges_id = Number(datos.ges_id);
+    datos.rol_id = Number(datos.rol_id);
+    if (this.TituloFormulario === 'Editar') {
+      this.api
+        .PutUsuarios(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.ListarElementos(1);
+              this.CerrarAgregarEditarElemento();
+              this.EncerarComponentes();
+              // this.TextoFiltro.patchValue('');
+              this.alerta.RegistroActualizado();
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+              this.ActDesControles(0);
+              this.ActDesControles(2);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            this.ActDesControles(0);
+            this.ActDesControles(2);
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    } else {
+      this.api
+        .PostUsuarios(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.ListarElementos(1);
+              this.CerrarAgregarEditarElemento();
+              this.EncerarComponentes();
+              // this.TextoFiltro.patchValue('');
+              this.alerta.RegistroAgregado();
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+              this.ActDesControles(0);
+              this.ActDesControles(2);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            this.ActDesControles(0);
+            this.ActDesControles(2);
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    }
+  }
+
+  /************************************** EDITAR ELEMENTO  ******************************************************** */
+  ActualizaEstado(elemento: UsuariosI) {
+    elemento.usr_esactivo = (elemento.usr_esactivo == '1' ? 0 : 1).toString();
+    this.api.PutUsuarios(elemento).subscribe((x) => this.ListarElementos(1));
+  }
+
+  EliminarElemento(elemento: UsuariosI) {
+    this.alerta.EliminarRegistro().then((confirmado) => {
+      if (confirmado) {
+        elemento.usr_esactivo = '3';
+        this.api.PutUsuarios(elemento).subscribe((x) => {
+          this.ListarElementos(1);
+          this.alerta.RegistroEliminado();
+        });
+      }
+    });
+  }
+
+  CargarElemento(datos: any, num: number) {
+    this.UsuarioForms.patchValue({
+      usr_id: datos.usr_id,
+      rol_id: datos.rol_id,
+      ges_id: datos.ges_id,
+      usr_usuario: datos.usr_usuario,
+      usr_password: datos.usr_password,
+      usr_correo: datos.usr_correo,
+      usr_telefono: datos.usr_telefono,
+      usr_img_url: datos.usr_img_url,
+      usr_observacion: datos.usr_observacion,
+      usr_fraccion_datos: datos.usr_fraccion_datos,
+      usr_rango_datos: datos.usr_rango_datos,
+      usr_lectura_escritura: datos.usr_lectura_escritura === '1' ? true : false,
+      usr_esgestor: datos.usr_esgestor === '1' ? true : false,
+      usr_estasesion: datos.usr_estasesion === '1' ? true : false,
+      usr_fecha_act: this.Fechas.fechaFormato(datos.usr_fecha_act),
+      usr_fecha_desact: this.Fechas.fechaFormato(datos.usr_fecha_desact),
+      usr_fecha_in: this.Fechas.fechaFormato(datos.usr_fecha_in),
+      usr_fecha_up: this.Fechas.fechaFormato(datos.usr_fecha_up),
+      usr_esactivo: datos.usr_esactivo === '1' ? true : false,
+    });
+
+    for (let dia of this.DiasLaborales) {
+      const posicion: number = this.DiasLaborales.findIndex(
+        (objeto) => objeto.id_dia === dia.id_dia
+      );
+
+      this.DiasLaborales = this.DiasLaborales.filter((elements) => {
+        return !(elements.id_dia === dia.id_dia);
+      });
+      dia.isCheked = '0';
+      this.DiasLaborales.splice(posicion, 0, dia);
+    }
+
+    for (let dias of datos.dias_laborales) {
+      const posicion: number = this.DiasLaborales.findIndex(
+        (objeto) => objeto.dlab_dia === dias.dlab_dia
+      );
+
+      let diaCurso = this.DiasLaborales.filter((elements) => {
+        return elements.dlab_dia === dias.dlab_dia;
+      })[0];
+
+      this.DiasLaborales = this.DiasLaborales.filter((elements) => {
+        return !(elements.dlab_dia === dias.dlab_dia);
+      });
+      let DiasLab: any = {
+        id_dia: diaCurso.id_dia,
+        isCheked: '1',
+        dlab_dia: diaCurso.dlab_dia,
+        dlab_hora_entra: dias.dlab_hora_entra,
+        dlab_hora_salid: dias.dlab_hora_salid,
+        diab_id: dias.diab_id,
+        usr_id: dias.usr_id,
+        dlab_esactivo: dias.dlab_esactivo,
+      };
+      this.DiasLaborales.splice(posicion, 0, DiasLab);
+    }
+
+    this.ListarGestores();
+    this.ListarRoles();
+    this.AgregarEditarElemento(num);
+  }
+
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   
+  // /////////////////   DIAS LABORABLES  ///////////////////////
+  DiasLaborales: any[] = [
+    {
+      id_dia: '1',
+      isCheked: '1',
+      dlab_dia: 'LUNES',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '18:30',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+    {
+      id_dia: '2',
+      isCheked: '1',
+      dlab_dia: 'MARTES',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '18:30',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+    {
+      id_dia: '3',
+      isCheked: '1',
+      dlab_dia: 'MIÉRCOLES',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '18:30',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+    {
+      id_dia: '4',
+      isCheked: '1',
+      dlab_dia: 'JUEVES',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '18:30',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+    {
+      id_dia: '5',
+      isCheked: '1',
+      dlab_dia: 'VIERNES',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '18:30',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+    {
+      id_dia: '6',
+      isCheked: '0',
+      dlab_dia: 'SABADO',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '13:00',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+    {
+      id_dia: '7',
+      isCheked: '0',
+      dlab_dia: 'DOMINGO',
+      dlab_hora_entra: '08:00',
+      dlab_hora_salid: '13:00',
+      diab_id: 0,
+      usr_id: 0,
+      dlab_esactivo: '1',
+    },
+  ];
+
+  ResetDiasLaborales() {
+    this.DiasLaborales = [
+      {
+        id_dia: '1',
+        isCheked: '1',
+        dlab_dia: 'LUNES',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '18:30',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+      {
+        id_dia: '2',
+        isCheked: '1',
+        dlab_dia: 'MARTES',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '18:30',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+      {
+        id_dia: '3',
+        isCheked: '1',
+        dlab_dia: 'MIÉRCOLES',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '18:30',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+      {
+        id_dia: '4',
+        isCheked: '1',
+        dlab_dia: 'JUEVES',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '18:30',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+      {
+        id_dia: '5',
+        isCheked: '1',
+        dlab_dia: 'VIERNES',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '18:30',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+      {
+        id_dia: '6',
+        isCheked: '0',
+        dlab_dia: 'SABADO',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '13:00',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+      {
+        id_dia: '7',
+        isCheked: '0',
+        dlab_dia: 'DOMINGO',
+        dlab_hora_entra: '08:00',
+        dlab_hora_salid: '13:00',
+        diab_id: 0,
+        usr_id: 0,
+        dlab_esactivo: '1',
+      },
+    ];
+  }
+  usuario_dias: DiasLaboralesI[] = [];
+
+  AgregarDiaLaboral(datos: any) {
+    datos.usr_esactivo = datos.usr_esactivo === true ? '1' : '0';
+    datos.usr_esgestor = datos.usr_esgestor === true ? '1' : '0';
+    datos.usr_estasesion = datos.usr_estasesion === true ? '1' : '0';
+    datos.usr_fraccion_datos = datos.usr_fraccion_datos.toString();
+    datos.usr_rango_datos = datos.usr_rango_datos.toString();
+    datos.usr_lectura_escritura =
+      datos.usr_lectura_escritura === true ? '1' : '0';
+
+    for (let dias of this.DiasLaborales) {
+      if (dias.isCheked === '1') {
+        let detalle = this.DiasLaborales.filter(
+          (item) => item.id_dia === dias.id_dia
+        );
+
+        let DiasLab: DiasLaboralesI = {
+          diab_id: dias.diab_id,
+          usr_id: dias.usr_id,
+          dlab_dia: dias.dlab_dia,
+          dlab_hora_entra: dias.dlab_hora_entra,
+          dlab_hora_salid: dias.dlab_hora_salid,
+          dlab_esactivo: dias.dlab_esactivo,
+        };
+        this.usuario_dias.push(DiasLab);
+      }
+    }
+
+    datos.dias_laborales = this.usuario_dias;
+    this.GuardarObjeto(datos);
+    
+  }
+
+  ActualizarDiaLaboral(datos: any) {
+    const posicion: number = this.DiasLaborales.findIndex(
+      (objeto) => objeto.id_dia === datos.id_dia
+    );
+    this.DiasLaborales = this.DiasLaborales.filter((elements) => {
+      return !(elements.id_dia === datos.id_dia);
+    });
+
+    datos.isCheked = datos.isCheked === '0' ? '1' : '0';
+    this.DiasLaborales.splice(posicion, 0, datos);
+  }
+
   // //////////////////// GESTOR  ////////////////////////
   GestoresList: GestorI[] = [];
   ModoVistaGestor: boolean = false;
@@ -294,9 +760,9 @@ export class UsuariosComponent implements OnInit {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
     datos.ges_id = Number(datos.ges_id);
     datos.ges_fecha_entrada =
-      datos.ges_fecha_entrada == '' ? minDate : datos.ges_fecha_entrada;
+    datos.ges_fecha_entrada == '' ? minDate : datos.ges_fecha_entrada;
     datos.ges_fecha_salida =
-      datos.ges_fecha_salida == '' ? minDate : datos.ges_fecha_salida;
+    datos.ges_fecha_salida == '' ? minDate : datos.ges_fecha_salida;
 
     datos.ges_esactivo = datos.ges_esactivo.toString() === 'true' ? '1' : '0';
     datos.ges_esgestor = datos.ges_esgestor.toString() === 'true' ? '1' : '0';
@@ -319,7 +785,156 @@ export class UsuariosComponent implements OnInit {
       )
       .subscribe();
   }
+
+  // /////////////////  ROLES   ///////////////////////
+
+  ModoVistaRoles: boolean = false;
+  RolesList: RolI[] = [];
+
+  ListarRoles() {
+    this.api
+      .GetRolesFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.RolesList = tracks['data'];
+        })
+      )
+      .subscribe();
+  }
+  VerRoles(valor: string) {
+    this.RolesForms.get('rol_id')?.disable();
+    this.RolesForms.get('rol_descripcion')?.disable();
+    this.RolesForms.get('rol_observacion')?.disable();
+    this.RolesForms.get('rol_fecha_act')?.disable();
+    this.RolesForms.get('rol_fecha_desact')?.disable();
+    this.RolesForms.get('rol_fecha_in')?.disable();
+    this.RolesForms.get('rol_fecha_up')?.disable();
+    this.RolesForms.get('rol_esactivo')?.disable();
+    this.ModoVistaRoles = true;
+    (<HTMLElement>document.getElementById('ModalRol')).classList.add(
+      'modal--show'
+    );
+    this.api
+      .GetRolesFracionadoFiltro(valor, 10)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            this.RolesForms.patchValue({
+              rol_id: datos.rol_id,
+              rol_descripcion: datos.rol_descripcion,
+              rol_observacion: datos.rol_observacion,
+              rol_fecha_act: this.Fechas.fechaFormato(datos.rol_fecha_act),
+              rol_fecha_desact: this.Fechas.fechaFormato(
+                datos.rol_fecha_desact
+              ),
+              rol_fecha_in: this.Fechas.fechaFormato(datos.rol_fecha_in),
+              rol_fecha_up: this.Fechas.fechaFormato(datos.rol_fecha_up),
+              rol_esactivo: datos.rol_esactivo === '1' ? true : false,
+            });
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  AbrirModalRoles() {
+    this.UsuarioForms.patchValue({ rol_id: '' });
+    this.GestoresList = [];
+    (<HTMLElement>document.getElementById('ModalRol')).classList.add(
+      'modal--show'
+    );
+  }
+  CerrarModalRoles() {
+    this.RolesForms.get('rol_id')?.enable();
+    this.RolesForms.get('rol_descripcion')?.enable();
+    this.RolesForms.get('rol_observacion')?.enable();
+    this.RolesForms.get('rol_fecha_act')?.enable();
+    this.RolesForms.get('rol_fecha_desact')?.enable();
+    this.RolesForms.get('rol_fecha_in')?.enable();
+    this.RolesForms.get('rol_fecha_up')?.enable();
+    this.RolesForms.get('rol_esactivo')?.enable();
+    this.ModoVistaRoles = false;
+    (<HTMLElement>document.getElementById('ModalRol')).classList.remove(
+      'modal--show'
+    );
+    this.ResetRolesForms();
+  }
+
+  RolesForms = new FormGroup({
+    rol_id: new FormControl(0, Validators.required),
+    rol_descripcion: new FormControl('', Validators.required),
+    rol_observacion: new FormControl(''),
+    rol_fecha_act: new FormControl(this.Fechas.fecha()),
+    rol_fecha_desact: new FormControl(this.Fechas.fecha()),
+    rol_fecha_in: new FormControl(this.Fechas.fecha()),
+    rol_fecha_up: new FormControl(this.Fechas.fecha()),
+    rol_esactivo: new FormControl(true),
+  });
+
+  ResetRolesForms() {
+    this.RolesForms.reset({
+      rol_id: 0,
+      rol_descripcion: '',
+      rol_observacion: '',
+      rol_fecha_act: this.Fechas.fecha(),
+      rol_fecha_desact: this.Fechas.fecha(),
+      rol_fecha_in: this.Fechas.fecha(),
+      rol_fecha_up: this.Fechas.fecha(),
+      rol_esactivo: true,
+    });
+  }
+
+  GuardarObjetoRoles(datos: any) {
+    datos.rol_esactivo = datos.rol_esactivo.toString() === 'true' ? '1' : '0';
+    this.api
+      .PostRoles(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            this.CerrarModalRoles();
+            this.alerta.RegistroAgregado();
+          } else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
   
+  // ****************************************** ENCERAR COMPONENTES *****************************************************************
+  EncerarComponentes() {
+    // this.UsuarioVista = null;
+    this.ResetUsuarioForms();
+    /************ variables de Contenido ********** */
+    this.loading = false;
+    // this.visible = false;
+    // this.FraccionDatos = 0;
+    // this.DatosBienInmueble = [];
+    this.itemBusqueda.patchValue('');
+    this.txtBusqueda.patchValue('');
+    // this.buscarPersona.patchValue('');
+
+    this.TituloFormulario = '';
+    this.ActDesControles(0);
+    this.ResetDiasLaborales();
+    this.usuario_dias = [];
+    this.RolesList = [];
+    this.GestoresList = [];
+    this.ListaServicios = [];
+    this.ListaMenus = [];
+  }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
