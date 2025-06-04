@@ -1564,12 +1564,12 @@ constructor(
     );
   }
 
-  GetPersonaFracionadoDesactivos(
+  GetPaisFracionadoDesactivos(
     codigo: number,
     rango: number
   ): Observable<ResponseI> {
     let direccion =
-      this.url + 'Persona/Desactivados' + codigo + ',' + rango;
+      this.url + 'Pais/Desactivados' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
