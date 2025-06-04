@@ -233,7 +233,7 @@ export class ProvinciasComponent implements OnInit {
   AgregarPais() {
     this.PaisList = [];
     this.ProvinciaForms.patchValue({
-      pais_id: ''});
+      pais_id: 0});
     (<HTMLElement>document.getElementById('AgregarPais')).classList.add(
       'modal--show'
     );
@@ -273,7 +273,7 @@ export class ProvinciasComponent implements OnInit {
   TituloFormulario = '';
   ProvinciaForms = new FormGroup({
     pro_id: new FormControl(0, Validators.required),
-    pais_id: new FormControl('', Validators.required),
+    pais_id: new FormControl(0, Validators.required),
     pro_nombre: new FormControl('', Validators.required),
     pro_codigo: new FormControl('', Validators.required),
     pro_fecha_act: new FormControl(this.Fechas.fecha()),
@@ -286,7 +286,7 @@ export class ProvinciasComponent implements OnInit {
   ResetProvinciaForms() {
     this.ProvinciaForms.reset({
       pro_id: 0,
-      pais_id: '',
+      pais_id: 0,
       pro_nombre: '',
       pro_codigo: '',
       pro_fecha_act: this.Fechas.fecha(),
@@ -326,7 +326,7 @@ export class ProvinciasComponent implements OnInit {
       //edicion
       this.ProvinciaForms.get('pais_id')?.enable();
       this.ProvinciaForms.get('pro_nombre')?.enable();
-      this.ProvinciaForms.get('pro_descripcion')?.enable();
+      this.ProvinciaForms.get('pro_codigo')?.enable();
       this.ProvinciaForms.get('pro_esactivo')?.enable();
     }
   }
