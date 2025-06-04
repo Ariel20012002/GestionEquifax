@@ -233,7 +233,7 @@ export class ProvinciasComponent implements OnInit {
   AgregarPais() {
     this.PaisList = [];
     this.ProvinciaForms.patchValue({
-      pais_id: 0});
+      pais_id: ''});
     (<HTMLElement>document.getElementById('AgregarPais')).classList.add(
       'modal--show'
     );
@@ -273,7 +273,8 @@ export class ProvinciasComponent implements OnInit {
   TituloFormulario = '';
   ProvinciaForms = new FormGroup({
     pro_id: new FormControl(0, Validators.required),
-    pais_id: new FormControl(0, Validators.required),
+    //pais_id: new FormControl(0, Validators.required),
+    pais_id: new FormControl('', Validators.required),
     pro_nombre: new FormControl('', Validators.required),
     pro_codigo: new FormControl('', Validators.required),
     pro_fecha_act: new FormControl(this.Fechas.fecha()),
@@ -286,7 +287,7 @@ export class ProvinciasComponent implements OnInit {
   ResetProvinciaForms() {
     this.ProvinciaForms.reset({
       pro_id: 0,
-      pais_id: 0,
+      pais_id: '',
       pro_nombre: '',
       pro_codigo: '',
       pro_fecha_act: this.Fechas.fecha(),
@@ -357,7 +358,7 @@ export class ProvinciasComponent implements OnInit {
     datos.pro_esactivo = datos.pro_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
-        .PutPais(datos)
+        .PutProvincia(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
@@ -383,7 +384,7 @@ export class ProvinciasComponent implements OnInit {
         .subscribe();
     } else {
       this.api
-        .PostPais(datos)
+        .PostProvincia(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];

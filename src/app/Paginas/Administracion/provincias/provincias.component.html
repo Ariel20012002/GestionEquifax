@@ -101,20 +101,6 @@
                                                 <label class="truncate-text" for="pro_id">Id Provincia</label>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="pro_nombre"
-                                                    placeholder="" formControlName="pro_nombre">
-                                                <label class="truncate-text" for="pro_nombre">Nombre de la Provincia</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ProvinciaForms.get('pro_nombre')?.hasError('required') 
-                                                    && ProvinciaForms.get('pro_nombre')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
                                         <div class="col-md-4 col-12">
                                             <div class="form-group">
                                                 <span><small>*</small>Pais</span>
@@ -138,6 +124,20 @@
                                                     </div>
                                                 </Section>
 
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="pro_nombre"
+                                                    placeholder="" formControlName="pro_nombre">
+                                                <label class="truncate-text" for="pro_nombre">Nombre de la Provincia</label>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="ProvinciaForms.get('pro_nombre')?.hasError('required') 
+                                                    && ProvinciaForms.get('pro_nombre')?.touched">
+                                                        <span style="color: brown;">*Este campo es
+                                                            obligatorio.</span>
+                                                    </div>
+                                                </Section>
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-12">
@@ -264,7 +264,7 @@
                                         <th style="width: 10px">#</th>
                                         <th id="ThNombre">Nombre</th>
                                         <th>Pais</th>
-                                        <th>Provincia</th>
+                                        <th>Codigo</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th>Acciones</th>
