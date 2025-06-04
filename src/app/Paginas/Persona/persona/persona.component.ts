@@ -181,7 +181,7 @@ export class PersonaComponent implements OnInit {
   ResetPersonaForms() {
     this.PersonaForms.reset({
       per_id: 0,
-      per_descripcion: '',
+      //per_descripcion: '',
       per_fecha_act: this.Fechas.fecha(),
       per_fecha_desact: this.Fechas.fecha(),
       per_fecha_in: this.Fechas.fecha(),
@@ -327,7 +327,7 @@ export class PersonaComponent implements OnInit {
     console.log(datos);
     this.PersonaForms.patchValue({
        per_id:datos.per_id,
-       per_descripcion:datos.per_descripcion,
+       //per_descripcion:datos.per_descripcion,
        per_fecha_act:this.Fechas.fechaFormato(datos.per_fecha_act),
        per_fecha_desact:this.Fechas.fechaFormato(datos.per_fecha_desact),
        per_fecha_in:this.Fechas.fechaFormato(datos.per_fecha_in),
