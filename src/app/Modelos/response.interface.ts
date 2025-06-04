@@ -185,9 +185,7 @@ export interface PersonaI {
   per_fechanacimiento: Date;
   per_genero: string;
   per_idestadocivil: string;
-  per_idprofesion: string;
   per_esempresa: string;
-  per_idtipodeactividad: string;
   per_descripcion: string;
   per_estado: string;
   per_fecha_in: Date;
@@ -195,6 +193,7 @@ export interface PersonaI {
   per_fecha_act: Date;
   per_fecha_desact: Date;
   per_esactivo: string;
+  per_fallecido: string;
 }
 
 export interface Persona_Gestor_ServicioI {

@@ -72,6 +72,25 @@ export class PersonaComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+// ****************************************** OTROS ELEMENTOS *****************************************************************
+  TipoIdentificacion: any[] = [
+    { id: 1, name: 'Cedula', value:'1'},
+    { id: 2, name: 'Ruc', value:'2'},
+    { id: 3, name: 'Pasaporte', value:'3'},
+  ];
+  Genero: any[] = [
+    { id: 1, name: 'Hombre', value:'M' },
+    { id: 2, name: 'Mujer', value:'F' },
+    { id: 3, name: 'No responder', value:'0' },
+  ];
+  EstadoCivil: any[] = [
+    { id: 1, name: 'Soltero/a', value:'1' },
+    { id: 2, name: 'Casado/a', value:'2' },
+    { id: 3, name: 'Divorciado/a', value:'3' },
+    { id: 4, name: 'Viudo/a', value:'4' },
+    { id: 5, name: 'Union-Libre', value:'5' },
+    { id: 6, name: 'No especificado', value:'6' },
+  ];
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaPersona: PersonaI[] = [];
   FraccionDatos: number = 0;
@@ -168,50 +187,86 @@ export class PersonaComponent implements OnInit {
     per_identificacion: new FormControl('', Validators.required),
     per_nombrecompleto: new FormControl('', Validators.required),
     per_fechanacimiento: new FormControl(this.Fechas.fecha()),
-    
-
-
+    per_genero: new FormControl(''),
+    per_idtipodeidentificacion: new FormControl(''),
+    per_idestadocivil: new FormControl(''),
+    per_esempresa: new FormControl(true),
+    per_descripcion: new FormControl(''),
     per_fecha_act: new FormControl(this.Fechas.fecha()),
     per_fecha_desact: new FormControl(this.Fechas.fecha()),
     per_fecha_in: new FormControl(this.Fechas.fecha()),
     per_fecha_up: new FormControl(this.Fechas.fecha()),
     per_esactivo: new FormControl(true),
+    per_fallecido: new FormControl(true),
   });
 
   ResetPersonaForms() {
     this.PersonaForms.reset({
       per_id: 0,
-      //per_descripcion: '',
+      per_identificacion: '',
+      per_nombrecompleto: '',
+      per_fechanacimiento:'',
+      per_idtipodeidentificacion: '',
+      per_genero: '',
+      per_idestadocivil: '',
+      per_descripcion: '',
+      per_esempresa: true,
       per_fecha_act: this.Fechas.fecha(),
       per_fecha_desact: this.Fechas.fecha(),
       per_fecha_in: this.Fechas.fecha(),
       per_fecha_up: this.Fechas.fecha(),
       per_esactivo: true,
+      per_fallecido: true,
     });
   }
 
   ActDesControles(num:number){
     if(num === 0){ //inactivos
       this.PersonaForms.get('per_id')?.disable()
+      this.PersonaForms.get('per_idtipodeidentificacion')?.disable()
+      this.PersonaForms.get('per_identificacion')?.disable()
+      this.PersonaForms.get('per_nombrecompleto')?.disable()
+      this.PersonaForms.get('per_fechanacimiento')?.disable()
+      this.PersonaForms.get('per_genero')?.disable()
+      this.PersonaForms.get('per_idestadocivil')?.disable()
+      this.PersonaForms.get('per_esempresa')?.disable()
       this.PersonaForms.get('per_descripcion')?.disable()
-      this.PersonaForms.get('per_fecha_act')?.disable()
       this.PersonaForms.get('per_fecha_desact')?.disable()
       this.PersonaForms.get('per_fecha_in')?.disable()
       this.PersonaForms.get('per_fecha_up')?.disable()
       this.PersonaForms.get('per_esactivo')?.disable()
+      this.PersonaForms.get('per_fallecido')?.disable()
     }
     if(num === 1){ //activos
       this.PersonaForms.get('per_id')?.enable()
+      this.PersonaForms.get('per_idtipodeidentificacion')?.enable()
+      this.PersonaForms.get('per_identificacion')?.enable()
+      this.PersonaForms.get('per_nombrecompleto')?.enable()
+      this.PersonaForms.get('per_fechanacimiento')?.enable()
+      this.PersonaForms.get('per_genero')?.enable()
+      this.PersonaForms.get('per_idestadocivil')?.enable()
+      this.PersonaForms.get('per_esempresa')?.enable()
       this.PersonaForms.get('per_descripcion')?.enable()
-      this.PersonaForms.get('per_fecha_act')?.enable()
+      this.PersonaForms.get('per_idtipodeactividad')?.enable()
       this.PersonaForms.get('per_fecha_desact')?.enable()
       this.PersonaForms.get('per_fecha_in')?.enable()
       this.PersonaForms.get('per_fecha_up')?.enable()
       this.PersonaForms.get('per_esactivo')?.enable()
+      this.PersonaForms.get('per_fallecido')?.enable()
     }
     if(num === 2){ //edicion
+      this.PersonaForms.get('per_idtipodeidentificacion')?.enable()
+      this.PersonaForms.get('per_identificacion')?.enable()
+      this.PersonaForms.get('per_nombrecompleto')?.enable()
+      this.PersonaForms.get('per_fechanacimiento')?.enable()
+      this.PersonaForms.get('per_genero')?.enable()
+      this.PersonaForms.get('per_idestadocivil')?.enable()
+      this.PersonaForms.get('per_esempresa')?.enable()
+      this.PersonaForms.get('per_descripcion')?.enable()
+      this.PersonaForms.get('per_idtipodeactividad')?.enable()
       this.PersonaForms.get('per_descripcion')?.enable()
       this.PersonaForms.get('per_esactivo')?.enable()
+      this.PersonaForms.get('per_fallecido')?.enable()
   
     }
   }
@@ -240,8 +295,26 @@ export class PersonaComponent implements OnInit {
   }
 
   GuardarObjeto(datos:any) {
+    console.log(datos)
+    const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+    datos.per_fechanacimiento = datos.per_fechanacimiento == '' ? minDate : datos.per_fechanacimiento;
+    datos.per_genero=datos.per_genero[0];
+    datos.per_idestadocivil=datos.per_idestadocivil[0];
+    datos.per_idtipodeidentificacion=Number(datos.per_idtipodeidentificacion);
+
     datos.per_esactivo =
-      datos.per_esactivo.toString() === 'true' ? '1' : '0';
+    datos.per_esactivo.toString() === 'true' ? '1' : '0';
+
+    datos.per_esempresa =
+    datos.per_esempresa.toString() === 'true' ? '1' : '0';
+
+
+    datos.per_fallecido =
+    datos.per_fallecido.toString() === 'true' ? '1' : '0';
+
+
+
+
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutPersona(datos)
@@ -327,7 +400,15 @@ export class PersonaComponent implements OnInit {
     console.log(datos);
     this.PersonaForms.patchValue({
        per_id:datos.per_id,
-       //per_descripcion:datos.per_descripcion,
+       per_idtipodeidentificacion:datos.per_idtipodeidentificacion,
+       per_identificacion:datos.per_identificacion,
+       per_nombrecompleto:datos.per_nombrecompleto,
+       per_fechanacimiento:this.Fechas.fechaActualCortaEnvio(datos.per_fechanacimiento),
+       per_genero:datos.per_genero,
+       per_idestadocivil:datos.per_idestadocivil,
+       per_fallecido:datos.per_fallecido === '1' ? true : false,
+       per_esempresa:datos.per_esempresa === '1' ? true : false,
+       per_descripcion:datos.per_descripcion,
        per_fecha_act:this.Fechas.fechaFormato(datos.per_fecha_act),
        per_fecha_desact:this.Fechas.fechaFormato(datos.per_fecha_desact),
        per_fecha_in:this.Fechas.fechaFormato(datos.per_fecha_in),

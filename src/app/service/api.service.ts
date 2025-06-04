@@ -1725,7 +1725,7 @@ constructor(
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Cliente';
+    let direccion = this.url + 'Persona';
     return this.http.post<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -1746,7 +1746,7 @@ constructor(
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Cliente';
+    let direccion = this.url + 'Persona';
     return this.http.put<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

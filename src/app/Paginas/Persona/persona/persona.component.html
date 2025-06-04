@@ -88,24 +88,175 @@
                                     <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
                             </div>
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
-                                <form [formGroup]="TipoDireccionesForms">
+                                <form [formGroup]="PersonaForms">
                                     <div class="row">
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_id"
-                                                    placeholder="" formControlName="dir_tip_id">
-                                                <label class="truncate-text" for="dir_tip_id">Id Tipo de Direccion</label>
+                                                <input type="text" class="form-control" id="per_id"
+                                                    placeholder="" formControlName="per_id">
+                                                <label class="truncate-text" for="per_id">Id Persona</label>
                                             </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span><small>*</small>Tipo de identificacion por</span>
+                                                <select style="height: 35px;" class="form-select" 
+                                                formControlName="per_idtipodeidentificacion">
+                                                <option  value="" disabled selected>
+                                                    Seleccione ...
+                                                </option>
+                                                    <option *ngFor="let s of TipoIdentificacion"
+                                                        [value]="s.id">
+                                                        {{s.name}}
+                                                    </option>
+                                                </select>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_idtipodeidentificacion')?.hasError('required') 
+                                                    && PersonaForms.get('per_idtipodeidentificacion')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                                </div>
+                                               
+
+                                            </div>
+                                        </div>
+
+                                        <div id="cedula"
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_identificacion"
+                                                    placeholder="" formControlName="per_identificacion">
+                                                <label class="truncate-text" for="per_identificacion">Cedula</label>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_identificacion')?.hasError('required') 
+                                                    && PersonaForms.get('per_identificacion')?.touched">
+                                                        <span style="color: brown;">*Este campo es
+                                                            obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                            </div>
+                                        </div>
+                                        <div id="nombre"
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_nombrecompleto"
+                                                    placeholder="" formControlName="per_nombrecompleto">
+                                                <label class="truncate-text" for="per_nombrecompleto">Nombre</label>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
+                                                    && PersonaForms.get('per_nombrecompleto')?.touched">
+                                                        <span style="color: brown;">*Este campo es
+                                                            obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="date" class="form-control" id="per_fechanacimiento"
+                                                    placeholder="" formControlName="per_fechanacimiento">
+                                                <label class="truncate-text" for="per_fechanacimiento">Fecha de Nacimiento</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span><small>*</small>Genero</span>
+                                                <select style="height: 35px;" class="form-select" 
+                                                formControlName="per_genero">
+                                                <option  value="" disabled selected>
+                                                    Seleccione ...
+                                                </option>
+                                                    <option *ngFor="let s of Genero"
+                                                        [value]="s.id">
+                                                        {{s.name}}
+                                                    </option>
+                                                </select>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_genero')?.hasError('required') 
+                                                    && PersonaForms.get('per_genero')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span><small>*</small>Estado Civil</span>
+                                                <select style="height: 35px;" class="form-select" 
+                                                formControlName="per_idestadocivil">
+                                                <option  value="" disabled selected>
+                                                    Seleccione ...
+                                                </option>
+                                                    <option *ngFor="let s of EstadoCivil"
+                                                        [value]="s.id">
+                                                        {{s.name}}
+                                                    </option>
+                                                </select>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_idtipodeidentificacion')?.hasError('required') 
+                                                    && PersonaForms.get('per_idtipodeidentificacion')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="Centrar">
+                                                <div class="btn-group">
+                                                    <div class="form-group">
+                                                        <label class="truncate-text" for="per_esempresa">Es Empresa</label>&nbsp;
+                                                        <div class="custom-control custom-switch Centrar"
+                                                            title="per_esempresa">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                formControlName="per_esempresa" name="per_esempresa"
+                                                                id="per_esempresa">
+                                                            <label class="custom-control-label"
+                                                                for="per_esempresa">{{PersonaForms.get('per_esempresa')!.value
+                                                                == false ?
+                                                                'PERSONA' : 'EMPRESA'}}</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="Centrar">
+                                                <div class="btn-group">
+                                                    <div class="form-group">
+                                                        <label class="truncate-text" for="per_fallecido">Fallecido</label>&nbsp;
+                                                        <div class="custom-control custom-switch Centrar"
+                                                            title="per_fallecido">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                formControlName="per_fallecido" name="per_fallecido"
+                                                                id="per_fallecido">
+                                                            <label class="custom-control-label"
+                                                                for="per_fallecido">{{PersonaForms.get('per_fallecido')!.value
+                                                                == false ?
+                                                                'VIVO' : 'MUERTO'}}</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
                                         </div>
                                         <div id="descripcion"
                                             class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_descripcion"
-                                                    placeholder="" formControlName="dir_tip_descripcion">
-                                                <label class="truncate-text" for="dir_tip_descripcion">Descripcion</label>
+                                                <input type="text" class="form-control" id="per_descripcion"
+                                                    placeholder="" formControlName="per_descripcion">
+                                                <label class="truncate-text" for="per_descripcion">Descripcion</label>
                                                 <Section>
-                                                    <div class="error-message" *ngIf="TipoDireccionesForms.get('dir_tip_descripcion')?.hasError('required') 
-                                                    && TipoDireccionesForms.get('dir_tip_descripcion')?.touched">
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_descripcion')?.hasError('required') 
+                                                    && PersonaForms.get('per_descripcion')?.touched">
                                                         <span style="color: brown;">*Este campo es
                                                             obligatorio.</span>
                                                     </div>
@@ -114,33 +265,33 @@
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_fecha_act"
-                                                    placeholder="" formControlName="dir_tip_fecha_act">
-                                                <label class="truncate-text" for="dir_tip_fecha_act">Fecha de Activacion</label>
+                                                <input type="text" class="form-control" id="per_fecha_act"
+                                                    placeholder="" formControlName="per_fecha_act">
+                                                <label class="truncate-text" for="per_fecha_act">Fecha de Activacion</label>
                                             </div>
 
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_fecha_desact"
-                                                    placeholder="" formControlName="dir_tip_fecha_desact">
-                                                <label class="truncate-text" for="dir_tip_fecha_desact">Fecha de Desactivacion</label>
+                                                <input type="text" class="form-control" id="per_fecha_desact"
+                                                    placeholder="" formControlName="per_fecha_desact">
+                                                <label class="truncate-text" for="per_fecha_desact">Fecha de Desactivacion</label>
                                             </div>
 
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_fecha_in"
-                                                    placeholder="" formControlName="dir_tip_fecha_in">
-                                                <label class="truncate-text" for="dir_tip_fecha_in">Fecha de Ingreso</label>
+                                                <input type="text" class="form-control" id="per_fecha_in"
+                                                    placeholder="" formControlName="per_fecha_in">
+                                                <label class="truncate-text" for="per_fecha_in">Fecha de Ingreso</label>
                                             </div>
 
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="dir_tip_fecha_up"
-                                                    placeholder="" formControlName="dir_tip_fecha_up">
-                                                <label class="truncate-text" for="dir_tip_fecha_up">Fecha de Actualización</label>
+                                                <input type="text" class="form-control" id="per_fecha_up"
+                                                    placeholder="" formControlName="per_fecha_up">
+                                                <label class="truncate-text" for="per_fecha_up">Fecha de Actualización</label>
                                             </div>
 
                                         </div>
@@ -148,14 +299,14 @@
                                             <div class="Centrar">
                                                 <div class="btn-group">
                                                     <div class="form-group">
-                                                        <label class="truncate-text" for="dir_tip_esactivo">Estado</label>&nbsp;
+                                                        <label class="truncate-text" for="per_esactivo">Estado</label>&nbsp;
                                                         <div class="custom-control custom-switch Centrar"
                                                             title="Estado">
                                                             <input type="checkbox" class="custom-control-input"
-                                                                formControlName="dir_tip_esactivo" name="estado"
-                                                                id="dir_tip_esactivo">
+                                                                formControlName="per_esactivo" name="estado"
+                                                                id="per_esactivo">
                                                             <label class="custom-control-label"
-                                                                for="dir_tip_esactivo">{{TipoDireccionesForms.get('dir_tip_esactivo')!.value
+                                                                for="per_esactivo">{{PersonaForms.get('per_esactivo')!.value
                                                                 == false ?
                                                                 'Inactivo' : 'Activo'}}</label>
                                                         </div>
@@ -172,9 +323,9 @@
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
                                     <small>
-                                        <button class="btnAceptar" [disabled]="TipoDireccionesForms.invalid"
+                                        <button class="btnAceptar" [disabled]="PersonaForms.invalid"
                                             *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
-                                            (click)="ActDesControles(1);GuardarObjeto(TipoDireccionesForms.value);ActDesControles(0)">Guardar</button>
+                                            (click)="ActDesControles(1);GuardarObjeto(PersonaForms.value);ActDesControles(0)">Guardar</button>
                                         <button class="btnCancelar ml-3"
                                             (click)="CerrarAgregarEditarElemento()">Cancelar</button>
                                     </small>
@@ -221,7 +372,10 @@
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion">Descripcion</th>
+                                        <th id="ThIdentificacion">Identificacion</th>
+                                        <th id="ThTipoIdentificacion">Tipo</th>
+                                        <th id="ThNombre">Nombre</th>
+                                        <th id="ThFechaNacimiento">Fecha Nacimiento</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th class="OcultarMax450px">Activación</th>
@@ -233,19 +387,22 @@
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.dir_tip_descripcion}}</th>
-                                        <th class="OcultarMax450px">{{datos.dir_tip_fecha_in == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.dir_tip_fecha_up == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_up)}}</th>
-                                        <th class="OcultarMax450px">{{datos.dir_tip_fecha_act == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_act)}}</th>
-                                        <th class="OcultarMax450px">{{datos.dir_tip_fecha_desact == null?'':Fechas.fechaCortaAbt(datos. dir_tip_fecha_desact)}}</th>
+                                        <th>{{datos.per_identificacion}}</th>
+                                        <th>{{datos.per_idtipodeidentificacion}}</th>
+                                        <th>{{datos.per_nombrecompleto}}</th>
+                                        <th>{{datos.per_fechanacimiento == null?'':Fechas.fechaCortaAbt(datos. per_fechanacimiento)}}</th>
+                                        <th class="OcultarMax450px">{{datos.per_fecha_in == null?'':Fechas.fechaCortaAbt(datos. per_fecha_in)}}</th>
+                                        <th class="OcultarMax450px">{{datos.per_fecha_up == null?'':Fechas.fechaCortaAbt(datos. per_fecha_up)}}</th>
+                                        <th class="OcultarMax450px">{{datos.per_fecha_act == null?'':Fechas.fechaCortaAbt(datos. per_fecha_act)}}</th>
+                                        <th class="OcultarMax450px">{{datos.per_fecha_desact == null?'':Fechas.fechaCortaAbt(datos. per_fecha_desact)}}</th>
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
-                                                    id="idEstado_{{datos.dir_tip_id}}"
-                                                    [checked]="datos.dir_tip_esactivo==='1'?true:false" name="estado"
+                                                    id="idEstado_{{datos.per_id}}"
+                                                    [checked]="datos.per_esactivo==='1'?true:false" name="estado"
                                                     (change)="ActualizaEstado(datos)">
                                                 <label class="custom-control-label"
-                                                    for="idEstado_{{datos. dir_tip_id}}"></label>
+                                                    for="idEstado_{{datos. per_id}}"></label>
                                             </div>
                                         </th>
                                         <th>
