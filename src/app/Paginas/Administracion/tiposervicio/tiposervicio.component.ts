@@ -42,7 +42,7 @@ export class TipoServicioComponent implements OnInit {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
-   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Descripción',
@@ -168,7 +168,7 @@ export class TipoServicioComponent implements OnInit {
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   TipoServicioForms = new FormGroup({
-    tippserv_id: new FormControl( 0, Validators.required),
+    tippserv_id: new FormControl(0, Validators.required),
     tippserv_nombre: new FormControl('', Validators.required),
     tippserv_fecha_act: new FormControl(this.Fechas.fecha()),
     tippserv_fecha_desact: new FormControl(this.Fechas.fecha()),
