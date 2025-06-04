@@ -24,7 +24,10 @@
 
                                 <div class="OcultarMax450px" style="width: 50%;">
                                     <input
-                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' ||itemBusqueda.value === 'Descripción Incompleta')"
+                                        *ngIf="itemBusqueda.value !== '' 
+                                        && (itemBusqueda.value === 'Identificacion' ||
+                                        itemBusqueda.value === 'Nombre' ||
+                                        itemBusqueda.value === 'Nombre Incompleto')"
                                         id="txtValorBusqueda" [formControl]="txtBusqueda"
                                         (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                         class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -59,7 +62,10 @@
 
                             <div class="btn-group float-right" role="group">
                                 <input
-                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' ||itemBusqueda.value === 'Descripción Incompleta')"
+                                    *ngIf="itemBusqueda.value !== '' 
+                                    && (itemBusqueda.value === 'Identificacion' 
+                                    || itemBusqueda.value === 'Nombre'
+                                    || itemBusqueda.value === 'Nombre Incompleto')"
                                     id="txtValorBusqueda" style="width: 80%;" [formControl]="txtBusqueda"
                                     (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                     class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -118,11 +124,8 @@
                                                     </div>
                                                 </Section>
                                                 </div>
-                                               
-
                                             </div>
                                         </div>
-
                                         <div id="cedula"
                                             class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
                                             <div class="form-floating mb-3">
@@ -134,6 +137,11 @@
                                                     && PersonaForms.get('per_identificacion')?.touched">
                                                         <span style="color: brown;">*Este campo es
                                                             obligatorio.</span>
+                                                    </div>
+                                                    <div class="error-message"
+                                                        *ngIf="PersonaForms.get('per_identificacion')?.value != ''
+                                                        ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_idtipodeidentificacion')?.value!)  === false:null ">
+                                                        <span style="color: brown;">*Digitos incorrectos</span>
                                                     </div>
                                                 </Section>
                                             </div>
@@ -198,8 +206,8 @@
                                                     </option>
                                                 </select>
                                                 <Section>
-                                                    <div class="error-message" *ngIf="PersonaForms.get('per_idtipodeidentificacion')?.hasError('required') 
-                                                    && PersonaForms.get('per_idtipodeidentificacion')?.touched">
+                                                    <div class="error-message" *ngIf="PersonaForms.get('per_idestadocivil')?.hasError('required') 
+                                                    && PersonaForms.get('per_idestadocivil')?.touched">
                                                         <span style="color: brown;">*Campo obligatorio.</span>
                                                     </div>
                                                 </Section>
@@ -289,9 +297,9 @@
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="per_fecha_up"
-                                                    placeholder="" formControlName="per_fecha_up">
-                                                <label class="truncate-text" for="per_fecha_up">Fecha de Actualización</label>
+                                                <input type="text" class="form-control" id="per_fecha_mod"
+                                                    placeholder="" formControlName="per_fecha_mod">
+                                                <label class="truncate-text" for="per_fecha_mod">Fecha de Actualización</label>
                                             </div>
 
                                         </div>
@@ -337,7 +345,7 @@
                     <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
                     <section class="expand-bottom" *ngIf="TituloFormulario == ''">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);"
-                            *ngIf="!loading ;else loadingOrError">
+                            *ngIf="!loading; else loadingOrError">
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
                                 *ngIf=" ListaPersona.length != 0">
                                 <div class="float-right clearfix">
@@ -349,8 +357,8 @@
                                             </button>
                                             <ul class="dropdown-menu" x-placement="top-start">
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Descripcion')">
-                                                    <a>Descripcion</a>
+                                                    (click)="FiltrarPor('Identificacion')">
+                                                    <a>Identificacion</a>
                                                 </li>
 
                                             </ul>
@@ -373,13 +381,10 @@
                                     <tr>
                                         <th style="width: 10px">#</th>
                                         <th id="ThIdentificacion">Identificacion</th>
-                                        <th id="ThTipoIdentificacion">Tipo</th>
                                         <th id="ThNombre">Nombre</th>
                                         <th id="ThFechaNacimiento">Fecha Nacimiento</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>
-                                        <th class="OcultarMax450px">Activación</th>
-                                        <th class="OcultarMax450px">Desactivación</th>
                                         <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
@@ -388,13 +393,10 @@
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th>{{InicioPaginacion + i + 1}}</th>
                                         <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_idtipodeidentificacion}}</th>
                                         <th>{{datos.per_nombrecompleto}}</th>
                                         <th>{{datos.per_fechanacimiento == null?'':Fechas.fechaCortaAbt(datos. per_fechanacimiento)}}</th>
                                         <th class="OcultarMax450px">{{datos.per_fecha_in == null?'':Fechas.fechaCortaAbt(datos. per_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.per_fecha_up == null?'':Fechas.fechaCortaAbt(datos. per_fecha_up)}}</th>
-                                        <th class="OcultarMax450px">{{datos.per_fecha_act == null?'':Fechas.fechaCortaAbt(datos. per_fecha_act)}}</th>
-                                        <th class="OcultarMax450px">{{datos.per_fecha_desact == null?'':Fechas.fechaCortaAbt(datos. per_fecha_desact)}}</th>
+                                        <th class="OcultarMax450px">{{datos.per_fecha_mod == null?'':Fechas.fechaCortaAbt(datos. per_fecha_mod)}}</th>
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"

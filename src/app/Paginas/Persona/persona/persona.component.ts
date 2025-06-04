@@ -8,6 +8,7 @@ import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
 import { ApiService } from 'src/app/service/api.service';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
 import { PersonaI } from 'src/app/Modelos/response.interface';
+
 @Component({
   selector: 'app-persona',
   templateUrl: './persona.component.html',
@@ -17,7 +18,8 @@ export class PersonaComponent implements OnInit {
   constructor(
     private api: ApiService, 
     private alerta: Alertas, 
-    public Fechas: Fechas
+    public Fechas: Fechas,
+    public validar: TipoDeTexto
   ) {}
 
   ngOnInit(): void {
@@ -41,8 +43,9 @@ export class PersonaComponent implements OnInit {
    // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
-    'Descripción',
-    'Descripción Incompleta',
+    'Identificacion',
+    'Nombre',
+    'Nombre Incompleto',
     'Estado',
   ];
 
@@ -140,11 +143,15 @@ export class PersonaComponent implements OnInit {
       tipo = 0;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Descripción') {
+    if (this.itemBusqueda.value === 'Identificacion') {
       tipo = 1;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Descripción Incompleta') {
+    if (this.itemBusqueda.value === 'Nombre') {
+      tipo = 2;
+      this.GetFiltrarElemento(valor, tipo);
+    }
+    if (this.itemBusqueda.value === 'Nombre Incompleto') {
       tipo = 3;
       this.GetFiltrarElemento(valor, tipo);
     }
@@ -158,7 +165,7 @@ export class PersonaComponent implements OnInit {
       .GetPersonaFracionadoFiltro(valor, tipo)
       .pipe(
         map((tracks) => {
-          this. ListaPersona = tracks['data'];
+          this.ListaPersona = tracks['data'];
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this. ListaPersona.length === 0) {
             this.loading = false;
@@ -195,10 +202,20 @@ export class PersonaComponent implements OnInit {
     per_fecha_act: new FormControl(this.Fechas.fecha()),
     per_fecha_desact: new FormControl(this.Fechas.fecha()),
     per_fecha_in: new FormControl(this.Fechas.fecha()),
-    per_fecha_up: new FormControl(this.Fechas.fecha()),
+    per_fecha_mod: new FormControl(this.Fechas.fecha()),
     per_esactivo: new FormControl(true),
     per_fallecido: new FormControl(true),
-  });
+  }
+   ,
+  {
+    validators: [
+      this.validar.ValidatorTipo_Identificacion(
+        'per_identificacion',
+        'per_idtipodeidentificacion'
+      ),
+    ],
+  }
+  );
 
   ResetPersonaForms() {
     this.PersonaForms.reset({
@@ -214,7 +231,7 @@ export class PersonaComponent implements OnInit {
       per_fecha_act: this.Fechas.fecha(),
       per_fecha_desact: this.Fechas.fecha(),
       per_fecha_in: this.Fechas.fecha(),
-      per_fecha_up: this.Fechas.fecha(),
+      per_fecha_mod: this.Fechas.fecha(),
       per_esactivo: true,
       per_fallecido: true,
     });
@@ -231,9 +248,10 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_idestadocivil')?.disable()
       this.PersonaForms.get('per_esempresa')?.disable()
       this.PersonaForms.get('per_descripcion')?.disable()
+      this.PersonaForms.get('per_fecha_act')?.disable()
       this.PersonaForms.get('per_fecha_desact')?.disable()
       this.PersonaForms.get('per_fecha_in')?.disable()
-      this.PersonaForms.get('per_fecha_up')?.disable()
+      this.PersonaForms.get('per_fecha_mod')?.disable()
       this.PersonaForms.get('per_esactivo')?.disable()
       this.PersonaForms.get('per_fallecido')?.disable()
     }
@@ -247,10 +265,10 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_idestadocivil')?.enable()
       this.PersonaForms.get('per_esempresa')?.enable()
       this.PersonaForms.get('per_descripcion')?.enable()
-      this.PersonaForms.get('per_idtipodeactividad')?.enable()
+      this.PersonaForms.get('per_fecha_act')?.enable()
       this.PersonaForms.get('per_fecha_desact')?.enable()
       this.PersonaForms.get('per_fecha_in')?.enable()
-      this.PersonaForms.get('per_fecha_up')?.enable()
+      this.PersonaForms.get('per_fecha_mod')?.enable()
       this.PersonaForms.get('per_esactivo')?.enable()
       this.PersonaForms.get('per_fallecido')?.enable()
     }
@@ -262,8 +280,6 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_genero')?.enable()
       this.PersonaForms.get('per_idestadocivil')?.enable()
       this.PersonaForms.get('per_esempresa')?.enable()
-      this.PersonaForms.get('per_descripcion')?.enable()
-      this.PersonaForms.get('per_idtipodeactividad')?.enable()
       this.PersonaForms.get('per_descripcion')?.enable()
       this.PersonaForms.get('per_esactivo')?.enable()
       this.PersonaForms.get('per_fallecido')?.enable()
@@ -312,9 +328,6 @@ export class PersonaComponent implements OnInit {
     datos.per_fallecido =
     datos.per_fallecido.toString() === 'true' ? '1' : '0';
 
-
-
-
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutPersona(datos)
@@ -328,8 +341,7 @@ export class PersonaComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             }
-            else{
-              
+            else { 
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
@@ -385,6 +397,7 @@ export class PersonaComponent implements OnInit {
     ).toString();
     this.api.PutPersona(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: PersonaI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -396,24 +409,25 @@ export class PersonaComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     console.log(datos);
     this.PersonaForms.patchValue({
-       per_id:datos.per_id,
-       per_idtipodeidentificacion:datos.per_idtipodeidentificacion,
-       per_identificacion:datos.per_identificacion,
-       per_nombrecompleto:datos.per_nombrecompleto,
-       per_fechanacimiento:this.Fechas.fechaActualCortaEnvio(datos.per_fechanacimiento),
-       per_genero:datos.per_genero,
-       per_idestadocivil:datos.per_idestadocivil,
-       per_fallecido:datos.per_fallecido === '1' ? true : false,
-       per_esempresa:datos.per_esempresa === '1' ? true : false,
-       per_descripcion:datos.per_descripcion,
-       per_fecha_act:this.Fechas.fechaFormato(datos.per_fecha_act),
-       per_fecha_desact:this.Fechas.fechaFormato(datos.per_fecha_desact),
-       per_fecha_in:this.Fechas.fechaFormato(datos.per_fecha_in),
-       per_fecha_up:this.Fechas.fechaFormato(datos.per_fecha_up),
-       per_esactivo:datos.per_esactivo === '1' ? true : false,
+       per_id: datos.per_id,
+       per_idtipodeidentificacion: datos.per_idtipodeidentificacion,
+       per_identificacion: datos.per_identificacion,
+       per_nombrecompleto: datos.per_nombrecompleto,
+       per_fechanacimiento: this.Fechas.fechaActualCortaEnvio(datos.per_fechanacimiento),
+       per_genero: datos.per_genero,
+       per_idestadocivil: datos.per_idestadocivil,
+       per_fallecido: datos.per_fallecido === '1' ? true : false,
+       per_esempresa: datos.per_esempresa === '1' ? true : false,
+       per_descripcion: datos.per_descripcion,
+       per_fecha_act: this.Fechas.fechaFormato(datos.per_fecha_act),
+       per_fecha_desact: this.Fechas.fechaFormato(datos.per_fecha_desact),
+       per_fecha_in: this.Fechas.fechaFormato(datos.per_fecha_in),
+       per_fecha_mod: this.Fechas.fechaFormato(datos.per_fecha_mod),
+       per_esactivo: datos.per_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);
@@ -493,6 +507,7 @@ export class PersonaComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -506,34 +521,35 @@ export class PersonaComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
     ) as HTMLInputElement;
 
-    ThDescripcion.style.color = '';
+    ThIdentificacion.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
+
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
     this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
     ) as HTMLInputElement;
-    if (this.FirltroPor === 'Descripcion') {
+    if (this.FirltroPor === 'Identificacion') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this. ListaPersona.filter((elemento) => {
-          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
 
       if (contador != 0) {
-        ThDescripcion.style.color = 'red';
+        ThIdentificacion.style.color = 'red';
       } else {
-        ThDescripcion.style.color = '';
+        ThIdentificacion.style.color = '';
       }
     }
   }
@@ -542,10 +558,10 @@ export class PersonaComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
     ) as HTMLInputElement;
-    ThDescripcion.style.color = '';
+    ThIdentificacion.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
