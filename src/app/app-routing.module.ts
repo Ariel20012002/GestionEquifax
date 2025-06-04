@@ -20,6 +20,8 @@ import { TipotelefonoComponent } from './Paginas/Administracion/tipotelefono/tip
 import { TipoleadComponent } from './Paginas/Administracion/tipolead/tipolead.component';
 import { PaisesComponent } from './Paginas/Administracion/paises/paises.component';
 import { PersonaComponent } from './Paginas/Persona/persona/persona.component';
+import { ProvinciasComponent } from './Paginas/Administracion/provincias/provincias.component';
+import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -36,18 +38,18 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
-  {path:'estado', component: EstadoComponent, canActivate: [TokenGuard]},
-  {path:'estadoseguimiento', component: EstadoseguimientoComponent, canActivate:[TokenGuard]},
-  {path:'tipocorreo', component: TipocorreoComponent, canActivate:[TokenGuard]},
-  {path:'tipotelefono', component: TipotelefonoComponent, canActivate:[TokenGuard]},
-  {path:'tipodireccion', component:TipodireccionComponent, canActivate:[TokenGuard]},
-  {path:'estado',component:EstadoComponent,canActivate:[TokenGuard]},
-  {path:'estadoseguimiento',component:EstadoseguimientoComponent,canActivate:[TokenGuard]},
-  {path:'tipocorreo',component:TipocorreoComponent,canActivate:[TokenGuard]},
-  {path:'tipotelefono',component:TipotelefonoComponent,canActivate:[TokenGuard]},
-  {path:'tipodireccion',component:TipodireccionComponent,canActivate:[TokenGuard]},
-  {path:'tipolead',component:TipoleadComponent,canActivate:[TokenGuard]},
-  {path:'persona',component:PersonaComponent,canActivate:[TokenGuard]},
+  { path:'estado', component: EstadoComponent, canActivate: [TokenGuard]},
+  { path:'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard]},
+  { path:'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard]},
+  { path:'tipotelefono', component: TipotelefonoComponent, canActivate: [TokenGuard]},
+  { path:'tipodireccion', component: TipodireccionComponent, canActivate: [TokenGuard]},
+  { path:'estado', component: EstadoComponent, canActivate: [TokenGuard]},
+  { path:'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard]},
+  { path:'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard]},
+  { path:'tipotelefono', component: TipotelefonoComponent, canActivate: [TokenGuard]},
+  { path:'tipodireccion', component: TipodireccionComponent, canActivate: [TokenGuard]},
+  { path:'tipolead', component: TipoleadComponent, canActivate: [TokenGuard]},
+  { path:'persona', component: PersonaComponent, canActivate: [TokenGuard]},
   { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard]},
   { path: 'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard]},
   { path: 'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard]},
@@ -59,7 +61,9 @@ const routes: Routes = [
   { path: 'tipotelefono', component: TipotelefonoComponent, canActivate: [TokenGuard]},
   { path: 'tipodireccion', component: TipodireccionComponent, canActivate: [TokenGuard]},
   { path: 'tipolead', component: TipoleadComponent, canActivate: [TokenGuard]},
-  { path: 'paises', component: PaisesComponent, canActivate: [TokenGuard]}
+  { path: 'paises', component: PaisesComponent, canActivate: [TokenGuard]},
+  { path: 'provincias', component: ProvinciasComponent, canActivate: [TokenGuard]},
+  { path: 'cantones', component: CantonesComponent, canActivate: [TokenGuard]}
 ];
 
 @NgModule({
@@ -88,5 +92,7 @@ export const routingComponent = [
   TipoleadComponent,
   PersonaComponent,
   TipoleadComponent, 
-  PaisesComponent
+  PaisesComponent,
+  ProvinciasComponent,
+  CantonesComponent
 ];
