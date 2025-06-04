@@ -273,7 +273,6 @@ export class ProvinciasComponent implements OnInit {
   TituloFormulario = '';
   ProvinciaForms = new FormGroup({
     pro_id: new FormControl(0, Validators.required),
-    //pais_id: new FormControl(0, Validators.required),
     pais_id: new FormControl('', Validators.required),
     pro_nombre: new FormControl('', Validators.required),
     pro_codigo: new FormControl('', Validators.required),
