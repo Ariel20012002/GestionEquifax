@@ -22,7 +22,7 @@ import { ApiService } from 'src/app/service/api.service';
 })
 export class ServicioComponent implements OnInit {
 
-    constructor(
+  constructor(
     private api: ApiService,
     private alerta: Alertas,
     public Fechas: Fechas,
@@ -45,7 +45,7 @@ export class ServicioComponent implements OnInit {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
-    // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Nombre',
@@ -72,6 +72,7 @@ export class ServicioComponent implements OnInit {
       inputElement.focus();
     }
   }
+  
   ConvertirMayusculas() {
     this.txtBusqueda.patchValue(this.txtBusqueda.value!.toUpperCase());
   }
