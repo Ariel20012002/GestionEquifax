@@ -30,7 +30,7 @@ export class CantonesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.ListarElementos(1);
   }
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
@@ -186,6 +186,91 @@ export class CantonesComponent implements OnInit {
       .subscribe();
   }
 
+  /************************************** OPERACIONES DE OTROS FORMULARIOS  ******************************************************** */
+  ProvinciaForms = new FormGroup({
+    pro_id: new FormControl(0, Validators.required),
+    pais_id: new FormControl(0, Validators.required),
+    pro_nombre: new FormControl('', Validators.required),
+    pro_codigo: new FormControl('', Validators.required),
+    pro_fecha_act: new FormControl(this.Fechas.fecha()),
+    pro_fecha_desact: new FormControl(this.Fechas.fecha()),
+    pro_fecha_in: new FormControl(this.Fechas.fecha()),
+    pro_fecha_mod: new FormControl(this.Fechas.fecha()),
+    pro_esactivo: new FormControl(true),
+  });
+  
+  ResetProvinciaForms() {
+    this.ProvinciaForms.reset({
+      pro_id: 0,
+      pais_id: 0,
+      pro_nombre: '',
+      pro_codigo: '',
+      pro_fecha_act: this.Fechas.fecha(),
+      pro_fecha_desact: this.Fechas.fecha(),
+      pro_fecha_in: this.Fechas.fecha(),
+      pro_fecha_mod: this.Fechas.fecha(),
+      pro_esactivo: true,
+    });
+  }
+
+  VerPais(id: string) {
+    this.ModoProvincia = 1;
+    const resultado: ProvinciaI | undefined = this.ProvinciaList.find((elemento) => {
+      return elemento.pro_id === Number(id);
+    });
+    
+  if (resultado) {
+    this.ProvinciaForms.patchValue({
+      pro_nombre: resultado.pro_nombre,
+      pro_codigo: resultado.pro_codigo,
+      pro_esactivo: resultado.pro_esactivo === '1' ? true : false,
+    
+    });
+  }
+    (<HTMLElement>document.getElementById('AgregarProvincia')).classList.add(
+      'modal--show'
+    );
+  }
+
+  AgregarProvincia() {
+    this.ProvinciaList = [];
+    this.CantonForms.patchValue({
+      pro_id: ''});
+    (<HTMLElement>document.getElementById('AgregarProvincia')).classList.add(
+      'modal--show'
+    );
+  }
+
+  CerrarAgregarProvincia() {
+    this.ModoProvincia = 0;
+    this.ResetProvinciaForms();
+    (<HTMLElement>(
+      document.getElementById('AgregarProvincia')
+    )).classList.remove('modal--show');
+  }
+
+  GuardarObjetoProvincia(datos: any) {
+    datos.pro_id = Number(datos.pro_id);
+    datos.pro_esactivo = datos.pro_esactivo.toString() === 'true' ? '1' : '0';
+    this.api
+      .PostProvincia(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            this.CerrarAgregarProvincia();
+          } else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   CantonForms = new FormGroup({
@@ -270,7 +355,7 @@ export class CantonesComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
-    datos.cant_id = Number(datos.cant_id);
+    datos.pro_id = Number(datos.pro_id);
     datos.cant_esactivo = datos.cant_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
