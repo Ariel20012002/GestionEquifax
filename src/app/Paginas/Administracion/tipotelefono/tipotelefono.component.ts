@@ -166,7 +166,7 @@ export class TipotelefonoComponent implements OnInit {
   TipoTForms = new FormGroup({
      tiptelf_id: new FormControl( 0, Validators.required),
      tiptelf_descripcion: new FormControl('', Validators.required),
-     tiptelf_observacion: new FormControl('',),
+     tiptelf_observacion: new FormControl(''),
      tiptelf_fecha_act: new FormControl(this.Fechas.fecha()),
      tiptelf_fecha_desact: new FormControl(this.Fechas.fecha()),
      tiptelf_fecha_in: new FormControl(this.Fechas.fecha()),

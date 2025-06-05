@@ -207,7 +207,7 @@ export class CorreoComponent implements OnInit {
   }
 
   GetFiltrarElemento(valor: string, tipo: number){
-    this. ListaCorreo = [];
+    this.ListaCorreo = [];
     this.loading = true;
 
     this.api

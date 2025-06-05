@@ -13,9 +13,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { catchError, map } from 'rxjs';
 import {
   PersonaI,
-  DireccionI,
   TelefonoI,
-  Tipo_DireccionI,
   Tipo_TelefonoI,
 } from 'src/app/Modelos/response.interface';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
@@ -36,8 +34,12 @@ export class TelefonoComponent implements OnInit {
 
   ngOnInit(): void {
     this.ListarElementos(1);
+    this.ListarPersonas();
+    this.ListarTipoTelefono();
   }
 
+  ListaPersonas: PersonaI[] = [];
+  ListaTipoTelefono: Tipo_TelefonoI[] = [];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Menu: ResultadoMenuI[] = this.permisos.menu;
@@ -216,7 +218,7 @@ export class TelefonoComponent implements OnInit {
     idoperadoratelefonica: new FormControl(''),
     telf_detalleplanoperadoratelefonica: new FormControl(''),
     telf_numero: new FormControl('', [Validators.required,this.validar.validarLongitudMinMax(7,13),this.validar.VFN_SoloNumeros()]),
-    telf_predeterminado: new FormControl(''),
+    telf_predeterminado: new FormControl(true),
     telf_estado: new FormControl(''),
     telf_descripcion: new FormControl(''),
     telf_fecha_act: new FormControl(this.Fechas.fecha()),
@@ -235,7 +237,7 @@ export class TelefonoComponent implements OnInit {
       idoperadoratelefonica: '',
       telf_detalleplanoperadoratelefonica: '',
       telf_numero: '',
-      telf_predeterminado: '',
+      telf_predeterminado: true,
       telf_estado: '',
       telf_descripcion: '',
       telf_fecha_act: this.Fechas.fecha(),
@@ -268,33 +270,33 @@ export class TelefonoComponent implements OnInit {
     }
     if (num === 1) {
       //activos
-      this.TelefonosForms.get('telf_id')?.disable();
-      this.TelefonosForms.get('per_id')?.disable();
-      this.TelefonosForms.get('tiptelf_id')?.disable();
-      this.TelefonosForms.get('idoperadoratelefonica')?.disable();
-      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.disable();
-      this.TelefonosForms.get('telf_numero')?.disable();
-      this.TelefonosForms.get('telf_predeterminado')?.disable();
-      this.TelefonosForms.get('telf_estado')?.disable();
-      this.TelefonosForms.get('telf_descripcion')?.disable();
-      this.TelefonosForms.get('telf_fecha_act')?.disable();
-      this.TelefonosForms.get('telf_fecha_desact')?.disable();
-      this.TelefonosForms.get('telf_fecha_in')?.disable();
-      this.TelefonosForms.get('telf_fecha_mod')?.disable();
-      this.TelefonosForms.get('telf_esactivo')?.disable();
-      this.TelefonosForms.get('telf_origendatos')?.disable();
+      this.TelefonosForms.get('telf_id')?.enable();
+      this.TelefonosForms.get('per_id')?.enable();
+      this.TelefonosForms.get('tiptelf_id')?.enable();
+      this.TelefonosForms.get('idoperadoratelefonica')?.enable();
+      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.enable();
+      this.TelefonosForms.get('telf_numero')?.enable();
+      this.TelefonosForms.get('telf_predeterminado')?.enable();
+      this.TelefonosForms.get('telf_estado')?.enable();
+      this.TelefonosForms.get('telf_descripcion')?.enable();
+      this.TelefonosForms.get('telf_fecha_act')?.enable();
+      this.TelefonosForms.get('telf_fecha_desact')?.enable();
+      this.TelefonosForms.get('telf_fecha_in')?.enable();
+      this.TelefonosForms.get('telf_fecha_mod')?.enable();
+      this.TelefonosForms.get('telf_esactivo')?.enable();
+      this.TelefonosForms.get('telf_origendatos')?.enable();
     }
     if (num === 2) {
       //edicion
-      this.TelefonosForms.get('per_id')?.disable();
-      this.TelefonosForms.get('tiptelf_id')?.disable();
-      this.TelefonosForms.get('idoperadoratelefonica')?.disable();
-      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.disable();
-      this.TelefonosForms.get('telf_numero')?.disable();
-      this.TelefonosForms.get('telf_predeterminado')?.disable();
-      this.TelefonosForms.get('telf_estado')?.disable();
-      this.TelefonosForms.get('telf_descripcion')?.disable();
-      this.TelefonosForms.get('telf_esactivo')?.disable();
+      this.TelefonosForms.get('per_id')?.enable();
+      this.TelefonosForms.get('tiptelf_id')?.enable();
+      this.TelefonosForms.get('idoperadoratelefonica')?.enable();
+      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.enable();
+      this.TelefonosForms.get('telf_numero')?.enable();
+      this.TelefonosForms.get('telf_predeterminado')?.enable();
+      this.TelefonosForms.get('telf_estado')?.enable();
+      this.TelefonosForms.get('telf_descripcion')?.enable();
+      this.TelefonosForms.get('telf_esactivo')?.enable();
     }
   }
 
@@ -320,6 +322,8 @@ export class TelefonoComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
+    datos.per_id = Number(datos.per_id);
+    datos.tiptelf_id = Number(datos.tiptelf_id);
     datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';
     datos.telf_predeterminado = datos.telf_predeterminado.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
@@ -395,6 +399,33 @@ export class TelefonoComponent implements OnInit {
     });
   }
 
+  CargarElemento(datos: any, num: number) {
+    this.TelefonosForms.patchValue({
+      telf_id: datos.telf_id,
+      per_id: datos.per_id,
+      tiptelf_id: datos.tiptelf_id,
+      idoperadoratelefonica: datos.idoperadoratelefonica,
+      telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
+      telf_numero: datos.telf_numero,
+      telf_predeterminado: datos.telf_predeterminado  === '1' ? true : false,
+      telf_estado: datos.telf_estado,
+      telf_fecha_act: this.Fechas.fechaFormato(datos.telf_fecha_act),
+      telf_fecha_desact: this.Fechas.fechaFormato(datos.telf_fecha_desact),
+      telf_fecha_in: this.Fechas.fechaFormato(datos.telf_fecha_in),
+      telf_fecha_mod: this.Fechas.fechaFormato(datos.telf_fecha_mod),
+      telf_esactivo: datos.telf_esactivo === '1' ? true : false,
+      telf_origendatos: datos.telf_origendatos,
+    });
+    /*
+    if (num != 1) {
+      this.ListarTipoTelefonos();
+      this.BuscarPersona(datos.per_id);
+      
+    }
+    */
+    this.AgregarEditarElemento(num);
+  }
+
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   PersonaSeleccionado!: PersonaI | null;
 
@@ -424,6 +455,67 @@ export class TelefonoComponent implements OnInit {
         )
         .subscribe();
     }
+  }
+
+  ListarPersonas()
+  {
+    this. ListaPersonas = [];
+        this.api
+        .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
+        .pipe(
+        map((tracks) => {
+          this. ListaPersonas = tracks['data'];
+         // this.DatosTemporalesBusqueda = tracks['data'];
+          if (this. ListaPersonas.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            // this.loading = false;
+            // this.ContadorDatosGeneral = this. ListaCorreo.length;
+            // this.FraccionarValores(
+            //   this. ListaCorreo,
+            //   this.ConstanteFraccion
+            // );
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  ListarTipoTelefono()
+  {
+        this.ListaTipoTelefono = [];
+        this.api
+        .GetTipo_TelefonoFracionado(this.FraccionDatos, this.RangoDatos)
+        .pipe(
+        map((tracks) => {
+          this. ListaTipoTelefono = tracks['data'];
+          //this.DatosTemporalesBusqueda = tracks['data'];
+          if (this. ListaTipoTelefono.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            // this.loading = false;
+            // this.ContadorDatosGeneral = this. ListaCorreo.length;
+            // this.FraccionarValores(
+            //   this. ListaCorreo,
+            //   this.ConstanteFraccion
+            // );
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+
   }
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
@@ -493,7 +585,6 @@ export class TelefonoComponent implements OnInit {
       per_fallecido: true,
     });
   }
-
   
   VerPersona() {
       this.PersonaForms.get('per_id')?.disable()
@@ -557,9 +648,9 @@ export class TelefonoComponent implements OnInit {
   GuardarObjetoPersona(datos: any) {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
     datos.per_fechanacimiento = datos.per_fechanacimiento == '' ? minDate : datos.per_fechanacimiento;
-    datos.per_genero=datos.per_genero[0];
-    datos.per_idestadocivil=datos.per_idestadocivil[0];
-    datos.per_idtipodeidentificacion=Number(datos.per_idtipodeidentificacion);
+    datos.per_genero = datos.per_genero[0];
+    datos.per_idestadocivil = datos.per_idestadocivil[0];
+    datos.per_idtipodeidentificacion = Number(datos.per_idtipodeidentificacion);
 
     datos.per_esactivo =
     datos.per_esactivo.toString() === 'true' ? '1' : '0';
@@ -594,14 +685,92 @@ export class TelefonoComponent implements OnInit {
       .subscribe();
   }
 
-  
+  //////////////////////////////////////////  TIPO TELEFONO   /////////////////////////////////////////////////////
+  TipoTelefonoList: Tipo_TelefonoI[] = [];
+
+  ListarTipoTelefonos() {
+    this.api
+      .GetTelefonoFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.TipoTelefonoList = tracks['data'];
+        })
+      )
+      .subscribe();
+  }
+
+  TipoTelefonoForms = new FormGroup({
+    tiptelf_id: new FormControl(0, Validators.required),
+    tiptelf_descripcion: new FormControl('', Validators.required),
+    tiptelf_observacion: new FormControl(''),
+    tiptelf_fecha_act: new FormControl(this.Fechas.fecha()),
+    tiptelf_fecha_desact: new FormControl(this.Fechas.fecha()),
+    tiptelf_fecha_in: new FormControl(this.Fechas.fecha()),
+    tiptelf_fecha_mod: new FormControl(this.Fechas.fecha()),
+    tiptelf_esactivo: new FormControl(true),
+  });
+
+  ResetTipoTelefonoForms() {
+    this.TipoTelefonoForms.reset({
+      tiptelf_id: 0,
+      tiptelf_descripcion: '',
+      tiptelf_fecha_act: this.Fechas.fecha(),
+      tiptelf_fecha_desact: this.Fechas.fecha(),
+      tiptelf_fecha_in: this.Fechas.fecha(),
+      tiptelf_fecha_mod: this.Fechas.fecha(),
+      tiptelf_esactivo: true,
+    });
+  }
+
+  AbrirModalTipoTelefono() {
+    this.TelefonosForms.patchValue({ tiptelf_id: '' });
+    this.TipoTelefonoList = [];
+    (<HTMLElement>document.getElementById('ModalTipoTelefono')).classList.add(
+      'modal--show'
+    );
+  }
+
+  CerrarModalTipoTelefono() {
+    (<HTMLElement>(
+      document.getElementById('ModalTipoTelefono')
+    )).classList.remove('modal--show');
+    this.ResetTipoTelefonoForms();
+  }
+
+  GuardarObjetoTipoTelefono(datos: any) {
+    datos.tel_tip_esactivo =
+    datos.tel_tip_esactivo.toString() === 'true' ? '1' : '0';
+
+    this.api
+      .PostTipo_Telefono(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            this.CerrarModalTipoTelefono();
+          } else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+            this.ActDesControles(0);
+            this.ActDesControles(2);
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          this.ActDesControles(0);
+          this.ActDesControles(2);
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
 
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
     // this.UsuarioVista = null;
-    //this.TipoTelefonoList = [];
-    //this.Cliente.patchValue('');
-    //this.ClienteSeleccionado = null;
+    this.TipoTelefonoList = [];
+    this.Persona.patchValue('');
+    this.PersonaSeleccionado = null;
     this.ResetTelefonosForms();
     /************ variables de Contenido ********** */
     this.loading = false;
@@ -689,4 +858,131 @@ export class TelefonoComponent implements OnInit {
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
+
+  FiltrarPor(filtro: string, etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const ThNombres = document.getElementById(
+      'ThNombres' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThTelefono = document.getElementById(
+      'ThTelefono' + etiqueta
+    ) as HTMLInputElement;
+
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    lblFiltro.textContent = filtro;
+    ThNombres.style.color = '';
+    ThIdentificacion.style.color = '';
+    ThTelefono.style.color = '';
+    TxtFiltro.value = '';
+    TxtFiltro.disabled = false;
+    TxtFiltro.focus();
+  }
+
+  FiltrarLista(num: number, etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const contador = TxtFiltro.value!.length;
+    this.EncerarVariablesPaginacion(0);
+    lblFiltro.textContent != 'Telefono'
+      ? (TxtFiltro.value = TxtFiltro.value!.toUpperCase())
+      : (TxtFiltro.value = TxtFiltro.value!);
+    const ThNombres = document.getElementById(
+      'ThNombres' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThTelefono = document.getElementById(
+      'ThTelefono' + etiqueta
+    ) as HTMLInputElement;
+
+    if (lblFiltro.textContent === 'Nombres') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaTelefonos.filter((elemento) => {
+          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThNombres.style.color = 'red';
+      } else {
+        ThNombres.style.color = '';
+      }
+    }
+    if (lblFiltro.textContent === 'Identificacion') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaTelefonos.filter((elemento) => {
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThIdentificacion.style.color = 'red';
+      } else {
+        ThIdentificacion.style.color = '';
+      }
+    }
+    if (lblFiltro.textContent === 'Telefono') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaTelefonos.filter((elemento) => {
+          return elemento.telf_numero.includes(nombre);
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThTelefono.style.color = 'red';
+      } else {
+        ThTelefono.style.color = '';
+      }
+    }
+  }
+
+  VaciarFiltro(etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThNombres = document.getElementById(
+      'ThNombres' + etiqueta
+    ) as HTMLInputElement;
+    const ThTelefono = document.getElementById(
+      'ThTelefono' + etiqueta
+    ) as HTMLInputElement;
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    lblFiltro.textContent = '';
+    ThNombres.style.color = '';
+    ThIdentificacion.style.color = '';
+    ThTelefono.style.color = '';
+    TxtFiltro.disabled = true;
+    TxtFiltro.value = '';
+    this.FirltroPor = '';
+    if (etiqueta === 0) {
+      this.FraccionarValores(
+        0,
+        this.DatosTemporalesBusqueda,
+        this.ConstanteFraccion
+      );
+    }
+  }
 }

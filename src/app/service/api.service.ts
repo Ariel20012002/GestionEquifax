@@ -2160,6 +2160,7 @@ constructor(
       })
     );
   }
+
   PostTelefono(elemento: TelefonoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -2180,6 +2181,7 @@ constructor(
       })
     );
   }
+  
   PutTelefono(elemento: TelefonoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),

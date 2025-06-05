@@ -195,22 +195,22 @@
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
                                                     <span><small>*</small>Estado Civil</span>
-                                                <select style="height: 35px;" class="form-select" 
-                                                formControlName="per_idestadocivil">
-                                                <option  value="" disabled selected>
-                                                    Seleccione ...
-                                                </option>
-                                                    <option *ngFor="let s of EstadoCivil"
-                                                        [value]="s.id">
-                                                        {{s.name}}
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="per_idestadocivil">
+                                                    <option  value="" disabled selected>
+                                                        Seleccione ...
                                                     </option>
-                                                </select>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="PersonaForms.get('per_idestadocivil')?.hasError('required') 
-                                                    && PersonaForms.get('per_idestadocivil')?.touched">
-                                                        <span style="color: brown;">*Campo obligatorio.</span>
-                                                    </div>
-                                                </Section>
+                                                        <option *ngFor="let s of EstadoCivil"
+                                                            [value]="s.id">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                    <Section>
+                                                        <div class="error-message" *ngIf="PersonaForms.get('per_idestadocivil')?.hasError('required') 
+                                                        && PersonaForms.get('per_idestadocivil')?.touched">
+                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                        </div>
+                                                    </Section>
                                                 </div>
                                             </div>
                                         </div>
