@@ -22,6 +22,7 @@ import { PaisesComponent } from './Paginas/Administracion/paises/paises.componen
 import { PersonaComponent } from './Paginas/Persona/persona/persona.component';
 import { ProvinciasComponent } from './Paginas/Administracion/provincias/provincias.component';
 import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.component';
+import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroquias.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -63,7 +64,8 @@ const routes: Routes = [
   { path: 'tipolead', component: TipoleadComponent, canActivate: [TokenGuard]},
   { path: 'paises', component: PaisesComponent, canActivate: [TokenGuard]},
   { path: 'provincias', component: ProvinciasComponent, canActivate: [TokenGuard]},
-  { path: 'cantones', component: CantonesComponent, canActivate: [TokenGuard]}
+  { path: 'cantones', component: CantonesComponent, canActivate: [TokenGuard]},
+  { path: 'parroquias', component: ParroquiasComponent, canActivate: [TokenGuard]}
 ];
 
 @NgModule({
@@ -94,5 +96,6 @@ export const routingComponent = [
   TipoleadComponent, 
   PaisesComponent,
   ProvinciasComponent,
-  CantonesComponent
+  CantonesComponent,
+  ParroquiasComponent
 ];

@@ -1990,6 +1990,7 @@ constructor(
       })
     );
   }
+
   //********************* CORREO *********************** */
   GetCorreoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Correo/Todos' + codigo + ',' + rango;
@@ -2008,6 +2009,7 @@ constructor(
       })
     );
   }
+
   GetCorreoDesactivados(
     codigo: number,
     rango: number,
@@ -2030,6 +2032,7 @@ constructor(
       })
     );
   }
+
   GetCorreoFracionadoFiltro(
     variable: string,
     tipo: number
@@ -2051,6 +2054,7 @@ constructor(
       })
     );
   }
+
   PostCorreo(elemento: CorreoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -2071,6 +2075,7 @@ constructor(
       })
     );
   }
+
   PutCorreo(elemento: CorreoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -2091,6 +2096,7 @@ constructor(
       })
     );
   }
+
   //********************* TELEFONO *********************** */
   GetTelefonoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Telefono/Todos' + codigo + ',' + rango;
@@ -2109,6 +2115,7 @@ constructor(
       })
     );
   }
+
   GetTelefonoDesactivados(
     codigo: number,
     rango: number,
@@ -2131,6 +2138,7 @@ constructor(
       })
     );
   }
+
   GetTelefonoFracionadoFiltro(
     variable: string,
     tipo: number
@@ -2188,6 +2196,118 @@ constructor(
             'Error al desencriptar los datos'
           );
         }
+        throw error;
+      })
+    );
+  }
+
+  //********************* PARROQUIA *********************** */
+  GetParroquiaFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Parroquia/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetParroquiaFracionadoDesactivos(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+    let direccion =
+      this.url + 'Parroquia/Desactivados' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetParroquiaFracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Parroquia/Filtro' + cod + ',' + tipo;
+
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PostParroquia(elemento: ParroquiaI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Parroquia';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PutParroquia(elemento: ParroquiaI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Parroquia';
+
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
         throw error;
       })
     );

@@ -213,7 +213,7 @@ export class CantonesComponent implements OnInit {
     });
   }
 
-  VerPais(id: string) {
+  VerProvincia(id: string) {
     this.ModoProvincia = 1;
     const resultado: ProvinciaI | undefined = this.ProvinciaList.find((elemento) => {
       return elemento.pro_id === Number(id);

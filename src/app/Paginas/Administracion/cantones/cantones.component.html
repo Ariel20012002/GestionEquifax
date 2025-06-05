@@ -108,11 +108,11 @@
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="ProvinciaList.length != 0?null:ListarProvincia()"
                                                 formControlName="pro_id">
-                                                <option  value="" disabled selected>
-                                                    Seleccione ...
-                                                </option>
-                                                <option *ngIf="ProvinciaList.length == 0" disabled>Cargando ...
-                                                </option>
+                                                    <option  value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
+                                                    <option *ngIf="ProvinciaList.length == 0" disabled>Cargando ...
+                                                    </option>
                                                     <option *ngFor="let s of ProvinciaList"
                                                         [value]="s.pro_id">
                                                         {{s.pro_nombre}}
@@ -359,9 +359,6 @@
 
                         </div>
                     </section>
-
-
-
 
                 </div>
             </div>
