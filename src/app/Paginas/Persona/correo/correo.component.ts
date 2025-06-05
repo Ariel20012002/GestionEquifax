@@ -7,7 +7,7 @@ import { Fechas } from 'src/app/Control/Fechas';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
 import { ApiService } from 'src/app/service/api.service';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { CorreoI, PersonaI } from 'src/app/Modelos/response.interface';
+import { CorreoI, PersonaI, Tipo_CorreoI } from 'src/app/Modelos/response.interface';
 
 @Component({
   selector: 'app-correo',
@@ -24,8 +24,13 @@ export class CorreoComponent implements OnInit {
 
   ngOnInit(): void {
     this.ListarElementos(1);
+    this.ListarPersonas()
+    this.ListarTipoCorreos();
   }
 
+  ListaCorreo: CorreoI[] = [];
+  ListaPersonas:PersonaI[]=[];
+  ListaTipos:Tipo_CorreoI[]=[];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;  
   MenuAcceso: ResultadoMenuI[] = this.permisos.menu;  
@@ -75,28 +80,9 @@ export class CorreoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
-// ****************************************** OTROS ELEMENTOS *****************************************************************
-  TipoIdentificacion: any[] = [
-    { id: 1, name: 'Cedula', value:'1'},
-    { id: 2, name: 'Ruc', value:'2'},
-    { id: 3, name: 'Pasaporte', value:'3'},
-  ];
-  Genero: any[] = [
-    { id: 1, name: 'Hombre', value:'M' },
-    { id: 2, name: 'Mujer', value:'F' },
-    { id: 3, name: 'No responder', value:'0' },
-  ];
-  EstadoCivil: any[] = [
-    { id: 1, name: 'Soltero/a', value:'1' },
-    { id: 2, name: 'Casado/a', value:'2' },
-    { id: 3, name: 'Divorciado/a', value:'3' },
-    { id: 4, name: 'Viudo/a', value:'4' },
-    { id: 5, name: 'Union-Libre', value:'5' },
-    { id: 6, name: 'No especificado', value:'6' },
-  ];
+  
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
-  ListaCorreo: CorreoI[] = [];
-  ListaPersonas:PersonaI[]=[];
+  
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
 
@@ -107,11 +93,11 @@ export class CorreoComponent implements OnInit {
       this.FraccionDatos = 0;
     }
 
-    this. ListaCorreo = [];
+    this.ListaCorreo = [];
     this.loading = true;
     let listadoObjeto:any[] = [];
     this.api
-      .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
+      .GetCorreoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
         map((tracks) => {
           this. ListaCorreo = tracks['data'];
@@ -136,25 +122,26 @@ export class CorreoComponent implements OnInit {
       )
       .subscribe();
   }
-  listarTipoCorreos()
+
+  ListarTipoCorreos()
   {
-        this. ListaPersonas = [];
+        this.ListaTipos = [];
         this.api
-      .GetTipo_CorreoFracionado(this.FraccionDatos, this.RangoDatos)
-      .pipe(
+        .GetTipo_CorreoFracionado(this.FraccionDatos, this.RangoDatos)
+        .pipe(
         map((tracks) => {
-          this. ListaCorreo = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this. ListaCorreo.length === 0) {
+          this. ListaTipos = tracks['data'];
+          //this.DatosTemporalesBusqueda = tracks['data'];
+          if (this. ListaTipos.length === 0) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this. ListaCorreo.length;
-            this.FraccionarValores(
-              this. ListaCorreo,
-              this.ConstanteFraccion
-            );
+            // this.loading = false;
+            // this.ContadorDatosGeneral = this. ListaCorreo.length;
+            // this.FraccionarValores(
+            //   this. ListaCorreo,
+            //   this.ConstanteFraccion
+            // );
           }
         }),
         catchError((error) => {
@@ -166,25 +153,26 @@ export class CorreoComponent implements OnInit {
       .subscribe();
 
   }
-  listarPersonas()
+
+  ListarPersonas()
   {
     this. ListaPersonas = [];
         this.api
-      .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
-      .pipe(
+        .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
+        .pipe(
         map((tracks) => {
-          this. ListaCorreo = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this. ListaCorreo.length === 0) {
+          this. ListaPersonas = tracks['data'];
+         // this.DatosTemporalesBusqueda = tracks['data'];
+          if (this. ListaPersonas.length === 0) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this. ListaCorreo.length;
-            this.FraccionarValores(
-              this. ListaCorreo,
-              this.ConstanteFraccion
-            );
+            // this.loading = false;
+            // this.ContadorDatosGeneral = this. ListaCorreo.length;
+            // this.FraccionarValores(
+            //   this. ListaCorreo,
+            //   this.ConstanteFraccion
+            // );
           }
         }),
         catchError((error) => {
@@ -235,7 +223,7 @@ export class CorreoComponent implements OnInit {
             this.loading = false;
             this.ContadorDatosGeneral = this. ListaCorreo.length;
             this.FraccionarValores(
-              this. ListaCorreo,
+              this.ListaCorreo,
               this.ConstanteFraccion
             );
           }
@@ -248,103 +236,77 @@ export class CorreoComponent implements OnInit {
       )
       .subscribe();
   }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
-  PersonaForms = new FormGroup({
+  CorreoForms = new FormGroup({
     cor_id: new FormControl( 0, Validators.required),
-    cor_identificacion: new FormControl('', Validators.required),
-    cor_nombrecompleto: new FormControl('', Validators.required),
-    cor_fechanacimiento: new FormControl(this.Fechas.fecha()),
-    cor_genero: new FormControl(''),
-    cor_idtipodeidentificacion: new FormControl(''),
-    cor_idestadocivil: new FormControl(''),
-    cor_esempresa: new FormControl(true),
+    per_id: new FormControl(0, Validators.required),
+    corr_tip_id: new FormControl(0, Validators.required),
+    cor_mail: new FormControl('', Validators.required),
+    cor_predeterminado: new FormControl(true),
     cor_descripcion: new FormControl(''),
     cor_fecha_act: new FormControl(this.Fechas.fecha()),
     cor_fecha_desact: new FormControl(this.Fechas.fecha()),
     cor_fecha_in: new FormControl(this.Fechas.fecha()),
     cor_fecha_mod: new FormControl(this.Fechas.fecha()),
     cor_esactivo: new FormControl(true),
-    cor_fallecido: new FormControl(true),
-  }
-   ,
-  {
-    validators: [
-      this.validar.ValidatorTipo_Identificacion(
-        'cor_identificacion',
-        'cor_idtipodeidentificacion'
-      ),
-    ],
-  }
-  );
+    cor_origendatos: new FormControl('Gestion_Equifax'),
+  });
 
-  ResetPersonaForms() {
-    this.PersonaForms.reset({
+  ResetCorreoForms() {
+    this.CorreoForms.reset({
       cor_id: 0,
-      cor_identificacion: '',
-      cor_nombrecompleto: '',
-      cor_fechanacimiento:'',
-      cor_idtipodeidentificacion: '',
-      cor_genero: '',
-      cor_idestadocivil: '',
+      per_id: 0,
+      corr_tip_id: 0,
+      cor_mail: '',
+      cor_predeterminado: true,
       cor_descripcion: '',
-      cor_esempresa: true,
       cor_fecha_act: this.Fechas.fecha(),
       cor_fecha_desact: this.Fechas.fecha(),
       cor_fecha_in: this.Fechas.fecha(),
       cor_fecha_mod: this.Fechas.fecha(),
       cor_esactivo: true,
-      cor_fallecido: true,
+      cor_origendatos: 'Gestion_Equifax',
     });
   }
 
   ActDesControles(num:number){
     if(num === 0){ //inactivos
-      this.PersonaForms.get('cor_id')?.disable()
-      this.PersonaForms.get('cor_idtipodeidentificacion')?.disable()
-      this.PersonaForms.get('cor_identificacion')?.disable()
-      this.PersonaForms.get('cor_nombrecompleto')?.disable()
-      this.PersonaForms.get('cor_fechanacimiento')?.disable()
-      this.PersonaForms.get('cor_genero')?.disable()
-      this.PersonaForms.get('cor_idestadocivil')?.disable()
-      this.PersonaForms.get('cor_esempresa')?.disable()
-      this.PersonaForms.get('cor_descripcion')?.disable()
-      this.PersonaForms.get('cor_fecha_act')?.disable()
-      this.PersonaForms.get('cor_fecha_desact')?.disable()
-      this.PersonaForms.get('cor_fecha_in')?.disable()
-      this.PersonaForms.get('cor_fecha_mod')?.disable()
-      this.PersonaForms.get('cor_esactivo')?.disable()
-      this.PersonaForms.get('cor_fallecido')?.disable()
+      this.CorreoForms.get('cor_id')?.disable()
+      this.CorreoForms.get('per_id')?.disable()
+      this.CorreoForms.get('corr_tip_id')?.disable()
+      this.CorreoForms.get('cor_mail')?.disable()
+      this.CorreoForms.get('cor_predeterminado')?.disable()
+      this.CorreoForms.get('cor_descripcion')?.disable()
+      this.CorreoForms.get('cor_fecha_act')?.disable()
+      this.CorreoForms.get('cor_fecha_desact')?.disable()
+      this.CorreoForms.get('cor_fecha_in')?.disable()
+      this.CorreoForms.get('cor_fecha_mod')?.disable()
+      this.CorreoForms.get('cor_esactivo')?.disable()
+      this.CorreoForms.get('cor_origendatos')?.disable();
     }
     if(num === 1){ //activos
-      this.PersonaForms.get('cor_id')?.enable()
-      this.PersonaForms.get('cor_idtipodeidentificacion')?.enable()
-      this.PersonaForms.get('cor_identificacion')?.enable()
-      this.PersonaForms.get('cor_nombrecompleto')?.enable()
-      this.PersonaForms.get('cor_fechanacimiento')?.enable()
-      this.PersonaForms.get('cor_genero')?.enable()
-      this.PersonaForms.get('cor_idestadocivil')?.enable()
-      this.PersonaForms.get('cor_esempresa')?.enable()
-      this.PersonaForms.get('cor_descripcion')?.enable()
-      this.PersonaForms.get('cor_fecha_act')?.enable()
-      this.PersonaForms.get('cor_fecha_desact')?.enable()
-      this.PersonaForms.get('cor_fecha_in')?.enable()
-      this.PersonaForms.get('cor_fecha_mod')?.enable()
-      this.PersonaForms.get('cor_esactivo')?.enable()
-      this.PersonaForms.get('cor_fallecido')?.enable()
+      this.CorreoForms.get('cor_id')?.enable()
+      this.CorreoForms.get('per_id')?.enable()
+      this.CorreoForms.get('corr_tip_id')?.enable()
+      this.CorreoForms.get('cor_mail')?.enable()
+      this.CorreoForms.get('cor_predeterminado')?.enable()
+      this.CorreoForms.get('cor_descripcion')?.enable()
+      this.CorreoForms.get('cor_fecha_act')?.enable()
+      this.CorreoForms.get('cor_fecha_desact')?.enable()
+      this.CorreoForms.get('cor_fecha_in')?.enable()
+      this.CorreoForms.get('cor_fecha_mod')?.enable()
+      this.CorreoForms.get('cor_esactivo')?.enable()
+      this.CorreoForms.get('cor_origendatos')?.enable();
     }
     if(num === 2){ //edicion
-      this.PersonaForms.get('cor_idtipodeidentificacion')?.enable()
-      this.PersonaForms.get('cor_identificacion')?.enable()
-      this.PersonaForms.get('cor_nombrecompleto')?.enable()
-      this.PersonaForms.get('cor_fechanacimiento')?.enable()
-      this.PersonaForms.get('cor_genero')?.enable()
-      this.PersonaForms.get('cor_idestadocivil')?.enable()
-      this.PersonaForms.get('cor_esempresa')?.enable()
-      this.PersonaForms.get('cor_descripcion')?.enable()
-      this.PersonaForms.get('cor_esactivo')?.enable()
-      this.PersonaForms.get('cor_fallecido')?.enable()
-  
+      this.CorreoForms.get('per_id')?.enable()
+      this.CorreoForms.get('corr_tip_id')?.enable()
+      this.CorreoForms.get('cor_mail')?.enable()
+      this.CorreoForms.get('cor_predeterminado')?.enable()
+      this.CorreoForms.get('cor_descripcion')?.enable()
+      this.CorreoForms.get('cor_esactivo')?.enable()
     }
   }
 
@@ -373,25 +335,17 @@ export class CorreoComponent implements OnInit {
 
   GuardarObjeto(datos:any) {
     console.log(datos)
-    const minDate = new Date('1969-12-31').toISOString().split('T')[0];
-    datos.cor_fechanacimiento = datos.cor_fechanacimiento == '' ? minDate : datos.cor_fechanacimiento;
-    datos.cor_genero=datos.cor_genero[0];
-    datos.cor_idestadocivil=datos.cor_idestadocivil[0];
-    datos.cor_idtipodeidentificacion=Number(datos.cor_idtipodeidentificacion);
+    datos.per_id=Number(datos.per_id);
+    datos.corr_tip_id=Number(datos.corr_tip_id);
 
-    datos.cor_esactivo =
-    datos.cor_esactivo.toString() === 'true' ? '1' : '0';
+    datos.cor_esactivo =datos.cor_esactivo.toString() === 'true' ? '1' : '0';
 
-    datos.cor_esempresa =
-    datos.cor_esempresa.toString() === 'true' ? '1' : '0';
+    datos.cor_predeterminado=datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
 
-
-    datos.cor_fallecido =
-    datos.cor_fallecido.toString() === 'true' ? '1' : '0';
 
     if (this.TituloFormulario === 'Editar') {
       this.api
-        .PutPersona(datos)
+        .PutCorreo(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
@@ -419,7 +373,7 @@ export class CorreoComponent implements OnInit {
         .subscribe();
     } else {      
       this.api
-        .PostPersona(datos)
+        .PostCorreo(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
@@ -473,22 +427,19 @@ export class CorreoComponent implements OnInit {
 
   CargarElemento(datos: any, num: number) {
     console.log(datos);
-    this.PersonaForms.patchValue({
-       cor_id: datos.cor_id,
-       cor_idtipodeidentificacion: datos.cor_idtipodeidentificacion,
-       cor_identificacion: datos.cor_identificacion,
-       cor_nombrecompleto: datos.cor_nombrecompleto,
-       cor_fechanacimiento: this.Fechas.fechaActualCortaEnvio(datos.cor_fechanacimiento),
-       cor_genero: datos.cor_genero,
-       cor_idestadocivil: datos.cor_idestadocivil,
-       cor_fallecido: datos.cor_fallecido === '1' ? true : false,
-       cor_esempresa: datos.cor_esempresa === '1' ? true : false,
-       cor_descripcion: datos.cor_descripcion,
-       cor_fecha_act: this.Fechas.fechaFormato(datos.cor_fecha_act),
-       cor_fecha_desact: this.Fechas.fechaFormato(datos.cor_fecha_desact),
-       cor_fecha_in: this.Fechas.fechaFormato(datos.cor_fecha_in),
-       cor_fecha_mod: this.Fechas.fechaFormato(datos.cor_fecha_mod),
-       cor_esactivo: datos.cor_esactivo === '1' ? true : false,
+    this.CorreoForms.patchValue({
+      cor_id: datos.cor_id,
+      per_id: datos.per_id,
+      corr_tip_id: datos.corr_tip_id,
+      cor_mail: datos.cor_mail,
+      cor_descripcion: datos.cor_descripcion,
+      cor_predeterminado: datos.cor_predeterminado === '1' ? true : false,
+      cor_fecha_act: this.Fechas.fechaFormato(datos.cor_fecha_act),
+      cor_fecha_desact: this.Fechas.fechaFormato(datos.cor_fecha_desact),
+      cor_fecha_in: this.Fechas.fechaFormato(datos.cor_fecha_in),
+      cor_fecha_mod: this.Fechas.fechaFormato(datos.cor_fecha_mod),
+      cor_esactivo: datos.cor_esactivo === '1' ? true : false,
+      cor_origendatos: datos.cor_origendatos
     });
 
     this.AgregarEditarElemento(num);
@@ -497,7 +448,7 @@ export class CorreoComponent implements OnInit {
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
     // this.UsuarioVista = null;
-    this.ResetPersonaForms();
+    this.ResetCorreoForms();
     /************ variables de Contenido ********** */
     this.loading = false;
     // this.visible = false;
@@ -511,6 +462,7 @@ export class CorreoComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];

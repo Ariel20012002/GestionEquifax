@@ -1993,7 +1993,7 @@ constructor(
 
   //********************* CORREO *********************** */
   GetCorreoFracionado(codigo: number, rango: number): Observable<ResponseI> {
-    let direccion = this.url + 'Correo/Todos' + codigo + ',' + rango;
+    let direccion = this.url + 'Correos/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -2016,7 +2016,7 @@ constructor(
     cartera: number
   ): Observable<ResponseI> {
     let direccion =
-      this.url + 'Correo/Desactivados' + codigo + ',' + rango + ',' + cartera;
+      this.url + 'Correos/Desactivados' + codigo + ',' + rango + ',' + cartera;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -2038,7 +2038,7 @@ constructor(
     tipo: number
   ): Observable<ResponseI> {
     const cod = encodeURIComponent(variable);
-    let direccion = this.url + 'Correo/Filtro' + cod + ',' + tipo;
+    let direccion = this.url + 'Correos/Filtro' + cod + ',' + tipo;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -2059,7 +2059,7 @@ constructor(
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Correo';
+    let direccion = this.url + 'Correos';
     return this.http.post<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -2080,7 +2080,7 @@ constructor(
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Correo';
+    let direccion = this.url + 'Correos';
     return this.http.put<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
