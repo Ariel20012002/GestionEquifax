@@ -182,7 +182,7 @@ export interface PersonaI {
   per_idtipodeidentificacion: number;
   per_identificacion: string;
   per_nombrecompleto: string;
-  per_fechanacimiento: Date;
+  per_fechanacimiento: string;
   per_genero: string;
   per_idestadocivil: string;
   per_esempresa: string;
