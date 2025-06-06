@@ -1,10 +1,402 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { CookieService } from 'ngx-cookie-service';
+import { catchError, map } from 'rxjs';
+import { Alertas } from 'src/app/Control/Alerts';
+import { Fechas } from 'src/app/Control/Fechas';
+import {
+  ResultadoGestorI,
+  ResultadoMenuI,
+  ResultadoPermisosI,
+} from 'src/app/Modelos/login.interface';
+import { ApiService } from 'src/app/service/api.service';
+import { AsignacionFiltroI, Persona_Gestor_ServicioI } from 'src/app/Modelos/response.interface';
 
 @Component({
   selector: 'app-personagestorservicio',
   templateUrl: './personagestorservicio.component.html',
   styleUrl: './personagestorservicio.component.css'
 })
-export class PersonagestorservicioComponent {
+export class PersonagestorservicioComponent implements OnInit {
 
+  constructor(
+    private api: ApiService,
+    private alerta: Alertas,
+    public Fechas: Fechas,
+    private cookeService: CookieService
+  ) {}
+
+  ngOnInit(): void {
+    throw new Error('Method not implemented.');
+  }
+
+  permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
+  Usuario: ResultadoGestorI = this.permisos.gestor;
+  Menu: ResultadoMenuI[] = this.permisos.menu;
+  PaginaActual: ResultadoMenuI = this.Menu.find((elemento) => {
+    return elemento.men_url === 'personagestorservicio';
+  }) as ResultadoMenuI;
+  ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
+  RangoDatos: number = Number(this.Usuario.usr_rango_datos);
+  LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
+  PaginaNombre: string = this.PaginaActual.men_descripcion;
+  loading: boolean = false;
+
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  BuscarForms = new FormGroup({
+    identificacion: new FormControl('', Validators.required),
+    nombres_cliente: new FormControl('', Validators.required),
+    servicio: new FormControl(0, Validators.required),
+    gestor: new FormControl(0, Validators.required),
+  });
+
+  ResetClienteForms() {
+    this.BuscarForms.reset({
+      identificacion: '',
+      nombres_cliente: '',
+      servicio: 0,
+      gestor: 0,
+    });
+  }
+
+  // ****************************************** LISTAR ELEMENTOS *****************************************************************
+  ListaPersonaGestorServicio: any[] = [];
+  FraccionDatos: number = 0;
+  ContadorDatosGeneral: number = 0;
+
+  ListarElementos(num: number) {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    if (num === 1) {
+      this.ListaPersonaGestorServicio = [];
+      this.FraccionDatos = 0;
+    }
+
+    this.ListaPersonaGestorServicio = [];
+    this.api
+      .GetPersonaGestorServicioFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+        map((tracks) => {
+          this.ListaPersonaGestorServicio = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaPersonaGestorServicio.length === 0) {
+            CargandoLoad.classList.remove('modal--show');
+            this.alerta.NoExistenDatos();
+          } else {
+            CargandoLoad.classList.remove('modal--show');
+            this.ContadorDatosGeneral = this.ListaPersonaGestorServicio.length;
+            this.FraccionarValores(
+              this.ListaPersonaGestorServicio,
+              this.ConstanteFraccion
+            );
+          }
+        }),
+        catchError((error) => {
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  GetFiltrarElemento() {
+    let datos = this.BuscarForms.value;
+    let filtro: AsignacionFiltroI = {
+      identificacion: (datos.identificacion?.trim() == ''
+        ? '0'
+        : datos.identificacion)!,
+      nombres_cliente: (datos.nombres_cliente?.trim() == ''
+        ? '0'
+        : datos.nombres_cliente)!,
+      // cartera: [datos.cartera],
+      servicio: datos.servicio!,
+      gestor: datos.gestor!,
+      codigo: this.FraccionDatos,
+      rango: this.RangoDatos,
+    };
+
+    this.ListaPersonaGestorServicio = [];
+    let listadoObjeto:any[] = [];
+    this.loading = true;
+
+    this.api
+      .GetPersonaGestorServicioFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaPersonaGestorServicio = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaPersonaGestorServicio.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaPersonaGestorServicio.length;
+            this.FraccionarValores(
+              this.ListaPersonaGestorServicio,
+              this.ConstanteFraccion
+            );
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  /************************************** ELEMENTO DE BUSQUEDA  ******************************************************** */
+  TodasServicioList: any[] = [];
+  ListarServicioT() {
+    this.api
+      .GetServicioFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.TodasServicioList = datos;
+        })
+      )
+      .subscribe();
+  }
+
+  TodosGestorList: any[] = [];
+  ListarGestorT() {
+    this.api
+      .GetGestoresFracionadoFiltro('A', 5)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.TodosGestorList = datos;
+        })
+      )
+      .subscribe();
+  }
+
+  /************************************** AGREGAR ELEMENTO  ******************************************************** */
+  TituloFormulario = '';
+  PersonaGestorServicioForms = new FormGroup({
+    pgs_id: new FormControl(0, Validators.required),
+    serv_id: new FormControl('', Validators.required),
+    per_id: new FormControl('', Validators.required),
+    ges_idasignado: new FormControl(''),
+    pgs_observacion: new FormControl(''),
+    pgs_esactivo: new FormControl(true)
+  });
+
+  ResetPersonaGestorServicioForms() {
+    this.PersonaGestorServicioForms.reset({
+      pgs_id: 0,
+      serv_id: '',
+      per_id: '',
+      ges_idasignado: '',
+      pgs_observacion: '',
+      pgs_esactivo: true
+    });
+  }
+
+  ActDesControles(num: number) {
+    if (num === 0) {
+      //inactivos
+      this.PersonaGestorServicioForms.get('pgs_id')?.disable();
+      this.PersonaGestorServicioForms.get('serv_id')?.disable();
+      this.PersonaGestorServicioForms.get('per_id')?.disable();
+      this.PersonaGestorServicioForms.get('ges_idasignado')?.disable();
+      this.PersonaGestorServicioForms.get('pgs_observacion')?.disable();
+      this.PersonaGestorServicioForms.get('pgs_esactivo')?.disable();
+    }
+    if (num === 1) {
+      //activos
+      this.PersonaGestorServicioForms.get('pgs_id')?.enable();
+      this.PersonaGestorServicioForms.get('serv_id')?.enable();
+      this.PersonaGestorServicioForms.get('per_id')?.enable();
+      this.PersonaGestorServicioForms.get('ges_idasignado')?.enable();
+      this.PersonaGestorServicioForms.get('pgs_observacion')?.enable();
+      this.PersonaGestorServicioForms.get('pgs_esactivo')?.enable();
+    }
+    if (num === 2) {
+      //edicion
+      this.PersonaGestorServicioForms.get('serv_id')?.enable();
+      this.PersonaGestorServicioForms.get('per_id')?.enable();
+      this.PersonaGestorServicioForms.get('ges_idasignado')?.enable();
+      this.PersonaGestorServicioForms.get('pgs_observacion')?.enable();
+      this.PersonaGestorServicioForms.get('pgs_esactivo')?.enable();
+    }
+  }
+
+  AgregarEditarElemento(num: number) {
+    if (num === 1) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Agregar';
+      this.ActDesControles(1);
+    }
+    if (num === 2) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Editar';
+      this.ActDesControles(2);
+    }
+    if (num === 3) {
+      this.TituloFormulario = 'Visualizar';
+      this.ActDesControles(0);
+    }
+  }
+
+  CerrarAgregarEditarElemento() {
+    this.EncerarComponentes();
+  }
+
+// ****************************************** FUNCIONES DE BUSQUEDA *****************************************************************
+ClienteInf = new FormControl(
+  { value: '', disabled: true },
+  Validators.required
+);
+
+/*
+BuscarCliente() {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    let identificacion =
+      this.AsignacionForms.get('cli_identificacion')?.value?.trim();
+    if (identificacion?.length == 13 || identificacion?.length == 10) {
+      CargandoLoad.classList.add('modal--show');
+      this.api
+        .GetClienteFracionadoFiltro(identificacion!, 10)
+        .pipe(
+          map((tracks) => {
+            const datos = tracks['data'];
+            CargandoLoad.classList.remove('modal--show');
+            if (!datos) {
+              this.alerta.NoExistenDatos();
+            } else {
+              this.ClienteInf.patchValue(datos.cli_nombres);
+              this.ListarCartera(datos.cli_identificacion);
+              // this.AsignacionForms.patchValue({ id_gestor: datos.id_gestor });
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorAlRecuperarElementos();
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    } else {
+      this.ClienteInf.patchValue('');
+      this.AsignacionForms.patchValue({
+        id_cartera: '',
+        id_gestor: '',
+        cgc_observacion: '',
+      });
+      this.CarteraList = [];
+      this.GestorList = [];
+    }
+  }
+*/
+  ServicioList: any[] = [];
+  ListarServicio(identificacion: string) {
+    this.api
+      .GetServicioFracionadoFiltro(identificacion, 4)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.ServicioList = datos;
+        })
+      )
+      .subscribe();
+  }
+
+  SeleccionarServicio() {
+    let serv_id = this.PersonaGestorServicioForms.get('serv_id')?.value;
+    if (serv_id != null) {
+      this.ListarGestor(serv_id!.toString());
+    }
+  }
+
+  GestorList: any[] = [];
+  ListarGestor(serv_id: string) {
+    this.api
+      .GetGestoresFracionadoFiltro(serv_id, 9)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.GestorList = datos;
+        })
+      )
+      .subscribe();
+  }
+
+  NoHayDatos() {
+    this.alerta.AlertaValidacionOk('Revise la informacion del cliente');
+  }
+
+  // ****************************************** ENCERAR COMPONENTES *****************************************************************
+  EncerarComponentes() {
+    this.ResetPersonaGestorServicioForms();
+    this.ActDesControles(0);
+  }
+
+  // ****************************************** PAGINACION *****************************************************************
+  DatosCargaMasiva!: any[];
+  DatosTemporales: any[] = [];
+  ContadorDatos: number = 0;
+  RangoPaginacion: number = 0;
+  InicioPaginacion: number = 0;
+  FinalPaginacion: number = 0;
+
+  FraccionarValores(datos?: any, rango?: number) {
+    if (rango != null && datos != null) {
+      this.EncerarVariablesPaginacion();
+      this.ContadorDatos = datos.length;
+      this.DatosTemporales = datos;
+      this.RangoPaginacion = rango;
+      this.FinalPaginacion = rango;
+      this.DatosCargaMasiva = datos.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    } else {
+      this.DatosCargaMasiva = this.DatosTemporales.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    }
+  }
+
+  BtnNextUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
+      this.ListarElementos(2);
+    }
+    this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
+    this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
+    this.FraccionarValores();
+  }
+
+  BtnPreviousUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
+      this.ListarElementos(2);
+    }
+
+    if (this.InicioPaginacion >= this.RangoPaginacion) {
+      this.InicioPaginacion = this.InicioPaginacion - this.RangoPaginacion;
+      this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
+      this.FraccionarValores();
+    }
+  }
+
+  EncerarVariablesPaginacion() {
+    this.ContadorDatos = 0;
+    this.RangoPaginacion = 0;
+    this.InicioPaginacion = 0;
+    this.FinalPaginacion = 0;
+    this.DatosTemporales = [];
+  }
+
+  /*********************  FILTRO MODO GENERAL *********************** */
+  DatosTemporalesBusqueda: any[] = [];
+  FirltroPor: string = '';
 }
