@@ -1207,7 +1207,8 @@ constructor(
       })
     );
   }
-  //********************* TIPO_Telefono *********************** */
+
+  //********************* TTIPO_TELEFONO *********************** */
   GetTipo_TelefonoFracionado(
     codigo: number,
     rango: number
@@ -1319,7 +1320,8 @@ constructor(
       })
     );
   }
-  //********************* TIPO_Direccion *********************** */
+
+  //********************* TIPO_DIRECCION *********************** */
   GetTipo_DireccionFracionado(
     codigo: number,
     rango: number
@@ -1431,6 +1433,7 @@ constructor(
       })
     );
   }
+
   //********************* TIPO_LEAD *********************** */
   GetTipo_LeadFracionado(
     codigo: number,

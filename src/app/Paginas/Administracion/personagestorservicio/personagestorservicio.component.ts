@@ -17,9 +17,14 @@ import { AsignacionFiltroI, Persona_Gestor_ServicioI } from 'src/app/Modelos/res
   templateUrl: './personagestorservicio.component.html',
   styleUrl: './personagestorservicio.component.css'
 })
+<<<<<<< HEAD
 
 export class PersonagestorservicioComponent implements OnInit {
 
+=======
+export class PersonagestorservicioComponent implements OnInit {
+
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -28,7 +33,11 @@ export class PersonagestorservicioComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+<<<<<<< HEAD
     this.ListarElementos(1);
+=======
+    throw new Error('Method not implemented.');
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
   }
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
@@ -179,6 +188,7 @@ export class PersonagestorservicioComponent implements OnInit {
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
+<<<<<<< HEAD
 
   BusquedaCedulaForms = new FormGroup({
     per_identificacion: new FormControl('', Validators.required)
@@ -190,6 +200,8 @@ export class PersonagestorservicioComponent implements OnInit {
     });
   }
 
+=======
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
   PersonaGestorServicioForms = new FormGroup({
     pgs_id: new FormControl(0, Validators.required),
     serv_id: new FormControl('', Validators.required),
@@ -228,7 +240,10 @@ export class PersonagestorservicioComponent implements OnInit {
       this.PersonaGestorServicioForms.get('ges_idasignado')?.enable();
       this.PersonaGestorServicioForms.get('pgs_observacion')?.enable();
       this.PersonaGestorServicioForms.get('pgs_esactivo')?.enable();
+<<<<<<< HEAD
       this.BusquedaCedulaForms.get('per_identificacion')?.enable();
+=======
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
     }
     if (num === 2) {
       //edicion
@@ -237,7 +252,10 @@ export class PersonagestorservicioComponent implements OnInit {
       this.PersonaGestorServicioForms.get('ges_idasignado')?.enable();
       this.PersonaGestorServicioForms.get('pgs_observacion')?.enable();
       this.PersonaGestorServicioForms.get('pgs_esactivo')?.enable();
+<<<<<<< HEAD
       this.BusquedaCedulaForms.get('per_identificacion')?.enable();
+=======
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
     }
   }
 
@@ -262,6 +280,7 @@ export class PersonagestorservicioComponent implements OnInit {
     this.EncerarComponentes();
   }
 
+<<<<<<< HEAD
   GuardarObjeto(datos: any) {
     datos.serv_id = Number(datos.serv_id);
     datos.ges_idasignado = Number(datos.ges_idasignado);
@@ -362,15 +381,33 @@ export class PersonagestorservicioComponent implements OnInit {
   );
 
   BuscarCliente() {
+=======
+// ****************************************** FUNCIONES DE BUSQUEDA *****************************************************************
+ClienteInf = new FormControl(
+  { value: '', disabled: true },
+  Validators.required
+);
+
+/*
+BuscarCliente() {
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
     const CargandoLoad = document.getElementById(
       'Cargando'
     ) as HTMLInputElement;
     let identificacion =
+<<<<<<< HEAD
       this.BusquedaCedulaForms.get('per_identificacion')?.value?.trim();
     if (identificacion?.length == 13 || identificacion?.length == 10) {
       CargandoLoad.classList.add('modal--show');
       this.api
         .GetPersonaFracionadoFiltro(identificacion!, 10)
+=======
+      this.AsignacionForms.get('cli_identificacion')?.value?.trim();
+    if (identificacion?.length == 13 || identificacion?.length == 10) {
+      CargandoLoad.classList.add('modal--show');
+      this.api
+        .GetClienteFracionadoFiltro(identificacion!, 10)
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
         .pipe(
           map((tracks) => {
             const datos = tracks['data'];
@@ -378,9 +415,14 @@ export class PersonagestorservicioComponent implements OnInit {
             if (!datos) {
               this.alerta.NoExistenDatos();
             } else {
+<<<<<<< HEAD
               this.ClienteInf.patchValue(datos.per_nombrecompleto);
               this.PersonaInf.patchValue(datos.per_id);
               this.ListarServicio(datos.per_identificacion);
+=======
+              this.ClienteInf.patchValue(datos.cli_nombres);
+              this.ListarCartera(datos.cli_identificacion);
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
               // this.AsignacionForms.patchValue({ id_gestor: datos.id_gestor });
             }
           }),
@@ -392,6 +434,7 @@ export class PersonagestorservicioComponent implements OnInit {
         .subscribe();
     } else {
       this.ClienteInf.patchValue('');
+<<<<<<< HEAD
       this.PersonaGestorServicioForms.patchValue({
         serv_id: '',
         ges_idasignado: '',
@@ -402,6 +445,18 @@ export class PersonagestorservicioComponent implements OnInit {
     }
   }
 
+=======
+      this.AsignacionForms.patchValue({
+        id_cartera: '',
+        id_gestor: '',
+        cgc_observacion: '',
+      });
+      this.CarteraList = [];
+      this.GestorList = [];
+    }
+  }
+*/
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
   ServicioList: any[] = [];
   ListarServicio(identificacion: string) {
     this.api
@@ -442,6 +497,7 @@ export class PersonagestorservicioComponent implements OnInit {
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
     this.ResetPersonaGestorServicioForms();
+<<<<<<< HEAD
     this.ResetBusquedaCedulaForms();
     this.ActDesControles(0);
     this.ServicioList = [];
@@ -450,6 +506,9 @@ export class PersonagestorservicioComponent implements OnInit {
     this.TodasServicioList = [];
     this.ClienteInf.patchValue('');
     this.TituloFormulario = '';
+=======
+    this.ActDesControles(0);
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2
   }
 
   // ****************************************** PAGINACION *****************************************************************
@@ -513,8 +572,12 @@ export class PersonagestorservicioComponent implements OnInit {
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
+<<<<<<< HEAD
   TextoFiltro = new FormControl({ value: '', disabled: true }, [
     Validators.required,
   ]);
 
 }
+=======
+}
+>>>>>>> 6268ef1d80a27cadc00a6b2b47fcf8e663ae71b2

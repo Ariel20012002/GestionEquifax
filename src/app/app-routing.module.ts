@@ -25,6 +25,7 @@ import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.co
 import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroquias.component';
 import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component';
 import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
+import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -69,7 +70,8 @@ const routes: Routes = [
   { path: 'cantones', component: CantonesComponent, canActivate: [TokenGuard]},
   { path: 'parroquias', component: ParroquiasComponent, canActivate: [TokenGuard]},
   { path: 'telefono', component: TelefonoComponent, canActivate: [TokenGuard]},
-  { path: 'correo', component: CorreoComponent, canActivate:[TokenGuard]}
+  { path: 'correo', component: CorreoComponent, canActivate:[TokenGuard]},
+  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate:[TokenGuard]}
 ];
 
 @NgModule({
@@ -102,5 +104,6 @@ export const routingComponent = [
   ProvinciasComponent,
   CantonesComponent,
   ParroquiasComponent,
-  TelefonoComponent
+  TelefonoComponent,
+  PersonagestorservicioComponent
 ];
