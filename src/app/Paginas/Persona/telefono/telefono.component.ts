@@ -407,6 +407,7 @@ export class TelefonoComponent implements OnInit {
       idoperadoratelefonica: datos.idoperadoratelefonica,
       telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
       telf_numero: datos.telf_numero,
+      telf_descripcion: datos.telf_descripcion,
       telf_predeterminado: datos.telf_predeterminado  === '1' ? true : false,
       telf_estado: datos.telf_estado,
       telf_fecha_act: this.Fechas.fechaFormato(datos.telf_fecha_act),
@@ -414,7 +415,7 @@ export class TelefonoComponent implements OnInit {
       telf_fecha_in: this.Fechas.fechaFormato(datos.telf_fecha_in),
       telf_fecha_mod: this.Fechas.fechaFormato(datos.telf_fecha_mod),
       telf_esactivo: datos.telf_esactivo === '1' ? true : false,
-      telf_origendatos: datos.telf_origendatos,
+      telf_origendatos: datos.telf_origendatos
     });
     /*
     if (num != 1) {
@@ -459,7 +460,7 @@ export class TelefonoComponent implements OnInit {
 
   ListarPersonas()
   {
-    this. ListaPersonas = [];
+    this.ListaPersonas = [];
         this.api
         .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
         .pipe(
