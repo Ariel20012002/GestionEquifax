@@ -203,9 +203,9 @@ export class PersonagestorservicioComponent implements OnInit {
 
   PersonaGestorServicioForms = new FormGroup({
     pgs_id: new FormControl(0, Validators.required),
-    serv_id: new FormControl(''),
-    per_id: new FormControl(''),
-    ges_idasignado: new FormControl(''),
+    serv_id: new FormControl('', Validators.required),
+    per_id: new FormControl('', Validators.required),
+    ges_idasignado: new FormControl('', Validators.required),
     pgs_observacion: new FormControl(''),
     pgs_esactivo: new FormControl(true)
   });
@@ -221,6 +221,26 @@ export class PersonagestorservicioComponent implements OnInit {
     });
   }
 
+  PersonaGestorServicioConsultaForms = new FormGroup({
+    per_identificacion: new FormControl(''),
+    per_nombrecompleto: new FormControl(''),
+    serv_nombre: new FormControl(''),
+    serv_descripcion: new FormControl(''),
+    ges_nombres: new FormControl(''),
+    ges_apellidos: new FormControl(''),
+  });
+
+  ResetPersonaGestorServicioConsultaForms() {
+    this.PersonaGestorServicioConsultaForms.reset({
+      per_identificacion: '',
+      per_nombrecompleto: '',
+      serv_nombre: '',
+      serv_descripcion: '',
+      ges_nombres: '',
+      ges_apellidos: ''
+    });
+  }
+
   ActDesControles(num: number) {
     if (num === 0) {
       //inactivos
@@ -230,6 +250,12 @@ export class PersonagestorservicioComponent implements OnInit {
       this.PersonaGestorServicioForms.get('ges_idasignado')?.disable();
       this.PersonaGestorServicioForms.get('pgs_observacion')?.disable();
       this.PersonaGestorServicioForms.get('pgs_esactivo')?.disable();
+      this.PersonaGestorServicioConsultaForms.get('per_identificacion')?.disable();
+      this.PersonaGestorServicioConsultaForms.get('per_nombrecompleto')?.disable();
+      this.PersonaGestorServicioConsultaForms.get('serv_nombre')?.disable();
+      this.PersonaGestorServicioConsultaForms.get('serv_descripcion')?.disable();
+      this.PersonaGestorServicioConsultaForms.get('ges_nombres')?.disable();
+      this.PersonaGestorServicioConsultaForms.get('ges_apellidos')?.disable();
     }
     if (num === 1) {
       //activos
@@ -349,6 +375,16 @@ export class PersonagestorservicioComponent implements OnInit {
 
   CargarElemento(datos: any, num: number) {
     // this.ListarCartera();
+    
+     this.PersonaGestorServicioConsultaForms.patchValue({
+      per_identificacion: datos.per_identificacion,
+      per_nombrecompleto: datos.per_nombrecompleto,
+      serv_nombre: datos.serv_nombre,
+      serv_descripcion: datos.serv_descripcion,
+      ges_nombres: datos.ges_nombres,
+      ges_apellidos: datos.ges_apellidos
+    });
+
     this.PersonaGestorServicioForms.patchValue({
       pgs_id: datos.pgs_id,
       serv_id: datos.serv_id,
@@ -357,7 +393,6 @@ export class PersonagestorservicioComponent implements OnInit {
       pgs_observacion: datos.pgs_observacion,
       pgs_esactivo: datos.pgs_esactivo == '1' ? true : false
     });
-    this.BuscarCliente();
     this.SeleccionarServicio();
     this.AgregarEditarElemento(num);
   }
@@ -499,6 +534,7 @@ export class PersonagestorservicioComponent implements OnInit {
   EncerarComponentes() {
     this.ResetPersonaGestorServicioForms();
     this.ResetBusquedaCedulaForms();
+    this.ResetPersonaGestorServicioConsultaForms();
     this.ActDesControles(0);
     this.ServicioList = [];
     this.GestorList = [];
