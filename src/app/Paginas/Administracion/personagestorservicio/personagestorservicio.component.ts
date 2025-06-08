@@ -190,10 +190,21 @@ export class PersonagestorservicioComponent implements OnInit {
     });
   }
 
+  /*
   PersonaGestorServicioForms = new FormGroup({
     pgs_id: new FormControl(0, Validators.required),
     serv_id: new FormControl('', Validators.required),
     per_id: new FormControl('', Validators.required),
+    ges_idasignado: new FormControl('', Validators.required),
+    pgs_observacion: new FormControl(''),
+    pgs_esactivo: new FormControl(true)
+  });
+  */
+
+  PersonaGestorServicioForms = new FormGroup({
+    pgs_id: new FormControl(0, Validators.required),
+    serv_id: new FormControl(''),
+    per_id: new FormControl(''),
     ges_idasignado: new FormControl(''),
     pgs_observacion: new FormControl(''),
     pgs_esactivo: new FormControl(true)
@@ -263,6 +274,7 @@ export class PersonagestorservicioComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
+    datos.per_id = Number(datos.per_id);
     datos.serv_id = Number(datos.serv_id);
     datos.ges_idasignado = Number(datos.ges_idasignado);
     datos.pgs_esactivo = datos.pgs_esactivo.toString() === 'true' ? '1' : '0';
@@ -339,7 +351,7 @@ export class PersonagestorservicioComponent implements OnInit {
     // this.ListarCartera();
     this.PersonaGestorServicioForms.patchValue({
       pgs_id: datos.pgs_id,
-      serv_id: datos.serv_idr,
+      serv_id: datos.serv_id,
       per_id: datos.per_id,
       ges_idasignado: datos.ges_idasignado,
       pgs_observacion: datos.pgs_observacion,
@@ -356,8 +368,8 @@ export class PersonagestorservicioComponent implements OnInit {
     Validators.required
   );
 
-  PersonaInf = new FormControl(
-    { value: '', disabled: true },
+  PersonaId = new FormControl(
+    { value: 0, disabled: false },
     Validators.required
   );
 
@@ -379,8 +391,9 @@ export class PersonagestorservicioComponent implements OnInit {
               this.alerta.NoExistenDatos();
             } else {
               this.ClienteInf.patchValue(datos.per_nombrecompleto);
-              this.PersonaInf.patchValue(datos.per_id);
-              this.ListarServicio(datos.per_identificacion);
+              this.PersonaId.patchValue(datos.per_id);
+              this.PersonaGestorServicioForms.get('per_id')?.patchValue(datos.per_id);
+              //this.ListarServicio(datos.per_identificacion);
               // this.AsignacionForms.patchValue({ id_gestor: datos.id_gestor });
             }
           }),
@@ -392,7 +405,9 @@ export class PersonagestorservicioComponent implements OnInit {
         .subscribe();
     } else {
       this.ClienteInf.patchValue('');
+      this.PersonaId.patchValue(0);
       this.PersonaGestorServicioForms.patchValue({
+        per_id: '',
         serv_id: '',
         ges_idasignado: '',
         pgs_observacion: '',
@@ -403,6 +418,37 @@ export class PersonagestorservicioComponent implements OnInit {
   }
 
   ServicioList: any[] = [];
+  ListarServicio()
+  {
+      this.ServicioList = [];
+      this.api
+      .GetServicioFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+      map((tracks) => {
+        this.ServicioList = tracks['data'];
+        //this.DatosTemporalesBusqueda = tracks['data'];
+        if (this.ServicioList.length === 0) {
+          this.loading = false;
+          this.alerta.NoExistenDatos();
+        } else {
+          // this.loading = false;
+          // this.ContadorDatosGeneral = this. ListaCorreo.length;
+          // this.FraccionarValores(
+          //   this. ListaCorreo,
+          //   this.ConstanteFraccion
+          // );
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
+  /*
   ListarServicio(identificacion: string) {
     this.api
       .GetServicioFracionadoFiltro(identificacion, 4)
@@ -414,6 +460,16 @@ export class PersonagestorservicioComponent implements OnInit {
       )
       .subscribe();
   }
+  */
+
+  /*
+  SeleccionarPersona() {
+    let per_id = this.PersonaGestorServicioForms.get('per_id')?.value;
+    if (per_id != null) {
+      this.ListarGestor(serv_id!.toString());
+    }
+  }
+*/
 
   SeleccionarServicio() {
     let serv_id = this.PersonaGestorServicioForms.get('serv_id')?.value;
@@ -517,4 +573,59 @@ export class PersonagestorservicioComponent implements OnInit {
     Validators.required,
   ]);
 
+  FiltrarPor(filtro: string) {
+    this.FirltroPor = filtro;
+    this.TextoFiltro.patchValue('');
+    const inputElement = document.getElementById(
+      'TxtFiltro'
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+
+    ThIdentificacion.style.color = '';
+    inputElement.disabled = false;
+    inputElement.focus();
+  }
+
+  FiltrarLista(num: number) {
+    const contador = this.TextoFiltro.value!.trim().length!;
+    this.EncerarVariablesPaginacion();
+    this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+    if (this.FirltroPor === 'Identificacion') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaPersonaGestorServicio.filter((elemento) => {
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThIdentificacion.style.color = 'red';
+      } else {
+        ThIdentificacion.style.color = '';
+      }
+    }
+  }
+
+  VaciarFiltro() {
+    const inputElement = document.getElementById(
+      'TxtFiltro'
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+    ThIdentificacion.style.color = '';
+    inputElement.disabled = true;
+    this.FirltroPor = '';
+    this.TextoFiltro.patchValue('');
+    this.FraccionarValores(
+      this.DatosTemporalesBusqueda,
+      this.ConstanteFraccion
+    );
+  }
 }

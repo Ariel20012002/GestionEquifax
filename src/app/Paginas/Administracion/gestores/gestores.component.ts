@@ -278,9 +278,9 @@ export class GestoresComponent implements OnInit {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
     datos.ges_id = Number(datos.ges_id);
     datos.ges_fecha_entrada =
-      datos.ges_fecha_entrada == '' ? minDate : datos.ges_fecha_entrada;
+    datos.ges_fecha_entrada == '' ? minDate : datos.ges_fecha_entrada;
     datos.ges_fecha_salida =
-      datos.ges_fecha_salida == '' ? minDate : datos.ges_fecha_salida;
+    datos.ges_fecha_salida == '' ? minDate : datos.ges_fecha_salida;
     datos.ges_esactivo = datos.ges_esactivo.toString() === 'true' ? '1' : '0';
     datos.ges_esgestor = datos.ges_esgestor.toString() === 'true' ? '1' : '0';
     datos.ges_meta = suma.toString();

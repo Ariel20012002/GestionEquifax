@@ -1,1 +1,409 @@
-<p>personagestorservicio works!</p>
+<app-header></app-header>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+        <h4 class="NombrePage">{{PaginaNombre}}</h4>
+          <section class="content">
+            <div class="container-fluid">
+                <div class="card card-default">
+                    <!-- BARRA DE INICIO Y PARA FILTROS DE BUSQUEDA -->
+                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
+                        <form [formGroup]="BuscarForms">
+                            <div class="card-header" style="background-color: var(--color-formulario-primario);">
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="identificacion" placeholder=""
+                                                formControlName="identificacion">
+                                            <label class="truncate-text"
+                                                for="identificacion">Cedula/Ruc/Pasaporte</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-5 col-sm-6 col-12 mt-2">
+                                        <button type="button" class="btnBuscar  ml-2" (click)="GetFiltrarElemento()"><i
+                                                class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
+                                        <button type="button" class="btnLimpiar ml-2" (click)="ResetClienteForms()"><i
+                                                class="fa-solid fa-trash-can"></i></button>
+                                    </div>
+                                    <div class="col">
+                                        <div class="row  justify-content-end">
+                                            <div class="col">
+                                                <div class="btn-group float-right" role="group">
+
+                                                    <button class="btnFilter collapsed" type="button"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#MasParametrosBusqueda" aria-expanded="false"
+                                                        aria-controls="MasParametrosBusqueda">
+                                                        <i class="bi bi-funnel"></i>
+                                                    </button>
+
+
+                                                    <button *ngIf="LecturaEscritura != 0" type="button"
+                                                        class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)">
+                                                        <i class="bi bi-plus-circle-dotted"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="accordion" id="AcordionParametrosBus">
+                                    <div class="accordion-item">
+
+                                        <div id="MasParametrosBusqueda" class="accordion-collapse collapse"
+                                            data-bs-parent="#AcordionParametrosBus">
+                                            <div class="accordion-body">
+                                                <div class="row">
+                                                    <div class="col-md-3 col-12">
+                                                        <div class="form-floating">
+                                                            <input type="text" class="form-control" id="nombres_cliente"
+                                                                placeholder="" formControlName="nombres_cliente">
+                                                            <label class="truncate-text"
+                                                                for="nombres_cliente">Nombres</label>
+                                                        </div>
+                                                    </div>
+                                                     <div class="col-md-3 col-6">
+                                                        <div class="form-group">
+                                                            <span title="Cantidad de meses sin gestión">Cartera</span>
+
+                                                            <select style="height: 35px;" class="form-select"
+                                                            (click)="TodasServicioList.length == 0?ListarServicioT():null"
+                                                                formControlName="servicio">
+                                                                <option *ngIf="TodasServicioList.length == 0" disabled>
+                                                                    Cargando
+                                                                    ...
+                                                                </option>
+                                                                <option [value]="0">Todas</option>
+                                                                <option *ngFor="let s of TodasServicioList"
+                                                                    [value]="s.serv_id">
+                                                                    {{s.serv_descripcion+' '+s.tippserv_nombre}}
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-6">
+                                                        <div class="form-group">
+                                                            <span title="Cantidad de meses sin gestión">Gestor</span>
+
+                                                            <select style="height: 35px;" class="form-select"
+                                                                (click)="TodosGestorList.length == 0?ListarGestorT():null"
+                                                                formControlName="gestor">
+                                                                <option *ngIf="TodosGestorList.length == 0" disabled>
+                                                                    Cargando...
+                                                                </option>
+                                                                <option [value]="0">Todos</option>
+                                                                <option *ngFor="let s of TodosGestorList"
+                                                                    [value]="s.ges_id">
+                                                                    {{s.ges_nombres+' '+s.ges_apellidos}}
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div> 
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
+                    <section class="vertical-center" *ngIf="TituloFormulario != ''">
+                        <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                            <div class="card-header" style="background-color: var(--color-formulario-primario);">
+                                <button type="button" (click)="CerrarAgregarEditarElemento()"
+                                    class="btn btn-close float-right"></button>
+                                <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
+                            </div>
+                            <!-- BUSQUEDA DE CEDULA -->
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                                <form [formGroup]="BusquedaCedulaForms">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="per_identificacion" 
+                                                placeholder="" formControlName="per_identificacion"
+                                                (ngModelChange)="BuscarCliente()">
+                                                <label
+                                                    for="per_identificacion"><small>*</small>Cedula/Ruc/Pasaporte</label>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="BusquedaCedulaForms.get('per_identificacion')?.hasError('required') 
+                                                    && BusquedaCedulaForms.get('per_identificacion')?.touched">
+                                                        <span style="color: brown;">*Este campo es
+                                                            obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="clinombres" placeholder=""
+                                                    [formControl]="ClienteInf">
+                                                <label for="clinombres">Nombres</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                             <!-- AGREGAR ELEMENTO -->
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                                <form [formGroup]="PersonaGestorServicioForms">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="pgs_id" placeholder=""
+                                                    formControlName="pgs_id">
+                                                <label class="truncate-text" for="pgs_id">Id Persona Gestor Servicio</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-12">
+                                            <div class="form-group">
+                                                <span><small>*</small>Servicio</span>
+                                                <select style="height: 35px;" class="form-select"
+                                                    (ngModelChange)="PersonaGestorServicioForms.get('serv_id')?.value == ''?null: SeleccionarServicio()"    
+                                                    (click)="ServicioList.length != 0?null:ListarServicio()"
+                                                    formControlName="serv_id">
+                                                    <option value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
+                                                    <option *ngIf="ServicioList.length == 0" disabled>Cargando ...
+                                                    </option>
+                                                    <option *ngFor="let s of ServicioList"
+                                                        [value]="s.serv_id">
+                                                        {{s.serv_descripcion + ' ' + s.tippserv_nombre}}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_id"
+                                                    placeholder="" formControlName="per_id">
+                                                <label class="truncate-text" for="per_id">Id Persona</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-12">
+                                            <div class="form-group">
+                                                <span><small>*</small>Gestor</span>
+                                                <select style="height: 35px;" class="form-select"
+                                                    formControlName="ges_idasignado">
+                                                    <option value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
+                                                    <option *ngIf="GestorList.length == 0" disabled>Cargando ...
+                                                    </option>
+                                                    <option *ngFor="let s of GestorList"
+                                                        [value]="s.ges_id">
+                                                        {{s.ges_nombres+' '+s.ges_apellidos}}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div> 
+                                    </div>
+                                    <div class="col-lg-4 col-12">
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="pgs_observacion"
+                                                placeholder="" formControlName="pgs_observacion">
+                                            <label class="truncate-text" for="pgs_observacion">Observación</label>
+                                        </div>
+                                    </div>
+                                       <div class="col-lg-4 col-12">
+                                            <div class="Centrar">
+                                                <div class="btn-group">
+                                                    <div class="form-group">
+                                                        <label class="truncate-text" for="pgs_esactivo">Estado</label>&nbsp;
+                                                        <div class="custom-control custom-switch Centrar"
+                                                            title="Estado">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                formControlName="pgs_esactivo" name="estado"
+                                                                id="pgs_esactivo">
+                                                            <label class="custom-control-label"
+                                                                for="pgs_esactivo">{{PersonaGestorServicioForms.get('pgs_esactivo')!.value
+                                                                == false ?
+                                                                'Inactivo' : 'Activo'}}</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                </form>
+
+                                <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                                    <div class="row Centrar ">
+                                        <small>
+                                            <button class="btnAceptar" [disabled]="PersonaGestorServicioForms.invalid"
+                                                *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
+                                                (click)="ActDesControles(1);GuardarObjeto(PersonaGestorServicioForms.value);ActDesControles(0)">Guardar</button>
+                                            <button class="btnCancelar ml-3"
+                                                (click)="CerrarAgregarEditarElemento()">Cancelar</button>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
+                       <section class="expand-bottom" *ngIf="TituloFormulario == ''">
+                        <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+                            *ngIf="!loading ;else loadingOrError">
+                            <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+                                *ngIf="ListaPersonaGestorServicio.length != 0">
+                                <div class="float-right clearfix">
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <button type="button" class="btn btnOk btn-sm dropdown-toggle"
+                                                data-toggle="dropdown" aria-expanded="false">
+                                                {{ FirltroPor}}
+                                            </button>
+                                            <ul class="dropdown-menu" x-placement="top-start">
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Identificacion')">
+                                                    <a>Descripcion</a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+
+                                        <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)"
+                                            [formControl]="TextoFiltro" class="form-control form-control-sm">
+
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="table table-bordered table-responsive-md" *ngIf="ListaPersonaGestorServicio.length != 0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th>Id Asig.</th>
+                                        <th id="ThIdentificacion">Identificacion</th>
+                                        <th>Nombres y Apellidos</th>
+                                        <th>Gestor</th>
+                                        <th>Servicio</th>
+                                        <th class="OcultarMax450px">Fecha Asig.</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                                        <th>{{InicioPaginacion + i + 1}}</th>
+                                        <th>{{datos.pgs_id}}</th>
+                                        <th>{{datos.per_identificacion}}</th>
+                                        <th>{{datos.per_nombrecompleto}}</th>
+                                        <th>{{datos.ges_nombres}} {{datos.ges_apellidos}}</th>
+                                        <th>{{datos.serv_nombre}}</th>
+                                        <th class="OcultarMax450px">{{datos.pgs_fecha_in ==
+                                            null?'':Fechas.fechaCortaAbt(datos.pgs_fecha_in)}}</th>
+                                        <th>
+                                            <div class="btn-group" role="group">
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
+                                                    (click)="CargarElemento(datos,2)">
+                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
+                                                    (click)="EliminarElemento(datos)">
+                                                    <i class="bi bi-trash">
+                                                    </i>
+                                                </button>
+                                            </div>
+                                        </th>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+                            *ngIf="ListaPersonaGestorServicio.length != 0 ">
+                            <div class="row">
+                                <div class="col-lg-2 col-6">
+                                    <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <div *ngIf="ContadorDatosGeneral != ContadorDatos">
+                                        <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <div>
+                                        <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                                                + RangoPaginacion}}</strong></p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
+
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-group">
+                                        <div class="float-right">
+                                            <small>
+                                                <button
+                                                    (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
+                                                    *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
+                                                    class="BtnNextPrevious" aria-label=""
+                                                    style="display: inline-block;"><i
+                                                        class="bi bi-arrow-left-circle"></i>
+                                                    Anterior</button>
+
+                                                <button
+                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                                                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
+                                                    type="button" class="BtnNextPrevious ml-2 " aria-label=""
+                                                    style="display: inline-block;">Siguiente <i
+                                                        class="bi bi-arrow-right-circle"></i></button>
+                                            </small>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+          </section>
+          <router-outlet></router-outlet>
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+<ng-template #loadingOrError>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loader"></div>
+        </div>
+    </section>
+</ng-template>
+
+
+<section class="modal" id="Cargando">
+    <section>
+        <div class="CentroSobrepuesto">
+            <div class="loaderLogin"></div>
+        </div>
+    </section>
+</section>
