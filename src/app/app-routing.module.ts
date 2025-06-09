@@ -44,7 +44,7 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard]},
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard]},
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard]},
-  { path:'estado', component: EstadoComponent, canActivate: [TokenGuard]},
+  { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard]},
   { path: 'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard]},
   { path: 'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard]},
   { path: 'tipotelefono', component: TipotelefonoComponent, canActivate: [TokenGuard]},
@@ -75,6 +75,8 @@ const routes: Routes = [
   { path: 'correo', component: CorreoComponent, canActivate:[TokenGuard]},
   { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate:[TokenGuard]},
   { path: 'gestionesasignadas', component: GestionesasignadasComponent, canActivate:[TokenGuard]},
+  { path: 'gestionesasignadas/:id', component: GestionesasignadasComponent, canActivate:[TokenGuard]},
+  { path: 'gestionesasignadas/:per/:serv/:ges', component: GestionesasignadasComponent, canActivate:[TokenGuard]},
   { path: 'nuevagestion', component: NuevagestionComponent, canActivate:[TokenGuard]}
 ];
 
