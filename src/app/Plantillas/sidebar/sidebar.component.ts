@@ -71,22 +71,36 @@ export class SidebarComponent implements OnInit{
     this.Menus1 = this.Menus.filter((elemento: any, index: any) => {
       return (
         elemento.men_url === 'contratogenerado' ||
-        elemento.men_url === 'gestionllamadas' ||
         elemento.men_url === 'descargarcertificado'||
         elemento.men_url === 'cargar' ||
         elemento.men_url === 'configuracion' ||
+        elemento.men_url === 'gestionesasignadas' ||
+        elemento.men_url === 'nuevagestion' ||
         elemento.men_url === 'reportes'
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
-    let MenuGestionar = this.Menus.filter((elemento: any, index: any) => {
-      return elemento.men_url === 'gestionllamadas';
+    /*
+    this.MenuGestion = this.Menus.filter((elemento: any, index: any) => {
+      return (
+        elemento.men_url === 'gestionesasignadas' ||
+        elemento.men_url === 'nuevagestion'
+      );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+    */
+    /*
+    let MenuGestionar = this.Menus.filter((elemento: any, index: any) => {
+      return (
+        elemento.men_url === 'gestionesasignadas'
+      );
+    }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+    */
 
     this.MenuAdminitCount = MenuAdministracion.length;
     this.MenuClienteCount = MenuCliente.length;
-    this.MenuGestionarExiste = MenuGestionar.length > 0 ? true : false;
+    //this.MenuGestionarExiste = MenuGestionar.length > 0 ? true : false;
   }
 
-    Menus1: any[] = [];
+  Menus1: any[] = [];
+  MenuGestion: any[] = [];   
 }
