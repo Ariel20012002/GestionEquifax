@@ -2314,4 +2314,7 @@ constructor(
       })
     );
   }
+  GetEnvioMensaje(message: string, user: string, tipo: number) {
+  return this.http.get(`${this.url}/notificacion?message=${message}&user=${user}&tipo=${tipo}`);
+  }
 }

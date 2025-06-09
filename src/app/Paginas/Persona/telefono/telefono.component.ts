@@ -17,6 +17,8 @@ import {
   Tipo_TelefonoI,
 } from 'src/app/Modelos/response.interface';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
+import { SignalrService } from 'src/app/service/signalr.service';
+
 
 @Component({
   selector: 'app-telefono',
@@ -24,18 +26,28 @@ import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
   styleUrl: './telefono.component.css'
 })
 export class TelefonoComponent implements OnInit {
-
+  public telefonos: TelefonoI[] = [];
+  public telefonosNuevos: TelefonoI[] = [];
   constructor(
     private api: ApiService,
     private alerta: Alertas,
     public Fechas: Fechas,
-    public validar: TipoDeTexto
+    public validar: TipoDeTexto,
+    private signalrService: SignalrService
   ) {}
 
   ngOnInit(): void {
+    console.log('🟢 ngOnInit ejecutado');
+
     this.ListarElementos(1);
     this.ListarPersonas();
     this.ListarTipoTelefono();
+    this.signalrService.startConnection();
+    this.signalrService.telefonoRecibido$.subscribe((telefono: TelefonoI) => {
+    console.log('📥 Teléfono recibido por SignalR:', telefono);
+    this.ListaTelefonos.unshift(telefono); // Corregido aquí
+    this.FraccionarValores(0, this.ListaTelefonos, this.ConstanteFraccion); // Asegura que se pagine
+  });
   }
 
   ListaPersonas: PersonaI[] = [];
@@ -102,6 +114,7 @@ export class TelefonoComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.ListaTelefonos = tracks['data'];
+          console.log( tracks['data'])
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this.ListaTelefonos.length === 0) {
             this.loading = false;
@@ -322,6 +335,9 @@ export class TelefonoComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
+    if (this.TituloFormulario === 'Agregar' && Number(datos.telf_id) === 0) {
+        delete datos.telf_id;
+    }
     datos.per_id = Number(datos.per_id);
     datos.tiptelf_id = Number(datos.tiptelf_id);
     datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';

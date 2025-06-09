@@ -395,7 +395,15 @@
                                     </tr>
                                 </tbody>
                             </table>
-
+                            <!-- NUEVOS TELÉFONOS DESDE SOCKET -->
+                            <div *ngIf="telefonosNuevos.length > 0">
+                                <h5 style="margin-top: 20px;">📞 Nuevos teléfonos recibidos en tiempo real:</h5>
+                                <ul>
+                            <li *ngFor="let t of telefonosNuevos">
+                             Número: {{ t.telf_numero }}
+                            </li>
+                        </ul>
+</div>
                         </div>
 
                         <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
