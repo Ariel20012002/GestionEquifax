@@ -212,7 +212,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <span>Estado</span>
                                             <select class="form-select" formControlName="telf_estado">
                                                 <option value="" disabled selected>
@@ -316,23 +316,17 @@
                                             </button>
                                             <ul class="dropdown-menu" x-placement="top-start">
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Identificación',0)">
+                                                    (click)="FiltrarPor('Identificacion',0)">
                                                     <a>Identificación</a>
                                                 </li>
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Nombre Completo',0)">
+                                                    (click)="FiltrarPor('Nombres',0)">
                                                     <a>Nombres</a>
-                                                </li>
-                                                <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Nombre Incompleto',0)">
-                                                    <a>Telefono</a>
                                                 </li>
                                                 <li class="dropdown-item" style="cursor: pointer;"
                                                     (click)="FiltrarPor('Telefono',0)">
                                                     <a>Telefono</a>
                                                 </li>
-
-
                                             </ul>
                                         </div>
 
@@ -355,6 +349,7 @@
                                         <th id="ThNombres0">Nombres</th>
                                         <th id="ThTelefono0">Telefono</th>
                                         <th class="OcultarMax450px">Ingreso</th>
+                                        <th class="OcultarMax450px">Detalle Estado</th>
                                         <!-- <th class="OcultarMax450px">Actualización</th> -->
                                         <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th>Acciones</th>
@@ -367,6 +362,7 @@
                                         <th>{{datos.per_nombrecompleto}}</th>
                                         <th>{{datos.telf_numero}}</th>
                                         <th class="OcultarMax450px">{{datos.telf_fecha_in==null?'':Fechas.fechaCortaAbt(datos.telf_fecha_in)}}</th>
+                                        <th class="OcultarMax450px">{{datos.telf_estado}}</th>
                                         <!-- <th class="OcultarMax450px">{{Fechas.fechaCorta(datos.tel_fecha_up)}}</th> -->
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">

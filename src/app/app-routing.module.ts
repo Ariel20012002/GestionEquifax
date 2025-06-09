@@ -25,6 +25,9 @@ import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.co
 import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroquias.component';
 import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component';
 import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
+import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
+import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
+import { NuevagestionComponent } from './Paginas/Persona/nuevagestion/nuevagestion.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -86,5 +89,9 @@ export const routingComponent = [
   ParroquiasComponent,
   PersonaComponent,
   TelefonoComponent,
-  CorreoComponent
+  CorreoComponent,
+  TelefonoComponent,
+  PersonagestorservicioComponent,
+  NuevagestionComponent,
+  GestionesasignadasComponent
 ];

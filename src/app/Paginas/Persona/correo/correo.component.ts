@@ -125,33 +125,32 @@ export class CorreoComponent implements OnInit {
 
   ListarTipoCorreos()
   {
-        this.ListaTipos = [];
-        this.api
-        .GetTipo_CorreoFracionado(this.FraccionDatos, this.RangoDatos)
-        .pipe(
-        map((tracks) => {
-          this. ListaTipos = tracks['data'];
-          //this.DatosTemporalesBusqueda = tracks['data'];
-          if (this. ListaTipos.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            // this.loading = false;
-            // this.ContadorDatosGeneral = this. ListaCorreo.length;
-            // this.FraccionarValores(
-            //   this. ListaCorreo,
-            //   this.ConstanteFraccion
-            // );
-          }
-        }),
-        catchError((error) => {
+      this.ListaTipos = [];
+      this.api
+      .GetTipo_CorreoFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+      map((tracks) => {
+        this. ListaTipos = tracks['data'];
+        //this.DatosTemporalesBusqueda = tracks['data'];
+        if (this. ListaTipos.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-
+          this.alerta.NoExistenDatos();
+        } else {
+          // this.loading = false;
+          // this.ContadorDatosGeneral = this. ListaCorreo.length;
+          // this.FraccionarValores(
+          //   this. ListaCorreo,
+          //   this.ConstanteFraccion
+          // );
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
 
   ListarPersonas()
