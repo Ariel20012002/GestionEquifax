@@ -48,6 +48,22 @@ export class TelefonoComponent implements OnInit {
     this.ListaTelefonos.unshift(telefono); // Corregido aquí
     this.FraccionarValores(0, this.ListaTelefonos, this.ConstanteFraccion); // Asegura que se pagine
   });
+
+  // Nuevo: actualización visual en tiempo real
+  this.signalrService.telefonoActualizado$.subscribe((telefono: TelefonoI) => {
+    const index = this.ListaTelefonos.findIndex(t => t.telf_id === telefono.telf_id);
+    if (index !== -1) {
+      this.ListaTelefonos[index] = telefono;
+      this.FraccionarValores(0, this.ListaTelefonos, this.ConstanteFraccion);
+    }
+  });
+
+  // Nuevo: eliminación visual en tiempo real
+  this.signalrService.telefonoEliminado$.subscribe((id: number) => {
+    this.ListaTelefonos = this.ListaTelefonos.filter(t => t.telf_id !== id);
+    this.FraccionarValores(0, this.ListaTelefonos, this.ConstanteFraccion);
+  });
+
   }
 
   ListaPersonas: PersonaI[] = [];
@@ -407,8 +423,10 @@ export class TelefonoComponent implements OnInit {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
         elemento.telf_esactivo = '3';
-        this.api.PutTelefono(elemento).subscribe((x) => {
-          this.ListarElementos(1);
+        //this.api.PutTelefono(elemento).subscribe((x) => {
+        this.api.PutEliminarTelefono(elemento.telf_id!).subscribe((res) => {
+          // this.ListarElementos(1);
+          this.signalrService.telefonoEliminado$.next(elemento.telf_id!);
           this.alerta.RegistroEliminado();
         });
       }

@@ -2523,4 +2523,7 @@ constructor(
       })
     );
   }
+  PutEliminarTelefono(id: number) {
+  return this.http.put<any>(`${this.url}Telefono/Eliminar/${id}`, {});
+}
 }
