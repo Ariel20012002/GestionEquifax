@@ -182,7 +182,14 @@
                                     <tbody>
                                         <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                             <th>{{InicioPaginacion + i + 1}}</th>
-                                            <th></th>
+                                            <th>
+                                                 <div class="btn-group" role="group">
+                                                <button class="btnVer">
+                                                    <i class="fa-solid fa-phone"></i></button>
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar">
+                                                    <i class="fa-solid fa-file-contract"></i></button>
+                                            </div>
+                                            </th>
                                             <th>{{datos.pgs_id}}</th>
                                             <th>{{datos.per_identificacion}}</th>
                                             <th>{{datos.per_nombrecompleto}}</th>

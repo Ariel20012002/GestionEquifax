@@ -6,7 +6,9 @@ import { catchError, map } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoServicioI, ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { GestorI, EstadoI, FiltroAsignacionesGestores } from 'src/app/Modelos/response.interface';
+import { GestorI, EstadoI, FiltroAsignacionesGestores, Persona_Gestor_ServicioI, 
+  DireccionI, TelefonoI, PersonaI, CorreoI, Tipo_CorreoI, Tipo_DireccionI, Tipo_ServicioI, Tipo_TelefonoI
+ } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -30,7 +32,6 @@ export class GestionesasignadasComponent implements OnInit {
     this.ServiciosGestor();
   }
 
-  
   ServiciosGestor() {
     for (let datos of this.Servicio) {
       let servicio: any = {
