@@ -35,6 +35,7 @@ import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroqu
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 import { NuevagestionComponent } from './Paginas/Persona/nuevagestion/nuevagestion.component';
 import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
+import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -63,7 +64,8 @@ registerLocaleData(localeEs);
     ParroquiasComponent,
     PersonagestorservicioComponent,
     NuevagestionComponent,
-    GestionesasignadasComponent
+    GestionesasignadasComponent,
+    DireccionComponent
   ],
   imports: [
     BrowserModule,

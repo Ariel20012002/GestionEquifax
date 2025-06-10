@@ -28,6 +28,7 @@ import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
 import { NuevagestionComponent } from './Paginas/Persona/nuevagestion/nuevagestion.component';
+import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -44,6 +45,7 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard] },
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard] },
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard] },
+  { path: 'direccion', component: DireccionComponent, canActivate: [TokenGuard] },
   { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard] },
   { path: 'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard] },
   { path: 'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard] },
@@ -78,6 +80,7 @@ export const routingComponent = [
   PeradminComponent,
   GestoresComponent,
   UsuariosComponent,
+  DireccionComponent,
   RolesComponent,
   MenusComponent,
   TipoServicioComponent,
