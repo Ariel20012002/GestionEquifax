@@ -19,13 +19,13 @@ export class GestionesasignadasComponent implements OnInit {
   constructor(
     private api: ApiService,
     private alerta: Alertas,
-    public fechas: Fechas,
+    public Fechas: Fechas,
     private cookeService: CookieService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.ListarElementos(1);
   }
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
@@ -39,6 +39,10 @@ export class GestionesasignadasComponent implements OnInit {
   LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
+
+  ServicioGestor: any[] = [];
+  TodasServicios: number[] = [];
+  Servicio: ResultadoServicioI[] = this.permisos.servicio;
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaPGSAsignacion: any[] = [];
@@ -76,6 +80,8 @@ export class GestionesasignadasComponent implements OnInit {
         })
       )
       .subscribe();
+      console.log(this.api
+      .GetTodosAsignacionGestorFracionado(this.FraccionDatos, this.RangoDatos));
   }
 
   // ****************************************** PAGINACION *****************************************************************

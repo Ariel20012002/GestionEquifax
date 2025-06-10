@@ -2351,7 +2351,7 @@ constructor(
     rango: number
   ): Observable<ResponseI> {
     let direccion =
-      this.url + 'Persona_Gestor_Servicio/TodosAsignacionGestor' + codigo + ',' + rango;
+      this.url + 'Persona_Gestor_Servicio/GetAsignacionesGestor' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

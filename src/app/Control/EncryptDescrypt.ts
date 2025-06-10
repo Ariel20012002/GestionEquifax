@@ -60,9 +60,9 @@ export class Encriptacion {
       | Tipo_ServicioI
       | Tipo_TelefonoI
       | UsuariosI
-      |CorreoI
-      |TelefonoI
-      |DireccionI
+      | CorreoI
+      | TelefonoI
+      | DireccionI
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);

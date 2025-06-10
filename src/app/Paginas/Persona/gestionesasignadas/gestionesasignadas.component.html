@@ -6,6 +6,16 @@
         <section class="content">
                 <div class="container-fluid">
                     <div class="card card-default">
+                        <!-- BARRA DE INICIO Y PARA FILTROS DE BUSQUEDA -->
+                        <section class="horizontal-center">
+                            <form>
+                                <div class="card-header" style="background-color: var(--color-formulario-primario);">
+                                     <div class="row">
+
+                                     </div>
+                                </div>
+                            </form>
+                        </section>
                         <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
                         <section class="expand-bottom">
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);"
@@ -36,14 +46,12 @@
                                             <th class="OcultarMax450px">{{datos.pgs_fecha_in ==
                                                 null?'':Fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
                                             </th>
-
-
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
-                            *ngIf="ListaPGSAsignacion.length != 0 ">
+                                *ngIf="ListaPGSAsignacion.length != 0 ">
                                 <div class="row">
                                     <div class="col-lg-2 col-6">
                                         <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>

@@ -61,6 +61,7 @@ const routes: Routes = [
   { path: 'gestionesasignadas', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
   { path: 'gestionesasignadas/:id', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
   { path: 'gestionesasignadas/:per/:serv/:ges', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
+  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]}
 ];
 
 @NgModule({
