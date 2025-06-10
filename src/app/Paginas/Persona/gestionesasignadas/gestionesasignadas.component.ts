@@ -28,5 +28,118 @@ export class GestionesasignadasComponent implements OnInit {
     throw new Error('Method not implemented.');
   }
 
+  permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
+  Usuario: ResultadoGestorI = this.permisos.gestor;
+  Menu: ResultadoMenuI[] = this.permisos.menu;
+   PaginaActual: ResultadoMenuI = this.Menu.find((elemento) => {
+    return elemento.men_url === 'gestionesasignadas';
+  }) as ResultadoMenuI;
+  ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
+  RangoDatos: number = Number(this.Usuario.usr_rango_datos);
+  LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
+  PaginaNombre: string = this.PaginaActual.men_descripcion;
+  loading: boolean = false;
 
+  // ****************************************** LISTAR ELEMENTOS *****************************************************************
+  ListaPGSAsignacion: any[] = [];
+  FraccionDatos: number = 0;
+  ContadorDatosGeneral: number = 0;
+
+  ListarElementos(num: number) {
+    // this.GetBusquedaPor('');
+    if (num === 1) {
+      this.ListaPGSAsignacion = [];
+      this.FraccionDatos = 0;
+    }
+
+    this.ListaPGSAsignacion = [];
+    this.loading = true;
+    this.api
+      .GetTodosAsignacionGestorFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+        map((tracks) => {
+          this.ListaPGSAsignacion = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaPGSAsignacion.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaPGSAsignacion.length;
+            this.FraccionarValores(this.ListaPGSAsignacion, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  // ****************************************** PAGINACION *****************************************************************
+  DatosCargaMasiva!: any[];
+  DatosTemporales: any[] = [];
+  ContadorDatos: number = 0;
+  RangoPaginacion: number = 0;
+  InicioPaginacion: number = 0;
+  FinalPaginacion: number = 0;
+
+  FraccionarValores(datos?: any, rango?: number) {
+    if (rango != null && datos != null) {
+      this.EncerarVariablesPaginacion();
+      this.ContadorDatos = datos.length;
+      this.DatosTemporales = datos;
+      this.RangoPaginacion = rango;
+      this.FinalPaginacion = rango;
+      this.DatosCargaMasiva = datos.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    } else {
+      this.DatosCargaMasiva = this.DatosTemporales.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    }
+  }
+
+  BtnNextUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
+      this.ListarElementos(2);
+    }
+    this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
+    this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
+    this.FraccionarValores();
+  }
+
+  BtnPreviousUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
+      this.ListarElementos(2);
+    }
+
+    if (this.InicioPaginacion >= this.RangoPaginacion) {
+      this.InicioPaginacion = this.InicioPaginacion - this.RangoPaginacion;
+      this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
+      this.FraccionarValores();
+    }
+  }
+
+  EncerarVariablesPaginacion() {
+    this.ContadorDatos = 0;
+    this.RangoPaginacion = 0;
+    this.InicioPaginacion = 0;
+    this.FinalPaginacion = 0;
+    this.DatosTemporales = [];
+  }
+
+  /*********************  FILTRO MODO GENERAL *********************** */
+  DatosTemporalesBusqueda: any[] = [];
+  FirltroPor: string = '';
+  TextoFiltro = new FormControl({ value: '', disabled: true }, [
+    Validators.required,
+  ]); 
 }
