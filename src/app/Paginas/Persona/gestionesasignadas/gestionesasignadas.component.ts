@@ -6,7 +6,7 @@ import { catchError, map } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoServicioI, ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { GestorI, EstadoI } from 'src/app/Modelos/response.interface';
+import { GestorI, EstadoI, FiltroAsignacionesGestores } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -26,6 +26,8 @@ export class GestionesasignadasComponent implements OnInit {
 
   ngOnInit(): void {
     this.ListarElementos(1);
+    this.GetFiltrarElemento(this.BuscarForms.value);
+    this.ServiciosGestor();
   }
 
   
@@ -33,8 +35,8 @@ export class GestionesasignadasComponent implements OnInit {
     for (let datos of this.Servicio) {
       let servicio: any = {
         serv_id: Number(datos.serv_id),
-        serv_nombre: datos.serv_nombre,
         serv_descripcion: datos.serv_descripcion,
+        serv_nombre: datos.serv_nombre,
         tippserv_nombre: datos.tippserv_nombre,
       };
       this.ServicioGestor.push(servicio);
@@ -60,8 +62,28 @@ export class GestionesasignadasComponent implements OnInit {
 
   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   BuscarForms = new FormGroup({
-
+    identificacion: new FormControl('', Validators.required),
+    nombres_persona: new FormControl('', Validators.required),
+    servicio: new FormControl('0', Validators.required),
+    gestor: new FormControl('0', Validators.required),
+    fecha_inicial: new FormControl('',
+      Validators.required
+    ),
+    fecha_final: new FormControl('',
+      Validators.required
+    )
   });
+
+  ResetBuscarForms() {
+    this.BuscarForms.reset({
+      identificacion: '',
+      nombres_persona: '',
+      servicio: '0',
+      gestor: '0',
+      fecha_inicial: '',
+      fecha_final: ''
+    });
+  }
 
   ListaEstado: EstadoI[] = [];
 
@@ -82,7 +104,67 @@ export class GestionesasignadasComponent implements OnInit {
       .subscribe();
   }
 
-  
+  ListaGestores: GestorI[] = [];
+
+  ListarGestores() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  GetFiltrarElemento(datos: any) {
+    let filtro: FiltroAsignacionesGestores = {
+      tipo: 1,
+      identificacion: (datos.identificacion.trim() == ''
+        ? '0'
+        : datos.identificacion.trim())!,
+      nombres_persona: (datos.nombres_persona.trim() == ''
+        ? '0'
+        : datos.nombres_persona.trim())!,
+      servicio:
+        datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
+      gestor: datos.gestor,
+      fecha_inicial: datos.fecha_inicial == ''?this.Fechas.fechaMinDate():datos.fecha_inicial,
+      fecha_final: datos.fecha_final == ''?this.Fechas.fechaMinDate():datos.fecha_final
+    };
+
+    this.ListaPGSAsignacion = [];
+    this.loading = true;
+    this.api
+      .GetAsignacionGestorFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          console.log(tracks['data']);
+          this.ListaPGSAsignacion = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaPGSAsignacion.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaPGSAsignacion.length;
+            this.FraccionarValores(this.ListaPGSAsignacion, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaPGSAsignacion: any[] = [];
@@ -122,6 +204,11 @@ export class GestionesasignadasComponent implements OnInit {
       .subscribe();
       console.log(this.api
       .GetTodosAsignacionGestorFracionado(this.FraccionDatos, this.RangoDatos));
+  }
+
+  /************************************** AGREGAR ELEMENTO  ******************************************************** */
+   AgregarGestion() {
+    this.router.navigate(['/nuevagestion']);
   }
 
   // ****************************************** PAGINACION *****************************************************************
@@ -187,5 +274,89 @@ export class GestionesasignadasComponent implements OnInit {
   FirltroPor: string = '';
   TextoFiltro = new FormControl({ value: '', disabled: true }, [
     Validators.required,
-  ]); 
+  ]);
+  
+  FiltrarPor(filtro: string) {
+    this.FirltroPor = filtro;
+    this.TextoFiltro.patchValue('');
+    const inputElement = document.getElementById(
+      'TxtFiltro'
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+
+    ThNombre.style.color = '';
+    ThIdentificacion.style.color = '';
+    inputElement.disabled = false;
+    inputElement.focus();
+  }
+
+  FiltrarLista(num: number) {
+    const contador = this.TextoFiltro.value!.trim().length!;
+    this.EncerarVariablesPaginacion();
+    this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+
+    if (this.FirltroPor === 'Identificacion') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaPGSAsignacion.filter((elemento) => {
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThIdentificacion.style.color = 'red';
+      } else {
+        ThIdentificacion.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'Nombre') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaPGSAsignacion.filter((elemento) => {
+          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThNombre.style.color = 'red';
+      } else {
+        ThNombre.style.color = '';
+      }
+    }
+  }
+ 
+  VaciarFiltro() {
+    const inputElement = document.getElementById(
+      'TxtFiltro'
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+    ThIdentificacion.style.color = '';
+    ThNombre.style.color = '';
+    inputElement.disabled = true;
+    this.FirltroPor = '';
+    this.TextoFiltro.patchValue('');
+    this.FraccionarValores(
+      this.DatosTemporalesBusqueda,
+      this.ConstanteFraccion
+    );
+  }
 }

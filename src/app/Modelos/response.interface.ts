@@ -385,3 +385,14 @@ export interface GestionarPropio {
   servicio: number;
   [key: string]: string | number | string[] | number[];
 }
+
+export interface FiltroAsignacionesGestores {
+  tipo: number;
+  identificacion: string;
+  nombres_persona: string;
+  servicio: number[];
+  gestor: number;
+  fecha_inicial: string;
+  fecha_final: string
+  [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
