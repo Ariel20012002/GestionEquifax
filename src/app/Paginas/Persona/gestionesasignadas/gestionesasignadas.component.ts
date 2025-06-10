@@ -6,7 +6,7 @@ import { catchError, map } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoServicioI, ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { GestorI } from 'src/app/Modelos/response.interface';
+import { GestorI, EstadoI } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -28,6 +28,20 @@ export class GestionesasignadasComponent implements OnInit {
     this.ListarElementos(1);
   }
 
+  
+  ServiciosGestor() {
+    for (let datos of this.Servicio) {
+      let servicio: any = {
+        serv_id: Number(datos.serv_id),
+        serv_nombre: datos.serv_nombre,
+        serv_descripcion: datos.serv_descripcion,
+        tippserv_nombre: datos.tippserv_nombre,
+      };
+      this.ServicioGestor.push(servicio);
+      this.TodasServicios.push(servicio.serv_id);
+    }
+  }
+
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Menu: ResultadoMenuI[] = this.permisos.menu;
@@ -43,6 +57,32 @@ export class GestionesasignadasComponent implements OnInit {
   ServicioGestor: any[] = [];
   TodasServicios: number[] = [];
   Servicio: ResultadoServicioI[] = this.permisos.servicio;
+
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  BuscarForms = new FormGroup({
+
+  });
+
+  ListaEstado: EstadoI[] = [];
+
+  ListarEstado() {
+    this.ListaEstado = [];
+    this.api
+      .GetEstadoFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaEstado = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaPGSAsignacion: any[] = [];
