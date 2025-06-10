@@ -56,7 +56,11 @@ const routes: Routes = [
   { path: 'parroquias', component: ParroquiasComponent, canActivate: [TokenGuard] },
   { path: 'persona', component: PersonaComponent, canActivate: [TokenGuard] },
   { path: 'telefono', component: TelefonoComponent, canActivate: [TokenGuard] },
-  { path: 'correo', component: CorreoComponent, canActivate: [TokenGuard] }
+  { path: 'correo', component: CorreoComponent, canActivate: [TokenGuard] },
+  { path: 'nuevagestion', component: NuevagestionComponent, canActivate: [TokenGuard]},
+  { path: 'gestionesasignadas', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
+  { path: 'gestionesasignadas/:id', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
+  { path: 'gestionesasignadas/:per/:serv/:ges', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
 ];
 
 @NgModule({

@@ -2206,6 +2206,10 @@ constructor(
     );
   }
 
+  PutEliminarTelefono(id: number) {
+    return this.http.put<any>(`${this.url}Telefono/Eliminar/${id}`, {});
+  }
+
   //********************* PARROQUIA *********************** */
   GetParroquiaFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Parroquia/Todos' + codigo + ',' + rango;
@@ -2318,10 +2322,6 @@ constructor(
     );
   }
 
-  GetEnvioMensaje(message: string, user: string, tipo: number) {
-    return this.http.get(`${this.url}/notificacion?message=${message}&user=${user}&tipo=${tipo}`);
-  }
-
   //********************* PERSONA GESTOR SERVICIO *********************** */
   GetPersonaGestorServicioFracionado(
     codigo: number,
@@ -2329,6 +2329,29 @@ constructor(
   ): Observable<ResponseI> {
     let direccion =
       this.url + 'Persona_Gestor_Servicio/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetTodosAsignacionGestorFracionado(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+    let direccion =
+      this.url + 'Persona_Gestor_Servicio/TodosAsignacionGestor' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -2412,7 +2435,7 @@ constructor(
     );
   }
 
-  //********************* DIRECCIONES   *********************** */
+  //*********************   DIRECCIONES   *********************** */
   GetDireccionesFracionado(
     codigo: number,
     rango: number
@@ -2523,7 +2546,29 @@ constructor(
       })
     );
   }
-  PutEliminarTelefono(id: number) {
-  return this.http.put<any>(`${this.url}Telefono/Eliminar/${id}`, {});
-}
+
+  //********************* GESTION *********************** */
+  GetGestionFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Gestion/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  } 
+
+  //********************* EXTRAS *********************** */
+  GetEnvioMensaje(message: string, user: string, tipo: number) {
+    return this.http.get(`${this.url}/notificacion?message=${message}&user=${user}&tipo=${tipo}`);
+  }
 }
