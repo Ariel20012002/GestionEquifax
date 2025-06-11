@@ -184,7 +184,7 @@
                                             <th>{{InicioPaginacion + i + 1}}</th>
                                             <th>
                                                  <div class="btn-group" role="group">
-                                                <button class="btnVer">
+                                                <button class="btnVer" (click)="Gestionar(datos)">
                                                     <i class="fa-solid fa-phone"></i></button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar">
                                                     <i class="fa-solid fa-file-contract"></i></button>

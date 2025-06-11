@@ -5,10 +5,9 @@ import { CookieService } from 'ngx-cookie-service';
 import { catchError, map } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
-import { ResultadoServicioI, ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { GestorI, EstadoI, FiltroAsignacionesGestores, Persona_Gestor_ServicioI, 
-  DireccionI, TelefonoI, PersonaI, CorreoI, Tipo_CorreoI, Tipo_DireccionI, Tipo_ServicioI, Tipo_TelefonoI
- } from 'src/app/Modelos/response.interface';
+import { ResultadoServicioI, ResultadoGestorI, 
+ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
+import { GestorI, EstadoI, FiltroAsignacionesGestores } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -209,7 +208,21 @@ export class GestionesasignadasComponent implements OnInit {
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
    AgregarGestion() {
-    this.router.navigate(['/nuevagestion']);
+    this.router.navigate(['/gestiones']);
+  }
+
+  Gestionar(datos: any) {
+    this.router.navigate([
+      '/gestiones',
+      datos.per_id,
+      datos.serv_id,
+      datos.ges_idasignado,
+    ]);
+  }
+
+  // ****************************************** ENCERAR COMPONENTES *****************************************************************
+  EncerarComponentes() {
+    this.loading = false;
   }
 
   // ****************************************** PAGINACION *****************************************************************
