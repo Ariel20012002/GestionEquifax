@@ -200,6 +200,72 @@
     </div>
 </section>
 
+<section class="modal" id="ModalTipoDirecciones">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalTipoDirecciones()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{ModoVistaPersona == true?'Ver':'Agregar'}} Tipo de Direccion</h2>
+
+            <section class="vertical-center" *ngIf="TituloFormulario != ''">
+                <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                    <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                        <form [formGroup]="TipoDireccionesForms">
+                            <div class="row">
+                                <div id="descripcion"
+                                    class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="dir_tip_descripcion"
+                                            placeholder="" formControlName="dir_tip_descripcion">
+                                        <label class="truncate-text" for="dir_tip_descripcion">Descripcion</label>
+                                        <Section>
+                                            <div class="error-message" *ngIf="TipoDireccionesForms.get('dir_tip_descripcion')?.hasError('required') 
+                                            && TipoDireccionesForms.get('dir_tip_descripcion')?.touched">
+                                                <span style="color: brown;">*Este campo es
+                                                    obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="dir_tip_esactivo">Estado</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="Estado">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="dir_tip_esactivo" name="estado"
+                                                        id="dir_tip_esactivo">
+                                                    <label class="custom-control-label"
+                                                        for="dir_tip_esactivo">{{TipoDireccionesForms.get('dir_tip_esactivo')!.value
+                                                        == false ?
+                                                        'Inactivo' : 'Activo'}}</label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                        <div class="row Centrar ">
+                            <small>
+                                <button class="btnAceptar" [disabled]="TipoDireccionesForms.invalid" 
+                                    id="btnAgregar" (click)="GuardarObjetoTipoDirecciones(TipoDireccionesForms.value)">Guardar</button>
+                                <button class="btnCancelar ml-3" (click)="CerrarModalTipoDirecciones()">Cancelar</button>
+                            </small>
+                        </div>
+                    </div>
+                </div>             
+            </section>
+        </div>
+    </div>
+</section>
+
 <ng-template #loadingOrError>
     <section>
         <div class="ContenidoCentrado">
