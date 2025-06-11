@@ -75,7 +75,7 @@ export class SidebarComponent implements OnInit{
         elemento.men_url === 'cargar' ||
         elemento.men_url === 'configuracion' ||
         elemento.men_url === 'gestionesasignadas' ||
-        elemento.men_url === 'nuevagestion' ||
+        elemento.men_url === 'gestiones' ||
         elemento.men_url === 'reportes'
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));

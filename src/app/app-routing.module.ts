@@ -27,8 +27,8 @@ import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component
 import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
-import { NuevagestionComponent } from './Paginas/Persona/nuevagestion/nuevagestion.component';
 import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
+import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -59,10 +59,10 @@ const routes: Routes = [
   { path: 'persona', component: PersonaComponent, canActivate: [TokenGuard] },
   { path: 'telefono', component: TelefonoComponent, canActivate: [TokenGuard] },
   { path: 'correo', component: CorreoComponent, canActivate: [TokenGuard] },
-  { path: 'nuevagestion', component: NuevagestionComponent, canActivate: [TokenGuard]},
   { path: 'gestionesasignadas', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
-  { path: 'gestionesasignadas/:id', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
-  { path: 'gestionesasignadas/:per/:serv/:ges', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
+  { path: 'gestiones', component: GestionesComponent, canActivate: [TokenGuard]},
+  { path: 'gestiones/:id', component: GestionesComponent, canActivate: [TokenGuard]},
+  { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard]},
   { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]}
 ];
 
@@ -100,6 +100,6 @@ export const routingComponent = [
   CorreoComponent,
   TelefonoComponent,
   PersonagestorservicioComponent,
-  NuevagestionComponent,
+  GestionesComponent,
   GestionesasignadasComponent
 ];

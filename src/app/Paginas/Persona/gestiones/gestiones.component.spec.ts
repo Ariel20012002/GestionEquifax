@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NuevagestionComponent } from './nuevagestion.component';
+import { GestionesComponent } from './gestiones.component';
 
-describe('NuevagestionComponent', () => {
-  let component: NuevagestionComponent;
-  let fixture: ComponentFixture<NuevagestionComponent>;
+describe('GestionesComponent', () => {
+  let component: GestionesComponent;
+  let fixture: ComponentFixture<GestionesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NuevagestionComponent]
+      declarations: [GestionesComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NuevagestionComponent);
+    fixture = TestBed.createComponent(GestionesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
