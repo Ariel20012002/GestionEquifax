@@ -1,1 +1,216 @@
-<p>direccion works!</p>
+<app-header></app-header>
+<app-sidebar></app-sidebar>
+<app-footer></app-footer>
+
+<section class="modal" id="ModalPersona">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalPersona()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{ModoVistaPersona == true?'Ver':'Agregar'}} Persona</h2>
+            <section class="vertical-center" *ngIf="TituloFormulario != ''">
+                <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                    <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                        <form [formGroup]="PersonaForms">
+                            <div class="row">
+                                <div class="col-lg-4 col-12">
+                                    <div class="row container-fluid mb-3">
+                                        <div class="col-sm">
+                                            <span><small>*</small>Tipo de identificacion por</span>
+                                        <select style="height: 35px;" class="form-select" 
+                                        formControlName="per_idtipodeidentificacion">
+                                        <option  value="" disabled selected>
+                                            Seleccione ...
+                                        </option>
+                                            <option *ngFor="let s of TipoIdentificacion"
+                                                [value]="s.id">
+                                                {{s.name}}
+                                            </option>
+                                        </select>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_idtipodeidentificacion')?.hasError('required') 
+                                            && PersonaForms.get('per_idtipodeidentificacion')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="per_identificacion"
+                                            placeholder="" formControlName="per_identificacion">
+                                        <label for="per_identificacion"><small>*</small>Identificacion</label>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_identificacion')?.hasError('required') 
+                                            && PersonaForms.get('per_identificacion')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                            <div class="error-message"
+                                                *ngIf="PersonaForms.get('per_identificacion')?.value != ''
+                                    ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_tipo_identificacion')?.value!)  === false:null ">
+                                                <span style="color: brown;">*Dijitos incorrectos</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="per_nombrecompleto" placeholder=""
+                                            formControlName="per_nombrecompleto">
+                                        <label for="per_nombrecompleto"><small>*</small>Nombres</label>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
+                                            && PersonaForms.get('per_nombrecompleto')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="date" class="form-control" id="per_fecha_nacimiento"
+                                            placeholder="" formControlName="per_fecha_nacimiento">
+                                        <label for="per_fecha_nacimiento"><small>*</small>Fecha de Nacimiento</label>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_fecha_nacimiento')?.hasError('required') 
+                                            && PersonaForms.get('per_fecha_nacimiento')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12">
+                                    <div class="form-group">
+                                        <span>Genero</span>
+                                        <select style="height: 35px;" class="form-select" 
+                                        formControlName="per_genero">
+                                            <option *ngFor="let s of Genero"
+                                                [value]="s.value">
+                                                {{s.name}}
+                                            </option>
+                                        </select>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_genero')?.hasError('required') 
+                                            && PersonaForms.get('per_genero')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12">
+                                    <div class="form-group">
+                                        <span><small>*</small>Estado Civil</span>
+                                        <select style="height: 35px;" class="form-select" 
+                                        formControlName="per_idestadocivil">
+                                            <option *ngFor="let s of EstadoCivil"
+                                                [value]="s.value">
+                                                {{s.name}}
+                                            </option>
+                                        </select>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_idestadocivil')?.hasError('required') 
+                                            && PersonaForms.get('per_idestadocivil')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="per_esempresa">Es Empresa</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="per_esempresa">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="per_esempresa" name="per_esempresa"
+                                                        id="per_esempresa">
+                                                    <label class="custom-control-label"
+                                                        for="per_esempresa">{{PersonaForms.get('per_esempresa')!.value
+                                                        == false ?
+                                                        'PERSONA' : 'EMPRESA'}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="per_fallecido">Fallecido</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="per_fallecido">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="per_fallecido" name="per_fallecido"
+                                                        id="per_fallecido">
+                                                    <label class="custom-control-label"
+                                                        for="per_fallecido">{{PersonaForms.get('per_fallecido')!.value
+                                                        == false ?
+                                                        'VIVO' : 'MUERTO'}}</label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="per_descripcion" placeholder=""
+                                            formControlName="per_descripcion">
+                                        <label for="per_descripcion">Descripcion</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="per_esactivo">Estado</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="Estado">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="per_esactivo" name="estado"
+                                                        id="per_esactivo">
+                                                    <label class="custom-control-label"
+                                                        for="per_esactivo">{{PersonaForms.get('per_esactivo')!.value
+                                                        == false ?
+                                                        'Inactivo' : 'Activo'}}</label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>      
+                        </form>
+                    </div>
+                     <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                        <div class="row Centrar ">
+                            <small>
+                                <button class="btnAceptar" [disabled]="PersonaForms.invalid" *ngIf="!ModoVistaPersona"
+                                    id="btnAgregar" (click)="GuardarObjetoPersona(PersonaForms.value)">Guardar</button>
+                                <button class="btnCancelar ml-3" (click)="CerrarModalPersona()">Cancelar</button>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<ng-template #loadingOrError>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loader"></div>
+        </div>
+    </section>
+</ng-template>
+<ng-template #loadingOrError1>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loader1"></div>
+        </div>
+    </section>
+</ng-template>

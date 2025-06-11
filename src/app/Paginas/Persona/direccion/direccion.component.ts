@@ -507,41 +507,92 @@ export class DireccionComponent implements OnInit {
         dir_esactivo: true,
         dir_origendatos: 'Gestion_Equifax'
       });
+      this.ProvinciaList = [];
+      this.PaisList = [];
     }
   }
 
   ListarPersonas()
   {
     this.ListaPersonas = [];
-        this.api
-        .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
-        .pipe(
-        map((tracks) => {
-          this. ListaPersonas = tracks['data'];
-         // this.DatosTemporalesBusqueda = tracks['data'];
-          if (this. ListaPersonas.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            // this.loading = false;
-            // this.ContadorDatosGeneral = this. ListaCorreo.length;
-            // this.FraccionarValores(
-            //   this. ListaCorreo,
-            //   this.ConstanteFraccion
-            // );
-          }
-        }),
-        catchError((error) => {
+    this.api
+      .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+      map((tracks) => {
+        this. ListaPersonas = tracks['data'];
+        // this.DatosTemporalesBusqueda = tracks['data'];
+        if (this. ListaPersonas.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.alerta.NoExistenDatos();
+        } else {
+          // this.loading = false;
+          // this.ContadorDatosGeneral = this. ListaCorreo.length;
+          // this.FraccionarValores(
+          //   this. ListaCorreo,
+          //   this.ConstanteFraccion
+          // );
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION   ////////////////////////////////////////////////
-  
+  PaisList: any[] = [];
+  ListarPais()
+  {
+    this.PaisList = [];
+    this.api
+      .GetPaisFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+      map((tracks) => {
+        this.PaisList = tracks['data'];
+        //this.DatosTemporalesBusqueda = tracks['data'];
+        if (this.PaisList.length === 0) {
+          this.loading = false;
+          this.alerta.NoExistenDatos();
+        } else {
+          // this.loading = false;
+          // this.ContadorDatosGeneral = this. ListaCorreo.length;
+          // this.FraccionarValores(
+          //   this. ListaCorreo,
+          //   this.ConstanteFraccion
+          // );
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
+  SeleccionarPais() {
+    let pro_id = this.DireccionesForms.get('pro_id')?.value;
+    if (pro_id != null) {
+      this.ListarProvincia(pro_id!.toString());
+    }
+  }
+
+  ProvinciaList: any[] = [];
+  ListarProvincia(pro_id: string) {
+    this.api
+      .GetProvinciaFracionadoFiltro(pro_id, 9)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.ProvinciaList = datos;
+        })
+      )
+      .subscribe();
+  }  
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
   TipoIdentificacion: any[] = [
@@ -568,7 +619,7 @@ export class DireccionComponent implements OnInit {
     per_id: new FormControl( 0, Validators.required),
     per_identificacion: new FormControl('', Validators.required),
     per_nombrecompleto: new FormControl('', Validators.required),
-    per_fechanacimiento: new FormControl(this.Fechas.fecha()),
+    per_fechanacimiento: new FormControl('', Validators.required),
     per_genero: new FormControl(''),
     per_idtipodeidentificacion: new FormControl(''),
     per_idestadocivil: new FormControl(''),
