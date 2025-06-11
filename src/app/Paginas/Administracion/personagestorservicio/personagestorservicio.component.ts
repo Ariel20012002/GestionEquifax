@@ -428,8 +428,6 @@ export class PersonagestorservicioComponent implements OnInit {
               this.ClienteInf.patchValue(datos.per_nombrecompleto);
               this.PersonaId.patchValue(datos.per_id);
               this.PersonaGestorServicioForms.get('per_id')?.patchValue(datos.per_id);
-              //this.ListarServicio(datos.per_identificacion);
-              // this.AsignacionForms.patchValue({ id_gestor: datos.id_gestor });
             }
           }),
           catchError((error) => {
@@ -446,6 +444,7 @@ export class PersonagestorservicioComponent implements OnInit {
         serv_id: '',
         ges_idasignado: '',
         pgs_observacion: '',
+        pgs_esactivo: true
       });
       this.ServicioList = [];
       this.GestorList = [];

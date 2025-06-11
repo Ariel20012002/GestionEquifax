@@ -187,7 +187,7 @@ export class DireccionComponent implements OnInit {
   
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
-  Persona = new FormControl({ value: '', disabled: true }, Validators.required);
+  Persona = new FormControl({ value: 0, disabled: false }, Validators.required);
 
   BusquedaCedulaForms = new FormGroup({
     per_identificacion: new FormControl('', Validators.required)
@@ -447,7 +447,68 @@ export class DireccionComponent implements OnInit {
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
+  
   PersonaSeleccionado!: PersonaI | null;
+
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - PERSONA   ////////////////////////////////////////////////
+  ClienteInf = new FormControl(
+    { value: '', disabled: true },
+    Validators.required
+  );
+
+  NoHayDatos() {
+    this.alerta.AlertaValidacionOk('Revise la informacion del cliente');
+  }
+
+  BuscarCliente() {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    let identificacion =
+      this.BusquedaCedulaForms.get('per_identificacion')?.value?.trim();
+    if (identificacion?.length == 13 || identificacion?.length == 10) {
+      CargandoLoad.classList.add('modal--show');
+      this.api
+        .GetPersonaFracionadoFiltro(identificacion!, 10)
+        .pipe(
+          map((tracks) => {
+            const datos = tracks['data'];
+            CargandoLoad.classList.remove('modal--show');
+            if (!datos) {
+              this.alerta.NoExistenDatos();
+            } else {
+              this.PersonaSeleccionado = datos;
+              this.ClienteInf.patchValue(datos.per_nombrecompleto);
+              this.Persona.patchValue(datos.per_id);
+              this.DireccionesForms.get('per_id')?.patchValue(datos.per_id);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorAlRecuperarElementos();
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    } else {
+      this.ClienteInf.patchValue('');
+      this.Persona.patchValue(0);
+      this.DireccionesForms.patchValue({
+        per_id: '',
+        dir_tip_id: '',
+        dir_completa: '',
+        dir_calle_principal: '',
+        dir_calle_secundaria: '',
+        dir_referencia: '',
+        pais_id: '',
+        pro_id: '',
+        cant_id: '',
+        parr_id: '',
+        dir_observacion: '',
+        dir_esactivo: true,
+        dir_origendatos: 'Gestion_Equifax'
+      });
+    }
+  }
 
   ListarPersonas()
   {
@@ -478,6 +539,9 @@ export class DireccionComponent implements OnInit {
       )
       .subscribe();
   }
+
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION   ////////////////////////////////////////////////
+  
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
   TipoIdentificacion: any[] = [
@@ -582,7 +646,7 @@ export class DireccionComponent implements OnInit {
 
   AbrirModalPersona() {
     this.DireccionesForms.patchValue({ per_id: '' });
-    this.Persona.patchValue('');
+    this.Persona.patchValue(0);
     (<HTMLElement>document.getElementById('ModalPersona')).classList.add(
       'modal--show'
     );
@@ -613,15 +677,11 @@ export class DireccionComponent implements OnInit {
     datos.per_idestadocivil = datos.per_idestadocivil[0];
     datos.per_idtipodeidentificacion = Number(datos.per_idtipodeidentificacion);
 
-    datos.per_esactivo =
-    datos.per_esactivo.toString() === 'true' ? '1' : '0';
+    datos.per_esactivo = datos.per_esactivo.toString() === 'true' ? '1' : '0';
 
-    datos.per_esempresa =
-    datos.per_esempresa.toString() === 'true' ? '1' : '0';
+    datos.per_esempresa = datos.per_esempresa.toString() === 'true' ? '1' : '0';
 
-
-    datos.per_fallecido =
-    datos.per_fallecido.toString() === 'true' ? '1' : '0';
+    datos.per_fallecido = datos.per_fallecido.toString() === 'true' ? '1' : '0';
 
     this.api
       .PostPersona(datos)
@@ -728,7 +788,8 @@ export class DireccionComponent implements OnInit {
     // this.UsuarioVista = null;
     this.TipoDireccionList = [];
     //this.Cliente.patchValue('');
-    //this.ClienteSeleccionado = null;
+    this.PersonaSeleccionado = null;
+    this.ClienteInf.patchValue('');
     this.ResetDireccionesForms();
     /************ variables de Contenido ********** */
     this.loading = false;
