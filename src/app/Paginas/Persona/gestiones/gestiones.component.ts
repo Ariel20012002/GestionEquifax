@@ -121,10 +121,117 @@ export class GestionesComponent implements OnInit {
       .subscribe();
   }
 
+    ListaGestores: GestorI[] = [];
+
+ListarGestores() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  // ****************************************** LISTAR ELEMENTOS *****************************************************************
+
+  /************************************** AGREGAR ELEMENTO  ******************************************************** */
+  TituloFormulario = '';
+  Persona: string = '';
+
+  ActDesControles(num: number) {
+    if (num === 0) {
+      //inactivos
+    }
+    if (num === 1) {
+      //activos
+    }    
+  }
+
+  AgregarEditarElemento(num: number) {
+    if (num === 1) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Agregar';
+      this.ActDesControles(2);
+    }
+    if (num === 2) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Editar';
+      this.ActDesControles(2);
+    }
+    if (num === 3) {
+      this.ActDesControles(0);
+      this.TituloFormulario = 'Visualizar';
+      this.ActDesControles(0);
+    }
+  }
+
+  CerrarAgregarEditarElemento() {
+    let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let ges = this.route.snapshot.paramMap.get('ges');
+
+    if (per && serv && ges) {
+      this.router.navigate(['/gestionesasignadas']);
+    } else {
+      if (this.PaginaEstilo.trim() != '') {
+        //this.EncerarComponentes();
+      } else {
+        //this.EncerarComponentes();
+        //this.ListarElementos(1);
+      }
+    }
+  }
+
   // ****************************************** INFORMACION DE LA PERSONA  *****************************************************************
 
   PersonaInf!: PersonaI | null;
   TipoVistaInfPersona: number = 0;
 
-  
+  BuscarInfPersona(dato: any, tipo: number) {
+        const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    this.TipoVistaInfPersona = tipo;
+    this.TituloFormulario = 'Gestionar';
+    this.ActDesControles(1);
+    let filtro: GestionarPropio = {
+      tipo: 0,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      servicio: dato.serv_id,
+    };
+
+   
+  }
+
+  // ****************************************** ENCERAR COMPONENTES *****************************************************************
+  EncerarComponentes() {
+    //this.ResetGestionForms();
+    //this.ResetNotificacionForms();
+    /************ variables de Contenido ********** */
+    this.loading = false;
+    // this.itemBusqueda.patchValue('');
+    // this.txtBusqueda.patchValue('');
+
+    this.TituloFormulario = '';
+    this.Persona = '';
+    this.ListaEstado = [];
+    this.PersonaInf = null;
+
+    /*
+    this.ListaCorreos = [];
+    this.ListaDirecciones = [];
+    this.ListaTelefonos = [];
+    */
+    //this.ProductoSeleccionado = null;
+    this.ActDesControles(0);
+  }
 }

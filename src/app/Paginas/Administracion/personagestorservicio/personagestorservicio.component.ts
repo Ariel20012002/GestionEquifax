@@ -483,29 +483,6 @@ export class PersonagestorservicioComponent implements OnInit {
     .subscribe();
   }
 
-  /*
-  ListarServicio(identificacion: string) {
-    this.api
-      .GetServicioFracionadoFiltro(identificacion, 4)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.ServicioList = datos;
-        })
-      )
-      .subscribe();
-  }
-  */
-
-  /*
-  SeleccionarPersona() {
-    let per_id = this.PersonaGestorServicioForms.get('per_id')?.value;
-    if (per_id != null) {
-      this.ListarGestor(serv_id!.toString());
-    }
-  }
-*/
-
   SeleccionarServicio() {
     let serv_id = this.PersonaGestorServicioForms.get('serv_id')?.value;
     if (serv_id != null) {
