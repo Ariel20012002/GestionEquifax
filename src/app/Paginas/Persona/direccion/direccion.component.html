@@ -259,6 +259,8 @@
                                             <div class="form-group">
                                                 <span><small>*</small>Provincia</span>
                                                 <select style="height: 35px;" class="form-select"
+                                                    (ngModelChange)="DireccionesForms.get('pro_id')?.value == ''?null: SeleccionarProvincia()"    
+                                                    (click)="ProvinciaList.length != 0?null:ListarProvincia('pais_id')"
                                                     formControlName="pro_id">
                                                     <option value="" disabled selected>
                                                         Seleccione ...
@@ -273,6 +275,54 @@
                                                 <section>
                                                     <div class="error-message" *ngIf="DireccionesForms.get('pro_id')?.hasError('required') 
                                                     && DireccionesForms.get('pro_id')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div> 
+                                        <div class="col-md-4 col-12">
+                                            <div class="form-group">
+                                                <span><small>*</small>Canton</span>
+                                                <select style="height: 35px;" class="form-select"
+                                                    (ngModelChange)="DireccionesForms.get('cant_id')?.value == ''?null: SeleccionarCanton()"    
+                                                    (click)="CantonList.length != 0?null:ListarCanton('pro_id')"                                                
+                                                    formControlName="cant_id">
+                                                    <option value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
+                                                    <option *ngIf="CantonList.length == 0" disabled>Cargando ...
+                                                    </option>
+                                                    <option *ngFor="let s of CantonList"
+                                                        [value]="s.cant_id">
+                                                        {{s.cant_nombre + ' - ' + s.cant_codigo}}
+                                                    </option>
+                                                </select>
+                                                <section>
+                                                    <div class="error-message" *ngIf="DireccionesForms.get('cant_id')?.hasError('required') 
+                                                    && DireccionesForms.get('cant_id')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div> 
+                                        <div class="col-md-4 col-12">
+                                            <div class="form-group">
+                                                <span><small>*</small>Parroquia</span>
+                                                <select style="height: 35px;" class="form-select"
+                                                    formControlName="parr_id">
+                                                    <option value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
+                                                    <option *ngIf="ParroquiaList.length == 0" disabled>Cargando ...
+                                                    </option>
+                                                    <option *ngFor="let s of ParroquiaList"
+                                                        [value]="s.parr_id">
+                                                        {{s.parr_nombre + ' - ' + s.parr_codigo}}
+                                                    </option>
+                                                </select>
+                                                <section>
+                                                    <div class="error-message" *ngIf="DireccionesForms.get('parr_id')?.hasError('required') 
+                                                    && DireccionesForms.get('parr_id')?.touched">
                                                         <span style="color: brown;">*Campo obligatorio.</span>
                                                     </div>
                                                 </section>
@@ -570,12 +620,12 @@
                                 </div>
                                 <div class="col-lg-4 col-12">
                                     <div class="form-floating mb-3">
-                                        <input type="date" class="form-control" id="per_fecha_nacimiento"
-                                            placeholder="" formControlName="per_fecha_nacimiento">
-                                        <label for="per_fecha_nacimiento"><small>*</small>Fecha de Nacimiento</label>
+                                        <input type="date" class="form-control" id="per_fechanacimiento"
+                                            placeholder="" formControlName="per_fechanacimiento">
+                                        <label for="per_fechanacimiento"><small>*</small>Fecha de Nacimiento</label>
                                         <Section>
-                                            <div class="error-message" *ngIf="PersonaForms.get('per_fecha_nacimiento')?.hasError('required') 
-                                            && PersonaForms.get('per_fecha_nacimiento')?.touched">
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_fechanacimiento')?.hasError('required') 
+                                            && PersonaForms.get('per_fechanacimiento')?.touched">
                                                 <span style="color: brown;">*Campo obligatorio.</span>
                                             </div>
                                         </Section>
@@ -775,6 +825,7 @@
         </div>
     </section>
 </ng-template>
+
 <ng-template #loadingOrError1>
     <section>
         <div class="ContenidoCentrado">
@@ -782,3 +833,11 @@
         </div>
     </section>
 </ng-template>
+
+<section class="modal" id="Cargando">
+    <section>
+        <div class="CentroSobrepuesto">
+            <div class="loaderLogin"></div>
+        </div>
+    </section>
+</section>

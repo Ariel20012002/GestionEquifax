@@ -342,6 +342,12 @@ export class DireccionComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
+    datos.dir_tip_id = Number(datos.dir_tip_id);
+    datos.per_id = Number(datos.per_id);
+    datos.pais_id = Number(datos.pais_id);
+    datos.pro_id = Number(datos.pro_id);
+    datos.cant_id = Number(datos.cant_id);
+    datos.parr_id = Number(datos.parr_id);
     datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
@@ -442,6 +448,13 @@ export class DireccionComponent implements OnInit {
       dir_esactivo: datos.dir_esactivo === '1' ? true : false,
       dir_origendatos: datos.dir_origendatos,
     });
+    if (num != 1) {
+      this.ListarTipoDirecciones();
+      this.ListarPais();
+      this.ListarProvincia(datos.pro_id);
+      this.ListarCanton(datos.cant_id);
+      this.ListarParroquia(datos.parr_idC);
+    }
     this.AgregarEditarElemento(num);
   }
 
@@ -506,8 +519,10 @@ export class DireccionComponent implements OnInit {
         dir_esactivo: true,
         dir_origendatos: 'Gestion_Equifax'
       });
+      
       this.ProvinciaList = [];
       this.PaisList = [];
+    
     }
   }
 
@@ -556,12 +571,7 @@ export class DireccionComponent implements OnInit {
           this.loading = false;
           this.alerta.NoExistenDatos();
         } else {
-          // this.loading = false;
-          // this.ContadorDatosGeneral = this. ListaCorreo.length;
-          // this.FraccionarValores(
-          //   this. ListaCorreo,
-          //   this.ConstanteFraccion
-          // );
+
         }
       }),
       catchError((error) => {
@@ -583,14 +593,54 @@ export class DireccionComponent implements OnInit {
   ProvinciaList: any[] = [];
   ListarProvincia(pais_id: string) {
     this.api
-      .GetProvinciaFracionadoFiltro(pais_id, 9)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.ProvinciaList = datos;
-        })
-      )
-      .subscribe();
+    .GetProvinciaFracionadoFiltro(pais_id, 9)
+    .pipe(
+      map((tracks) => {
+        let datos = tracks['data'];
+        this.ProvinciaList = datos;
+      })
+    )
+    .subscribe();
+  }  
+
+  SeleccionarProvincia() {
+    let pro_id = this.DireccionesForms.get('pro_id')?.value;
+    if (pro_id != null) {
+      this.ListarCanton(pro_id!.toString());
+    }
+  }
+
+  CantonList: any[] = [];
+  ListarCanton(pro_id: string) {
+    this.api
+    .GetCantonFracionadoFiltro(pro_id, 9)
+    .pipe(
+      map((tracks) => {
+        let datos = tracks['data'];
+        this.CantonList = datos;
+      })
+    )
+    .subscribe();
+  }
+  
+  SeleccionarCanton() {
+    let cant_id = this.DireccionesForms.get('cant_id')?.value;
+    if (cant_id != null) {
+      this.ListarParroquia(cant_id!.toString());
+    }
+  }
+
+  ParroquiaList: any[] = [];
+  ListarParroquia(cant_id: string) {
+    this.api
+    .GetParroquiaFracionadoFiltro(cant_id, 9)
+    .pipe(
+      map((tracks) => {
+        let datos = tracks['data'];
+        this.ParroquiaList = datos;
+      })
+    )
+    .subscribe();
   }  
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
@@ -980,7 +1030,7 @@ export class DireccionComponent implements OnInit {
       let nombre = TxtFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaDirecciones.filter((elemento) => {
-          return elemento.cli_nombres.includes(nombre.toUpperCase());
+          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(0, resultado, this.ConstanteFraccion);
       }
@@ -995,7 +1045,7 @@ export class DireccionComponent implements OnInit {
       let nombre = TxtFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaDirecciones.filter((elemento) => {
-          return elemento.cli_identificacion.includes(nombre.toUpperCase());
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(0, resultado, this.ConstanteFraccion);
       }
@@ -1010,7 +1060,7 @@ export class DireccionComponent implements OnInit {
       let nombre = TxtFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaDirecciones.filter((elemento) => {
-          return elemento.cor_email.includes(nombre);
+          return elemento.dir_completa.includes(nombre);
         });
         this.FraccionarValores(0, resultado, this.ConstanteFraccion);
       }
