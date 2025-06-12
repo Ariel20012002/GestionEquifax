@@ -32,7 +32,7 @@ export class DireccionComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.ListarElementos(1);
   }
 
   ListaPersonas: PersonaI[] = [];
@@ -95,7 +95,6 @@ export class DireccionComponent implements OnInit {
     }
 
     this.ListaDirecciones = [];
-    let listadoObjeto:any[] = [];
     this.loading = true;
     this.api
       .GetDireccionesFracionado(this.FraccionDatos, this.RangoDatos)
@@ -204,7 +203,7 @@ export class DireccionComponent implements OnInit {
     per_nombrecompleto: new FormControl(''),
   });
 
-   ResetPersonaConsultaForms() {
+  ResetPersonaConsultaForms() {
     this.PersonaConsultaForms.reset({
       per_identificacion: '',
       per_nombrecompleto: ''
@@ -219,10 +218,10 @@ export class DireccionComponent implements OnInit {
     dir_calle_principal: new FormControl(''),
     dir_calle_secundaria: new FormControl(''),
     dir_referencia: new FormControl(''),
-    pais_id: new FormControl(''),
-    pro_id: new FormControl(''),
-    cant_id: new FormControl(''),
-    parr_id: new FormControl(''),
+    pais_id: new FormControl('', Validators.required),
+    pro_id: new FormControl('', Validators.required),
+    cant_id: new FormControl('', Validators.required),
+    parr_id: new FormControl('', Validators.required),
     dir_observacion: new FormControl(''),
     dir_fecha_act: new FormControl(this.Fechas.fecha()),
     dir_fecha_desact: new FormControl(this.Fechas.fecha()),
@@ -575,16 +574,16 @@ export class DireccionComponent implements OnInit {
   }
 
   SeleccionarPais() {
-    let pro_id = this.DireccionesForms.get('pro_id')?.value;
-    if (pro_id != null) {
-      this.ListarProvincia(pro_id!.toString());
+    let pais_id = this.DireccionesForms.get('pais_id')?.value;
+    if (pais_id != null) {
+      this.ListarProvincia(pais_id!.toString());
     }
   }
 
   ProvinciaList: any[] = [];
-  ListarProvincia(pro_id: string) {
+  ListarProvincia(pais_id: string) {
     this.api
-      .GetProvinciaFracionadoFiltro(pro_id, 9)
+      .GetProvinciaFracionadoFiltro(pais_id, 9)
       .pipe(
         map((tracks) => {
           let datos = tracks['data'];
@@ -838,7 +837,7 @@ export class DireccionComponent implements OnInit {
   EncerarComponentes() {
     // this.UsuarioVista = null;
     this.TipoDireccionList = [];
-    //this.Cliente.patchValue('');
+    this.Persona.patchValue(0);
     this.PersonaSeleccionado = null;
     this.ClienteInf.patchValue('');
     this.ResetDireccionesForms();
@@ -928,4 +927,131 @@ export class DireccionComponent implements OnInit {
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
+
+  FiltrarPor(filtro: string, etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const ThDescripcion = document.getElementById(
+      'ThDescripcion' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThDireccion = document.getElementById(
+      'ThDireccion' + etiqueta
+    ) as HTMLInputElement;
+
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    lblFiltro.textContent = filtro;
+    ThDescripcion.style.color = '';
+    ThIdentificacion.style.color = '';
+    ThDireccion.style.color = '';
+    TxtFiltro.value = '';
+    TxtFiltro.disabled = false;
+    TxtFiltro.focus();
+  }
+
+  FiltrarLista(num: number, etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const contador = TxtFiltro.value!.length;
+    this.EncerarVariablesPaginacion(0);
+    lblFiltro.textContent != 'Correo'
+      ? (TxtFiltro.value = TxtFiltro.value!.toUpperCase())
+      : (TxtFiltro.value = TxtFiltro.value!);
+    const ThDescripcion = document.getElementById(
+      'ThDescripcion' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThDireccion = document.getElementById(
+      'ThDireccion' + etiqueta
+    ) as HTMLInputElement;
+
+    if (lblFiltro.textContent === 'Nombres') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaDirecciones.filter((elemento) => {
+          return elemento.cli_nombres.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThDescripcion.style.color = 'red';
+      } else {
+        ThDescripcion.style.color = '';
+      }
+    }
+    if (lblFiltro.textContent === 'Identificacion') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaDirecciones.filter((elemento) => {
+          return elemento.cli_identificacion.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThIdentificacion.style.color = 'red';
+      } else {
+        ThIdentificacion.style.color = '';
+      }
+    }
+    if (lblFiltro.textContent === 'Direccion') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaDirecciones.filter((elemento) => {
+          return elemento.cor_email.includes(nombre);
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThDireccion.style.color = 'red';
+      } else {
+        ThDireccion.style.color = '';
+      }
+    }
+  }
+
+  VaciarFiltro(etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThDescripcion = document.getElementById(
+      'ThDescripcion' + etiqueta
+    ) as HTMLInputElement;
+    const ThDireccion = document.getElementById(
+      'ThDireccion' + etiqueta
+    ) as HTMLInputElement;
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    lblFiltro.textContent = '';
+    ThDescripcion.style.color = '';
+    ThIdentificacion.style.color = '';
+    ThDireccion.style.color = '';
+    TxtFiltro.disabled = true;
+    TxtFiltro.value = '';
+    this.FirltroPor = '';
+    if (etiqueta === 0) {
+      this.FraccionarValores(
+        0,
+        this.DatosTemporalesBusqueda,
+        this.ConstanteFraccion
+      );
+    }
+  }
 }

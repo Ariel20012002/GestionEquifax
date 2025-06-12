@@ -220,6 +220,7 @@
                                     </form>
                                 </div>
 
+                                <!-- SECCION PARA AÑADIR Y EDITAR ELEMENTOS -->
                                 <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                                     <form [formGroup]="PersonaGestorServicioForms">
                                         <div class="row">
@@ -291,15 +292,15 @@
                                                     </section>
                                                 </div>
                                             </div> 
-                                        </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="pgs_observacion"
-                                                    placeholder="" formControlName="pgs_observacion">
-                                                <label class="truncate-text" for="pgs_observacion">Observación</label>
+                                        
+                                            <div class="col-lg-4 col-12">
+                                                <div class="form-floating mb-3">
+                                                    <input type="text" class="form-control" id="pgs_observacion"
+                                                        placeholder="" formControlName="pgs_observacion">
+                                                    <label class="truncate-text" for="pgs_observacion">Observación</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12">
+                                            <div class="col-lg-4 col-12">
                                                 <div class="Centrar">
                                                     <div class="btn-group">
                                                         <div class="form-group">
@@ -320,6 +321,7 @@
                                                 </div>
 
                                             </div>
+                                        </div>
                                     </form>
 
                                     <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
