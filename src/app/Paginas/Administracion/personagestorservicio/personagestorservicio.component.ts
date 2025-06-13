@@ -120,7 +120,6 @@ export class PersonagestorservicioComponent implements OnInit {
     };
 
     this.ListaPersonaGestorServicio = [];
-    let listadoObjeto:any[] = [];
     this.loading = true;
 
     this.api
@@ -375,7 +374,10 @@ export class PersonagestorservicioComponent implements OnInit {
 
   CargarElemento(datos: any, num: number) {
     // this.ListarCartera();
-    
+    this.BusquedaCedulaForms.patchValue({
+      per_identificacion: datos.per_identificacion
+    });
+
     this.PersonaGestorServicioConsultaForms.patchValue({
       per_identificacion: datos.per_identificacion,
       per_nombrecompleto: datos.per_nombrecompleto,
@@ -393,6 +395,11 @@ export class PersonagestorservicioComponent implements OnInit {
       pgs_observacion: datos.pgs_observacion,
       pgs_esactivo: datos.pgs_esactivo == '1' ? true : false
     });
+    if (num != 1) {
+      this.ListarServicio();
+      this.ClienteInf.patchValue(datos.per_nombrecompleto);
+      this.ListarGestor(datos.ges_idasignado);
+    }
     this.SeleccionarServicio();
     this.AgregarEditarElemento(num);
   }
@@ -441,13 +448,7 @@ export class PersonagestorservicioComponent implements OnInit {
       this.PersonaId.patchValue(0);
       this.PersonaGestorServicioForms.patchValue({
         per_id: '',
-        serv_id: '',
-        ges_idasignado: '',
-        pgs_observacion: '',
-        pgs_esactivo: true
       });
-      this.ServicioList = [];
-      this.GestorList = [];
     }
   }
 
