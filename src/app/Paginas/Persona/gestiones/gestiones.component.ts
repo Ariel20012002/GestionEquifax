@@ -51,7 +51,10 @@ export class GestionesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    let id = this.route.snapshot.paramMap.get('id');
+    let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let ges = this.route.snapshot.paramMap.get('ges');
   }
 
   PaginaEstilo: string = '';

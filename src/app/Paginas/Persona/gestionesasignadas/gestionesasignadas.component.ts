@@ -85,25 +85,6 @@ export class GestionesasignadasComponent implements OnInit {
     });
   }
 
-  ListaEstado: EstadoI[] = [];
-
-  ListarEstado() {
-    this.ListaEstado = [];
-    this.api
-      .GetEstadoFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.ListaEstado = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-  }
-
   ListaGestores: GestorI[] = [];
 
   ListarGestores() {

@@ -46,7 +46,8 @@ import {
   Tipo_TelefonoI,
   TelefonoI,
   UploadFileI,
-  UsuariosI 
+  UsuariosI, 
+  FiltroBuscarAsignacionesGestores
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2413,6 +2414,27 @@ constructor(
     );
   }
 
+  GetBuscarAsignacionFiltro(
+    filtro: FiltroBuscarAsignacionesGestores
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Persona_Gestor_Servicio/Busqueda';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
   PostPersonaGestorServicio(elemento: Persona_Gestor_ServicioI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -2588,6 +2610,27 @@ constructor(
       })
     );
   } 
+
+  //********************* GESTIONAR *********************** */
+  GetGestionarFracionadoFiltro(filtro: GestionarPropio): Observable<ResponseI> {
+    let direccion = this.url + 'Gestionar/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
 
   //********************* EXTRAS *********************** */
   GetEnvioMensaje(message: string, user: string, tipo: number) {

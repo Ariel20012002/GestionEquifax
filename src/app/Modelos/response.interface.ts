@@ -337,7 +337,6 @@ export interface UsuariosI {
 
 export interface GestionLlamadasI {
   gest_id: number;
-  usr_id: number;
   serv_id: number;
   per_id: number;
   gest_estadoruc: string;
@@ -360,6 +359,7 @@ export interface GestionLlamadasI {
   gest_llam_fecha_in: Date;
   gest_llam_fecha_up: Date;
   gest_esactivo: string;
+  pgs_id: number;
   gest_id_gestor_asign: number;
 }
 
@@ -396,3 +396,12 @@ export interface FiltroAsignacionesGestores {
   fecha_final: string
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
+
+export interface FiltroBuscarAsignacionesGestores {
+  identificacion: string;
+  nombres_persona: string;
+  servicio: number;
+  gestor: number;
+  [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
+
