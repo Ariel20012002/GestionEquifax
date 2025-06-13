@@ -89,7 +89,7 @@
                             </div>
 
                             <!-- BUSQUEDA DE CEDULA -->
-                            <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);"  *ngIf="TituloFormulario != 'Visualizar'">
                                 <form [formGroup]="BusquedaCedulaForms">
                                     <div class="row">
                                         <div class="col-lg-4 col-12">
@@ -110,14 +110,14 @@
                                                         </Section>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4 col-6 Centrar" *ngIf="TituloFormulario != 'Visualizar'">
+                                                <!-- <div class="col-lg-4 col-6 Centrar">
                                                     <small>
                                                         <button *ngIf="LecturaEscritura != 0" type="button"
                                                             class="btnAgregar" (click)="AbrirModalPersona()">
                                                             <i class="bi bi-plus-circle-dotted"></i>
                                                         </button>
                                                     </small>
-                                                </div>
+                                                </div> -->
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-12">
@@ -143,6 +143,29 @@
                                     </div>
                                 </form>
                             </div>   
+
+                            <!-- MOSTRAR CEDULA Y NOMBRE -->
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+                            *ngIf="TituloFormulario != 'Agregar'">
+                                <form [formGroup]="PersonaConsultaForms">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_identificacion"
+                                                    placeholder="" formControlName="per_identificacion">
+                                                <label class="truncate-text" for="per_identificacion">Identificacion</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_nombrecompleto"
+                                                    placeholder="" formControlName="per_nombrecompleto">
+                                                <label class="truncate-text" for="per_nombrecompleto">Nombre Completo</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
                             
                             <!-- SECCION PARA AÑADIR Y EDITAR ELEMENTOS -->
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">

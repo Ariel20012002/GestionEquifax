@@ -376,7 +376,7 @@ export class PersonagestorservicioComponent implements OnInit {
   CargarElemento(datos: any, num: number) {
     // this.ListarCartera();
     
-     this.PersonaGestorServicioConsultaForms.patchValue({
+    this.PersonaGestorServicioConsultaForms.patchValue({
       per_identificacion: datos.per_identificacion,
       per_nombrecompleto: datos.per_nombrecompleto,
       serv_nombre: datos.serv_nombre,

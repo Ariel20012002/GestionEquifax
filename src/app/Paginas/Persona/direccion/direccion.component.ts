@@ -453,7 +453,7 @@ export class DireccionComponent implements OnInit {
       this.ListarPais();
       this.ListarProvincia(datos.pro_id);
       this.ListarCanton(datos.cant_id);
-      this.ListarParroquia(datos.parr_idC);
+      this.ListarParroquia(datos.parr_id);
     }
     this.AgregarEditarElemento(num);
   }
@@ -641,7 +641,7 @@ export class DireccionComponent implements OnInit {
       })
     )
     .subscribe();
-  }  
+  }
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
   TipoIdentificacion: any[] = [
@@ -890,7 +890,13 @@ export class DireccionComponent implements OnInit {
     this.Persona.patchValue(0);
     this.PersonaSeleccionado = null;
     this.ClienteInf.patchValue('');
+    this.ResetBusquedaCedulaForms();
+    this.ResetPersonaConsultaForms();
     this.ResetDireccionesForms();
+    this.PaisList = [];
+    this.ProvinciaList = [];
+    this.CantonList = [];
+    this.ParroquiaList = [];
     /************ variables de Contenido ********** */
     this.loading = false;
     // this.visible = false;
