@@ -55,6 +55,18 @@ export class GestionesComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
+    if (id == 'O') {
+      this.PaginaEstilo = id;
+    } else {
+      if (per && serv && ges) {
+        let varin = {
+          identificacion: per,
+          serv_id: Number(serv),
+        };
+
+
+      }
+    }
   }
 
   PaginaEstilo: string = '';
@@ -212,7 +224,42 @@ ListarGestores() {
       servicio: dato.serv_id,
     };
 
-   
+      this.api
+      .GetAsignacionGestorFraccionadoFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            /*
+            this.ClienteInf = datos.cliente;
+            this.Cliente = this.ClienteInf!.cli_nombres;
+            this.ListaProductos = datos.credito;
+            this.ListaProductosCount = datos.credito.length;
+            const produ = datos.credito[0];
+            // this.Producto = produ;
+            this.GestionForms.patchValue({
+              cli_identificacion: datos.cliente.cli_identificacion,
+              // id_gestor: datos.cliente.id_gestor,
+            });
+            this.SeleccionarProducto(produ.ope_producto, 1);
+            this.GetFiltrarElementoPagos();
+
+            this.BuscarComplementos(filtro);
+            */
+          }
+
+          CargandoLoad.classList.remove('modal--show');
+        }),
+        catchError((error) => {
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  
   }
 
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
