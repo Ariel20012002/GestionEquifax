@@ -423,6 +423,10 @@ export class DireccionComponent implements OnInit {
   }
 
   CargarElemento(datos: any, num: number) {
+    this.BusquedaCedulaForms.patchValue({
+      per_identificacion: datos.per_identificacion
+    });
+
     this.PersonaConsultaForms.patchValue({
       per_identificacion: datos.per_identificacion,
       per_nombrecompleto: datos.per_nombrecompleto
@@ -454,6 +458,7 @@ export class DireccionComponent implements OnInit {
       this.ListarProvincia(datos.pro_id);
       this.ListarCanton(datos.cant_id);
       this.ListarParroquia(datos.parr_id);
+      this.ClienteInf.patchValue(datos.per_nombrecompleto);
     }
     this.AgregarEditarElemento(num);
   }
@@ -506,23 +511,7 @@ export class DireccionComponent implements OnInit {
       this.Persona.patchValue(0);
       this.DireccionesForms.patchValue({
         per_id: '',
-        dir_tip_id: '',
-        dir_completa: '',
-        dir_calle_principal: '',
-        dir_calle_secundaria: '',
-        dir_referencia: '',
-        pais_id: '',
-        pro_id: '',
-        cant_id: '',
-        parr_id: '',
-        dir_observacion: '',
-        dir_esactivo: true,
-        dir_origendatos: 'Gestion_Equifax'
       });
-      
-      this.ProvinciaList = [];
-      this.PaisList = [];
-    
     }
   }
 

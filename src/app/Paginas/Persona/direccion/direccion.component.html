@@ -89,7 +89,7 @@
                             </div>
 
                             <!-- BUSQUEDA DE CEDULA -->
-                            <div class="card-body" style="background-color: var(--color-formulario-secundario);"  *ngIf="TituloFormulario != 'Visualizar'">
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);" *ngIf="TituloFormulario != 'Visualizar'">
                                 <form [formGroup]="BusquedaCedulaForms">
                                     <div class="row">
                                         <div class="col-lg-4 col-12">
@@ -146,17 +146,17 @@
 
                             <!-- MOSTRAR CEDULA Y NOMBRE -->
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);"
-                            *ngIf="TituloFormulario != 'Agregar'">
+                            *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
                                 <form [formGroup]="PersonaConsultaForms">
                                     <div class="row">
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                        <div class="col-lg-4 col-12">
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="per_identificacion"
                                                     placeholder="" formControlName="per_identificacion">
                                                 <label class="truncate-text" for="per_identificacion">Identificacion</label>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                        <div class="col-lg-4 col-12">
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="per_nombrecompleto"
                                                     placeholder="" formControlName="per_nombrecompleto">
@@ -171,14 +171,14 @@
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                                 <form [formGroup]="DireccionesForms">
                                     <div class="row">
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'" hidden>
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="dir_id" placeholder=""
                                                     formControlName="dir_id">
                                                 <label for="dir_id">Id Direccion</label>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12" hidden>
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="per_id"
                                                     placeholder="" formControlName="per_id">
@@ -417,8 +417,12 @@
                                     <small>
                                         <button class="btnAceptar"
                                             [disabled]="DireccionesForms.invalid || Persona.value == 0"
-                                            *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
+                                            *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Editar'" id="btnAgregar"
                                             (click)="ActDesControles(1);GuardarObjeto(DireccionesForms.value);ActDesControles(0)">Guardar</button>
+                                        <button class="btnEditar"
+                                            [disabled]="DireccionesForms.invalid"
+                                            *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Agregar'" id="btnAgregar"
+                                            (click)="ActDesControles(1);GuardarObjeto(DireccionesForms.value);ActDesControles(0)">Editar</button>
                                         <button class="btnCancelar ml-3"
                                             (click)="CerrarAgregarEditarElemento()">Cancelar</button>
                                     </small>
