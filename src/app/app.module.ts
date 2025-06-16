@@ -65,7 +65,10 @@ registerLocaleData(localeEs);
     ParroquiasComponent,
     PersonagestorservicioComponent,
     GestionesasignadasComponent,
-    ContratoComponent
+    ContratoComponent,
+    DireccionComponent,
+    GestionesComponent,
+    EstadoComponent
   ],
   imports: [
     BrowserModule,
