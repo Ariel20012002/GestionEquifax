@@ -21,9 +21,9 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-md-5 col-sm-6 col-12 mt-2">
-                                        <button type="button" class="btnBuscar  ml-2" (click)="GetFiltrarElemento()"><i
+                                        <button type="button" class="btnBuscar  ml-2" (click)="GetFiltrarElemento(BuscarForms.value)"><i
                                                 class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
-                                        <button type="button" class="btnLimpiar ml-2" (click)="ResetClienteForms()"><i
+                                        <button type="button" class="btnLimpiar ml-2" (click)="ResetBuscarForms()"><i
                                                 class="fa-solid fa-trash-can"></i></button>
                                     </div>
                                     <div class="col">
@@ -60,16 +60,15 @@
                                                 <div class="row">
                                                     <div class="col-md-3 col-12">
                                                         <div class="form-floating">
-                                                            <input type="text" class="form-control" id="nombres_cliente"
-                                                                placeholder="" formControlName="nombres_cliente">
+                                                            <input type="text" class="form-control" id="nombres_persona"
+                                                                placeholder="" formControlName="nombres_persona">
                                                             <label class="truncate-text"
-                                                                for="nombres_cliente">Nombres</label>
+                                                                for="nombres_persona">Nombres</label>
                                                         </div>
                                                     </div>
-                                                     <div class="col-md-3 col-6">
+                                                    <div class="col-md-3 col-6">
                                                         <div class="form-group">
                                                             <span title="Cantidad de meses sin gestión">Servicio</span>
-
                                                             <select style="height: 35px;" class="form-select"
                                                             (click)="TodasServicioList.length == 0?ListarServicioT():null"
                                                                 formControlName="servicio">
@@ -80,7 +79,7 @@
                                                                 <option [value]="0">Todas</option>
                                                                 <option *ngFor="let s of TodasServicioList"
                                                                     [value]="s.serv_id">
-                                                                    {{s.tippserv_nombre + ' - ' + s.serv_nombre + ' - ' + s.serv_descripcion}}
+                                                                    {{s.serv_nombre + ' - ' + s.serv_descripcion}}
                                                                 </option>
                                                             </select>
                                                         </div>
@@ -90,7 +89,7 @@
                                                             <span title="Cantidad de meses sin gestión">Gestor</span>
 
                                                             <select style="height: 35px;" class="form-select"
-                                                                (click)="TodosGestorList.length == 0?ListarGestorT():null"
+                                                                (click)="TodosGestorList.length == 0?ListarGestoresT():null"
                                                                 formControlName="gestor">
                                                                 <option *ngIf="TodosGestorList.length == 0" disabled>
                                                                     Cargando...
@@ -98,12 +97,11 @@
                                                                 <option [value]="0">Todos</option>
                                                                 <option *ngFor="let s of TodosGestorList"
                                                                     [value]="s.ges_id">
-                                                                    {{ s.ges_nombres + ' ' + s.ges_apellidos}}
+                                                                    {{s.ges_nombres+' '+s.ges_apellidos}}
                                                                 </option>
                                                             </select>
                                                         </div>
-                                                    </div> 
-
+                                                    </div>
 
                                                 </div>
                                             </div>
@@ -220,6 +218,7 @@
                                     </form>
                                 </div>
 
+                                <!-- SECCION PARA AÑADIR Y EDITAR ELEMENTOS -->
                                 <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                                     <form [formGroup]="PersonaGestorServicioForms">
                                         <div class="row">
@@ -291,15 +290,15 @@
                                                     </section>
                                                 </div>
                                             </div> 
-                                        </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="pgs_observacion"
-                                                    placeholder="" formControlName="pgs_observacion">
-                                                <label class="truncate-text" for="pgs_observacion">Observación</label>
+                                        
+                                            <div class="col-lg-4 col-12">
+                                                <div class="form-floating mb-3">
+                                                    <input type="text" class="form-control" id="pgs_observacion"
+                                                        placeholder="" formControlName="pgs_observacion">
+                                                    <label class="truncate-text" for="pgs_observacion">Observación</label>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12">
+                                            <div class="col-lg-4 col-12">
                                                 <div class="Centrar">
                                                     <div class="btn-group">
                                                         <div class="form-group">
@@ -320,6 +319,7 @@
                                                 </div>
 
                                             </div>
+                                        </div>
                                     </form>
 
                                     <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
@@ -339,7 +339,7 @@
                     </section>
                     
                     <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
-                       <section class="expand-bottom" *ngIf="TituloFormulario == ''">
+                    <section class="expand-bottom" *ngIf="TituloFormulario == ''">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);"
                             *ngIf="!loading ;else loadingOrError">
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);"

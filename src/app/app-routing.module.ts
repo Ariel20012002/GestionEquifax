@@ -27,8 +27,9 @@ import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component
 import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
-import { NuevagestionComponent } from './Paginas/Persona/nuevagestion/nuevagestion.component';
 import { ContratoComponent } from './Paginas/Persona/contrato/contrato.component';
+import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
+import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -45,6 +46,7 @@ const routes: Routes = [
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard] },
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard] },
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard] },
+  { path: 'direccion', component: DireccionComponent, canActivate: [TokenGuard] },
   { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard] },
   { path: 'estadoseguimiento', component: EstadoseguimientoComponent, canActivate: [TokenGuard] },
   { path: 'tipocorreo', component: TipocorreoComponent, canActivate: [TokenGuard] },
@@ -58,12 +60,12 @@ const routes: Routes = [
   { path: 'persona', component: PersonaComponent, canActivate: [TokenGuard] },
   { path: 'telefono', component: TelefonoComponent, canActivate: [TokenGuard] },
   { path: 'correo', component: CorreoComponent, canActivate: [TokenGuard] },
-  { path: 'nuevagestion', component: NuevagestionComponent, canActivate: [TokenGuard]},
   { path: 'gestionesasignadas', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
-  { path: 'gestionesasignadas/:id', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
-  { path: 'gestionesasignadas/:per/:serv/:ges', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
-  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]},
   {path:'contrato',component:ContratoComponent,canActivate:[TokenGuard]}
+  { path: 'gestiones', component: GestionesComponent, canActivate: [TokenGuard]},
+  { path: 'gestiones/:id', component: GestionesComponent, canActivate: [TokenGuard]},
+  { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard]},
+  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]}
 ];
 
 @NgModule({
@@ -80,6 +82,7 @@ export const routingComponent = [
   PeradminComponent,
   GestoresComponent,
   UsuariosComponent,
+  DireccionComponent,
   RolesComponent,
   MenusComponent,
   TipoServicioComponent,
@@ -99,7 +102,8 @@ export const routingComponent = [
   CorreoComponent,
   TelefonoComponent,
   PersonagestorservicioComponent,
-  NuevagestionComponent,
   GestionesasignadasComponent,
-  ContratoComponent
+  ContratoComponent,
+  GestionesComponent,
+  GestionesasignadasComponent
 ];

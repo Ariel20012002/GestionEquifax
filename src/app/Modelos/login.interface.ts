@@ -28,9 +28,9 @@ export interface ResultadoMenuI
 export interface ResultadoServicioI
 {
     serv_id: Number;
+    serv_descripcion: string;
     serv_nombre: string;
     tippserv_nombre: string;
-    serv_descripcion: string;
     serv_esactivo: string;
 }
 export interface ResultadoGestorI
