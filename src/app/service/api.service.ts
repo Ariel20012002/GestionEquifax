@@ -45,7 +45,8 @@ import {
   Tipo_TelefonoI,
   TelefonoI,
   UploadFileI,
-  UsuariosI 
+  UsuariosI, 
+  ContratoI
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2210,7 +2211,111 @@ constructor(
     return this.http.put<any>(`${this.url}Telefono/Eliminar/${id}`, {});
   }
 
-  //********************* PARROQUIA *********************** */
+//********************* Contrato *********************** */
+  GetContratoFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
+  GetContratoDesactivados(
+    codigo: number,
+    rango: number,
+    cartera: number
+  ): Observable<ResponseI> {
+    let direccion =
+      this.url + 'Contrato/Desactivados' + codigo + ',' + rango + ',' + cartera;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
+  GetContratoFracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Contrato/Filtro' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
+  PostContrato(elemento: ContratoI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Contrato';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
+  PutContrato(elemento: ContratoI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Contrato';
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }  //********************* PARROQUIA *********************** */
   GetParroquiaFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Parroquia/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -2566,6 +2671,31 @@ constructor(
       })
     );
   } 
+
+
+
+  //***********************BUSQUEDA EXTERNA**********************/
+GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
+  const cod = encodeURIComponent(variable);
+  const direccion = `${this.url}busqueda/consultaGestion?identificacion=${cod}&tipo=${tipo}`;
+  return this.http.get<any>(direccion).pipe(
+    map((data) => {
+      return JSON.parse(this.objeto.decrypt(data['valor']));
+    }),
+    catchError((error) => {
+      this.alerta.ErrorAlRecuperarElementosError(
+        'Encriptar-ES8',
+        'Error al recuperar o desencriptar los datos'
+      );
+      throw error;
+    })
+  );
+}
+
+
+
+
+
 
   //********************* EXTRAS *********************** */
   GetEnvioMensaje(message: string, user: string, tipo: number) {

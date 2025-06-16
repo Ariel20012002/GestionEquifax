@@ -28,7 +28,8 @@ import {
     Tipo_LeadI,
     Tipo_ServicioI,
     Tipo_TelefonoI,
-    UsuariosI
+    UsuariosI,
+    ContratoI
 } from '../Modelos/response.interface';
 
 export class Encriptacion { 
@@ -47,22 +48,23 @@ export class Encriptacion {
       | GestionLlamadasI
       | MenuI
       | PaisI
-      | ParroquiaI
-      | PersonaI
-      | Persona_Gestor_ServicioI
-      | ProvinciaI
-      | ServicioI
-      | RolI
-      | TelefonoI
-      | Tipo_CorreoI
-      | Tipo_DireccionI
-      | Tipo_LeadI
-      | Tipo_ServicioI
-      | Tipo_TelefonoI
-      | UsuariosI
-      | CorreoI
-      | TelefonoI
-      | DireccionI
+      |ParroquiaI
+      |PersonaI
+      |Persona_Gestor_ServicioI
+      |ProvinciaI
+      |ServicioI
+      |RolI
+      |TelefonoI
+      |Tipo_CorreoI
+      |Tipo_DireccionI
+      |Tipo_LeadI
+      |Tipo_ServicioI
+      |Tipo_TelefonoI
+      |UsuariosI
+      |CorreoI
+      |TelefonoI
+      |DireccionI
+      |ContratoI
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);
