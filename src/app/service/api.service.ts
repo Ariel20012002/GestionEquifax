@@ -47,7 +47,7 @@ import {
   TelefonoI,
   UploadFileI,
   UsuariosI, 
-  ContratoI
+  ContratoI,
   FiltroBuscarAsignacionesGestores
 } from '../Modelos/response.interface';
 
