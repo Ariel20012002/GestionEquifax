@@ -27,6 +27,7 @@ import { TelefonoComponent } from './Paginas/Persona/telefono/telefono.component
 import { CorreoComponent } from './Paginas/Persona/correo/correo.component';
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
+import { ContratoComponent } from './Paginas/Persona/contrato/contrato.component';
 import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
 
@@ -60,6 +61,7 @@ const routes: Routes = [
   { path: 'telefono', component: TelefonoComponent, canActivate: [TokenGuard] },
   { path: 'correo', component: CorreoComponent, canActivate: [TokenGuard] },
   { path: 'gestionesasignadas', component: GestionesasignadasComponent, canActivate: [TokenGuard]},
+  {path:'contrato',component:ContratoComponent,canActivate:[TokenGuard]},
   { path: 'gestiones', component: GestionesComponent, canActivate: [TokenGuard]},
   { path: 'gestiones/:id', component: GestionesComponent, canActivate: [TokenGuard]},
   { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard]},
@@ -100,6 +102,8 @@ export const routingComponent = [
   CorreoComponent,
   TelefonoComponent,
   PersonagestorservicioComponent,
+  GestionesasignadasComponent,
+  ContratoComponent,
   GestionesComponent,
   GestionesasignadasComponent
 ];

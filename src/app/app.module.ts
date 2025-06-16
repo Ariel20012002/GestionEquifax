@@ -34,6 +34,7 @@ import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.co
 import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroquias.component';
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
 import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
+import { ContratoComponent } from './Paginas/Persona/contrato/contrato.component';
 import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
 
@@ -64,8 +65,7 @@ registerLocaleData(localeEs);
     ParroquiasComponent,
     PersonagestorservicioComponent,
     GestionesasignadasComponent,
-    DireccionComponent,
-    GestionesComponent
+    ContratoComponent
   ],
   imports: [
     BrowserModule,
