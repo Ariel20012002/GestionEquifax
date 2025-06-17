@@ -47,7 +47,7 @@ export class GestionesasignadasComponent implements OnInit {
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Menu: ResultadoMenuI[] = this.permisos.menu;
-   PaginaActual: ResultadoMenuI = this.Menu.find((elemento) => {
+  PaginaActual: ResultadoMenuI = this.Menu.find((elemento) => {
     return elemento.men_url === 'gestionesasignadas';
   }) as ResultadoMenuI;
   ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
@@ -188,7 +188,7 @@ export class GestionesasignadasComponent implements OnInit {
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
-   AgregarGestion() {
+  AgregarGestion() {
     this.router.navigate(['/gestiones']);
   }
 

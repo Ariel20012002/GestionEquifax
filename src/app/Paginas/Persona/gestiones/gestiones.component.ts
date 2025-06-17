@@ -74,7 +74,7 @@ export class GestionesComponent implements OnInit {
             fecha_inicial: this.fechas.fecha(),
             fecha_final: this.fechas.fecha(),
           };
-           this.api
+          this.api
             .GetAsignacionGestorFiltro(filtro)
             .pipe(
               map((tracks) => {
@@ -90,7 +90,19 @@ export class GestionesComponent implements OnInit {
             .subscribe();
 
         }
-
+      } else {        
+        this.ServiciosGestor();
+        /*
+        if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR') {
+          
+          this.BuscarForms.patchValue({
+            cartera: this.TodasCarteras[this.TodasCarteras.length - 1],
+          });
+          
+        } else {
+          this.ListarElementos(1);
+        }
+          */
       }
     }
   }
@@ -184,6 +196,10 @@ export class GestionesComponent implements OnInit {
   ListaGestionar: any[] = [];
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
+  
+  ListarElementos(num: number) {
+    
+  }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
