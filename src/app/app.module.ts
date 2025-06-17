@@ -33,10 +33,10 @@ import { ProvinciasComponent } from './Paginas/Administracion/provincias/provinc
 import { CantonesComponent } from './Paginas/Administracion/cantones/cantones.component';
 import { ParroquiasComponent } from './Paginas/Administracion/parroquias/parroquias.component';
 import { PersonagestorservicioComponent } from './Paginas/Administracion/personagestorservicio/personagestorservicio.component';
-import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignadas/gestionesasignadas.component';
 import { ContratoComponent } from './Paginas/Persona/contrato/contrato.component';
 import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
+import { GestionesrealizadasComponent } from './Paginas/Persona/gestionesrealizadas/gestionesrealizadas.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -64,11 +64,11 @@ registerLocaleData(localeEs);
     CantonesComponent,
     ParroquiasComponent,
     PersonagestorservicioComponent,
-    GestionesasignadasComponent,
     ContratoComponent,
     DireccionComponent,
     GestionesComponent,
-    EstadoComponent
+    EstadoComponent,
+    GestionesrealizadasComponent
   ],
   imports: [
     BrowserModule,

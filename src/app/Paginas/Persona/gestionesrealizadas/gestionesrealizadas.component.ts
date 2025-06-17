@@ -11,12 +11,11 @@ import { GestorI, EstadoI, FiltroAsignacionesGestores } from 'src/app/Modelos/re
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
-  selector: 'app-gestionesasignadas',
-  templateUrl: './gestionesasignadas.component.html',
-  styleUrl: './gestionesasignadas.component.css'
+  selector: 'app-gestionesrealizadas',
+  templateUrl: './gestionesrealizadas.component.html',
+  styleUrl: './gestionesrealizadas.component.css'
 })
-
-export class GestionesasignadasComponent implements OnInit {
+export class GestionesrealizadasComponent implements OnInit {
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -48,7 +47,7 @@ export class GestionesasignadasComponent implements OnInit {
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Menu: ResultadoMenuI[] = this.permisos.menu;
   PaginaActual: ResultadoMenuI = this.Menu.find((elemento) => {
-    return elemento.men_url === 'gestionesasignadas';
+    return elemento.men_url === 'gestionesrealizadas';
   }) as ResultadoMenuI;
   ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
   RangoDatos: number = Number(this.Usuario.usr_rango_datos);
@@ -183,8 +182,6 @@ export class GestionesasignadasComponent implements OnInit {
         })
       )
       .subscribe();
-      console.log(this.api
-      .GetTodosAsignacionGestorFracionado(this.FraccionDatos, this.RangoDatos));
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
