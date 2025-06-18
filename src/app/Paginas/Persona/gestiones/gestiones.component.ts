@@ -56,7 +56,7 @@ export class GestionesComponent implements OnInit {
     this.ListarElementos(1);
     this.GetFiltrarElemento(this.BuscarForms.value);
     this.ServiciosGestor();
-    /*
+    
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
@@ -102,7 +102,7 @@ export class GestionesComponent implements OnInit {
         if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR') {
           
           this.BuscarForms.patchValue({
-            cartera: this.TodasCarteras[this.TodasCarteras.length - 1],
+            servicio: this.TodasServicios[this.TodasServicios.length - 1],
           });
           
         } else {
@@ -111,7 +111,6 @@ export class GestionesComponent implements OnInit {
           
       }
     }
-      */
   }
 
   PaginaEstilo: string = '';
@@ -166,8 +165,8 @@ export class GestionesComponent implements OnInit {
   BuscarForms = new FormGroup({
     identificacion: new FormControl('', Validators.required),
     nombres_persona: new FormControl('', Validators.required),
-    servicio: new FormControl('0', Validators.required),
-    gestor: new FormControl('0', Validators.required),
+    servicio: new FormControl(0, Validators.required),
+    gestor: new FormControl(0, Validators.required),
     fecha_inicial: new FormControl('',
       Validators.required
     ),
@@ -180,8 +179,8 @@ export class GestionesComponent implements OnInit {
     this.BuscarForms.reset({
       identificacion: '',
       nombres_persona: '',
-      servicio: '0',
-      gestor: '0',
+      servicio: 0,
+      gestor: 0,
       fecha_inicial: '',
       fecha_final: ''
     });
