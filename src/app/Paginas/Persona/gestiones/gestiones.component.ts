@@ -347,7 +347,7 @@ export class GestionesComponent implements OnInit {
         this.EncerarComponentes();
       } else {
         this.EncerarComponentes();
-        //this.ListarElementos(1);
+        this.ListarElementos(1);
       }
     }
   }
@@ -520,7 +520,7 @@ export class GestionesComponent implements OnInit {
     per_id: new FormControl(0, Validators.required),
     cor_mail: new FormControl('', Validators.required),
     cor_descripcion: new FormControl(''),
-    cor_predeterminado: new FormControl(''),
+    cor_predeterminado: new FormControl(true),
     cor_fecha_mod: new FormControl(this.fechas.fecha()),
     cor_esactivo: new FormControl(true),
     cor_origendatos: new FormControl('Gestion_Equifax'),
@@ -533,7 +533,7 @@ export class GestionesComponent implements OnInit {
       per_id: 0,
       cor_mail: '',
       cor_descripcion: '',
-      cor_predeterminado: '',
+      cor_predeterminado: true,
       cor_fecha_mod: this.fechas.fecha(),
       cor_esactivo: true,
       cor_origendatos: 'Gestion_Equifax',
@@ -646,6 +646,7 @@ export class GestionesComponent implements OnInit {
       per_id: datos.per_id,
       cor_mail: datos.cor_mail,
       cor_descripcion: datos.cor_descripcion,
+      cor_predeterminado: datos.cor_predeterminado === '1' ? true : false,
       cor_fecha_mod: this.fechas.fechaFormato(datos.cor_fecha_mod),
       cor_esactivo: datos.cor_esactivo === '1' ? true : false,
       cor_origendatos: datos.cor_origendatos

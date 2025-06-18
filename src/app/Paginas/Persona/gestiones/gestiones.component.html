@@ -10,7 +10,7 @@
         <section class="content">
             <div class="container-fluid">
                 <div class="card card-default">
-                    <!-- BARRA DE INICIO Y PARA FILTROS DE BUSQUEDA -->
+                    <!-- BARRA DE INICIO -->
                     <section class="horizontal-center">
                         <form [formGroup]="BuscarForms">
                             <div class="card-header" style="background-color: var(--color-formulario-primario);">
@@ -42,6 +42,13 @@
                                                     class="btnAgregar ml-2"><i
                                                         class="bi bi-plus-circle-dotted"></i>
                                             </button>
+
+                                              <button *ngIf="LecturaEscritura != 0" type="button"
+                                                    class="btnHome ml-2" (click)="ListarElementos(1)"><i
+                                                        class="fa-solid fa-house"></i>
+                                            </button>
+
+
                                         </div>
                                     </div>
                                 </div>
@@ -49,6 +56,7 @@
                         </form>
                     </section>
 
+                    <!-- BARRA PARA BUSCAR CONSULTAS -->
                     <section class="horizontal-center">
                         <form [formGroup]="BuscarForms">
                             <div class="row">
@@ -133,6 +141,292 @@
                         </form>
                     </section>
 
+                    <!-- SECCION DE INFORMACION DEL CLIENTE -->
+                    <section class="content">
+                        <div class="container-fluid">
+                            <div class="card card-default">
+                                <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
+                                <section *ngIf="TituloFormulario != ''">
+                                    <!-- Cerrar VENTANA -->
+                                    <section>
+                                        <div class="card-header  card-outline">
+                                            <div class="card-tools">
+                                                <button type="button" class="btn btn-danger btn-sm"
+                                                    (click)="CerrarAgregarEditarElemento()">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    <!-- formularios de informacion -->
+                                    <section class="content mt-2">
+                                        <div class="container-fluid">
+                                            <!-- INFORMACION DEL CLIENTE Y CONTACTOS -->
+                                            <section class="row">
+                                                <!-- informacion de cliente -->
+                                                <section class="col-lg-7 connectedSortable ui-sortable" *ngIf="PersonaInf">
+                                                    <div class="card direct-chat direct-chat-primary">
+                                                        <div class="card-header card-info card-outline">
+                                                            <h3 class="card-title">Datos Personales</h3>
+                                                            <div class="card-tools">
+                                                                <button type="button" class="btn btn-tool"
+                                                                    data-card-widget="collapse">
+                                                                    <i class="fas fa-minus"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="card-body small">
+                                                            <div class="row" *ngIf="PersonaInf as per">
+                                                                <div class="col-md-3">
+                                                                    <div class="">
+                                                                        <div class="box-profile">
+                                                                            <div class="text-center">
+                                                                                <img class="profile-user-img img-fluid img-circle"
+                                                                                    src="./assets/Imagenes/user2-160x160.jpg"
+                                                                                    alt="User profile picture">
+                                                                            </div>
+                                                                            <h5 class="text-center">
+                                                                                <strong class="small">{{per.per_nombrecompleto}}</strong>
+                                                                            </h5>
+                                                                            <p class="text-center">
+                                                                                <strong>Edad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fechanacimiento)}}&nbsp;años
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-9">
+                                                                    <div class="row">
+                                                                        <div class="col-6">
+                                                                            <h6>Id: {{per.per_identificacion}}
+                                                                            </h6>
+                                                                        </div>
+                                                                        <div class="col-6">
+                                                                            <h6>
+                                                                                <small class=""><strong>F. Nacimiento</strong>:
+                                                                                    {{fechas.fechaCortaAbt(per.per_fechanacimiento)}}
+                                                                                </small>
+                                                                            </h6>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-6">
+                                                                            <h6>Género:
+                                                                                <small>
+                                                                                    {{per.per_genero ==
+                                                                                    '1'?'Masculino':per.per_genero ==
+                                                                                    '2'?'Femenino':'No responde'}}
+                                                                                </small>
+                                                                            </h6>
+                                                                        </div>
+                                                                        <div class="col-6">
+                                                                            <h6>
+                                                                                <small class=""><strong>
+                                                                                        Estado Civil
+                                                                                    </strong>:
+                                                                                    {{per.per_idestadocivil ==
+                                                                                    '1'?'Soltero/a':per.per_idestadocivil ==
+                                                                                    '2'?'Casado/a':per.per_idestadocivil ==
+                                                                                    '3'?'Divorciado/a'
+                                                                                    :per.per_idestadocivil ==
+                                                                                    '4'?'Viudo/a':per.per_idestadocivil ==
+                                                                                    '5'?'Union-Libre':'No especificado'}}
+                                                                                </small>
+                                                                            </h6>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row invoice-info">
+                                                                        <div class="col-sm-4 invoice-col">
+                                                                            <div class="col-6">
+                                                                                <h6>
+                                                                                    <small class=""><strong>
+                                                                                            Tipo de Identificacion
+                                                                                        </strong>:
+                                                                                        {{per.per_idtipodeidentificacion ==
+                                                                                            1?'Cedula':per.per_idtipodeidentificacion ==
+                                                                                            2?'Ruc':'Pasaporte'
+                                                                                        }}
+                                                                                    </small>
+                                                                                </h6>
+                                                                            </div>
+                                                                            <div *ngIf="per.per_descripcion">
+                                                                                <strong>Descripcion</strong><br>
+                                                                                <div class="text-muted">{{per.per_descripcion}}
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </section>
+
+                                                <!-- Informacion del Contactos -->
+                                                <section class="col-lg-5 connectedSortable ui-sortable" *ngIf="ListaCorreos!.length > 0
+                                                || ListaDirecciones!.length > 0 || ListaTelefonos!.length > 0">
+                                                    <div class="card direct-chat direct-chat-primary">
+                                                        <div class="card-header card-info card-outline">
+                                                            <div class="card-tools">
+                                                                <button type="button" class="btn btn-tool"
+                                                                    data-card-widget="collapse">
+                                                                    <i class="fas fa-minus"></i>
+                                                                </button>
+                                                            </div>
+                                                            <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
+                                                                <li class="nav-item" *ngIf="ListaCorreos!.length > 0">
+                                                                    <a class="nav-link" id="custom-tabs-three-correos-tab"
+                                                                        data-toggle="pill" href="#custom-tabs-three-correos"
+                                                                        role="tab" aria-controls="custom-tabs-three-correos"
+                                                                        aria-selected="false" ngbTooltip="Correos"
+                                                                        tooltipClass="tooltip-colorido"
+                                                                        (click)="ListaCorreos!.length > 0?null: BuscarInfAdicional(2)">
+                                                                        <i class="fa-solid fa-envelopes-bulk"></i>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                             <li class="nav-item" *ngIf="ListaDirecciones!.length > 0">
+                                                                <a class="nav-link" id="custom-tabs-three-direcciones-tab"
+                                                                    data-toggle="pill" href="#custom-tabs-three-direcciones"
+                                                                    role="tab" aria-controls="custom-tabs-three-direcciones"
+                                                                    aria-selected="false" ngbTooltip="Direcciones"
+                                                                    tooltipClass="tooltip-colorido"
+                                                                    (click)="ListaDirecciones!.length > 0?null: BuscarInfAdicional(3)">
+                                                                    <i class="fa-solid fa-map-location-dot"></i>
+                                                                </a>
+                                                            </li>
+                                                            <li class="nav-item" *ngIf="ListaTelefonos!.length > 0">
+                                                                <a class="nav-link active" id="custom-tabs-three-telefonos-tab"
+                                                                    data-toggle="pill" href="#custom-tabs-three-telefonos"
+                                                                    role="tab" aria-controls="custom-tabs-three-telefonos"
+                                                                    aria-selected="true" ngbTooltip="Teléfonos"
+                                                                    tooltipClass="tooltip-colorido"
+                                                                    (click)="ListaTelefonos!.length > 0?null: BuscarInfAdicional(5)">
+                                                                    <i class="fa-solid fa-phone-volume"></i>
+                                                                    <!-- &nbsp;Telefonos -->
+                                                                </a>
+                                                            </li>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="card-body">
+                                                        <div class="tab-content" id="custom-tabs-three-tabContent">
+                                                            <div class="tab-pane fade" id="custom-tabs-three-correos"
+                                                                role="tabpanel" aria-labelledby="custom-tabs-three-correos-tab">
+                                                                <div class="table table-sm table-responsive table-hover" style="max-height: 160px">
+                                                                    <div *ngIf="ListaCorreos.length > 0">
+                                                                        <table class="table-auto small">
+                                                                            <small>
+                                                                                <thead>
+                                                                                    <tr style="color: black;">
+                                                                                        <th style="width: 10px">#</th>
+                                                                                        <th style="width: 10px">Acciones</th>
+                                                                                        <th>Identificación</th>
+                                                                                        <th>Email</th>
+                                                                                        <th>Tipo</th>
+                                                                                        <th>Descripcion</th>
+                                                                                        <th>Preterminado</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr *ngFor="let datos of ListaCorreos; let i = index">
+                                                                                        <td>{{ InicioPaginacion + i + 1 }}</td>
+                                                                                        <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                            <small>
+                                                                                                <button class="btnEditar small"
+                                                                                                    (click)="CargarElementoAgregarCorreos(datos)">
+                                                                                                    <i
+                                                                                                        class="bi bi-pencil-fill"></i>
+                                                                                                </button>
+                                                                                            </small>
+                                                                                            <small>
+                                                                                                <button
+                                                                                                    class="btnEliminar small"
+                                                                                                    (click)="EliminarElementoCorreos(datos)">
+                                                                                                    <i class="bi bi-trash"></i>
+                                                                                                </button>
+                                                                                            </small>
+                                                                                        </td>
+                                                                                        <td>{{datos.per_identificacion}}</td>
+                                                                                        <td><small>{{datos.cor_email}}</small></td>
+                                                                                        <td><small>{{datos.corr_tip_descripcion}}</small></td>
+                                                                                        <td><small>{{datos.cor_descripcion}}</small></td>
+                                                                                        <td>
+                                                                                            {{datos.cor_predeterminado == 1 ? 'Preterminado' : 'No Preterminado'}}
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </small>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="tab-pane fade" id="custom-tabs-three-direcciones"
+                                                                role="tabpanel" aria-labelledby="custom-tabs-three-direcciones-tab">
+                                                                <div class="table table-sm table-responsive table-hover"
+                                                                    style="max-height: 160px">
+                                                                    <div *ngIf="ListaDirecciones.length > 0">
+                                                                        <table class="table-auto small">
+                                                                            <small>
+                                                                                <thead>
+                                                                                    <tr style="color: black;">
+                                                                                        <th style="width: 10px">#
+                                                                                        </th>
+                                                                                        <th *ngIf="TipoVistaInfPersona == 0">
+                                                                                            Acción</th>
+                                                                                        <th>Identificación</th>
+                                                                                        <th>Dirección</th>
+                                                                                        <th>Tipo</th>
+                                                                                        <th>Referencia</th>
+                                                                                        <th>Observacion</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr *ngFor="let datos of ListaDirecciones; let i = index"> 
+                                                                                        <td>{{InicioPaginacion + i +1}}</td>
+                                                                                        <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                            <small>
+                                                                                                <button class="btnEditar small"
+                                                                                                    (click)="CargarElementoAgregarDirecciones(datos)">
+                                                                                                    <i
+                                                                                                        class="bi bi-pencil-fill"></i>
+                                                                                                </button>
+                                                                                            </small>
+                                                                                            <small>
+                                                                                                <button
+                                                                                                    class="btnEliminar small"
+                                                                                                    (click)="EliminarElementoDirecciones(datos)">
+                                                                                                    <i class="bi bi-trash"></i>
+                                                                                                </button>
+                                                                                            </small>
+                                                                                        </td>
+                                                                                        <td>{{datos.per_identificacion}}</td>
+                                                                                        <td>{{datos.dir_completa}}</td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </small>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                            
+                                                        </div>
+                                                    </div>
+
+                                                </section>
+                                            </section>
+                                        </div>
+                                    </section>
+                                </section>
+                            </div>
+                        </div>
+                    </section>
+                    
+
                     <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
                     <section class="expand-bottom">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);"
@@ -188,11 +482,14 @@
                                         <th>{{InicioPaginacion + i + 1}}</th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                            <button class="btnVer">
-                                                <i class="fa-solid fa-phone"></i></button>
-                                            <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar">
-                                                <i class="fa-solid fa-file-contract"></i></button>
-                                        </div>
+                                                <button class="ml-2 btnGestionar" *ngIf="LecturaEscritura != 0" 
+                                                    ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
+                                                    <i class="fa-solid fa-people-carry-box"></i>
+                                                </button>
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar">
+                                                    <i class="fa-solid fa-file-contract"></i>
+                                                </button>
+                                            </div>
                                         </th>
                                         <th>{{datos.pgs_id}}</th>
                                         <th>{{datos.per_identificacion}}</th>
