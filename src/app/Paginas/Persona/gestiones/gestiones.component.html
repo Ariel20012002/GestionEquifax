@@ -88,7 +88,7 @@
                                                                 <option [value]="0">Todas</option>
                                                                 <option *ngFor="let s of ServicioGestor"
                                                                     [value]="s.serv_id">
-                                                                    {{s.serv_descripcion+' '+s.serv_nombre+' '+s.tippserv_nombre}}
+                                                                    {{s.serv_descripcion + ' ' + s.serv_nombre + ' ' + s.tippserv_nombre}}
                                                                 </option>
                                                             </select>
                                                         </div>
@@ -106,27 +106,9 @@
                                                                 <option [value]="0">Todos</option>
                                                                 <option *ngFor="let s of ListaGestores"
                                                                     [value]="s.ges_id">
-                                                                    {{s.ges_nombres+' '+s.ges_apellidos}}
+                                                                    {{s.ges_nombres + ' ' + s.ges_apellidos}}
                                                                 </option>
                                                             </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-3 col-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input type="date" class="form-control small"
-                                                                id="fecha_inicial" placeholder=""
-                                                                formControlName="fecha_inicial">
-                                                            <label class="truncate-text" for="fecha_inicial">Fecha
-                                                                Inicial</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-3 col-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input type="date" class="form-control small"
-                                                                id="fecha_final" placeholder=""
-                                                                formControlName="fecha_final">
-                                                            <label class="truncate-text" for="fecha_final">Fecha
-                                                                Final</label>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -216,8 +198,8 @@
                                                                             <h6>Género:
                                                                                 <small>
                                                                                     {{per.per_genero ==
-                                                                                    '1'?'Masculino':per.per_genero ==
-                                                                                    '2'?'Femenino':'No responde'}}
+                                                                                    '1' ? 'Masculino' : per.per_genero ==
+                                                                                    '2' ? 'Femenino' : 'No responde'}}
                                                                                 </small>
                                                                             </h6>
                                                                         </div>
@@ -227,12 +209,12 @@
                                                                                         Estado Civil
                                                                                     </strong>:
                                                                                     {{per.per_idestadocivil ==
-                                                                                    '1'?'Soltero/a':per.per_idestadocivil ==
-                                                                                    '2'?'Casado/a':per.per_idestadocivil ==
-                                                                                    '3'?'Divorciado/a'
-                                                                                    :per.per_idestadocivil ==
-                                                                                    '4'?'Viudo/a':per.per_idestadocivil ==
-                                                                                    '5'?'Union-Libre':'No especificado'}}
+                                                                                    '1' ? 'Soltero/a' : per.per_idestadocivil ==
+                                                                                    '2' ? 'Casado/a' : per.per_idestadocivil ==
+                                                                                    '3' ? 'Divorciado/a'
+                                                                                    : per.per_idestadocivil ==
+                                                                                    '4' ? 'Viudo/a' : per.per_idestadocivil ==
+                                                                                    '5' ? 'Union-Libre' : 'No especificado'}}
                                                                                 </small>
                                                                             </h6>
                                                                         </div>
@@ -246,8 +228,8 @@
                                                                                             Tipo de Identificacion
                                                                                         </strong>:
                                                                                         {{per.per_idtipodeidentificacion ==
-                                                                                            1?'Cedula':per.per_idtipodeidentificacion ==
-                                                                                            2?'Ruc':'Pasaporte'
+                                                                                            1 ? 'Cedula' : per.per_idtipodeidentificacion ==
+                                                                                            2 ? 'Ruc' : 'Pasaporte'
                                                                                         }}
                                                                                     </small>
                                                                                 </h6>
@@ -406,6 +388,9 @@
                                                                                         </td>
                                                                                         <td>{{datos.per_identificacion}}</td>
                                                                                         <td>{{datos.dir_completa}}</td>
+                                                                                        <td>{{datos.dir_tip_descripcion}}</td>
+                                                                                        <td>{{datos.dir_referencia}}</td>
+                                                                                        <td>{{datos.dir_observacion}}</td>
                                                                                     </tr>
                                                                                 </tbody>
                                                                             </small>
@@ -413,15 +398,101 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
+
+                                                            <div class="tab-pane fade active show"
+                                                                id="custom-tabs-three-telefonos" role="tabpanel"
+                                                                aria-labelledby="custom-tabs-three-telefonos-tab">
+                                                                <div class="table table-sm table-responsive table-hover"
+                                                                    style="max-height: 160px" *ngIf="ListaTelefonos.length > 0">
+                                                                    <table class="table-auto small">
+                                                                        <small>
+                                                                            <thead>
+                                                                                <tr style="color: black;">
+                                                                                    <th style="width: 10px">#
+                                                                                    </th>
+                                                                                    <th *ngIf="TipoVistaInfPersona == 0">
+                                                                                        Acciones</th>
+                                                                                    <th>Tipo</th>
+                                                                                    <th>Numero</th>
+                                                                                    <th>Descripcion</th>
+                                                                                    <th>Preterminado</th>
+                                                                                    <th>Estado</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <tr *ngFor="let datos of ListaTelefonos; let i = index">
+                                                                                    <td>{{InicioPaginacion + i + 1}}</td>
+                                                                                    <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                        <small>
+                                                                                            <button class="btnEditar small"
+                                                                                                (click)="CargarElementoAgregarTelefonos(datos)">
+                                                                                                <i
+                                                                                                    class="bi bi-pencil-fill"></i>
+                                                                                            </button>
+                                                                                        </small>
+                                                                                        <small>
+                                                                                            <button class="btnEliminar small"
+                                                                                                (click)="EliminarElementoTelefonos(datos)">
+                                                                                                <i class="bi bi-trash"></i>
+                                                                                            </button>
+                                                                                        </small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.tiptelf_descripcion}}</small></td>
+                                                                                    <td>{{datos.telf_numero}}</td>
+                                                                                    <td>{{datos.telf_descripcion}}</td>
+                                                                                    <td>
+                                                                                        {{datos.telf_predeterminado == 1 ? 'Preterminado' : 'No Preterminado'}}
+                                                                                    </td>       
+                                                                                    <td>
+                                                                                        {{datos.telf_estado}}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </small>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
                             
                                                         </div>
                                                     </div>
 
+                                                    <div class="card-footer" style="max-height: 50px;">
+                                                        <div class="row">
+                                                            <div class="form-group">
+                                                                <a class="btn btn-sm btn-info" (click)="AbrirModalAgregarCorreos(0)"
+                                                                    ngbTooltip="Agregar Correos">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    <span>&nbsp;Correo&nbsp;</span>
+                                                                    <i class="fa-solid fa-envelopes-bulk"></i>
+                                                                </a>
+                                                                <a class="btn btn-sm btn-info ml-2"
+                                                                    (click)="AbrirModalAgregarDirecciones(0)"
+                                                                    ngbTooltip="Agregar Dirección">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    <span>&nbsp;Dirección&nbsp;</span>
+                                                                    <i class="fa-solid fa-map-location-dot"></i>
+                                                                </a>
+                                                                <a class="btn btn-sm btn-info ml-2"
+                                                                    (click)="AbrirModalAgregarTelefono(0)"
+                                                                    ngbTooltip="Agregar Telefono">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    <span>&nbsp;Telefono&nbsp;</span>
+                                                                    <i class="fa-solid fa-phone-volume"></i>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
                                                 </section>
+
                                             </section>
+
                                         </div>
+
                                     </section>
+
                                 </section>
+
                             </div>
                         </div>
                     </section>
@@ -486,7 +557,7 @@
                                                     ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
-                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar">
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnContrato">
                                                     <i class="fa-solid fa-file-contract"></i>
                                                 </button>
                                             </div>
@@ -552,6 +623,8 @@
                             </div>
                         </div>
                     </section>
+
+
                 </div>
             </div>
         </section>
@@ -559,6 +632,8 @@
     </div>
 </div>
 <app-footer></app-footer>
+
+
 
 <ng-template #loadingOrError>
     <section>

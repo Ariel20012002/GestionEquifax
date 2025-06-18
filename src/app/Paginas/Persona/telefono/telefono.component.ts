@@ -524,10 +524,10 @@ export class TelefonoComponent implements OnInit {
 
   ListarTipoTelefono()
   {
-        this.ListaTipoTelefono = [];
-        this.api
-        .GetTipo_TelefonoFracionado(this.FraccionDatos, this.RangoDatos)
-        .pipe(
+    this.ListaTipoTelefono = [];
+    this.api
+    .GetTipo_TelefonoFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
         map((tracks) => {
           this. ListaTipoTelefono = tracks['data'];
           //this.DatosTemporalesBusqueda = tracks['data'];
@@ -543,13 +543,13 @@ export class TelefonoComponent implements OnInit {
             // );
           }
         }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
 
   }
 

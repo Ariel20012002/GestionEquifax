@@ -31,7 +31,8 @@ import {
   Tipo_CorreoI,
   Tipo_DireccionI,
   Tipo_ServicioI,
-  Tipo_TelefonoI
+  Tipo_TelefonoI,
+  FiltroAsignacionesGestoresGestion
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -71,14 +72,12 @@ export class GestionesComponent implements OnInit {
         };
         this.BuscarInfPersona(varin, 0);
         if (ges != '0') {
-          let filtro: FiltroAsignacionesGestores = {
+          let filtro: FiltroAsignacionesGestoresGestion = {
             tipo: 10,
             identificacion: '0',
             nombres_persona: '0',
             servicio: [0],
-            gestor: Number(ges),
-            fecha_inicial: this.fechas.fecha(),
-            fecha_final: this.fechas.fecha(),
+            gestor: Number(ges)
           };
           this.api
             .GetAsignacionGestorFiltro(filtro)
@@ -167,12 +166,6 @@ export class GestionesComponent implements OnInit {
     nombres_persona: new FormControl('', Validators.required),
     servicio: new FormControl(0, Validators.required),
     gestor: new FormControl(0, Validators.required),
-    fecha_inicial: new FormControl('',
-      Validators.required
-    ),
-    fecha_final: new FormControl('',
-      Validators.required
-    )
   });
 
   ResetBuscarForms() {
@@ -180,9 +173,7 @@ export class GestionesComponent implements OnInit {
       identificacion: '',
       nombres_persona: '',
       servicio: 0,
-      gestor: 0,
-      fecha_inicial: '',
-      fecha_final: ''
+      gestor: 0
     });
   }
 
@@ -224,7 +215,7 @@ export class GestionesComponent implements OnInit {
   }
 
   GetFiltrarElemento(datos: any) {
-    let filtro: FiltroAsignacionesGestores = {
+    let filtro: FiltroAsignacionesGestoresGestion = {
       tipo: 1,
       identificacion: (datos.identificacion.trim() == ''
         ? '0'
@@ -234,9 +225,7 @@ export class GestionesComponent implements OnInit {
         : datos.nombres_persona.trim())!,
       servicio:
         datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
-      gestor: datos.gestor,
-      fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
-      fecha_final: datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final
+      gestor: datos.gestor
     };
 
     this.ListaGestionar = [];
@@ -272,7 +261,58 @@ export class GestionesComponent implements OnInit {
   ContadorDatosGeneral: number = 0;
   
   ListarElementos(num: number) {
-        if (num === 1) {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    if (num === 1) {
+      this.FraccionDatos = 0;
+    }
+    let datos = this.BuscarForms.value;
+
+    let filtro: FiltroAsignacionesGestoresGestion = {
+      identificacion: (datos.identificacion == ''
+        ? '0'
+        : datos.identificacion)!,
+      nombres_persona: (datos.nombres_persona == ''
+        ? '0'
+        : datos.nombres_persona)!,
+      servicio:
+        datos.servicio == 0 ? this.TodasServicios : [Number(datos.servicio)],
+      // cartera: [7,10],
+      gestor: datos.gestor!,
+      tipo: 0,
+    }
+    this.loading = true;
+    this.ListaGestionar = [];
+    this.api
+      .GetAsignacionGestorFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestionar = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaGestionar.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+            this.ContadorDatosGeneral = 0;
+            this.ContadorDatos = 0;
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestionar.length;
+            this.FraccionarValores(this.ListaGestionar, this.ConstanteFraccion);
+          }
+          CargandoLoad.classList.remove('modal--show');
+        }),
+        catchError((error) => {
+          this.loading = false;
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+    /*
+    if (num === 1) {
       this.ListaGestionar = [];
       this.FraccionDatos = 0;
     }
@@ -301,6 +341,7 @@ export class GestionesComponent implements OnInit {
         })
       )
       .subscribe();
+      */
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -468,7 +509,7 @@ export class GestionesComponent implements OnInit {
       servicio: 0,
     };
     this.api
-      .GetGestionarFracionadoFiltro(filtro)
+      .GetAsignacionGestorFraccionadoFiltro(filtro)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'];
@@ -554,7 +595,12 @@ export class GestionesComponent implements OnInit {
   }
 
   GuardarObjetoCorreo(datos: any) {
+
+    datos.per_id=Number(datos.per_id);
+    datos.corr_tip_id=Number(datos.corr_tip_id);
+    datos.cor_predeterminado=datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
     datos.cor_esactivo = datos.cor_esactivo.toString() === 'true' ? '1' : '0';
+
     if (this.TituloFormularioAgregarCorreos === 'Editar') {
       datos.cor_origendatos =
         datos.cor_origendatos +

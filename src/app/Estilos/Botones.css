@@ -360,6 +360,29 @@
   color: var(--color-texto-primario);
   background-color: var(--color-quinto);
 }
+
+/************************* BOTON CONTRATO ********************************/
+.btnContrato {
+  text-decoration: none;
+  color: black;
+  background-color:rgb(255, 66, 239);
+  padding: 0.5em 1em;
+  border: 1px solid;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 300;
+  transition: background-color 0.3s;
+}
+.btnContrato:hover {
+  color: rgb(255, 66, 239);
+  background-color:  #fff;
+}
+
+.btnContrato:disabled {
+  color: var(--color-texto-primario);
+  background-color: var(--color-quinto);
+}
+
 /************************* BOTON INFO ********************************/
 
 .btnInfo {

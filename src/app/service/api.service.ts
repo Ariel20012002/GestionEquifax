@@ -48,7 +48,8 @@ import {
   UploadFileI,
   UsuariosI, 
   ContratoI,
-  FiltroBuscarAsignacionesGestores
+  FiltroBuscarAsignacionesGestores,
+  FiltroAsignacionesGestoresGestion
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2499,7 +2500,7 @@ constructor(
   }
 
   GetAsignacionGestorFiltro(
-    filtro: FiltroAsignacionesGestores
+    filtro: FiltroAsignacionesGestoresGestion
   ): Observable<ResponseI> {
     let direccion = this.url + 'Persona_Gestor_Servicio/Buscar';
     const params = new HttpParams({ fromObject: filtro });
