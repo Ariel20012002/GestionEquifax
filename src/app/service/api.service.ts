@@ -49,7 +49,8 @@ import {
   UsuariosI, 
   ContratoI,
   FiltroBuscarAsignacionesGestores,
-  FiltroAsignacionesGestoresGestion
+  FiltroAsignacionesGestoresGestion,
+  GestionGC
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2782,6 +2783,27 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
       })
     );
   }
+
+  GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
+    let direccion = this.url + 'Gestionar/Todos';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  Ge
 
   //********************* EXTRAS *********************** */
   GetEnvioMensaje(message: string, user: string, tipo: number) {

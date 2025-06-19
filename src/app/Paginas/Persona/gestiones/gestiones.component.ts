@@ -310,38 +310,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
-    /*
-    if (num === 1) {
-      this.ListaGestionar = [];
-      this.FraccionDatos = 0;
-    }
-
-    this.ListaGestionar = [];
-    this.loading = true;
-    this.api
-      .GetTodosAsignacionGestorFracionado(this.FraccionDatos, this.RangoDatos)
-      .pipe(
-        map((tracks) => {
-          this.ListaGestionar = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaGestionar.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this.ListaGestionar.length;
-            this.FraccionarValores(this.ListaGestionar, this.ConstanteFraccion);
-          }
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-      */
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -432,12 +401,12 @@ export class GestionesComponent implements OnInit {
   this.ActDesControles(1);
   let filtro: GestionarPropio = {
     tipo: 0,
-    identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+    identificacion: (dato.per_identificacion == '' ? '0' : dato.per_identificacion)!,
     servicio: dato.serv_id,
   };
 
   this.api
-    .GetAsignacionGestorFraccionadoFiltro(filtro)
+    .GetGestionarFracionadoFiltro(filtro)
     .pipe(
       map((tracks) => {
         const datos = tracks['data'];
@@ -476,7 +445,7 @@ export class GestionesComponent implements OnInit {
   BuscarComplementos(dato: any) {
     (dato.tipo = 1),
     this.api
-      .GetAsignacionGestorFraccionadoFiltro(dato)
+      .GetGestionarFracionadoFiltro(dato)
       .pipe(
       map((tracks) => {
         const datos = tracks['data'];
@@ -484,8 +453,8 @@ export class GestionesComponent implements OnInit {
           this.alerta.NoExistenDatos();
         } else {
           this.ListaCorreos = datos.correos;
-          this.ListaDirecciones = datos.direcciones;
-          this.ListaTelefonos = datos.telefonos;
+          //this.ListaDirecciones = datos.direcciones;
+          //this.ListaTelefonos = datos.telefonos;
         }
       }),
       catchError((error) => {
@@ -509,7 +478,7 @@ export class GestionesComponent implements OnInit {
       servicio: 0,
     };
     this.api
-      .GetAsignacionGestorFraccionadoFiltro(filtro)
+      .GetGestionarFracionadoFiltro(filtro)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'];
@@ -527,9 +496,11 @@ export class GestionesComponent implements OnInit {
             if (tipo == 3) {
               this.ListaDirecciones = datos;
             }
+            /*
             if (tipo == 4) {
               this.ListaTelefonos = datos;
             }
+            */
           }
         }),
         catchError((error) => {

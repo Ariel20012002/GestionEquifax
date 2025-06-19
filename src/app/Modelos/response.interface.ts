@@ -444,3 +444,15 @@ export interface FiltroBuscarAsignacionesGestores {
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
 
+export interface GestionGC {
+  identificacion: number;
+  nombres_persona: string;
+  servicio: number[];
+  gestor: number;
+  //estado: number;
+  tipo: number;
+  codigo: number;
+  rango: number;  
+  [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
+
