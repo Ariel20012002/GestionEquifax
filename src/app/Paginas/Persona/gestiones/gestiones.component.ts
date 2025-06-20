@@ -453,8 +453,8 @@ export class GestionesComponent implements OnInit {
           this.alerta.NoExistenDatos();
         } else {
           this.ListaCorreos = datos.correos;
-          //this.ListaDirecciones = datos.direcciones;
-          //this.ListaTelefonos = datos.telefonos;
+          this.ListaDirecciones = datos.direcciones;
+          this.ListaTelefonos = datos.telefonos;
         }
       }),
       catchError((error) => {
@@ -496,11 +496,9 @@ export class GestionesComponent implements OnInit {
             if (tipo == 3) {
               this.ListaDirecciones = datos;
             }
-            /*
             if (tipo == 4) {
               this.ListaTelefonos = datos;
             }
-            */
           }
         }),
         catchError((error) => {
@@ -567,9 +565,9 @@ export class GestionesComponent implements OnInit {
 
   GuardarObjetoCorreo(datos: any) {
 
-    datos.per_id=Number(datos.per_id);
-    datos.corr_tip_id=Number(datos.corr_tip_id);
-    datos.cor_predeterminado=datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
+    datos.per_id = Number(datos.per_id);
+    datos.corr_tip_id = Number(datos.corr_tip_id);
+    datos.cor_predeterminado = datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
     datos.cor_esactivo = datos.cor_esactivo.toString() === 'true' ? '1' : '0';
 
     if (this.TituloFormularioAgregarCorreos === 'Editar') {
@@ -633,7 +631,6 @@ export class GestionesComponent implements OnInit {
       this.TituloFormularioAgregarCorreos = 'Editar';
     }
 
-    
     this.CorreosForms.patchValue({
       per_id: this.PersonaInf?.per_id,
     });
@@ -754,13 +751,13 @@ export class GestionesComponent implements OnInit {
     });
 
     (<HTMLElement>(
-      document.getElementById('ModalAgregarDereccion')
+      document.getElementById('ModalAgregarDireccion')
     )).classList.add('modal--show');
   }
 
   CerrarModalAgregarDirecciones() {
     (<HTMLElement>(
-      document.getElementById('ModalAgregarDereccion')
+      document.getElementById('ModalAgregarDireccion')
     )).classList.remove('modal--show');
     this.TituloFormularioAgregarDirecciones = '';
     this.ResetDireccionesForms();
@@ -829,7 +826,7 @@ export class GestionesComponent implements OnInit {
     }
   }
 
-  CargarElementoAgregarDirecciones(datos: any) {
+  CargarElementoAgregarDirecciones(datos: any, num: number) {
     this.DireccionesForms.patchValue({
       dir_id: datos.dir_id,
       per_id: datos.per_id,
@@ -837,7 +834,7 @@ export class GestionesComponent implements OnInit {
       dir_completa: datos.dir_completa,
       dir_calle_principal: datos.dir_calle_principal,
       dir_calle_secundaria: datos.dir_calle_secundaria,
-      dir_referencia: datos.datos.dir_referencia,
+      dir_referencia: datos.dir_referencia,
       pais_id: datos.pais_id,
       pro_id: datos.pro_id,
       cant_id: datos.cant_id,
@@ -847,12 +844,14 @@ export class GestionesComponent implements OnInit {
       dir_esactivo: datos.dir_esactivo === '1' ? true : false,
       dir_origendatos: datos.dir_origendatos,
     });
-    this.ListarTipoDirecciones();
-    this.ListarPais();
-    this.ListarProvincia(datos.pro_id);
-    this.ListarCanton(datos.cant_id);
-    this.ListarParroquia(datos.parr_id);
-    this.AbrirModalAgregarDirecciones(1);
+    if (num != 1) {
+      this.ListarProvincia(datos.pro_id);
+      this.ListarCanton(datos.cant_id);
+      this.ListarParroquia(datos.parr_id);
+    }
+      this.ListarPais();
+      this.ListarTipoDirecciones();
+      this.AbrirModalAgregarDirecciones(num);
   }
 
   EliminarElementoDirecciones(elemento: DireccionI) {

@@ -131,7 +131,7 @@
                             </div>
                         </section>
 
-                        <!-- formularios de informacion -->
+                        <!-- Formularios de Informacion -->
                         <section class="content mt-2">
                             <div class="container-fluid">
                                 <!-- INFORMACION DEL CLIENTE Y CONTACTOS -->
@@ -249,7 +249,7 @@
                                         </div>
                                     </section>
 
-                                    <!-- informacion del Contactos -->
+                                    <!-- Informacion del Contactos -->
                                     <section class="col-lg-5 connectedSortable ui-sortable" *ngIf="ListaCorreos!.length > 0 || ListaDirecciones!.length > 0 || ListaTelefonos!.length > 0">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
@@ -280,7 +280,7 @@
                                                             <i class="fa-solid fa-map-location-dot"></i>
                                                         </a>
                                                     </li>
-                                                    <!--<li class="nav-item" *ngIf="ListaTelefonos!.length > 0">
+                                                    <li class="nav-item" *ngIf="ListaTelefonos!.length > 0">
                                                         <a class="nav-link active" id="custom-tabs-three-telefonos-tab"
                                                             data-toggle="pill" href="#custom-tabs-three-telefonos"
                                                             role="tab" aria-controls="custom-tabs-three-telefonos"
@@ -289,12 +289,13 @@
                                                             (click)="ListaTelefonos!.length > 0?null: BuscarInfAdicional(5)">
                                                             <i class="fa-solid fa-phone-volume"></i>
                                                         </a>
-                                                    </li> -->
+                                                    </li>
                                                 </ul>
                                             </div>
 
                                             <div class="card-body">
                                                 <div class="tab-content" id="custom-tabs-three-tabContent">
+                                                    
                                                     <div class="tab-pane fade" id="custom-tabs-three-correos"
                                                         role="tabpanel" aria-labelledby="custom-tabs-three-correos-tab">
                                                         <div class="table table-sm table-responsive table-hover" style="max-height: 160px">
@@ -319,8 +320,7 @@
                                                                                     <small>
                                                                                         <button class="btnEditar small"
                                                                                             (click)="CargarElementoAgregarCorreos(datos)">
-                                                                                            <i
-                                                                                                class="bi bi-pencil-fill"></i>
+                                                                                            <i class="bi bi-pencil-fill"></i>
                                                                                         </button>
                                                                                     </small>
                                                                                     <small>
@@ -336,7 +336,9 @@
                                                                                 <td><small>{{datos.cor_tipo_correo}}</small></td>
                                                                                 <td><small>{{datos.cor_descripcion}}</small></td>
                                                                                 <td>
-                                                                                    {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                    <small>
+                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                    </small>
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
@@ -345,40 +347,212 @@
                                                             </div>
                                                         </div>
                                                     </div>
+
+                                                    <div class="tab-pane fade" id="custom-tabs-three-direcciones"
+                                                        role="tabpanel" aria-labelledby="custom-tabs-three-direcciones-tab">
+                                                        <div class="table table-sm table-responsive table-hover"
+                                                            style="max-height: 160px">
+                                                            <div *ngIf="ListaDirecciones.length > 0">
+                                                                <table class="table-auto small">
+                                                                    <small>
+                                                                        <thead>
+                                                                            <tr style="color: black;">
+                                                                                <th style="width: 10px">#
+                                                                                </th>
+                                                                                <th *ngIf="TipoVistaInfPersona == 0">
+                                                                                    Acción</th>
+                                                                                <th>Identificación</th>
+                                                                                <th>Dirección</th>
+                                                                                <th>Tipo</th>
+                                                                                <th>Referencia</th>
+                                                                                <th>Observacion</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr *ngFor="let datos of ListaDirecciones; let i = index"> 
+                                                                                <td>{{ InicioPaginacion + i + 1 }}</td>
+                                                                                <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                    <small>
+                                                                                        <button class="btnEditar small"
+                                                                                            (click)="CargarElementoAgregarDirecciones(datos, 1)">
+                                                                                            <i class="bi bi-pencil-fill"></i>
+                                                                                        </button>
+                                                                                    </small>
+                                                                                    <small>
+                                                                                        <button class="btnEliminar small"
+                                                                                            (click)="EliminarElementoDirecciones(datos)">
+                                                                                            <i class="bi bi-trash"></i>
+                                                                                        </button>
+                                                                                    </small>
+                                                                                </td>
+                                                                                <td><small>{{datos.per_identificacion}}</small></td>
+                                                                                <td><small>{{datos.dir_completa}}</small></td>
+                                                                                <td><small>{{datos.dir_tipo_direccion}}</small></td>
+                                                                                <td><small>{{datos.dir_referencia}}</small></td>
+                                                                                <td><small>{{datos.dir_observacion}}</small></td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </small>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="tab-pane fade active show"
+                                                        id="custom-tabs-three-telefonos" role="tabpanel"
+                                                        aria-labelledby="custom-tabs-three-telefonos-tab">
+                                                        <div class="table table-sm table-responsive table-hover"
+                                                            style="max-height: 160px" *ngIf="ListaTelefonos.length > 0">
+                                                            <table class="table-auto small">
+                                                                <small>
+                                                                    <thead>
+                                                                        <tr style="color: black;">
+                                                                            <th style="width: 10px">#
+                                                                            </th>
+                                                                            <th *ngIf="TipoVistaInfPersona == 0">
+                                                                                Acciones</th>
+                                                                            <th>Tipo</th>
+                                                                            <th>Numero</th>
+                                                                            <th>Descripcion</th>
+                                                                            <th>Predeterminado</th>
+                                                                            <th>Estado</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr *ngFor="let datos of ListaTelefonos; let i = index">
+                                                                            <td>{{InicioPaginacion + i + 1}}</td>
+                                                                            <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                <small>
+                                                                                    <button class="btnEditar small"
+                                                                                        (click)="CargarElementoAgregarTelefonos(datos)">
+                                                                                        <i
+                                                                                            class="bi bi-pencil-fill"></i>
+                                                                                    </button>
+                                                                                </small>
+                                                                                <small>
+                                                                                    <button class="btnEliminar small"
+                                                                                        (click)="EliminarElementoTelefonos(datos)">
+                                                                                        <i class="bi bi-trash"></i>
+                                                                                    </button>
+                                                                                </small>
+                                                                            </td>
+                                                                            <td><small>{{datos.telf_tipo_telefono}}</small></td>
+                                                                            <td><small>{{datos.telf_numero}}</small></td>
+                                                                            <td><small>{{datos.telf_descripcion}}</small></td>
+                                                                            <td>
+                                                                                <small>
+                                                                                    {{datos.telf_predeterminado == 1 ? 'Preterminado' : 'No Preterminado'}}
+                                                                                </small>
+                                                                            </td>       
+                                                                            <td>
+                                                                                <small>{{datos.telf_estado}}</small>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </small>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+
                                                 </div>
                                             </div>
 
-                                            <div class="card-footer" style="max-height: 50px;">
-                                                <div class="row">
+                                        </div>
+                                    </section>
+                                    
+                                </section>
+
+                            </div>
+                        </section>
+
+                        <!-- FORMULARIO DE GESTION -->
+                        <section class="row">
+                            <!-- Informacion de la Gestion -->
+                            <section class="col-lg-9 connectedSortable ui-sortable">
+                                <div class="card direct-chat">
+                                    <div class="card-header card-info card-outline">
+                                        <div class="card-tools">
+                                            <button type="button" class="btn btn-tool"
+                                                data-card-widget="collapse">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-11">
+                                                <div class="btn-group" role="group" aria-label="Basic example">
+                                                    <span>Gestión&nbsp;</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-body small">
+                                        <div class="row">
+                                        
+                                        </div>
+                                    </div>
+                                    <div class="card-body small">
+
+                                    </div>
+
+                                    <div class="card-footer" style="max-height: 50px;">
+                                        <div class="row">
+                                            <div class="form-group">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Botones de acceso -->
+                            <section class="col-lg-3 connectedSortable ui-sortable">
+                                <!-- Botones de acceso -->
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="card direct-chat">
+                                            <div class="card-header card-info card-outline">
+                                                <div class="card-tools">
+                                                    <button type="button" class="btn btn-tool"
+                                                        data-card-widget="collapse">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row mt-2">
                                                     <div class="form-group">
-                                                        <a class="btn btn-sm btn-info" (click)="AbrirModalAgregarCorreos(0)"
+                                                        <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                            (click)="AbrirModalAgregarCorreos(0)"
                                                             ngbTooltip="Agregar Correos">
                                                             <i class="fa-solid fa-plus"></i>
                                                             <span>&nbsp;Correo&nbsp;</span>
                                                             <i class="fa-solid fa-envelopes-bulk"></i>
                                                         </a>
-                                                        <a class="btn btn-sm btn-info ml-2"
+                                                        <a class="btn btn-sm btn-info ml-2 mb-2"
                                                             (click)="AbrirModalAgregarDirecciones(0)"
                                                             ngbTooltip="Agregar Dirección">
                                                             <i class="fa-solid fa-plus"></i>
                                                             <span>&nbsp;Dirección&nbsp;</span>
                                                             <i class="fa-solid fa-map-location-dot"></i>
                                                         </a>
-                                                        <a class="btn btn-sm btn-info ml-2"
+                                                        <a class="btn btn-sm btn-info ml-2 mb-2"
                                                             (click)="AbrirModalAgregarTelefono(0)"
-                                                            ngbTooltip="Agregar Telefono">
+                                                            ngbTooltip="Agregar Teléfono">
                                                             <i class="fa-solid fa-plus"></i>
-                                                            <span>&nbsp;Telefono&nbsp;</span>
+                                                            <span>&nbsp;Teléfono&nbsp;</span>
                                                             <i class="fa-solid fa-phone-volume"></i>
                                                         </a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </section>
-                                </section>
-                            </div>
+                                    </div>
+                                </div>
+
+                            </section>
+
                         </section>
+
 
                     </section>
 
@@ -509,9 +683,304 @@
                 </div>
             </div>
         </section>
+
+        <router-outlet></router-outlet>
     </div>
 </div>
 <app-footer></app-footer>
+
+<section class="modal" id="ModalAgregarCorreos">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalAgregarCorreos()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{TituloFormularioAgregarCorreos}} Correo</h2>
+            <form [formGroup]="CorreosForms">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;Cedula:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <span>&nbsp;Nombres:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="vertical-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span title="Tipo de Correo">Tipo de
+                                correo</span>
+
+                            <select style="height: 35px;" class="form-select" formControlName="corr_tip_id"
+                                (click)="TipoCorreoList.length > 0?null:ListarTipoCorreos()">
+                                <option *ngIf="TipoCorreoList.length == 0" disabled>
+                                    Cargando ...
+                                </option>
+                                <option *ngFor="let s of TipoCorreoList" [value]="s.corr_tip_id">
+                                    {{s.corr_tip_descripcion}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="cor_mail" placeholder=""
+                                    formControlName="cor_mail">
+                                <label class="truncate-text" for="cor_mail">Correo</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="cor_descripcion" placeholder=""
+                                    formControlName="cor_descripcion">
+                                <label class="truncate-text" for="cor_descripcion">Descripción</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="cor_predeterminado">Predeterminado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar"
+                                            title="cor_predeterminado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="cor_predeterminado" name="cor_predeterminado"
+                                                id="cor_predeterminado">
+                                            <label class="custom-control-label"
+                                                for="cor_predeterminado">{{CorreosForms.get('cor_predeterminado')!.value
+                                                == false ?
+                                                'NO' : 'SI'}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="cor_esactivo">Estado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="Estado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="cor_esactivo" name="estado" id="cor_esactivo">
+                                            <label class="custom-control-label"
+                                                for="cor_esactivo">{{CorreosForms.get('cor_esactivo')!.value
+                                                == false ?
+                                                'Inactivo' : 'Activo'}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="CorreosForms.invalid"
+                                *ngIf="TituloFormularioAgregarCorreos != ''" id="btnAgregar"
+                                (click)="GuardarObjetoCorreo(CorreosForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalAgregarCorreos()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="modal" id="ModalAgregarDireccion">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalAgregarDirecciones()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{TituloFormularioAgregarDirecciones}} Dirección</h2>
+            <form [formGroup]="DireccionesForms">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;Cedula:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <span>&nbsp;Nombres:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="vertical-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span title="Tipo de Correo">Tipo de
+                                Dirección</span>
+                            <select class="form-select" formControlName="dir_tip_id"
+                                (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
+                                <option *ngIf="TipoDireccionList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of TipoDireccionList" [value]="s.dir_tip_id">
+                                    {{s.dir_tip_descripcion}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dir_completa" placeholder=""
+                                    formControlName="dir_completa">
+                                <label class="truncate-text" for="dir_completa">Dirección completa</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dir_calle_principal" placeholder=""
+                                    formControlName="dir_calle_principal">
+                                <label class="truncate-text" for="dir_calle_principal">Calle principal</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dir_calle_secundaria" placeholder=""
+                                    formControlName="dir_calle_secundaria">
+                                <label class="truncate-text" for="dir_calle_secundaria">Calle secundaria</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="dir_referencia" placeholder=""
+                                    formControlName="dir_referencia">
+                                <label class="truncate-text" for="dir_referencia">Referencia</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="dir_observacion" placeholder=""
+                                    formControlName="dir_observacion">
+                                <label class="truncate-text" for="dir_observacion">Observacion</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Pais">Pais</span>
+
+                            <select style="height: 35px;" class="form-select" 
+                                (ngModelChange)="DireccionesForms.get('pais_id')?.value == ''?null: SeleccionarPais()"    
+                                (click)="PaisList.length != 0?null:ListarPais()"
+                                formControlName="pais_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="PaisList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of PaisList"
+                                    [value]="s.pais_id">
+                                    {{s.pais_nombre + ' - ' + s.pais_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Provincia">Provincia</span>
+
+                            <select style="height: 35px;" class="form-select" 
+                                (ngModelChange)="DireccionesForms.get('pro_id')?.value == ''?null: SeleccionarProvincia()"    
+                                (click)="ProvinciaList.length != 0?null:ListarProvincia('pais_id')"
+                                formControlName="pro_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="ProvinciaList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of ProvinciaList"
+                                    [value]="s.pro_id">
+                                    {{s.pro_nombre + ' - ' + s.pro_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Canton">Canton</span>
+
+                            <select style="height: 35px;" class="form-select" 
+                                (ngModelChange)="DireccionesForms.get('cant_id')?.value == ''?null: SeleccionarCanton()"    
+                                (click)="CantonList.length != 0?null:ListarCanton('pro_id')"                                                
+                                formControlName="cant_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="CantonList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of CantonList"
+                                    [value]="s.cant_id">
+                                    {{s.cant_nombre + ' - ' + s.cant_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Parroquia">Parroquia</span>
+
+                            <select style="height: 35px;" class="form-select"
+                                formControlName="parr_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="ParroquiaList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of ParroquiaList"
+                                    [value]="s.parr_id">
+                                    {{s.parr_nombre + ' - ' + s.parr_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="dir_esactivo">Estado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="Estado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="dir_esactivo" name="estado" id="dir_esactivo">
+                                            <label class="custom-control-label"
+                                                for="dir_esactivo">{{DireccionesForms.get('dir_esactivo')!.value
+                                                == false ?
+                                                'Inactivo' : 'Activo'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="DireccionesForms.invalid"
+                                *ngIf="TituloFormularioAgregarDirecciones != ''" id="btnAgregar"
+                                (click)="GuardarObjetoDirecciones(DireccionesForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalAgregarDirecciones()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
 
 <ng-template #loadingOrError>
     <section>
