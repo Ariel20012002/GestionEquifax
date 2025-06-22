@@ -871,7 +871,7 @@ export class GestionesComponent implements OnInit {
 
   TelefonosForms = new FormGroup({
     telf_id: new FormControl(0, Validators.required),
-    per_id: new FormControl('', Validators.required),
+    per_id: new FormControl(0, Validators.required),
     tiptelf_id: new FormControl('', Validators.required),
     idoperadoratelefonica: new FormControl(''),
     telf_detalleplanoperadoratelefonica: new FormControl(''),
@@ -887,7 +887,7 @@ export class GestionesComponent implements OnInit {
   ResetTelefonosForms() {
     this.TelefonosForms.reset({
       telf_id: 0,
-      per_id: '',
+      per_id: 0,
       tiptelf_id: '',
       idoperadoratelefonica: '',
       telf_detalleplanoperadoratelefonica: '',
@@ -915,11 +915,11 @@ export class GestionesComponent implements OnInit {
   }
 
   Operadora: any[] = [
-    { id: 1, name: 'MOVISTAR', value: 'MOVISTAR' },
-    { id: 2, name: 'CLARO', value: 'CLARO' },
-    { id: 3, name: 'CNT', value: 'CNT' },
-    { id: 4, name: 'TUENTI', value: 'TUENTI' },
-    { id: 5, name: 'OTRO', value: 'OTRO' },
+    { id: 1, name: 'MOVISTAR', value: '1' },
+    { id: 2, name: 'CLARO', value: '2' },
+    { id: 3, name: 'CNT', value: '3' },
+    { id: 4, name: 'TUENTI', value: '4' },
+    { id: 5, name: 'OTRO', value: '5' },
   ];
 
   PlanOperadoraTelefonica: any[] = [
@@ -943,11 +943,11 @@ export class GestionesComponent implements OnInit {
   GuardarObjetoTelefonos(datos: any) {
     datos.per_id = Number(datos.per_id);
     datos.tiptelf_id = Number(datos.tiptelf_id);
-    datos.tel_esactivo = datos.tel_esactivo.toString() === 'true' ? '1' : '0';
+    datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';
     datos.telf_predeterminado = datos.telf_predeterminado.toString() === 'true' ? '1' : '0';
     if (this.TituloFormularioAgregarTelefonos === 'Editar') {
-      datos.tel_origendatos =
-      datos.tel_origendatos +
+      datos.telf_origendatos =
+      datos.telf_origendatos +
       ' UP/' +
       this.Usuario.ges_nombres +
       ' ' +
@@ -960,7 +960,7 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(5);
+              this.BuscarInfAdicional(4);
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -972,7 +972,7 @@ export class GestionesComponent implements OnInit {
         )
         .subscribe();
     } else {
-      datos.tel_origendatos =
+      datos.telf_origendatos =
         'Gestion_Equifax IN/' +
         this.Usuario.ges_nombres +
         ' ' +
@@ -985,7 +985,7 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(5);
+              this.BuscarInfAdicional(4);
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1006,7 +1006,7 @@ export class GestionesComponent implements OnInit {
       this.TituloFormularioAgregarTelefonos = 'Editar';
     }
 
-    this.DireccionesForms.patchValue({
+    this.TelefonosForms.patchValue({
       per_id: this.PersonaInf?.per_id,
     });
 
@@ -1052,7 +1052,7 @@ export class GestionesComponent implements OnInit {
       if (confirmado) {
         elemento.telf_esactivo = '3';
         this.api.PutTelefono(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(5);
+          this.BuscarInfAdicional(4);
           this.alerta.RegistroEliminado();
         });
       }

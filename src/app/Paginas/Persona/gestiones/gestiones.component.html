@@ -286,7 +286,7 @@
                                                             role="tab" aria-controls="custom-tabs-three-telefonos"
                                                             aria-selected="true" ngbTooltip="Teléfonos"
                                                             tooltipClass="tooltip-colorido"
-                                                            (click)="ListaTelefonos!.length > 0?null: BuscarInfAdicional(5)">
+                                                            (click)="ListaTelefonos!.length > 0?null: BuscarInfAdicional(4)">
                                                             <i class="fa-solid fa-phone-volume"></i>
                                                         </a>
                                                     </li>
@@ -829,7 +829,7 @@
                 <section class="vertical-center">
                     <div class="row">
                         <div class="col-md-6">
-                            <span title="Tipo de Correo">Tipo de
+                            <span title="Tipo de Direccion">Tipo de
                                 Dirección</span>
                             <select class="form-select" formControlName="dir_tip_id"
                                 (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
@@ -976,6 +976,179 @@
                         </small>
                     </div>
                 </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="modal frente" id="ModalAgregarTelefono">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalAgregarTelefonos()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{TituloFormularioAgregarTelefonos}} Teléfono</h2>
+            <form [formGroup]="TelefonosForms">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;Cedula:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <span>&nbsp;Nombres:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="vertical-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span title="Tipo de Telefono">Tipo de Teléfono</span>
+
+                            <select style="height: 35px;" class="form-select" formControlName="tiptelf_id"
+                                (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
+                                <option *ngIf="TipoTelefonoList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of TipoTelefonoList" [value]="s.tiptelf_id">
+                                    {{s.tiptelf_descripcion}}
+                                </option>
+                            </select>
+                            <Section>
+                                <div class="error-message" *ngIf="TelefonosForms.get('tiptelf_id')?.hasError('required') 
+                                && TelefonosForms.get('tiptelf_id')?.touched">
+                                    <span style="color: brown;">*Campo obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+
+                        <div class="col-md-6">
+                            <span>Operadora Telefonica</span>
+                            <select class="form-select" style="height: 35px;" formControlName="idoperadoratelefonica">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngFor="let s of Operadora" [value]="s.value">
+                                    {{s.name}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <span>Plan Operadora Telefonica</span>
+                            <select class="form-select" style="height: 35px;" formControlName="telf_detalleplanoperadoratelefonica">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngFor="let s of PlanOperadoraTelefonica" [value]="s.value">
+                                    {{s.name}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="telf_numero" placeholder=""
+                                    formControlName="telf_numero">
+                                <label class="truncate-text" for="telf_numero">Número</label>
+                                <Section>
+                                    <div class="error-message" *ngIf="TelefonosForms.get('telf_numero')?.hasError('required') 
+                                        && TelefonosForms.get('telf_numero')?.touched">
+                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                    </div>
+                                    <div class="error-message"
+                                        *ngIf="TelefonosForms.get('telf_numero')?.value != ''
+                                        ? validar.V_LongitudMinMax(TelefonosForms.get('telf_numero')?.value!,7,13)  === false:null ">
+                                        <span style="color: brown;">*Caracteres requeridos 10</span>
+                                    </div>
+                                    <div class="error-message"
+                                        *ngIf="TelefonosForms.get('telf_numero')?.value != ''
+                                        ? validar.V_SoloNumeros(TelefonosForms.get('telf_numero')?.value!)  === false:null ">
+                                        <span style="color: brown;">*Caracteres no permitidos</span>
+                                    </div>
+                                </Section>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="telf_descripcion" placeholder=""
+                                    formControlName="telf_descripcion">
+                                <label class="truncate-text" for="telf_descripcion">Descripcion</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="telf_predeterminado">Predeterminado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar"
+                                            title="telf_predeterminado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="telf_predeterminado" name="telf_predeterminado"
+                                                id="telf_predeterminado">
+                                            <label class="custom-control-label"
+                                                for="telf_predeterminado">{{TelefonosForms.get('telf_predeterminado')!.value
+                                                == false ?
+                                                'NO' : 'SI'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" *ngIf="TituloFormularioAgregarTelefonos != 'Agregar'">
+                            <span>Estado Telf.</span>
+                            <select class="form-select" style="height: 35px;" formControlName="telf_estado">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngFor="let s of Estado" [value]="s.value">
+                                    {{s.name}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="telf_esactivo">Estado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="Estado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="telf_esactivo" name="estado" id="telf_esactivo">
+                                            <label class="custom-control-label"
+                                                for="telf_esactivo">{{TelefonosForms.get('telf_esactivo')!.value
+                                                == false ?
+                                                'Inactivo' : 'Activo'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                 
+                </section>
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="TelefonosForms.invalid"
+                                *ngIf="TituloFormularioAgregarTelefonos != ''" id="btnAgregar"
+                                (click)="GuardarObjetoTelefonos(TelefonosForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalAgregarTelefonos()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+
             </form>
         </div>
     </div>

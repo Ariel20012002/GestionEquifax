@@ -123,7 +123,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                      <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
                                                     <span><small>*</small>Tipo de Telefono</span>
@@ -147,7 +147,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-12">
-                                             <span>Operadora Telefonica</span>
+                                            <span>Operadora Telefonica</span>
                                             <select class="form-select" formControlName="idoperadoratelefonica">
                                                 <option value="" disabled selected>
                                                     Seleccione ...
@@ -173,10 +173,10 @@
                                                 <input type="text" class="form-control" id="telf_numero" placeholder=""
                                                     formControlName="telf_numero">
                                                 <label class="truncate-text"
-                                                    for="tel_numero"><small>*</small>Numero</label>
+                                                    for="telf_numero"><small>*</small>Numero</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="TelefonosForms.get('telf_numero')?.hasError('required') 
-                                                         && TelefonosForms.get('telf_numero')?.touched">
+                                                        && TelefonosForms.get('telf_numero')?.touched">
                                                         <span style="color: brown;">*Campo obligatorio.</span>
                                                     </div>
                                                     <div class="error-message"
@@ -395,11 +395,11 @@
                             <div *ngIf="telefonosNuevos.length > 0">
                                 <h5 style="margin-top: 20px;">📞 Nuevos teléfonos recibidos en tiempo real:</h5>
                                 <ul>
-                            <li *ngFor="let t of telefonosNuevos">
-                             Número: {{ t.telf_numero }}
-                            </li>
-                        </ul>
-</div>
+                                    <li *ngFor="let t of telefonosNuevos">
+                                    Número: {{ t.telf_numero }}
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
 
                         <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
@@ -511,7 +511,7 @@
                                 </div>
                                 <div class="col-md-6 col-12">
                                     <div class="form-floating mb-3">
-                                          <input type="text" class="form-control" id="per_nombrecompleto" placeholder="" formControlName="per_nombrecompleto">
+                                        <input type="text" class="form-control" id="per_nombrecompleto" placeholder="" formControlName="per_nombrecompleto">
                                         <label class="truncate-text" for="per_nombrecompleto">Nombre</label>
                                         <Section>
                                             <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
@@ -615,7 +615,7 @@
                                 </div>
                                 <div class="col-lg-4 col-12">
                                     <div class="form-floating mb-3">
-                                         <input type="text" class="form-control" id="per_descripcion"
+                                        <input type="text" class="form-control" id="per_descripcion"
                                             placeholder="" formControlName="per_descripcion">
                                         <label class="truncate-text" for="per_descripcion">Descripcion</label>
                                         <Section>
@@ -698,7 +698,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-4 col-12">
-                                     <div class="Centrar">
+                                    <div class="Centrar">
                                         <div class="btn-group">
                                             <div class="form-group">
                                                 <label class="truncate-text" for="tiptelf_esactivo">Estado</label>&nbsp;
