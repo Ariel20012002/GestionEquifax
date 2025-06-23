@@ -563,35 +563,35 @@
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
                                 *ngIf="ListaGestionar.length != 0">
                                 <div class="float-right clearfix">
-                                <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <button type="button" class="btn btnOk btn-sm dropdown-toggle"
-                                            data-toggle="dropdown" aria-expanded="false">
-                                            {{ FirltroPor }}
-                                        </button>
-                                        <ul class="dropdown-menu" x-placement="top-start">
-                                            <li class="dropdown-item" style="cursor: pointer;"
-                                                (click)="FiltrarPor('Identificacion')">
-                                                <a>Identificacion</a>
-                                            </li>
-                                            <li class="dropdown-item" style="cursor: pointer;"
-                                                (click)="FiltrarPor('Nombre')">
-                                                <a>Nombre</a>
-                                            </li>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <button type="button" class="btn btnOk btn-sm dropdown-toggle"
+                                                data-toggle="dropdown" aria-expanded="false">
+                                                {{ FirltroPor }}
+                                            </button>
+                                            <ul class="dropdown-menu" x-placement="top-start">
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Identificacion')">
+                                                    <a>Identificacion</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Nombre')">
+                                                    <a>Nombre</a>
+                                                </li>
 
-                                        </ul>
-                                    </div>
+                                            </ul>
+                                        </div>
 
-                                    <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)"
-                                        [formControl]="TextoFiltro" class="form-control form-control-sm">
+                                        <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)"
+                                            [formControl]="TextoFiltro" class="form-control form-control-sm">
 
-                                    <div class="input-group-append">
-                                        <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
                             </div>
                             <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionar.length != 0">
                                 <thead>

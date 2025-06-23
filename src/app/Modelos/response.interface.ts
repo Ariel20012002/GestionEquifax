@@ -430,6 +430,19 @@ export interface FiltroAsignacionesGestores {
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
 
+export interface FiltroGestion {
+  tipo: number;
+  identificacion: string;
+  nombres_persona: string;
+  servicio: number[];
+  gestor: number;
+  estado: number;
+  fecha_inicial: string;
+  fecha_final: string;
+  ultima_gestion: string;
+  [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
+
 export interface FiltroAsignacionesGestoresGestion {
   tipo: number;
   identificacion: string;

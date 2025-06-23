@@ -7,7 +7,7 @@ import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoServicioI, ResultadoGestorI, 
 ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { GestorI, EstadoI, FiltroAsignacionesGestores } from 'src/app/Modelos/response.interface';
+import { GestorI, EstadoI, FiltroGestion, CalificacionI } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -25,7 +25,6 @@ export class GestionesrealizadasComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.ListarElementos(1);
     this.GetFiltrarElemento(this.BuscarForms.value);
     this.ServiciosGestor();
   }
@@ -65,12 +64,14 @@ export class GestionesrealizadasComponent implements OnInit {
     nombres_persona: new FormControl('', Validators.required),
     servicio: new FormControl('0', Validators.required),
     gestor: new FormControl('0', Validators.required),
+    estado: new FormControl('0', Validators.required),
     fecha_inicial: new FormControl('',
       Validators.required
     ),
     fecha_final: new FormControl('',
       Validators.required
-    )
+    ),
+    ultima_gestion: new FormControl(false, Validators.required),
   });
 
   ResetBuscarForms() {
@@ -79,8 +80,10 @@ export class GestionesrealizadasComponent implements OnInit {
       nombres_persona: '',
       servicio: '0',
       gestor: '0',
+      estado: '0',
       fecha_inicial: '',
-      fecha_final: ''
+      fecha_final: '',
+      ultima_gestion: false
     });
   }
 
@@ -89,22 +92,97 @@ export class GestionesrealizadasComponent implements OnInit {
   ListarGestores() {
     this.ListaGestores = [];
     this.api
-      .GetGestoresFracionadoFiltro('g', 20)
-      .pipe(
-        map((tracks) => {
-          this.ListaGestores = tracks['data'];
-        }),
-        catchError((error) => {
+    .GetGestoresFracionadoFiltro('g', 20)
+    .pipe(
+      map((tracks) => {
+        this.ListaGestores = tracks['data'];
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
+  ListaEstado: EstadoI[] = [];
+  ListarEstado() {
+    this.ListaEstado = [];
+    this.api
+    .GetEstadoFracionado(0, 0)
+    .pipe(
+      map((tracks) => {
+        this.ListaEstado = tracks['data'];
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
+  ListaCalificacion: CalificacionI[] = [];
+  ListarCalificacion() {
+    this.ListaCalificacion = [];
+    this.api
+    .GetCalificacionFracionado(0, 0)
+    .pipe(
+      map((tracks) => {
+        this.ListaCalificacion = tracks['data'];
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
+  // ****************************************** LISTAR ELEMENTOS *****************************************************************
+  ListaGestion: any[] = [];
+  FraccionDatos: number = 0;
+  ContadorDatosGeneral: number = 0;
+
+  ListarElementos(num: number) {
+
+    if (num === 1) {
+      this.ListaGestion = [];
+      this.FraccionDatos = 0;
+    }
+
+    this.ListaGestion = [];
+    this.loading = true;
+
+    this.api
+    .GetGestionFracionado(this.FraccionDatos, this.RangoDatos)
+    .pipe(
+      map((tracks) => {
+        this.ListaGestion = tracks['data'];
+        this.DatosTemporalesBusqueda = tracks['data'];
+        if (this.ListaGestion.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.alerta.NoExistenDatos();
+        } else {
+          this.loading = false;
+          this.ContadorDatosGeneral = this.ListaGestion.length;
+          this.FraccionarValores(this.ListaGestion, this.ConstanteFraccion);
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
 
   GetFiltrarElemento(datos: any) {
-    let filtro: FiltroAsignacionesGestores = {
+    let filtro: FiltroGestion = {
       tipo: 1,
       identificacion: (datos.identificacion.trim() == ''
         ? '0'
@@ -115,73 +193,40 @@ export class GestionesrealizadasComponent implements OnInit {
       servicio:
         datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
       gestor: datos.gestor,
+      estado: (datos.nombres_persona == '0'
+        ? 0
+        : Number(datos.estado))!,
       fecha_inicial: datos.fecha_inicial == ''?this.Fechas.fechaMinDate():datos.fecha_inicial,
-      fecha_final: datos.fecha_final == ''?this.Fechas.fechaMinDate():datos.fecha_final
+      fecha_final: datos.fecha_final == ''?this.Fechas.fechaMinDate():datos.fecha_final,
+      ultima_gestion: datos.ultima_gestion == true ? '1' : '0',
     };
 
-    this.ListaPGSAsignacion = [];
+    datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
+    this.ListaGestion = [];
     this.loading = true;
     this.api
-      .GetAsignacionGestorFiltro(filtro)
-      .pipe(
-        map((tracks) => {
-          console.log(tracks['data']);
-          this.ListaPGSAsignacion = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaPGSAsignacion.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this.ListaPGSAsignacion.length;
-            this.FraccionarValores(this.ListaPGSAsignacion, this.ConstanteFraccion);
-          }
-        }),
-        catchError((error) => {
+    .GetGestionFracionadoFiltro(filtro)
+    .pipe(
+      map((tracks) => {
+        console.log(tracks['data']);
+        this.ListaGestion = tracks['data'];
+        this.DatosTemporalesBusqueda = tracks['data'];
+        if (this.ListaGestion.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-  }
-
-  // ****************************************** LISTAR ELEMENTOS *****************************************************************
-  ListaPGSAsignacion: any[] = [];
-  FraccionDatos: number = 0;
-  ContadorDatosGeneral: number = 0;
-
-  ListarElementos(num: number) {
-    // this.GetBusquedaPor('');
-    if (num === 1) {
-      this.ListaPGSAsignacion = [];
-      this.FraccionDatos = 0;
-    }
-
-    this.ListaPGSAsignacion = [];
-    this.loading = true;
-    this.api
-      .GetTodosAsignacionGestorFracionado(this.FraccionDatos, this.RangoDatos)
-      .pipe(
-        map((tracks) => {
-          this.ListaPGSAsignacion = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaPGSAsignacion.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this.ListaPGSAsignacion.length;
-            this.FraccionarValores(this.ListaPGSAsignacion, this.ConstanteFraccion);
-          }
-        }),
-        catchError((error) => {
+          this.alerta.NoExistenDatos();
+        } else {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.ContadorDatosGeneral = this.ListaGestion.length;
+          this.FraccionarValores(this.ListaGestion, this.ConstanteFraccion);
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -301,7 +346,7 @@ export class GestionesrealizadasComponent implements OnInit {
     if (this.FirltroPor === 'Identificacion') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
-        const resultado = this.ListaPGSAsignacion.filter((elemento) => {
+        const resultado = this.ListaGestion.filter((elemento) => {
           return elemento.per_identificacion.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
@@ -317,7 +362,7 @@ export class GestionesrealizadasComponent implements OnInit {
     if (this.FirltroPor === 'Nombre') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
-        const resultado = this.ListaPGSAsignacion.filter((elemento) => {
+        const resultado = this.ListaGestion.filter((elemento) => {
           return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
