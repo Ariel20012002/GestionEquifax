@@ -337,6 +337,7 @@ export interface UsuariosI {
 
 export interface GestionLlamadasI {
   gest_id: number;
+  ges_id: number;
   serv_id: number;
   per_id: number;
   gest_estadoruc: string;
@@ -353,11 +354,13 @@ export interface GestionLlamadasI {
   gest_detalle: string;
   est_id: number;
   gest_llam_pendiente: string;
-  gest_llam_fecha_gestion: Date;
   gest_llam_fecha_act: Date;
   gest_llam_fecha_desact: Date;
   gest_llam_fecha_in: Date;
   gest_llam_fecha_up: Date;
+  gest_llam_fecha_gestion: Date;
+  gest_llam_fecha_volverallamar: Date;
+  gest_llam_contactado: string;
   gest_esactivo: string;
   pgs_id: number;
   gest_id_gestor_asign: number;
