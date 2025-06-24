@@ -2778,22 +2778,22 @@ constructor(
   }
 
   //***********************BUSQUEDA EXTERNA**********************/
-GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
-  const cod = encodeURIComponent(variable);
-  const direccion = `${this.url}busqueda/consultaGestion?identificacion=${cod}&tipo=${tipo}`;
-  return this.http.get<any>(direccion).pipe(
-    map((data) => {
-      return JSON.parse(this.objeto.decrypt(data['valor']));
-    }),
-    catchError((error) => {
-      this.alerta.ErrorAlRecuperarElementosError(
-        'Encriptar-ES8',
-        'Error al recuperar o desencriptar los datos'
-      );
-      throw error;
-    })
-  );
-}
+  GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    const direccion = `${this.url}busqueda/consultaGestion?identificacion=${cod}&tipo=${tipo}`;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        this.alerta.ErrorAlRecuperarElementosError(
+          'Encriptar-ES8',
+          'Error al recuperar o desencriptar los datos'
+        );
+        throw error;
+      })
+    );
+  }
 
   //********************* GESTIONAR *********************** */
   GetGestionarFracionadoFiltro(filtro: GestionarPropio): Observable<ResponseI> {
@@ -2816,7 +2816,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
-   GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
+  GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
     let direccion = this.url + 'Gestionar/Todos';
     const params = new HttpParams({ fromObject: filtro });
     return this.http.get<any>(direccion, { params }).pipe(
@@ -2925,7 +2925,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
- //********************* CLIENTE CONTRATO *********************** */
+  //********************* CLIENTE CONTRATO *********************** */
   GetClienteContratoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Cliente_Contrato/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
