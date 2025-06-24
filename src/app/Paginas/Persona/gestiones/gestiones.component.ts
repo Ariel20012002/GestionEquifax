@@ -32,7 +32,8 @@ import {
   Tipo_DireccionI,
   Tipo_ServicioI,
   Tipo_TelefonoI,
-  FiltroAsignacionesGestoresGestion
+  FiltroAsignacionesGestoresGestion,
+  FiltroGestion
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -54,10 +55,6 @@ export class GestionesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.ListarElementos(1);
-    this.GetFiltrarElemento(this.BuscarForms.value);
-    this.ServiciosGestor();
-    
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
@@ -72,15 +69,19 @@ export class GestionesComponent implements OnInit {
         };
         this.BuscarInfPersona(varin, 0);
         if (ges != '0') {
-          let filtro: FiltroAsignacionesGestoresGestion = {
+          let filtro: FiltroGestion = {
             tipo: 10,
             identificacion: '0',
             nombres_persona: '0',
             servicio: [0],
-            gestor: Number(ges)
+            gestor: Number(ges),
+            estado: 0,
+            fecha_inicial: this.fechas.fecha(),
+            fecha_final: this.fechas.fecha(),
+            ultima_gestion: '1'
           };
           this.api
-            .GetAsignacionGestorFiltro(filtro)
+            .GetGestionFracionadoFiltro(filtro)
             .pipe(
               map((tracks) => {
                 let datos = tracks['data'];
@@ -115,10 +116,13 @@ export class GestionesComponent implements OnInit {
   PaginaEstilo: string = '';
   Animacion() {}
 
+  ServicioGestor: any[] = [];
+  TodasServicios: number[] = [];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Rol: string = this.Usuario.ges_rol;
   Menu: ResultadoMenuI[] = this.permisos.menu;
+  Servicio: ResultadoServicioI[] = this.permisos.servicio;
   PaginaActual: ResultadoMenuI = this.Menu.find((elemento) => {
     return elemento.men_url === 'gestiones';
   }) as ResultadoMenuI;
@@ -127,10 +131,6 @@ export class GestionesComponent implements OnInit {
   LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
-
-  ServicioGestor: any[] = [];
-  TodasServicios: number[] = [];
-  Servicio: ResultadoServicioI[] = this.permisos.servicio;
 
   ServiciosGestor() {
     for (let datos of this.Servicio) {
@@ -316,6 +316,9 @@ export class GestionesComponent implements OnInit {
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   Persona: string = '';
+
+    GestionForms = new FormGroup(
+    {});
 
   ActDesControles(num: number) {
     if (num === 0) {

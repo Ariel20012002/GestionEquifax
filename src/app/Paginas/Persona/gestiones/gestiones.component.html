@@ -81,7 +81,7 @@
                                                         <option [value]="0">Todas</option>
                                                         <option *ngFor="let s of ServicioGestor"
                                                             [value]="s.serv_id">
-                                                            {{s.serv_descripcion + ' ' + s.serv_nombre + ' ' + s.tippserv_nombre}}
+                                                            {{s.serv_descripcion + ' - ' + s.serv_nombre + ' - ' + s.tippserv_nombre}}
                                                         </option>
                                                     </select>
                                                 </div>
@@ -602,6 +602,7 @@
                                         <th id="ThNombre">Nombres y Apellidos</th>
                                         <th>Gestor</th>
                                         <th>Servicio</th>
+                                        <th>Estado</th>
                                         <th class="OcultarMax450px">Fecha Asig.</th>
                                     </tr>
                                 </thead>
@@ -623,6 +624,7 @@
                                         <th>{{datos.per_nombrecompleto}}</th>
                                         <th>{{datos.gestor}}</th>
                                         <th>{{datos.servicio}}</th>
+                                        <th>{{datos.pgs_estado_contacta}}</th>
                                         <th class="OcultarMax450px">{{datos.pgs_fecha_in ==
                                             null?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
                                         </th>
