@@ -30,6 +30,7 @@ import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignada
 import { ContratoComponent } from './Paginas/Persona/contrato/contrato.component';
 import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
+import { ClientecontratoComponent } from './Paginas/Persona/clientecontrato/clientecontrato.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -65,7 +66,10 @@ const routes: Routes = [
   { path: 'gestiones', component: GestionesComponent, canActivate: [TokenGuard]},
   { path: 'gestiones/:id', component: GestionesComponent, canActivate: [TokenGuard]},
   { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard]},
-  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]}
+  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]},
+  {path:'clientecontrato',component:ClientecontratoComponent,canActivate:[TokenGuard]},
+  {path:'clientecontrato/:contid/:gesidg',component:ClientecontratoComponent,canActivate:[TokenGuard]}
+
 ];
 
 @NgModule({
@@ -105,5 +109,6 @@ export const routingComponent = [
   GestionesasignadasComponent,
   ContratoComponent,
   GestionesComponent,
-  GestionesasignadasComponent
+  GestionesasignadasComponent,
+  ClientecontratoComponent
 ];

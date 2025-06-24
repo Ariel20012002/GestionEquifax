@@ -7,7 +7,9 @@ import { Fechas } from 'src/app/Control/Fechas';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
 import { ApiService } from 'src/app/service/api.service';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { ContratoI, CorreoI, PersonaI, TelefonoI, Tipo_CorreoI, Tipo_LeadI } from 'src/app/Modelos/response.interface';
+import { ContratoI, CorreoI, GestorI, PersonaI, TelefonoI, Tipo_LeadI } from 'src/app/Modelos/response.interface';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-contrato',
@@ -19,13 +21,15 @@ export class ContratoComponent implements OnInit {
     private api: ApiService, 
     private alerta: Alertas, 
     public Fechas: Fechas,
-    public validar: TipoDeTexto
+    public validar: TipoDeTexto,
+     private router: Router
   ) {}
 
   ngOnInit(): void {
     this.ListarElementos(1);
     this.ListarPersonas()
     this.ListarTipoCorreos();
+    this.ListarGestores();
      this.ContratoForms.get('per_id')?.valueChanges.subscribe((per_id) => {
     if (per_id) {
       this.CargarDatosPersona(per_id);  // llama al método con el id de la persona
@@ -48,22 +52,20 @@ export class ContratoComponent implements OnInit {
   }
 
 obtenerSeleccionadosC() {
-  this.resultado = this.pestanaActiva === 'telefonos' ?
-    this.ListaTelefonos
-      .filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado)
-      .map(t => t.telf_numero)
-      .join(', ')
-    :
-    this.ListaCorreos
-      .filter((_, i) => this.correosFormArray.at(i).value.seleccionado)
-      .map(c => c.cor_mail)
-      .join(', ');
+  this.resultado=this.ListaTelefonos.filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
+  this.resultado2=this.ListaCorreos.filter((_, i) => this.correosFormArray.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
+  this.ContratoForms.get('cont_contactos')?.patchValue(this.resultado);
+  this.ContratoForms.get('cont_correos')?.patchValue(this.resultado2);
+  this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
+
+    console.log('Formulario actual:', this.ContratoForms.value);
 }
  ExpertosCalificacion: any[] = [
     { id: 1, name: 'Experto nivel 1', value:'1'},
     { id: 2, name: 'Experto nivel 2', value:'2'},
     { id: 3, name: 'Experto nivel 3', value:'3'},
   ];
+  ListaGestor:GestorI[]=[];
   ListaContrato: CorreoI[] = [];
   ListaPersonas:PersonaI[]=[];
   ListaTipos:Tipo_LeadI[]=[];
@@ -118,6 +120,13 @@ obtenerSeleccionadosC() {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+   Generar(datos: any) {
+    this.router.navigate([
+      '/clientecontrato',
+      datos.cont_id,
+      datos.cont_gestorquegenera
+    ]);
+  }
   
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   
@@ -139,6 +148,7 @@ obtenerSeleccionadosC() {
       .pipe(
         map((tracks) => {
           this. ListaContrato = tracks['data'];
+          console.log(tracks['data']);
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this. ListaContrato.length === 0) {
             this.loading = false;
@@ -197,7 +207,6 @@ obtenerSeleccionadosC() {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
-            
           }
         }),
         catchError((error) => {
@@ -207,8 +216,41 @@ obtenerSeleccionadosC() {
         })
       )
       .subscribe();
-
   }
+ListarGestores()
+  {
+    this.ListaGestor = [];
+        this.api
+        .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
+        .pipe(
+        map((tracks) => {
+          this.ListaGestor = tracks['data'];
+          if (this. ListaGestor.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+
+
+
+
+
+
+
+
+
+
+
   FiltrarElemento() {
     const valor: any = this.txtBusqueda.value?.toString();
     let tipo: number;
@@ -261,6 +303,7 @@ obtenerSeleccionadosC() {
       .subscribe();
   }
   resultado: string = '';
+  resultado2:string='';
   pestanaActiva: string = 'telefonos';
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -268,18 +311,19 @@ obtenerSeleccionadosC() {
   ContratoForms = new FormGroup({
     cont_id: new FormControl( 0, Validators.required),
     per_id: new FormControl(0, Validators.required),
-    tpl_id: new FormControl(0, Validators.required),
-    cont_contactos: new FormControl('', Validators.required),
+    tplea_id: new FormControl(0, Validators.required),
+    cont_contactos: new FormControl(''),
     cont_correos: new FormControl(''),
-    cont_direccion: new FormControl(''),
-    cont_expertenecalificacion: new FormControl(0),
-    cont_formapago: new FormControl(''),
-    cont_gestorquegenera: new FormControl(''),
-    cont_monto: new FormControl(''),
-    cont_razonsocial: new FormControl(''),
-    cont_referencia: new FormControl(''),
-    cont_ruc: new FormControl(''),
-    cont_tipoplan: new FormControl(''),
+    cont_direccion: new FormControl('', Validators.required),
+    cont_expertenecalificacion: new FormControl(0,Validators.required),
+    cont_actividadcomercial:new FormControl('', Validators.required),
+    cont_formapago: new FormControl('', Validators.required),
+    cont_gestorquegenera: new FormControl(0,Validators.required),
+    cont_monto: new FormControl('', Validators.required),
+    cont_razonsocial: new FormControl('', Validators.required),
+    cont_referencia: new FormControl('', Validators.required),
+    cont_ruc: new FormControl('', Validators.required),
+    cont_tipoplan: new FormControl('', Validators.required),
     cont_idgestion: new FormControl(0),
     cont_fecha_act: new FormControl(this.Fechas.fecha()),
     cont_fecha_desact: new FormControl(this.Fechas.fecha()),
@@ -293,13 +337,14 @@ obtenerSeleccionadosC() {
     this.ContratoForms.reset({
       cont_id:0,
       per_id:0,
-      tpl_id:0,
+      tplea_id:0,
       cont_contactos:'',
       cont_correos:'',
       cont_direccion:'',
       cont_expertenecalificacion:0,
+      cont_actividadcomercial:'',
       cont_formapago:'',
-      cont_gestorquegenera:'',
+      cont_gestorquegenera:0,
       cont_monto:'',
       cont_razonsocial:'',
       cont_referencia:'',
@@ -313,7 +358,6 @@ obtenerSeleccionadosC() {
       cont_esactivo:true
     });
   }
-
   ActDesControles(num:number){
     if(num === 0){ //inactivos
       this.ContratoForms.get('cont_id')?.disable()
@@ -323,6 +367,7 @@ obtenerSeleccionadosC() {
       this.ContratoForms.get('cont_correos')?.disable()
       this.ContratoForms.get('cont_direccion')?.disable()
       this.ContratoForms.get('cont_expertenecalificacion')?.disable()
+      this.ContratoForms.get('cont_actividadcomercial')?.disable()
       this.ContratoForms.get('cont_formapago')?.disable()
       this.ContratoForms.get('cont_gestorquegenera')?.disable()
       this.ContratoForms.get('cont_monto')?.disable()
@@ -337,7 +382,6 @@ obtenerSeleccionadosC() {
       this.ContratoForms.get('cont_fecha_in')?.disable();
       this.ContratoForms.get('cont_fecha_mod')?.disable();
       this.ContratoForms.get('cor_esactivo')?.disable();
-      
     }
     if(num === 1){ //activos
       this.ContratoForms.get('cont_id')?.enable()
@@ -347,6 +391,7 @@ obtenerSeleccionadosC() {
       this.ContratoForms.get('cont_correos')?.enable()
       this.ContratoForms.get('cont_direccion')?.enable()
       this.ContratoForms.get('cont_expertenecalificacion')?.enable()
+      this.ContratoForms.get('cont_actividadcomercial')?.enable()
       this.ContratoForms.get('cont_formapago')?.enable()
       this.ContratoForms.get('cont_gestorquegenera')?.enable()
       this.ContratoForms.get('cont_monto')?.enable()
@@ -369,6 +414,7 @@ obtenerSeleccionadosC() {
       this.ContratoForms.get('cont_correos')?.enable()
       this.ContratoForms.get('cont_direccion')?.enable()
       this.ContratoForms.get('cont_expertenecalificacion')?.enable()
+      this.ContratoForms.get('cont_actividadcomercial')?.enable()
       this.ContratoForms.get('cont_formapago')?.enable()
       this.ContratoForms.get('cont_gestorquegenera')?.enable()
       this.ContratoForms.get('cont_monto')?.enable()
@@ -380,7 +426,6 @@ obtenerSeleccionadosC() {
       this.ContratoForms.get('cont_esactivo')?.enable()
     }
   }
-
   AgregarEditarElemento(num: number) {
     if (num === 1) {
       this.ActDesControles(0);
@@ -405,11 +450,11 @@ obtenerSeleccionadosC() {
   }
 
   GuardarObjeto(datos:any) {
-    console.log(datos)
     datos.per_id=Number(datos.per_id);
-    datos.corr_tip_id=Number(datos.corr_tip_id);
-    datos.cor_esactivo =datos.cor_esactivo.toString() === 'true' ? '1' : '0';
-    datos.cor_predeterminado=datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
+    datos.tplea_id=Number(datos.tplea_id);
+    datos.cont_expertenecalificacion=Number(datos.cont_expertenecalificacion);
+    datos.cont_gestorquegenera=datos.cont_gestorquegenera.toString();
+    datos.cont_esactivo =datos.cont_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutContrato(datos)
@@ -494,7 +539,7 @@ obtenerSeleccionadosC() {
     this.ContratoForms.patchValue({
       cont_id:datos.cont_id,
       per_id:datos.per_id,
-      tpl_id:datos.tpl_id,
+      tplea_id:datos.tpl_id,
       cont_contactos:datos.cont_contactos,
       cont_correos:datos.cont_correos,
       cont_direccion:datos.cont_direccion,
@@ -669,8 +714,7 @@ this.ListaCorreos.forEach(() =>
     new FormGroup({ seleccionado: new FormControl(false) })
   )
 );
-    console.log(this.ListaTelefonos);
-    console.log(this.ListaCorreos);
+ 
     this.loading = false;
   });
 }

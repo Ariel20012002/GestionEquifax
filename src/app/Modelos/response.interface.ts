@@ -362,37 +362,125 @@ export interface GestionLlamadasI {
   pgs_id: number;
   gest_id_gestor_asign: number;
 }
+export interface Cliente_ContratoI
+{
+  cli_con_id: number;
+  cont_id: number;
+  ests_id: number;
+  clicon_entrega_documentos_gestor?: string;
+  clicon_entrega_documentos_coordinador?: string;
+  clicon_gestor_in?: string;
+  clicon_gestor_up?: string;
+  clicon_gestor_rem?: string;
+  clicon_gestor_act?: string;
+  clicon_gestor_desact?: string;
+  clicon_fecha_in?:Date;
+  clicon_fecha_up?: Date;
+  clicon_fecha_act?: Date;
+  clicon_fecha_rem?: Date;
+  clicon_fecha_desact?: Date;
+  ges_id_interactua: number;
+  clicon_esactivo?: string; 
+}
 export interface ContratoI
 {
-cont_id:number;
-per_id:number;
-cont_gestorquegenera:string
-tplea_id:number;
-cont_idgestion:number;
-cont_expertenecalificacion:number;
-cont_ruc:string;
-cont_razonsocial:string;
-cont_actividadcomercial:string
-cont_contactos:string;
-cont_correos:string;
-cont_tipoplan:string;
-cont_formapago:string;
-cont_direccion:string
-cont_referencia:string;
-cont_monto:string;
-cont_gestor_in:string;
-cont_gestor_mod:string;
-cont_gestor_rem:string;
-cont_gestor_act:string;
-cont_gestor_desact:string;
-cont_fecha_in:Date;
-cont_fecha_mod:Date;
-cont_fecha_rem:Date;
-cont_fecha_act:Date;
-cont_fecha_desact:Date;
-cont_esactivo:string
+  cont_id:number;
+  per_id:number;
+  cont_gestorquegenera:string
+  tplea_id:number;
+  cont_idgestion:number;
+  cont_expertenecalificacion:number;
+  cont_ruc:string;
+  cont_razonsocial:string;
+  cont_actividadcomercial:string
+  cont_contactos:string;
+  cont_correos:string;
+  cont_tipoplan:string;
+  cont_formapago:string;
+  cont_direccion:string
+  cont_referencia:string;
+  cont_monto:string;
+  cont_gestor_in:string;
+  cont_gestor_mod:string;
+  cont_gestor_rem:string;
+  cont_gestor_act:string;
+  cont_gestor_desact:string;
+  cont_fecha_in:Date;
+  cont_fecha_mod:Date;
+  cont_fecha_rem:Date;
+  cont_fecha_act:Date;
+  cont_fecha_desact:Date;
+  cont_esactivo:string
 }
-
+export interface Cabercera_DocumentosI
+{
+  cab_doc_id: number;
+  cli_con_id: number;
+  cab_doc_gestorsubeid: number;
+  cab_doc_aprobado: string;
+  cab_doc_observacion?: string;
+  cab_doc_gestor_in?: string;
+  cab_doc_gestor_up?: string;
+  cab_doc_gestor_rem?: string;
+  cab_doc_gestor_act?: string;
+  cab_doc_gestor_desact?: string;
+  cab_doc_fecha_act?: Date;
+  cab_doc_fecha_desact?:Date;
+  cab_doc_fecha_in?: Date;
+  cab_doc_fecha_rem?: Date;
+  cab_doc_fecha_up?: Date;
+  cab_doc_tipo?: string;
+  cab_doc_esactivo?: string;
+}
+export interface Detalle_DocumentosI
+{
+  det_doc_id: number;
+  cab_doc_id: number;
+  det_doc_nombre?: string;
+  det_doc_extension?: string;
+  det_doc_ruta?: string;
+  det_doc_observacion?: string;
+  det_doc_gestor_in?: string;
+  det_doc_gestor_up?: string;
+  det_doc_gestor_rem?: string;
+  det_doc_gestor_act?: string;
+  det_doc_gestor_desact?: string;
+  det_doc_fecha_act?: Date
+  det_doc_fecha_desact?: Date;
+  det_doc_fecha_in?: Date;
+  det_doc_fecha_rem?: Date;
+  det_doc_fecha_up?: Date;
+  det_doc_esactivo: string;
+}
+export interface DetalleDocumentosI{
+  det_doc_id: number;
+  cab_doc_id: number;
+  det_doc_nombre?: string;
+  det_doc_extension?: string;
+  det_dic_ruta?: string;
+  det_doc_observacion?: string;
+  det_doc_esactivo?: string;
+}
+export interface CabeceraDocumentos{
+  cab_doc_id: number;
+  cli_con_id: number;
+  cab_doc_gestorsubeid: number;
+  cab_doc_aprobado: string;
+  cab_doc_observacion?: string;
+  cab_doc_gestor_in?: string;
+  cab_doc_gestor_up?: string;
+  cab_doc_gestor_rem?: string;
+  cab_doc_gestor_act?: string;
+  cab_doc_gestor_desact?: string;
+  cab_doc_fecha_act?: string;
+  cab_doc_fecha_desact?: string;
+  cab_doc_fecha_in?: string;
+  cab_doc_fecha_rem?: string;
+  cab_doc_fecha_up?: string;
+  cab_doc_tipo?: string;
+  cab_doc_esactivo?: string;
+  detalles:DetalleDocumentosI[];
+}
 ////////////////////////////////////////////////  COMPLEMENTOS NECESARIOS ////////////////////////////////////////////////////////////
 export interface AsignacionFiltroI {
   identificacion: string;

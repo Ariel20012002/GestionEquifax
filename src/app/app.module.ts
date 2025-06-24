@@ -37,6 +37,9 @@ import { GestionesasignadasComponent } from './Paginas/Persona/gestionesasignada
 import { ContratoComponent } from './Paginas/Persona/contrato/contrato.component';
 import { DireccionComponent } from './Paginas/Persona/direccion/direccion.component';
 import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
+import { ClientecontratoComponent } from './Paginas/Persona/clientecontrato/clientecontrato.component';
+import { CabeceradocumnetosComponent } from './Paginas/Persona/cabeceradocumnetos/cabeceradocumnetos.component';
+
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -68,7 +71,9 @@ registerLocaleData(localeEs);
     ContratoComponent,
     DireccionComponent,
     GestionesComponent,
-    EstadoComponent
+    EstadoComponent,
+    ClientecontratoComponent,
+    CabeceradocumnetosComponent
   ],
   imports: [
     BrowserModule,
