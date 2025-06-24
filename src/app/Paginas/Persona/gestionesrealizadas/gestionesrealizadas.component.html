@@ -224,13 +224,13 @@
                                         <th>Acciones</th>
                                         <th>Id Gestion</th>
                                         <th id="ThIdentificacion">Identificacion</th>
-                                        <th id="ThNombre">Nombres y Apellidos</th>
+                                        <th id="ThNombre">Nombres y Apellidos</th>  
                                         <th id="ThNombreComercial">Nombre Comercial</th>
                                         <th class="OcultarMax450px">Actividad Economica</th>
                                         <th class="OcultarMax450px">Gestor</th>
                                         <th class="OcultarMax450px">Servicio</th>
                                         <th class="OcultarMax450px">Estado</th>
-                                        <th class="OcultarMax450px">Contactado</th>
+                                        <th class="OcultarMax450px">Puntaje</th>
                                         <th class="OcultarMax450px">Volver a LLamar</th>
                                         <th class="OcultarMax450px">Fecha Volver a llamar</th>
                                         <th class="OcultarMax450px">Fecha Gestion</th>
@@ -256,7 +256,7 @@
                                         <th>{{datos.Gestion.Gestor.ges_nombres+' '+datos.Gestion.Gestor.ges_apellidos}}   
                                         <th>{{datos.Servicio}}</th>
                                         <th>{{datos.Gestion.Estado.est_descripcion}}</th>
-                                        <th>{{datos.Gestion.gest_llam_contactado == '1' ? 'Si': 'No'}}</th>
+                                        <th>{{datos.Gestion.gest_score}}</th>
                                         <th>{{datos.Gestion.gest_volverallamar == '1' ? 'Si' : 'No'}}</th>
                                         <th>{{datos.Gestion.gest_llam_fecha_volverallamar ==
                                             null?null:Fechas.fechaCortaAbt(datos.Gestion.gest_llam_fecha_volverallamar)}}
