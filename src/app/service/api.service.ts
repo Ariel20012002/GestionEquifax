@@ -2777,8 +2777,6 @@ constructor(
     );
   }
 
-
-
   //***********************BUSQUEDA EXTERNA**********************/
 GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
   const cod = encodeURIComponent(variable);
@@ -2796,10 +2794,6 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     })
   );
 }
-
-
-
-
 
   //********************* GESTIONAR *********************** */
   GetGestionarFracionadoFiltro(filtro: GestionarPropio): Observable<ResponseI> {
@@ -2822,7 +2816,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
-  GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
+   GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
     let direccion = this.url + 'Gestionar/Todos';
     const params = new HttpParams({ fromObject: filtro });
     return this.http.get<any>(direccion, { params }).pipe(
@@ -2931,7 +2925,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
- //********************* PARROQUIA *********************** */
+ //********************* CLIENTE CONTRATO *********************** */
   GetClienteContratoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Cliente_Contrato/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
