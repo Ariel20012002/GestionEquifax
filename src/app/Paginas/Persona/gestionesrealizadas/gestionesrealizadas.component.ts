@@ -325,9 +325,14 @@ export class GestionesrealizadasComponent implements OnInit {
     const ThNombre = document.getElementById(
       'ThNombre'
     ) as HTMLInputElement;
+    const ThNombreComercial = document.getElementById(
+      'ThNombreComercial'
+    ) as HTMLInputElement;
+
 
     ThNombre.style.color = '';
     ThIdentificacion.style.color = '';
+    ThNombreComercial.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -341,6 +346,9 @@ export class GestionesrealizadasComponent implements OnInit {
     ) as HTMLInputElement;
     const ThNombre = document.getElementById(
       'ThNombre'
+    ) as HTMLInputElement;
+    const ThNombreComercial = document.getElementById(
+      'ThNombreComercial'
     ) as HTMLInputElement;
 
     if (this.FirltroPor === 'Identificacion') {
@@ -374,6 +382,22 @@ export class GestionesrealizadasComponent implements OnInit {
         ThNombre.style.color = '';
       }
     }
+
+    if (this.FirltroPor === 'Nombre Comercial') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaGestion.filter((elemento) => {
+          return elemento.gest_nombrecomercial.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThNombreComercial.style.color = 'red';
+      } else {
+        ThNombreComercial.style.color = '';
+      }
+    }
   }
  
   VaciarFiltro() {
@@ -386,8 +410,12 @@ export class GestionesrealizadasComponent implements OnInit {
     const ThNombre = document.getElementById(
       'ThNombre'
     ) as HTMLInputElement;
+    const ThNombreComercial = document.getElementById(
+      'ThNombreComercial'
+    ) as HTMLInputElement;
     ThIdentificacion.style.color = '';
     ThNombre.style.color = '';
+    ThNombreComercial.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');

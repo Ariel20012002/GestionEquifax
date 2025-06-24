@@ -114,7 +114,7 @@
                                                     <div class="col-md-3 col-6">
                                                         <div class="form-group">
                                                             <span
-                                                                title="Cantidad de meses sin gestión">Contactabilidad</span>
+                                                                title="Cantidad de meses sin gestión">Estado</span>
 
                                                             <select style="height: 35px;" class="form-select"
                                                                 (click)="ListaEstado.length == 0?ListarEstado():null"
@@ -197,7 +197,10 @@
                                                     (click)="FiltrarPor('Nombre')">
                                                     <a>Nombre</a>
                                                 </li>
-
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Nombre Comercial')">
+                                                    <a>Nombre Comercial</a>
+                                                </li>
                                             </ul>
                                         </div>
 
@@ -222,7 +225,7 @@
                                         <th>Id Gestion</th>
                                         <th id="ThIdentificacion">Identificacion</th>
                                         <th id="ThNombre">Nombres y Apellidos</th>
-                                        <th id="">Nombre Comercial</th>
+                                        <th id="ThNombreComercial">Nombre Comercial</th>
                                         <th class="OcultarMax450px">Actividad Economica</th>
                                         <th class="OcultarMax450px">Gestor</th>
                                         <th class="OcultarMax450px">Servicio</th>
