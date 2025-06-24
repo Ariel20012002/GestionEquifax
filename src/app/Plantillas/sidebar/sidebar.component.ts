@@ -77,7 +77,7 @@ export class SidebarComponent implements OnInit{
         elemento.men_url === 'descargarcertificado'||
         elemento.men_url === 'cargar' ||
         elemento.men_url === 'configuracion' ||
-        elemento.men_url === 'gestionesasignadas' ||
+        elemento.men_url === 'gestionesrealizadas' ||
         elemento.men_url === 'gestiones' ||
         elemento.men_url === 'reportes'
       );

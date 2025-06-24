@@ -228,7 +228,7 @@ export class DireccionComponent implements OnInit {
     dir_fecha_in: new FormControl(this.Fechas.fecha()),
     dir_fecha_up: new FormControl(this.Fechas.fecha()),
     dir_esactivo: new FormControl(true),
-    dir_origendatos: new FormControl('Sistema_CobroSys'),
+    dir_origendatos: new FormControl('Gestion_Equifax'),
   });  
 
   ResetDireccionesForms() {

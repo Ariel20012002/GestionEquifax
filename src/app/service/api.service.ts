@@ -29,6 +29,7 @@ import {
   EstadoI,
   EstadoSeguimientoI,
   ExpCalificacionI,
+  FiltroGestion,
   FiltroAsignacionesGestores,
   MenuI, 
   PaisI,
@@ -48,7 +49,9 @@ import {
   UploadFileI,
   UsuariosI, 
   ContratoI,
-  FiltroBuscarAsignacionesGestores
+  FiltroBuscarAsignacionesGestores,
+  FiltroAsignacionesGestoresGestion,
+  GestionGC
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2517,7 +2520,7 @@ constructor(
   }
 
   GetAsignacionGestorFiltro(
-    filtro: FiltroAsignacionesGestores
+    filtro: FiltroAsignacionesGestoresGestion
   ): Observable<ResponseI> {
     let direccion = this.url + 'Persona_Gestor_Servicio/Buscar';
     const params = new HttpParams({ fromObject: filtro });
@@ -2755,6 +2758,25 @@ constructor(
     );
   } 
 
+  GetGestionFracionadoFiltro(filtro: FiltroGestion): Observable<ResponseI> {
+    let direccion = this.url + 'Gestion/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
 
 
   //***********************BUSQUEDA EXTERNA**********************/
@@ -2784,6 +2806,115 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     let direccion = this.url + 'Gestionar/Filtro';
     const params = new HttpParams({ fromObject: filtro });
     return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
+    let direccion = this.url + 'Gestionar/Todos';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  
+  //********************* CALIFICACION *********************** */
+  GetCalificacionFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Calificacion/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetCalificacionFracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Calificacion/Filtro' + cod + ',' + tipo;
+
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PostCalificacion(elemento: CalificacionI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Calificacion';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PutCalificacion(elemento: CalificacionI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Calificacion';
+
+    return this.http.put<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
       }),
