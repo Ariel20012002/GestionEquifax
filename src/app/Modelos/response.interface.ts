@@ -340,6 +340,8 @@ export interface GestionLlamadasI {
   ges_id: number;
   serv_id: number;
   per_id: number;
+  pgs_id: number;
+  gest_id_gestor_asign: number;
   gest_estadoruc: string;
   gest_nombrecomercial: string;
   gest_nombrereplegal: string;
@@ -362,8 +364,6 @@ export interface GestionLlamadasI {
   gest_llam_fecha_volverallamar: Date;
   gest_llam_contactado: string;
   gest_esactivo: string;
-  pgs_id: number;
-  gest_id_gestor_asign: number;
 }
 export interface Cliente_ContratoI
 {
