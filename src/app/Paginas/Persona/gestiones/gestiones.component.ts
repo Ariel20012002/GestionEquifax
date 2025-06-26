@@ -781,7 +781,7 @@ export class GestionesComponent implements OnInit {
           this.ListaCorreos = datos.correos;
           this.ListaDirecciones = datos.direcciones;
           this.ListaTelefonos = datos.telefonos;
-          this.ListaPersonaGestorServicio = datos.asignaciones
+          //this.ListaPersonaGestorServicio = datos.asignaciones
         }
       }),
       catchError((error) => {
@@ -792,8 +792,10 @@ export class GestionesComponent implements OnInit {
     .subscribe();
   }
 
-  // ****************************************** INFORMACION ADICIONAL DEL CLIENTE (PERSONA)  *****************************************************************
+  AsignacionSeleccionado: any | null;
+  
 
+  // ****************************************** INFORMACION ADICIONAL DEL CLIENTE (PERSONA)  *****************************************************************
   ListaCorreos: any[] = [];
   ListaDirecciones: any[] = [];
   ListaTelefonos: any[] = [];
@@ -829,9 +831,11 @@ export class GestionesComponent implements OnInit {
             if (tipo == 4) {
               this.ListaTelefonos = datos;
             }
+            /*
             if (tipo == 5) {
               this.ListaPersonaGestorServicio = datos;
             }
+            */
           }
         }),
         catchError((error) => {

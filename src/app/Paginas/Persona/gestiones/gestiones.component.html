@@ -466,9 +466,56 @@
                         </section>
 
                         <!-- FORMULARIO DE GESTION -->
-                            <section class="row">
-                                <!-- Informacion de la Gestion -->
-                                <section class="col-lg-9 connectedSortable ui-sortable">
+                        <div *ngIf="AsignacionSeleccionado as asg"> 
+                            <section  *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != 1" class="content mt-2">
+                                <section class="row">
+                                    <!-- Informacion de la Gestion -->
+                                    <section class="col-lg-9 connectedSortable ui-sortable">
+                                        <div class="card direct-chat">
+                                            <div class="card-header card-info card-outline">
+                                                <div class="card-tools">
+                                                    <button type="button" class="btn btn-tool"
+                                                        data-card-widget="collapse">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-11">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <span>Gestión&nbsp;</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body small">
+                                                <div class="row">
+                                                
+                                                </div>
+                                            </div>
+                                            <div class="card-body small">
+
+                                            </div>
+
+                                            <div class="card-footer" style="max-height: 50px;">
+                                                <div class="row">
+                                                    <div class="form-group">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                        
+                                </section>
+                            </section>
+                        </div>
+                        
+                        <!-- Botones de acceso -->
+                        <section class="col-lg-3 connectedSortable ui-sortable">
+                            <!-- Botones de acceso -->
+                            <div class="row">
+                                <div class="col-12">
                                     <div class="card direct-chat">
                                         <div class="card-header card-info card-outline">
                                             <div class="card-tools">
@@ -477,81 +524,40 @@
                                                     <i class="fas fa-minus"></i>
                                                 </button>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-11">
-                                                    <div class="btn-group" role="group" aria-label="Basic example">
-                                                        <span>Gestión&nbsp;</span>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </div>
-                                        <div class="card-body small">
-                                            <div class="row">
-                                            
-                                            </div>
-                                        </div>
-                                        <div class="card-body small">
-
-                                        </div>
-
-                                        <div class="card-footer" style="max-height: 50px;">
-                                            <div class="row">
+                                        <div class="card-body">
+                                            <div class="row mt-2">
                                                 <div class="form-group">
-
+                                                    <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                        (click)="AbrirModalAgregarCorreos(0)"
+                                                        ngbTooltip="Agregar Correos">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                        <span>&nbsp;Correo&nbsp;</span>
+                                                        <i class="fa-solid fa-envelopes-bulk"></i>
+                                                    </a>
+                                                    <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                        (click)="AbrirModalAgregarDirecciones(0)"
+                                                        ngbTooltip="Agregar Dirección">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                        <span>&nbsp;Dirección&nbsp;</span>
+                                                        <i class="fa-solid fa-map-location-dot"></i>
+                                                    </a>
+                                                    <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                        (click)="AbrirModalAgregarTelefono(0)"
+                                                        ngbTooltip="Agregar Teléfono">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                        <span>&nbsp;Teléfono&nbsp;</span>
+                                                        <i class="fa-solid fa-phone-volume"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </section>
+                                </div>
+                            </div>
 
-                                <!-- Botones de acceso -->
-                                <section class="col-lg-3 connectedSortable ui-sortable">
-                                    <!-- Botones de acceso -->
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="card direct-chat">
-                                                <div class="card-header card-info card-outline">
-                                                    <div class="card-tools">
-                                                        <button type="button" class="btn btn-tool"
-                                                            data-card-widget="collapse">
-                                                            <i class="fas fa-minus"></i>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                                <div class="card-body">
-                                                    <div class="row mt-2">
-                                                        <div class="form-group">
-                                                            <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                (click)="AbrirModalAgregarCorreos(0)"
-                                                                ngbTooltip="Agregar Correos">
-                                                                <i class="fa-solid fa-plus"></i>
-                                                                <span>&nbsp;Correo&nbsp;</span>
-                                                                <i class="fa-solid fa-envelopes-bulk"></i>
-                                                            </a>
-                                                            <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                (click)="AbrirModalAgregarDirecciones(0)"
-                                                                ngbTooltip="Agregar Dirección">
-                                                                <i class="fa-solid fa-plus"></i>
-                                                                <span>&nbsp;Dirección&nbsp;</span>
-                                                                <i class="fa-solid fa-map-location-dot"></i>
-                                                            </a>
-                                                            <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                (click)="AbrirModalAgregarTelefono(0)"
-                                                                ngbTooltip="Agregar Teléfono">
-                                                                <i class="fa-solid fa-plus"></i>
-                                                                <span>&nbsp;Teléfono&nbsp;</span>
-                                                                <i class="fa-solid fa-phone-volume"></i>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                        </section>
 
-                                </section>
-
-                            </section>
 
 
                     </section>
