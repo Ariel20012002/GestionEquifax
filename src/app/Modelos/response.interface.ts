@@ -207,6 +207,9 @@ export interface Persona_Gestor_ServicioI {
   pgs_fecha_in: Date;
   pgs_fecha_up: Date;  
   pgs_esactivo: string;
+  pgs_estado_contacta: string;
+  pgs_id_ultima_gestion: number;
+  pgs_esaprobacion: string;
 }
 
 export interface Tipo_CorreoI {

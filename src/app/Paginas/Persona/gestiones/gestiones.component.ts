@@ -34,7 +34,8 @@ import {
   Tipo_TelefonoI,
   FiltroAsignacionesGestoresGestion,
   FiltroGestion,
-  CalificacionI
+  CalificacionI,
+  ServicioI
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -203,7 +204,7 @@ export class GestionesComponent implements OnInit {
       .GetCalificacionFracionado(0, 0)
       .pipe(
         map((tracks) => {
-          this.ListaEstado = tracks['data'];
+          this.ListaCalificacion = tracks['data'];
         }),
         catchError((error) => {
           this.loading = false;
@@ -341,6 +342,26 @@ export class GestionesComponent implements OnInit {
     { id: 3, name: 'PASIVO', value: '3' }
   ];
 
+  ContestaOpc: any[] = [
+    { id: 0, name: 'NO', value: '0' },
+    { id: 1, name: 'SI', value: '1' }
+  ];
+
+  CalificaOpc: any[] = [
+    { id: 0, name: 'NO', value: '0' },
+    { id: 1, name: 'SI', value: '1' }
+  ];
+
+  PendienteVolverLlamarOpc: any[] = [
+    { id: 0, name: 'NO', value: '0' },
+    { id: 1, name: 'SI', value: '1' }
+  ];
+
+  LlamadaPendienteOpc: any[] = [
+    { id: 0, name: 'NO', value: '0' },
+    { id: 1, name: 'SI', value: '1' }
+  ];
+
   GestionLlamadaForms = new FormGroup(
     {
       gest_id: new FormControl(0, Validators.required),
@@ -353,21 +374,16 @@ export class GestionesComponent implements OnInit {
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
-      calf_id: new FormControl(0, [
-        this.validar.VFN_SoloNumeros(),
-      ]),
+      calf_id: new FormControl(''),
       gest_score: new FormControl(''),
       gest_detalleplan: new FormControl(''),
-      gest_contesta: new FormControl(false),
-      gest_califica: new FormControl(false),
+      gest_contesta: new FormControl(''),
+      gest_califica: new FormControl(''),
       gest_volverallamar: new FormControl(false),
-      gest_pendientevolverallamar: new FormControl(false),
+      gest_pendientevolverallamar: new FormControl(''),
       gest_detalle: new FormControl(''),
-      est_id: new FormControl(0, [
-        Validators.required,
-        this.validar.VFN_SoloNumeros(),
-      ]),
-      gest_llam_pendiente: new FormControl(false),
+      est_id: new FormControl(''),
+      gest_llam_pendiente: new FormControl(''),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
@@ -395,16 +411,16 @@ export class GestionesComponent implements OnInit {
       gest_nombrecomercial: '',
       gest_nombrereplegal: '',
       gest_actividadeconomica: '',
-      calf_id: 0, 
+      calf_id: '', 
       gest_score: '',
       gest_detalleplan: '',
-      gest_contesta: false,
-      gest_califica: false,
+      gest_contesta: '',
+      gest_califica: '',
       gest_volverallamar: false,
-      gest_pendientevolverallamar: false,
+      gest_pendientevolverallamar: '',
       gest_detalle: '',
-      est_id: 0,
-      gest_llam_pendiente: false,
+      est_id: '',
+      gest_llam_pendiente: '',
       gest_llam_fecha_in: this.fechas.fecha(),
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
@@ -418,6 +434,7 @@ export class GestionesComponent implements OnInit {
   ResetGestionLlamadaFormsEspecificos() {
     this.GestionLlamadaForms.patchValue({
       gest_volverallamar: false,
+      gest_pendientevolverallamar: '',
       gest_llam_fecha_volverallamar: ''
     });
   }
@@ -428,17 +445,18 @@ export class GestionesComponent implements OnInit {
     this.ListaEstado = [];
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
-      est_id: 0,
+      calf_id: '',
+      est_id: '',
       gest_llam_contactado: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
       gest_detalleplan: '',
       gest_score: '',
       gest_volverallamar: false,
-      gest_contesta: false,
-      gest_califica: false,
-      gest_pendientevolverallamar: false,
-      gest_llam_pendiente: false,
+      gest_contesta: '',
+      gest_califica: '',
+      gest_pendientevolverallamar: '',
+      gest_llam_pendiente: '',
       gest_llam_fecha_volverallamar: '',
       editable: 0,
     });
@@ -446,6 +464,7 @@ export class GestionesComponent implements OnInit {
   
   VolverLlamarCheck() {
     this.GestionLlamadaForms.patchValue({
+      gest_pendientevolverallamar: '',
       gest_llam_fecha_volverallamar: ''
     });
   }
@@ -600,12 +619,14 @@ export class GestionesComponent implements OnInit {
     datos.gest_id_gestor_asign = Number(datos.gest_id_gestor_asign);
     datos.gest_estadoruc = Number(datos.gest_estadoruc);
     datos.calf_id = Number(datos.calf_id);
+    /*
     datos.gest_contesta = datos.gest_contesta.toString() === 'true' ? '1' : '0';
     datos.gest_califica = datos.gest_califica.toString() === 'true' ? '1' : '0';
+    */
     datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
-    datos.gest_pendientevolverallamar = datos.gest_pendientevolverallamar.toString() === 'true' ? '1' : '0';
+    //datos.gest_pendientevolverallamar = datos.gest_pendientevolverallamar.toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
-    datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
+    //datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
     datos.gest_llam_fecha_volverallamar =
       datos.gest_llam_fecha_volverallamar == ''
         ? minDate
@@ -689,13 +710,13 @@ export class GestionesComponent implements OnInit {
       calf_id: datos.calf_id,
       gest_score: datos.gest_score,
       gest_detalleplan: datos.gest_detalleplan,
-      gest_contesta: datos.gest_contesta == '1' ? true : false,
-      gest_califica: datos.gest_califica == '1' ? true : false,
+      gest_contesta: datos.gest_contesta,
+      gest_califica: datos.gest_califica,
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
-      gest_pendientevolverallamar: datos.gest_pendientevolverallamar == '1' ? true : false,
+      gest_pendientevolverallamar: datos.gest_pendientevolverallamar,
       gest_detalle: datos.gest_detalle,
       est_id: datos.est_id,
-      gest_llam_pendiente: datos.gest_llam_pendiente == '1' ? true : false,
+      gest_llam_pendiente: datos.gest_llam_pendiente,
       gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
       gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
@@ -712,7 +733,9 @@ export class GestionesComponent implements OnInit {
 
   // ****************************************** INFORMACION DEL CLIENTE (PERSONA)  *****************************************************************
   PersonaInf!: PersonaI | null;
+  ServicioInf: ServicioI | null;
   TipoVistaInfPersona: number = 0;
+  AsignacionInf!: Persona_Gestor_ServicioI | null;
 
   BuscarInfPersona(dato: any, tipo: number) {
       const CargandoLoad = document.getElementById(
@@ -738,7 +761,7 @@ export class GestionesComponent implements OnInit {
         } else {
           this.PersonaInf = datos.persona;
           this.Persona = this.PersonaInf!.per_nombrecompleto;
-          
+          this.AsignacionInf = datos.asignacion;
           /*
           this.ListaProductos = datos.credito;
           this.ListaProductosCount = datos.credito.length;
@@ -791,10 +814,7 @@ export class GestionesComponent implements OnInit {
     )
     .subscribe();
   }
-
-  AsignacionSeleccionado: any | null;
   
-
   // ****************************************** INFORMACION ADICIONAL DEL CLIENTE (PERSONA)  *****************************************************************
   ListaCorreos: any[] = [];
   ListaDirecciones: any[] = [];
@@ -1504,6 +1524,7 @@ export class GestionesComponent implements OnInit {
 
     this.TituloFormulario = '';
     this.Persona = '';
+    this.ListaCalificacion = []
     this.ListaEstado = [];
     this.PersonaInf = null;
     this.ListaCorreos = [];

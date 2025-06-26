@@ -109,9 +109,9 @@
                                                     <span><small>*</small>Tipo de identificacion por</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 formControlName="per_idtipodeidentificacion">
-                                                <option  value="" disabled selected>
-                                                    Seleccione ...
-                                                </option>
+                                                    <option  value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
                                                     <option *ngFor="let s of TipoIdentificacion"
                                                         [value]="s.id">
                                                         {{s.name}}
