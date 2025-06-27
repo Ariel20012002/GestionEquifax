@@ -337,9 +337,9 @@ export class GestionesComponent implements OnInit {
   Persona: string = '';
 
   EstadoRUC: any[] = [
-    { id: 1, name: 'ACTIVO', value: '1' },
-    { id: 2, name: 'SUSPENDIDO', value: '2' },
-    { id: 3, name: 'PASIVO', value: '3' }
+    { id: 1, name: 'ACTIVO', value: 'ACTIVO' },
+    { id: 2, name: 'SUSPENDIDO', value: 'SUSPENDIDO' },
+    { id: 3, name: 'PASIVO', value: 'PASIVO' }
   ];
 
   ContestaOpc: any[] = [
@@ -380,7 +380,7 @@ export class GestionesComponent implements OnInit {
       gest_contesta: new FormControl(''),
       gest_califica: new FormControl(''),
       gest_volverallamar: new FormControl(false),
-      gest_pendientevolverallamar: new FormControl(''),
+      gest_pendientevolverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
       est_id: new FormControl(''),
       gest_llam_pendiente: new FormControl(''),
@@ -417,7 +417,7 @@ export class GestionesComponent implements OnInit {
       gest_contesta: '',
       gest_califica: '',
       gest_volverallamar: false,
-      gest_pendientevolverallamar: '',
+      gest_pendientevolverallamar: false,
       gest_detalle: '',
       est_id: '',
       gest_llam_pendiente: '',
@@ -434,7 +434,7 @@ export class GestionesComponent implements OnInit {
   ResetGestionLlamadaFormsEspecificos() {
     this.GestionLlamadaForms.patchValue({
       gest_volverallamar: false,
-      gest_pendientevolverallamar: '',
+      gest_pendientevolverallamar: false,
       gest_llam_fecha_volverallamar: ''
     });
   }
@@ -443,6 +443,7 @@ export class GestionesComponent implements OnInit {
     this.TituloFormulario = 'Gestionar';
     this.CamposVisuales.patchValue(0);
     this.ListaEstado = [];
+    this.ListaCalificacion = [];
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       calf_id: '',
@@ -455,16 +456,42 @@ export class GestionesComponent implements OnInit {
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
-      gest_pendientevolverallamar: '',
+      gest_pendientevolverallamar: false,
       gest_llam_pendiente: '',
       gest_llam_fecha_volverallamar: '',
       editable: 0,
     });
   }
-  
+
+  ResetGestionFormsNoContactado() {
+    let tipo = 0;
+    this.api
+    .GetEst_Predeterminados(tipo)
+    .pipe(
+      map((tracks) => {
+        let datos = tracks['data'][0];
+        if (datos.length == 0) {
+          this.alerta.NoExistenDatos();
+        } else {
+          this.GestionLlamadaForms.patchValue({
+            gest_id: 0,
+            est_id: datos.est_id,
+            gest_detalle: 'NO CONTESTA A LOS NÚMEROS REGISTRADOS'
+          });
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
   VolverLlamarCheck() {
     this.GestionLlamadaForms.patchValue({
-      gest_pendientevolverallamar: '',
+      gest_pendientevolverallamar: false,
       gest_llam_fecha_volverallamar: ''
     });
   }
@@ -612,19 +639,22 @@ export class GestionesComponent implements OnInit {
 
   GuardarObjeto(datos: any) {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+    
+    /*
     datos.ges_id = Number(datos.ges_id);
     datos.serv_id = Number(datos.serv_id);
     datos.per_id = Number(datos.per_id);
     datos.pgs_id = Number(datos.pgs_id);
-    datos.gest_id_gestor_asign = Number(datos.gest_id_gestor_asign);
-    datos.gest_estadoruc = Number(datos.gest_estadoruc);
+    */
+    //datos.gest_id_gestor_asign = Number(datos.gest_id_gestor_asign);
+    //datos.gest_estadoruc = Number(datos.gest_estadoruc);
     datos.calf_id = Number(datos.calf_id);
     /*
     datos.gest_contesta = datos.gest_contesta.toString() === 'true' ? '1' : '0';
     datos.gest_califica = datos.gest_califica.toString() === 'true' ? '1' : '0';
     */
     datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
-    //datos.gest_pendientevolverallamar = datos.gest_pendientevolverallamar.toString() === 'true' ? '1' : '0';
+    datos.gest_pendientevolverallamar = datos.gest_pendientevolverallamar.toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
     //datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
     datos.gest_llam_fecha_volverallamar =
@@ -770,8 +800,13 @@ export class GestionesComponent implements OnInit {
           // this.Producto = produ;
           this.GestionLlamadaForms.patchValue({
             per_id: datos.persona.per_id,
+            serv_id: datos.asignacion.serv_id,
+            pgs_id: datos.asignacion.pgs_id,
+            ges_id: datos.asignacion.ges_idasignado,
+            gest_id_gestor_asign: datos.asignacion.ges_idasignado
             // id_gestor: datos.cliente.id_gestor,
           });
+          console.log(this.GestionLlamadaForms);
           /*
           this.SeleccionarProducto(produ.ope_producto, 1);
           this.GetFiltrarElementoPagos();
@@ -850,6 +885,9 @@ export class GestionesComponent implements OnInit {
             }
             if (tipo == 4) {
               this.ListaTelefonos = datos;
+            }
+            if (tipo == 5) {
+              this.ListaGestionesAnt = datos;
             }
             /*
             if (tipo == 5) {
@@ -1418,6 +1456,23 @@ export class GestionesComponent implements OnInit {
         });
       }
     });
+  }
+
+  // ****************************************** MODAL GESTIONES ANTERIORES *****************************************************************
+  ListaGestionesAnt: any[] = [];
+  AbrirModalGestionesAnteriores() {
+    this.BuscarInfAdicional(5);
+    (<HTMLElement>(
+      document.getElementById('ModalGestionesAnteriores')
+    )).classList.add('modal--show');
+  }
+
+  CerrarModalGestionesAnteriores () {
+    this.ListaGestionesAnt = [];
+    (<HTMLElement>(
+      document.getElementById('ModalGestionesAnteriores')
+    )).classList.remove('modal--show');
+    // this.ResetGestionForms();
   }
 
   /*******************   BUSCAR INFORMACION Y VER IMAGEN  **************************** */

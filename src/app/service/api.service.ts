@@ -2879,6 +2879,25 @@ constructor(
       })
     );
   }
+
+  GetEst_Predeterminados(tipo: number): Observable<ResponseI> {
+    let direccion = this.url + 'Gestionar/Predeterminado' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
   
   //********************* CALIFICACION *********************** */
   GetCalificacionFracionado(codigo: number, rango: number): Observable<ResponseI> {
