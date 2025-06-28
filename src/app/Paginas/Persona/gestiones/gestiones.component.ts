@@ -66,7 +66,7 @@ export class GestionesComponent implements OnInit {
     } else {
       if (per && serv && ges) {
         let varin = {
-          identificacion: per,
+          per_id: per,
           serv_id: Number(serv),
         };
         this.BuscarInfPersona(varin, 0);
