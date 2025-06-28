@@ -806,7 +806,7 @@ export class GestionesComponent implements OnInit {
             gest_id_gestor_asign: datos.asignacion.ges_idasignado
             // id_gestor: datos.cliente.id_gestor,
           });
-          console.log(this.GestionLlamadaForms);
+          //console.log(this.GestionLlamadaForms);
           /*
           this.SeleccionarProducto(produ.ope_producto, 1);
           this.GetFiltrarElementoPagos();
