@@ -500,7 +500,7 @@ export class GestionesComponent implements OnInit {
     let filtro: FiltroGestion = {
       tipo: 12,
       identificacion: this.GestionLlamadaForms.get('per_id')?.value.toString()!,
-      nombres_persona: this.GestionLlamadaForms.get('gest_nombrereplegal')?.value!,
+      nombres_persona: this.GestionLlamadaForms.get('pgs_id')?.value.toString()!,
       servicio: [0],
       gestor: Number(this.Usuario.ges_id),
       estado: 0,
