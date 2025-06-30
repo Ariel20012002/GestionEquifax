@@ -512,6 +512,13 @@ export interface GestionarPropio {
   [key: string]: string | number | string[] | number[];
 }
 
+export interface GestionarPropioUnico {
+  tipo: number;
+  identificacion: string;
+  servicio: string;
+  [key: string]: string | number | string[] | number[];
+}
+
 export interface FiltroAsignacionesGestores {
   tipo: number;
   identificacion: string;

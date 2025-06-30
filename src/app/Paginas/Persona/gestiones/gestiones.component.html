@@ -234,13 +234,27 @@
                                                                         {{ per.per_fallecido === '0' ? 'Vivo' : 'Fallecido' }}
                                                                     </div>
                                                                 </div>
-                                                                  <div *ngIf="per.per_esempresa">
+                                                                <div *ngIf="per.per_esempresa">
                                                                     <strong>Es Empresa</strong><br>
                                                                     <div class="text-muted">
                                                                         {{ per.per_esempresa === '1' ? 'Si' : 'No' }}
                                                                     </div>
                                                                 </div>
+                                                            </div>
+                                                            <div class="col-sm-4 invoice-col">
+                                                                <div *ngIf="per.per_fecha_ultima_gest">
+                                                                    <strong>Ultima gestión</strong><br>
+                                                                    <div class="text-muted">
+                                                                        {{fechas.fechaCortaAbt(per.per_fecha_ultima_gest)}}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
 
+                                                        <div class="row">
+                                                            <hr>
+                                                            <div class="col-8">
+                                                                <h6>Estado: {{per.per_estado}}</h6>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -924,22 +938,23 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionar.length != 0">
+                            <table class="table table-bordered table-responsive  table-auto small" *ngIf="ListaGestionar.length != 0">
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
                                         <th>Acciones</th>
                                         <th id="ThIdentificacion">Identificacion</th>
                                         <th id="ThNombre">Nombres y Apellidos</th>
+                                        <th>Estado</th>
                                         <th>Gestor</th>
                                         <th>Servicio</th>
-                                        <th>Estado</th>
-                                        <th class="OcultarMax450px">Fecha Asig.</th>
+                                        <th>Ultima Gestion</th>
+                                        <th>Rango Edad</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
+                                        <td>{{InicioPaginacion + i + 1}}</td>
                                         <th>
                                             <div class="btn-group" role="group">
                                                 <button class="ml-2 btnGestionar" *ngIf="LecturaEscritura != 0" 
@@ -951,14 +966,15 @@
                                                 </button>
                                             </div>
                                         </th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.gestor}}</th>
-                                        <th>{{datos.servicio}}</th>
-                                        <th>{{datos.pgs_estado_contacta}}</th>
-                                        <th class="OcultarMax450px">{{datos.pgs_fecha_in ==
-                                            null?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
-                                        </th>
+                                        <td>{{datos.identificacion}}</td>
+                                        <td>{{datos.nombres_per}}</td>
+                                        <td>{{datos.estado_per}}</td>
+                                        <td>{{datos.gestor}}</td>
+                                        <td>{{datos.servicio}}</td>
+                                        <td>{{datos.ultima_gestion == null || datos.ultima_gestion ==
+                                            ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
+                                        </td>
+                                        <td>{{datos.edad_per}}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1483,6 +1499,66 @@
                 </div>
 
             </form>
+        </div>
+    </div>
+</section>
+
+<section class="modal" id="ModalGestionesAnteriores">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalGestionesAnteriores()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">Gestiones Anteriores</h2>
+            <section>
+                <h4>{{Persona}}</h4>
+            </section>
+
+            <section class="vertical-center">
+                <div class="table table-sm table-responsive table-hover" style="max-height: 300px">
+                    <div>
+                        <table class="table-auto small">
+                            <small>
+                                <thead>
+                                    <th>#</th>
+                                    <th>Fecha Gestion</th>
+                                    <th>Gestor</th>
+                                    <th>Identificacion</th>
+                                    <th>Nombres Completo</th>
+                                    <th>Nombre Comercial</th>
+                                    <th>Representante Legal</th>
+                                    <th>Calificacion</th>
+                                    <th>Puntaje</th>
+                                    <th>Detalle Plan</th>
+                                    <th>Detalle Gestion</th>
+                                    <th>Estado</th>
+                                    <th>Fecha a Llamar</th>
+                                    <th>Contesta</th>
+                                    <th>Califica</th>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let datos of ListaGestionesAnt; let i = index">
+                                        <td>{{InicioPaginacion + i +1}}</td>
+                                        <td>{{fechas.fechaCortaAbtF1(datos.gest_llam_fecha_gestion)}}</td>
+                                        <td>{{datos.gest_nombres}}</td>
+                                        <td>{{datos.per_identificacion}}</td>
+                                        <td><small>{{datos.per_nombrecompleto}}</small></td>
+                                        <td><small>{{datos.gest_nombrecomercial}}</small></td>
+                                        <td><small>{{datos.gest_nombrereplegal}}</small></td>
+                                        <td><small>{{datos.calificacion}}</small></td>
+                                        <td><small>{{datos.gest_score}}</small></td>
+                                        <td><small>{{datos.gest_detalleplan}}</small></td>
+                                        <td><small>{{datos.gest_detalle}}</small></td>
+                                        <td><small>{{datos.estado}}</small></td>
+                                        <td><small>{{datos.gest_llam_fecha_volverallamar ==
+                                            null?"":fechas.fechaCortaAbt(datos.gest_llam_fecha_volverallamar)}}</small></td>
+                                        <td><small>{{datos.gest_contesta == 1?"Si":"No"}}</small></td>
+                                        <td><small>{{datos.gest_califica == 1?"Si":"No"}}</small></td>
+                                    </tr>
+                                </tbody>
+                            </small>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 </section>

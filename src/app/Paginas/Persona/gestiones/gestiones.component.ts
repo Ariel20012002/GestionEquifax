@@ -37,6 +37,7 @@ import {
   CalificacionI,
   ServicioI
 } from 'src/app/Modelos/response.interface';
+import { ConsoleLogger } from '@microsoft/signalr/dist/esm/Utils';
 
 @Component({
   selector: 'app-gestiones',
@@ -364,13 +365,13 @@ export class GestionesComponent implements OnInit {
 
   GestionLlamadaForms = new FormGroup(
     {
-      gest_id: new FormControl(0, Validators.required),
-      ges_id: new FormControl(0, Validators.required),
-      serv_id: new FormControl(0, Validators.required),
-      per_id: new FormControl(0, Validators.required),
+      gest_id: new FormControl(0),
+      ges_id: new FormControl(0),
+      serv_id: new FormControl(0),
+      per_id: new FormControl(0),
       pgs_id: new FormControl(0),
-      gest_id_gestor_asign: new FormControl(0, Validators.required),
-      gest_estadoruc: new FormControl('', Validators.required),
+      gest_id_gestor_asign: new FormControl(0),
+      gest_estadoruc: new FormControl(''),
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
@@ -777,7 +778,7 @@ export class GestionesComponent implements OnInit {
   this.ActDesControles(1);
   let filtro: GestionarPropio = {
     tipo: 0,
-    identificacion: (dato.per_identificacion == '' ? '0' : dato.per_identificacion)!,
+    identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
     servicio: dato.serv_id,
   };
 
@@ -806,7 +807,8 @@ export class GestionesComponent implements OnInit {
             gest_id_gestor_asign: datos.asignacion.ges_idasignado
             // id_gestor: datos.cliente.id_gestor,
           });
-          //console.log(this.GestionLlamadaForms);
+          console.log(this.PersonaInf);
+          console.log(this.AsignacionInf);
           /*
           this.SeleccionarProducto(produ.ope_producto, 1);
           this.GetFiltrarElementoPagos();
@@ -862,7 +864,12 @@ export class GestionesComponent implements OnInit {
       identificacion: (this.PersonaInf!.per_identificacion == ''
         ? '0'
         : this.PersonaInf!.per_identificacion)!,
-      servicio: 0,
+        servicio: 0
+        /*
+        servicio: (this.AsignacionInf!.serv_id == 0
+        ? 0
+        : this.AsignacionInf!.serv_id)!,
+        */
     };
     this.api
       .GetGestionarFracionadoFiltro(filtro)
@@ -871,7 +878,7 @@ export class GestionesComponent implements OnInit {
           const datos = tracks['data'];
           if (!datos || datos.length == 0) {
             this.alerta.NoExistenDatos();
-            if (tipo == 7) {
+            if (tipo == 5) {
               (<HTMLElement>(
                 document.getElementById('ModalGestionesAnteriores')
               )).classList.remove('modal--show');
@@ -1689,7 +1696,7 @@ export class GestionesComponent implements OnInit {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaGestionar.filter((elemento) => {
-          return elemento.per_identificacion.includes(nombre.toUpperCase());
+          return elemento.identificacion.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
@@ -1705,7 +1712,7 @@ export class GestionesComponent implements OnInit {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this.ListaGestionar.filter((elemento) => {
-          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+          return elemento.nombres_per.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
