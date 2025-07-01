@@ -764,9 +764,22 @@ export class GestionesComponent implements OnInit {
 
   // ****************************************** INFORMACION DEL CLIENTE (PERSONA)  *****************************************************************
   PersonaInf!: PersonaI | null;
-  ServicioInf: ServicioI | null;
+  ServicioInf!: ServicioI | null;
   TipoVistaInfPersona: number = 0;
   AsignacionInf!: Persona_Gestor_ServicioI | null;
+
+  InformacionForms = new FormGroup(
+    {
+      servicio: new FormControl(''),
+    }
+  );
+
+  ResetInformacionForms() {
+    this.InformacionForms.reset({ 
+      servicio: '',
+    });
+  }
+
 
   BuscarInfPersona(dato: any, tipo: number) {
       const CargandoLoad = document.getElementById(
@@ -794,12 +807,6 @@ export class GestionesComponent implements OnInit {
           this.PersonaInf = datos.persona;
           this.Persona = this.PersonaInf!.per_nombrecompleto;
           this.AsignacionInf = datos.asignacion;
-          /*
-          this.ListaProductos = datos.credito;
-          this.ListaProductosCount = datos.credito.length;
-          */
-          //const produ = datos.credito[0];
-          // this.Producto = produ;
           this.GestionLlamadaForms.patchValue({
             per_id: datos.persona.per_id,
             serv_id: datos.asignacion.serv_id,
@@ -807,12 +814,10 @@ export class GestionesComponent implements OnInit {
             ges_id: datos.asignacion.ges_idasignado,
             gest_id_gestor_asign: datos.asignacion.ges_idasignado
           });
-          /*
-          this.SeleccionarProducto(produ.ope_producto, 1);
-          this.GetFiltrarElementoPagos();
-          */
+          this.InformacionForms.patchValue({
+            servicio: datos.asignacion.servicio,
+          });
           this.BuscarComplementos(filtro);
-          
         }
 
         CargandoLoad.classList.remove('modal--show');
@@ -862,12 +867,9 @@ export class GestionesComponent implements OnInit {
       identificacion: (this.PersonaInf!.per_identificacion == ''
         ? '0'
         : this.PersonaInf!.per_identificacion)!,
-      //servicio: 0
-        
-        servicio: (this.AsignacionInf!.pgs_id == 0
-        ? 0
-        : this.AsignacionInf!.pgs_id)!,
-        
+      servicio: (this.AsignacionInf!.pgs_id == 0
+      ? 0
+      : this.AsignacionInf!.pgs_id)!,
     };
     this.api
       .GetGestionarFracionadoFiltro(filtro)
@@ -894,11 +896,6 @@ export class GestionesComponent implements OnInit {
             if (tipo == 5) {
               this.ListaGestionesAnt = datos;
             }
-            /*
-            if (tipo == 5) {
-              this.ListaPersonaGestorServicio = datos;
-            }
-            */
           }
         }),
         catchError((error) => {
@@ -1480,10 +1477,6 @@ export class GestionesComponent implements OnInit {
     // this.ResetGestionForms();
   }
 
-  /*******************   BUSCAR INFORMACION Y VER IMAGEN  **************************** */
-
-
-
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION   ////////////////////////////////////////////////
@@ -1576,6 +1569,7 @@ export class GestionesComponent implements OnInit {
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
     this.ResetGestionLlamadaForms();
+    this.ResetInformacionForms();
     //this.ResetNotificacionForms();
     /************ variables de Contenido ********** */
     this.loading = false;
@@ -1587,6 +1581,7 @@ export class GestionesComponent implements OnInit {
     this.ListaCalificacion = []
     this.ListaEstado = [];
     this.PersonaInf = null;
+    this.AsignacionInf = null;
     this.ListaCorreos = [];
     this.ListaDirecciones = [];
     this.ListaTelefonos = [];
