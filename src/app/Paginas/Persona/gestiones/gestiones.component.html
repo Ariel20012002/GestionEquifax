@@ -938,7 +938,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive  table-auto small" *ngIf="ListaGestionar.length != 0">
+                           <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionar.length != 0">
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
@@ -955,7 +955,7 @@
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <td>{{InicioPaginacion + i + 1}}</td>
-                                        <th>
+                                        <td>
                                             <div class="btn-group" role="group">
                                                 <button class="ml-2 btnGestionar" *ngIf="LecturaEscritura != 0" 
                                                     ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
@@ -965,10 +965,10 @@
                                                     <i class="fa-solid fa-file-contract"></i>
                                                 </button>
                                             </div>
-                                        </th>
+                                        </td>
                                         <td>{{datos.identificacion}}</td>
                                         <td>{{datos.nombres_per}}</td>
-                                        <td>{{datos.estado_per}}</td>
+                                        <td>{{datos.estado_pgs}}</td>
                                         <td>{{datos.gestor}}</td>
                                         <td>{{datos.servicio}}</td>
                                         <td>{{datos.ultima_gestion == null || datos.ultima_gestion ==

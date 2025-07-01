@@ -365,13 +365,13 @@ export class GestionesComponent implements OnInit {
 
   GestionLlamadaForms = new FormGroup(
     {
-      gest_id: new FormControl(0),
-      ges_id: new FormControl(0),
-      serv_id: new FormControl(0),
-      per_id: new FormControl(0),
+      gest_id: new FormControl(0, Validators.required),
+      ges_id: new FormControl(0, Validators.required),
+      serv_id: new FormControl(0, Validators.required),
+      per_id: new FormControl(0, Validators.required),
       pgs_id: new FormControl(0),
-      gest_id_gestor_asign: new FormControl(0),
-      gest_estadoruc: new FormControl(''),
+      gest_id_gestor_asign: new FormControl(0, Validators.required),
+      gest_estadoruc: new FormControl('', Validators.required),
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
@@ -778,6 +778,7 @@ export class GestionesComponent implements OnInit {
   this.ActDesControles(1);
   let filtro: GestionarPropio = {
     tipo: 0,
+    //identificacion: (dato.per_identificacion == '' ? '0' : dato.per_identificacion)!,
     identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
     servicio: dato.serv_id,
   };
@@ -805,10 +806,7 @@ export class GestionesComponent implements OnInit {
             pgs_id: datos.asignacion.pgs_id,
             ges_id: datos.asignacion.ges_idasignado,
             gest_id_gestor_asign: datos.asignacion.ges_idasignado
-            // id_gestor: datos.cliente.id_gestor,
           });
-          console.log(this.PersonaInf);
-          console.log(this.AsignacionInf);
           /*
           this.SeleccionarProducto(produ.ope_producto, 1);
           this.GetFiltrarElementoPagos();
@@ -864,12 +862,12 @@ export class GestionesComponent implements OnInit {
       identificacion: (this.PersonaInf!.per_identificacion == ''
         ? '0'
         : this.PersonaInf!.per_identificacion)!,
-        servicio: 0
-        /*
-        servicio: (this.AsignacionInf!.serv_id == 0
+      //servicio: 0
+        
+        servicio: (this.AsignacionInf!.pgs_id == 0
         ? 0
-        : this.AsignacionInf!.serv_id)!,
-        */
+        : this.AsignacionInf!.pgs_id)!,
+        
     };
     this.api
       .GetGestionarFracionadoFiltro(filtro)
