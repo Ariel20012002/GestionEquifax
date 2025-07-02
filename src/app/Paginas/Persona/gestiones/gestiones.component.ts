@@ -66,16 +66,19 @@ export class GestionesComponent implements OnInit {
       this.PaginaEstilo = id;
     } else {
       if (per && serv && ges) {
-        /*
+        
         let varin = {
-          per_id: per,
-          serv_id: Number(serv),
+          identificacion: per,
+          //serv_id: Number(serv),
+          serv_id: Number(serv)
         };
-        */
+        
+       /*
         let varin = {
           identificacion: per,
           serv_id: Number(serv),
         };
+        */
         this.BuscarInfPersona(varin, 0);
         if (ges != '0') {
           let filtro: FiltroGestion = {

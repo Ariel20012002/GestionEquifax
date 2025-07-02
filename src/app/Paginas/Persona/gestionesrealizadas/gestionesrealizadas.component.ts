@@ -237,7 +237,7 @@ export class GestionesrealizadasComponent implements OnInit {
   Gestionar(datos: any) {
     this.router.navigate([
       '/gestiones',
-      datos.Gestion.per_id,
+      datos.Gestion.Persona.per_identificacion,
       datos.Gestion.serv_id,
       datos.Gestion.gest_id,
     ]);
