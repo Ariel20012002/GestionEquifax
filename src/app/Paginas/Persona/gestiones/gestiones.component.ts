@@ -69,16 +69,8 @@ export class GestionesComponent implements OnInit {
         
         let varin = {
           identificacion: per,
-          //serv_id: Number(serv),
           serv_id: Number(serv)
         };
-        
-       /*
-        let varin = {
-          identificacion: per,
-          serv_id: Number(serv),
-        };
-        */
         this.BuscarInfPersona(varin, 0);
         if (ges != '0') {
           let filtro: FiltroGestion = {
@@ -597,6 +589,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
       this.GestionLlamadaForms.get('gest_llam_contactado').enable();
       this.GestionLlamadaForms.get('gest_esactivo').enable();
+      this.InformacionForms.get('servicio').disable();
     }    
   }
 
