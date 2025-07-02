@@ -481,7 +481,7 @@
                                 <section class="row">
                                     <section class="col-lg-9 connectedSortable ui-sortable">
                                         <div *ngIf="AsignacionInf as asg">
-                                            <section *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' || asg.pgs_estado_contacta != 'NO DESEA'"> 
+                                            <section> 
                                                 <div class="card direct-chat">
                                                     <div class="card-header card-info card-outline">
                                                         <h3 class="card-title">GESTIÓN</h3>
@@ -572,11 +572,22 @@
                                                                                 </div>
                                                                             </div>
                                                                         </div>
-
+                                                                        <div class="card-footer" style="max-height: 50px;" *ngIf="TipoVistaInfPersona == 0 && asg.pgs_estado_contacta != 'CONTESTA'
+                                                                        && asg.pgs_estado_contacta != 'NO CONTESTA' && asg.pgs_estado_contacta != 'SEGUIMIENTO' && asg.pgs_estado_contacta != 'NEGOCIACION'
+                                                                        && asg.pgs_estado_contacta != 'CONTRATO GENERADO' && asg.pgs_estado_contacta != 'CONTRATO INGRESADO' && asg.pgs_estado_contacta != null">
+                                                                            <div class="row">
+                                                                                <div class="form-group">
+                                                                                    <a class="btn btn-sm btn-info">
+                                                                                        <i class="fa-solid fa-circle-info"></i>
+                                                                                        <span>&nbsp;Información de la Gestión&nbsp;</span>
+                                                                                    </a>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div> 
                                                                     </div>
                                                                 </section>
                                                             </form>
-                                                            <form [formGroup]="GestionLlamadaForms">
+                                                            <form [formGroup]="GestionLlamadaForms" *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' && asg.pgs_esnodesea != '1'">
                                                                 <section class="col-lg-12 connectedSortable ui-sortable">
                                                                     <div class="card direct-chat">
                                                                         <div class="card-header card-outline">
@@ -847,7 +858,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                                                    <div class="card-footer" style="background-color: var(--color-formulario-terciario);" *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' && asg.pgs_esnodesea != '1'">
                                                         <div class="row Centrar">
                                                             <small>
                                                                 <button class="btnAceptar ml-2"
