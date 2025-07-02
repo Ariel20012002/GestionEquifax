@@ -212,6 +212,7 @@ export interface Persona_Gestor_ServicioI {
   pgs_estado_contacta: string;
   pgs_id_ultima_gestion: number;
   pgs_esaprobacion: string;
+  pgs_esnodesea: string;
 }
 
 export interface Tipo_CorreoI {

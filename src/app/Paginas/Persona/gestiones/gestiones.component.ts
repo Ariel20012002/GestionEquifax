@@ -589,7 +589,9 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
       this.GestionLlamadaForms.get('gest_llam_contactado').enable();
       this.GestionLlamadaForms.get('gest_esactivo').enable();
+      this.InformacionForms.get('tipo_servicio').disable();
       this.InformacionForms.get('servicio').disable();
+      this.InformacionForms.get('descripcion').disable();
     }    
   }
 
@@ -772,19 +774,23 @@ export class GestionesComponent implements OnInit {
 
   InformacionForms = new FormGroup(
     {
+      tipo_servicio: new FormControl(''),
       servicio: new FormControl(''),
+      descripcion: new FormControl(''),
     }
   );
 
   ResetInformacionForms() {
     this.InformacionForms.reset({ 
+      tipo_servicio: '',
       servicio: '',
+      descripcion: '',
     });
   }
 
 
   BuscarInfPersona(dato: any, tipo: number) {
-      const CargandoLoad = document.getElementById(
+  const CargandoLoad = document.getElementById(
     'Cargando'
   ) as HTMLInputElement;
   CargandoLoad.classList.add('modal--show');
@@ -793,7 +799,6 @@ export class GestionesComponent implements OnInit {
   this.ActDesControles(1);
   let filtro: GestionarPropio = {
     tipo: 0,
-    //identificacion: (dato.per_identificacion == '' ? '0' : dato.per_identificacion)!,
     identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
     servicio: dato.serv_id,
   };
@@ -817,7 +822,9 @@ export class GestionesComponent implements OnInit {
             gest_id_gestor_asign: datos.asignacion.ges_idasignado
           });
           this.InformacionForms.patchValue({
+            tipo_servicio: datos.asignacion.tipo_servicio,
             servicio: datos.asignacion.servicio,
+            descripcion: datos.asignacion.descripcion,
           });
           this.BuscarComplementos(filtro);
         }

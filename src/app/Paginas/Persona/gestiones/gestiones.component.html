@@ -481,7 +481,7 @@
                                 <section class="row">
                                     <section class="col-lg-9 connectedSortable ui-sortable">
                                         <div *ngIf="AsignacionInf as asg">
-                                            <section *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1'"> 
+                                            <section *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' || asg.pgs_estado_contacta != 'NO DESEA'"> 
                                                 <div class="card direct-chat">
                                                     <div class="card-header card-info card-outline">
                                                         <h3 class="card-title">GESTIÓN</h3>
@@ -509,6 +509,41 @@
                                                                         </div>
                                                                         <div class="card-body small">
                                                                             <div class="row">
+                                                                                <br>
+                                                                                <div class="col-md-4">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Tipo de Servicio">
+                                                                                            Tipo de Servicio
+                                                                                        </span>
+                                                                                        <input type="text" class="form-control" id="tipo_servicio" placeholder="" 
+                                                                                        formControlName="tipo_servicio">
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-4">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Servicio">
+                                                                                            Servicio
+                                                                                        </span>
+                                                                                        <input type="text" class="form-control" id="servicio" placeholder="" 
+                                                                                        formControlName="servicio">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="row">
+                                                                                <br>
+                                                                                <div class="col-md-4">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Descripcion del Servicio">
+                                                                                            Descripcion del Servicio
+                                                                                        </span>
+                                                                                        <input type="text" class="form-control" id="descripcion" placeholder="" 
+                                                                                        formControlName="descripcion">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="row">
                                                                                 <div class="col-sm-4">
                                                                                     <div class="box-profile">
                                                                                         <h5 class="text-center">Gestor:&nbsp;
@@ -526,13 +561,11 @@
                                                                                         </h5>
                                                                                     </div>
                                                                                 </div>
-
                                                                                 <div class="col-sm-4">
                                                                                     <div class="box-profile">
-                                                                                        <h5 class="text-center">Servicio - Tipo de Servicio:&nbsp;
+                                                                                        <h5 class="text-center">Desea el Servicio:&nbsp;
                                                                                             <strong class="small">
-                                                                                                <input type="text" class="form-control" id="servicio" placeholder="" 
-                                                                                                formControlName="servicio">
+                                                                                                {{AsignacionInf?.pgs_esnodesea == "1" ? "No" : "Si"}}
                                                                                             </strong>
                                                                                         </h5>
                                                                                     </div>
@@ -1424,9 +1457,10 @@
 
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
+                                <span>Número</span>
                                 <input type="email" class="form-control" id="telf_numero" placeholder=""
                                     formControlName="telf_numero">
-                                <label class="truncate-text" for="telf_numero">Número</label>
+                                
                                 <Section>
                                     <div class="error-message" *ngIf="TelefonosForms.get('telf_numero')?.hasError('required') 
                                         && TelefonosForms.get('telf_numero')?.touched">
