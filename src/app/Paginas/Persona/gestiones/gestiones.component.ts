@@ -1486,6 +1486,23 @@ export class GestionesComponent implements OnInit {
     // this.ResetGestionForms();
   }
 
+  // ****************************************** MODAL GESTION RECIENTE *****************************************************************
+  //ListaGestionesRec: any[] = [];
+  AbrirModalGestionReciente() {
+    //this.BuscarInfAdicional(6);
+    (<HTMLElement>(
+      document.getElementById('ModalGestionReciente')
+    )).classList.add('modal--show');
+  }
+
+  CerrarModalGestionReciente () {
+    //this.ListaGestionesRec = [];
+    (<HTMLElement>(
+      document.getElementById('ModalGestionReciente')
+    )).classList.remove('modal--show');
+    this.ResetGestionLlamadaForms();
+  }
+
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION   ////////////////////////////////////////////////
