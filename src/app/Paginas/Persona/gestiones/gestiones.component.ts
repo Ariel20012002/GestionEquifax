@@ -401,8 +401,72 @@ export class GestionesComponent implements OnInit {
     }
   );
 
+  GestionLlamadaFormsModal = new FormGroup(
+    {
+      gest_id: new FormControl(0),
+      ges_id: new FormControl(0),
+      serv_id: new FormControl(0),
+      per_id: new FormControl(0),
+      pgs_id: new FormControl(0),
+      gest_id_gestor_asign: new FormControl(0),
+      gest_estadoruc: new FormControl(''),
+      gest_nombrecomercial: new FormControl(''),
+      gest_nombrereplegal: new FormControl(''),
+      gest_actividadeconomica: new FormControl(''),
+      calf_id: new FormControl(''),
+      gest_score: new FormControl(''),
+      gest_detalleplan: new FormControl(''),
+      gest_contesta: new FormControl(''),
+      gest_califica: new FormControl(''),
+      gest_volverallamar: new FormControl(false),
+      gest_pendientevolverallamar: new FormControl(false),
+      gest_detalle: new FormControl(''),
+      est_id: new FormControl(''),
+      gest_llam_pendiente: new FormControl(''),
+      gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
+      gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
+      gest_llam_fecha_gestion: new FormControl(''),
+      gest_llam_fecha_volverallamar: new FormControl(''),
+      gest_llam_contactado: new FormControl(''),
+      gest_esactivo: new FormControl(true),
+      editable: new FormControl(0),
+    }
+  );
+
   ResetGestionLlamadaForms() {
     this.GestionLlamadaForms.reset({ 
+      gest_id: 0,
+      ges_id: 0,
+      serv_id: 0,
+      per_id: 0,
+      pgs_id: 0,
+      gest_id_gestor_asign: 0,
+      gest_estadoruc: '',
+      gest_nombrecomercial: '',
+      gest_nombrereplegal: '',
+      gest_actividadeconomica: '',
+      calf_id: '', 
+      gest_score: '',
+      gest_detalleplan: '',
+      gest_contesta: '',
+      gest_califica: '',
+      gest_volverallamar: false,
+      gest_pendientevolverallamar: false,
+      gest_detalle: '',
+      est_id: '',
+      gest_llam_pendiente: '',
+      gest_llam_fecha_in: this.fechas.fecha(),
+      gest_llam_fecha_up: this.fechas.fecha(),
+      gest_llam_fecha_gestion: '',
+      gest_llam_fecha_volverallamar: '',
+      gest_llam_contactado: '',
+      gest_esactivo: true,
+    });
+    this.CamposVisuales.patchValue(0);
+  }
+
+  ResetGestionLlamadaFormsModal() {
+    this.GestionLlamadaFormsModal.reset({ 
       gest_id: 0,
       ges_id: 0,
       serv_id: 0,
@@ -592,6 +656,32 @@ export class GestionesComponent implements OnInit {
       this.InformacionForms.get('tipo_servicio').disable();
       this.InformacionForms.get('servicio').disable();
       this.InformacionForms.get('descripcion').disable();
+      this.GestionLlamadaFormsModal.get('gest_id')?.disable();
+      this.GestionLlamadaFormsModal.get('ges_id').disable();
+      this.GestionLlamadaFormsModal.get('serv_id').disable();
+      this.GestionLlamadaFormsModal.get('per_id').disable();
+      this.GestionLlamadaFormsModal.get('pgs_id').disable();
+      this.GestionLlamadaFormsModal.get('gest_id_gestor_asign').disable();
+      this.GestionLlamadaFormsModal.get('gest_estadoruc').disable();
+      this.GestionLlamadaFormsModal.get('gest_nombrecomercial').disable();
+      this.GestionLlamadaFormsModal.get('gest_nombrereplegal').disable();
+      this.GestionLlamadaFormsModal.get('gest_actividadeconomica').disable();
+      this.GestionLlamadaFormsModal.get('calf_id').disable();
+      this.GestionLlamadaFormsModal.get('gest_score').disable();
+      this.GestionLlamadaFormsModal.get('gest_detalleplan').disable();
+      this.GestionLlamadaFormsModal.get('gest_contesta').disable();
+      this.GestionLlamadaFormsModal.get('gest_califica').disable();
+      this.GestionLlamadaFormsModal.get('gest_volverallamar').disable();
+      this.GestionLlamadaFormsModal.get('gest_pendientevolverallamar').disable();
+      this.GestionLlamadaFormsModal.get('gest_detalle').disable();
+      this.GestionLlamadaFormsModal.get('est_id').disable();
+      this.GestionLlamadaFormsModal.get('gest_llam_pendiente').disable();
+      this.GestionLlamadaFormsModal.get('gest_llam_fecha_in').disable();
+      this.GestionLlamadaFormsModal.get('gest_llam_fecha_up').disable();
+      this.GestionLlamadaFormsModal.get('gest_llam_fecha_gestion').disable();
+      this.GestionLlamadaFormsModal.get('gest_llam_fecha_volverallamar').disable();
+      this.GestionLlamadaFormsModal.get('gest_llam_contactado').disable();
+      this.GestionLlamadaFormsModal.get('gest_esactivo').disable();
     }    
   }
 
@@ -732,6 +822,36 @@ export class GestionesComponent implements OnInit {
     });
 
     this.GestionLlamadaForms.patchValue({
+      gest_id: 0,
+      ges_id: datos.ges_id,
+      serv_id: datos.serv_id,
+      per_id: datos.per_id,
+      pgs_id: datos.pgs_id,
+      gest_id_gestor_asign: datos.gest_id_gestor_asign,
+      gest_estadoruc: datos.gest_estadoruc,
+      gest_nombrecomercial: datos.gest_nombrecomercial,
+      gest_nombrereplegal: datos.gest_nombrereplegal,
+      gest_actividadeconomica: datos.gest_actividadeconomica,
+      calf_id: datos.calf_id,
+      gest_score: datos.gest_score,
+      gest_detalleplan: datos.gest_detalleplan,
+      gest_contesta: datos.gest_contesta,
+      gest_califica: datos.gest_califica,
+      gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
+      gest_pendientevolverallamar: datos.gest_pendientevolverallamar,
+      gest_detalle: datos.gest_detalle,
+      est_id: datos.est_id,
+      gest_llam_pendiente: datos.gest_llam_pendiente,
+      gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
+      gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
+      gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
+      gest_llam_fecha_volverallamar: datos.gest_llam_fecha_volverallamar == '0' 
+        ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
+      gest_llam_contactado: datos.gest_llam_contactado,
+      gest_esactivo: datos.gest_esactivo == '1' ? true : false
+    });
+
+    this.GestionLlamadaFormsModal.patchValue({
       gest_id: 0,
       ges_id: datos.ges_id,
       serv_id: datos.serv_id,
@@ -1595,6 +1715,7 @@ export class GestionesComponent implements OnInit {
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
     this.ResetGestionLlamadaForms();
+    this.ResetGestionLlamadaFormsModal();
     this.ResetInformacionForms();
     //this.ResetNotificacionForms();
     /************ variables de Contenido ********** */
