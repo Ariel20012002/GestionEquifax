@@ -775,7 +775,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="row">
+                                                                            <!-- <div class="row">
                                                                                 <br>
                                                                                 <div class="col-md-11">
                                                                                     <div class="form-group">
@@ -784,6 +784,125 @@
                                                                                         </span>
                                                                                         <textarea type="text" class="form-control" id="gest_llam_contactado"
                                                                                         placeholder="" formControlName="gest_llam_contactado"></textarea>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div> -->
+                                                                            <div class="row">
+                                                                                <br>
+                                                                                   <div class="col-md-11" *ngIf="ListaCorreos!.length > 0 || ListaTelefonos!.length > 0">
+                                                                                    <div class="pestanas-contenedor">
+                                                                                        <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
+                                                                                            <li class="nav-item" *ngIf="ListaCorreos!.length > 0">
+                                                                                                <a class="nav-link" id="custom-tabs-three-correos-tab"
+                                                                                                    data-toggle="pill" href="#custom-tabs-three-correos"
+                                                                                                    role="tab" aria-controls="custom-tabs-three-correos"
+                                                                                                    aria-selected="false" ngbTooltip="Correos"
+                                                                                                    tooltipClass="tooltip-colorido"
+                                                                                                    (click)="ListaCorreos!.length > 0?null: BuscarInfAdicional(2)">
+                                                                                                    <i class="fa-solid fa-envelopes-bulk"></i>
+                                                                                                </a>
+                                                                                            </li>
+                                                                                            <li class="nav-item" *ngIf="ListaTelefonos!.length > 0">
+                                                                                                <a class="nav-link active" id="custom-tabs-three-telefonos-tab"
+                                                                                                    data-toggle="pill" href="#custom-tabs-three-telefonos"
+                                                                                                    role="tab" aria-controls="custom-tabs-three-telefonos"
+                                                                                                    aria-selected="true" ngbTooltip="Teléfonos"
+                                                                                                    tooltipClass="tooltip-colorido"
+                                                                                                    (click)="ListaTelefonos!.length > 0?null: BuscarInfAdicional(4)">
+                                                                                                    <i class="fa-solid fa-phone-volume"></i>
+                                                                                                </a>
+                                                                                            </li>
+                                                                                        </ul>
+                                                                                    </div>
+                                                            
+                                                                                    <div class="tab-content" id="custom-tabs-three-tabContent">
+                                                                                        <div class="tab-pane fade" id="custom-tabs-three-correos"
+                                                                                            role="tabpanel" aria-labelledby="custom-tabs-three-correos-tab">
+                                                                                            <div class="table table-sm table-responsive table-hover" style="max-height: 160px">
+                                                                                                <div *ngIf="ListaCorreos.length > 0">
+                                                                                                    <table class="table-auto small">
+                                                                                                        <small>
+                                                                                                            <thead>
+                                                                                                                <tr style="color: black;">
+                                                                                                                    <th>Correos</th>
+                                                                                                                    <th>Seleccionar</th>
+                                                                                                                </tr>
+                                                                                                            </thead>
+                                                                                                            <tbody>
+                                                                                                                <tr *ngFor="let datos of ListaCorreos; let i = index">
+                                                                                                                    <td><small>{{datos.cor_mail}}</small></td>
+                                                                                                                    <td><input type="checkbox" formControlName="seleccionado"
+                                                                                                                        />
+                                                                                                                    </td>
+                                                                                                                </tr>
+                                                                                                            </tbody>
+                                                                                                        </small>
+                                                                                                    </table>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+
+                                                                                        <div class="tab-pane fade active show"
+                                                                                            id="custom-tabs-three-telefonos" role="tabpanel"
+                                                                                            aria-labelledby="custom-tabs-three-telefonos-tab">
+                                                                                            <div class="table table-sm table-responsive table-hover" style="max-height: 160px" *ngIf="ListaTelefonos.length > 0">
+                                                                                                <table class="table-auto small">
+                                                                                                    <small>
+                                                                                                        <thead>
+                                                                                                            <tr style="color: black;">
+                                                                                                                <th>Números</th>
+                                                                                                                <th>Seleccionar</th>
+                                                                                                            </tr>
+                                                                                                        </thead>
+                                                                                                        <tbody>
+                                                                                                            <tr *ngFor="let datos of ListaTelefonos; let i = index">
+                                                                                                                <td><small>{{datos.telf_numero}}</small></td>
+                                                                                                                <td><input type="checkbox" formControlName="seleccionado"
+                                                                                                                    />
+                                                                                                                </td>
+                                                                                                            </tr>
+                                                                                                        </tbody>
+                                                                                                    </small>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>      
+                                                                                </div>                                                                         
+                                                                                <div class="col-md-11">
+                                                                                    <div id="gest_llam_contactos"
+                                                                                        class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                                                                                        <div class="form-floating mb-3">
+                                                                                            <span title="Telefonos">
+                                                                                                Telefonos:
+                                                                                            </span>
+                                                                                            <input type="text" class="form-control" id="gest_llam_contactos"
+                                                                                                placeholder="" formControlName="gest_llam_contactos">
+                                                                                            <Section>
+                                                                                                <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_llam_contactos')?.hasError('required') 
+                                                                                                && GestionLlamadaForms.get('gest_llam_contactos')?.touched">
+                                                                                                    <span style="color: brown;">*Este campo es
+                                                                                                        obligatorio.</span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div id="gest_llam_correos"
+                                                                                        class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                                                                                        <div class="form-floating mb-3">
+                                                                                            <span title="Correos">
+                                                                                                Correos:
+                                                                                            </span>
+                                                                                            <input type="text" class="form-control" id="gest_llam_correos" placeholder=""
+                                                                                                formControlName="gest_llam_correos">
+                                                                                            
+                                                                                            <Section>
+                                                                                                <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_llam_correos')?.hasError('required') 
+                                                                                                && GestionLlamadaForms.get('gest_llam_correos')?.touched">
+                                                                                                    <span style="color: brown;">*Este campo es
+                                                                                                        obligatorio.</span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -1782,13 +1901,13 @@
                             <textarea type="text" class="form-control" id="gest_detalle"
                             placeholder="" formControlName="gest_detalle"></textarea>
                         </div>
-                        <div class="col-md-6">
+                        <!-- <div class="col-md-6">
                             <span title="Contactados">
                                 Contactados:
                             </span>
                             <textarea type="text" class="form-control" id="gest_llam_contactado"
                             placeholder="" formControlName="gest_llam_contactado"></textarea>
-                        </div>
+                        </div> -->
                         <div class="col-md-6">
                             <span title="Estado Ruc">
                                 Estado RUC:
