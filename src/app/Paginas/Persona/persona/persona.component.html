@@ -109,9 +109,9 @@
                                                     <span><small>*</small>Tipo de identificacion por</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 formControlName="per_idtipodeidentificacion">
-                                                <option  value="" disabled selected>
-                                                    Seleccione ...
-                                                </option>
+                                                    <option  value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
                                                     <option *ngFor="let s of TipoIdentificacion"
                                                         [value]="s.id">
                                                         {{s.name}}
@@ -140,7 +140,7 @@
                                                     </div>
                                                     <div class="error-message"
                                                         *ngIf="PersonaForms.get('per_identificacion')?.value != ''
-                                                        ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_idtipodeidentificacion')?.value!)  === false:null ">
+                                                        ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_idtipodeidentificacion')?.value.toString())  === false:null ">
                                                         <span style="color: brown;">*Digitos incorrectos</span>
                                                     </div>
                                                 </Section>
@@ -325,6 +325,13 @@
 
                                         </div>
 
+                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_estado"
+                                                    placeholder="" formControlName="per_estado">
+                                                <label class="truncate-text" for="per_estado">Estado Contactado</label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </form>
                             </div>

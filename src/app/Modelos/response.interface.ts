@@ -188,6 +188,8 @@ export interface PersonaI {
   per_esempresa: string;
   per_descripcion: string;
   per_estado: string;
+  per_id_ultima_gestion: number;
+  per_fecha_ultima_gest: string;
   per_fecha_in: Date;
   per_fecha_mod: Date;
   per_fecha_act: Date;
@@ -207,6 +209,10 @@ export interface Persona_Gestor_ServicioI {
   pgs_fecha_in: Date;
   pgs_fecha_up: Date;  
   pgs_esactivo: string;
+  pgs_estado_contacta: string;
+  pgs_id_ultima_gestion: number;
+  pgs_esaprobacion?: string;
+  pgs_esnodesea?: string;
 }
 
 export interface Tipo_CorreoI {
@@ -340,6 +346,8 @@ export interface GestionLlamadasI {
   ges_id: number;
   serv_id: number;
   per_id: number;
+  pgs_id: number;
+  gest_id_gestor_asign: number;
   gest_estadoruc: string;
   gest_nombrecomercial: string;
   gest_nombrereplegal: string;
@@ -362,8 +370,6 @@ export interface GestionLlamadasI {
   gest_llam_fecha_volverallamar: Date;
   gest_llam_contactado: string;
   gest_esactivo: string;
-  pgs_id: number;
-  gest_id_gestor_asign: number;
 }
 export interface Cliente_ContratoI
 {
@@ -493,6 +499,13 @@ export interface GestionarPropio {
   tipo: number;
   identificacion: string;
   servicio: number;
+  [key: string]: string | number | string[] | number[];
+}
+
+export interface GestionarPropioUnico {
+  tipo: number;
+  identificacion: string;
+  servicio: string;
   [key: string]: string | number | string[] | number[];
 }
 

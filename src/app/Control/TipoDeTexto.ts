@@ -494,18 +494,13 @@ VFN_Correo(): ValidatorFn {
 
   validarVolverLlamar(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
-      const gestVolverLlamar = control.get('gest_volver_llamar');
-      const gestFechaVolverLlamar = control.get('gest_fecha_volver_llamar');
-      const gestHoraVolverLlamar = control.get('gest_hora_volver_llamar');
+      const gestVolverALlamar = control.get('gest_volverallamar');
+      const gestFechaVolverALlamar = control.get('gest_llam_fecha_volverallamar');
 
-      if (gestVolverLlamar && gestVolverLlamar.value) {
-        if (!gestFechaVolverLlamar || !gestFechaVolverLlamar.value) {
-          gestFechaVolverLlamar?.setErrors({ required: true });
+      if (gestVolverALlamar && gestVolverALlamar.value) {
+        if (!gestFechaVolverALlamar || !gestFechaVolverALlamar.value) {
+          gestFechaVolverALlamar?.setErrors({ required: true });
           return { fechaVolverLlamarRequired: true };
-        }
-        if (!gestHoraVolverLlamar || !gestHoraVolverLlamar.value) {
-          gestHoraVolverLlamar?.setErrors({ required: true });
-          return { horaVolverLlamarRequired: true };
         }
       }
 

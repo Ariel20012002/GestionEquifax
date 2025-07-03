@@ -12,9 +12,9 @@ export interface TokenI {
 
 export interface ResultadoPermisosI
 {
-     menu: ResultadoMenuI[] ;
-     servicio: ResultadoServicioI[];
-     gestor: ResultadoGestorI;
+    menu: ResultadoMenuI[] ;
+    servicio: ResultadoServicioI[];
+    gestor: ResultadoGestorI;
 }
 
 export interface ResultadoMenuI

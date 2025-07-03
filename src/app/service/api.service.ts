@@ -54,7 +54,8 @@ import {
   GestionGC,
   Cliente_ContratoI,
   ArchivoEliminar,
-  CabeceraDocumentos
+  CabeceraDocumentos,
+  GestionarPropioUnico
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2902,23 +2903,67 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
     );
   }
 
+  PutGestionarLlamada(elemento: GestionLlamadasI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Gestion';
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }  
+
+  PostGestionarLlamada(elemento: GestionLlamadasI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Gestion';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
   //***********************BUSQUEDA EXTERNA**********************/
-GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
-  const cod = encodeURIComponent(variable);
-  const direccion = `${this.url}busqueda/consultaGestion?identificacion=${cod}&tipo=${tipo}`;
-  return this.http.get<any>(direccion).pipe(
-    map((data) => {
-      return JSON.parse(this.objeto.decrypt(data['valor']));
-    }),
-    catchError((error) => {
-      this.alerta.ErrorAlRecuperarElementosError(
-        'Encriptar-ES8',
-        'Error al recuperar o desencriptar los datos'
-      );
-      throw error;
-    })
-  );
-}
+  GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    const direccion = `${this.url}busqueda/consultaGestion?identificacion=${cod}&tipo=${tipo}`;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        this.alerta.ErrorAlRecuperarElementosError(
+          'Encriptar-ES8',
+          'Error al recuperar o desencriptar los datos'
+        );
+        throw error;
+      })
+    );
+  }
 
   //********************* GESTIONAR *********************** */
   GetGestionarFracionadoFiltro(filtro: GestionarPropio): Observable<ResponseI> {
@@ -2941,10 +2986,49 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
-   GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
+    GetGestionarFracionadoFiltroObj(filtro: GestionarPropioUnico): Observable<ResponseI> {
+    let direccion = this.url + 'Gestionar/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetGestionarFracionado(filtro: GestionGC): Observable<ResponseI> {
     let direccion = this.url + 'Gestionar/Todos';
     const params = new HttpParams({ fromObject: filtro });
     return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetEst_Predeterminados(tipo: number): Observable<ResponseI> {
+    let direccion = this.url + 'Gestionar/Predeterminado' + tipo;
+    return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
       }),
@@ -3050,7 +3134,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
- //********************* CLIENTE CONTRATO *********************** */
+  //********************* CLIENTE CONTRATO *********************** */
   GetClienteContratoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Cliente_Contrato/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(

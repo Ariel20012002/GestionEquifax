@@ -198,11 +198,11 @@
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()"
                                                 formControlName="dir_tip_id">
-                                                <option  value="" disabled selected>
-                                                    Seleccione ...
-                                                </option>
-                                                <option *ngIf="TipoDireccionList.length == 0" disabled>Cargando ...
-                                                </option>
+                                                    <option  value="" disabled selected>
+                                                        Seleccione ...
+                                                    </option>
+                                                    <option *ngIf="TipoDireccionList.length == 0" disabled>Cargando ...
+                                                    </option>
                                                     <option *ngFor="let s of TipoDireccionList"
                                                         [value]="s.dir_tip_id">
                                                         {{s.dir_tip_descripcion}}

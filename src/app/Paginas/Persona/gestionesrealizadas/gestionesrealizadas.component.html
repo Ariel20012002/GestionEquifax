@@ -46,6 +46,9 @@
                                                     <button *ngIf="LecturaEscritura != 0" type="button"
                                                         class="btnAgregar ml-2" (click)="AgregarGestion()"><i
                                                             class="bi bi-plus-circle-dotted"></i></button>
+
+                                                    <button class="btnHome ml-2" type="button" (click)="ListarElementos(1)"><i
+                                                    class="fa-solid fa-house"></i></button>
                                                 </div>
                                             </div>
                                         </div>
@@ -88,7 +91,7 @@
                                                                 <option [value]="0">Todas</option>
                                                                 <option *ngFor="let s of ServicioGestor"
                                                                     [value]="s.serv_id">
-                                                                    {{s.serv_nombre+' '+s.tippserv_nombre}}
+                                                                    {{s.serv_nombre+' - '+s.tippserv_nombre}}
                                                                 </option>
                                                             </select>
                                                         </div>
@@ -230,6 +233,7 @@
                                         <th class="OcultarMax450px">Gestor</th>
                                         <th class="OcultarMax450px">Servicio</th>
                                         <th class="OcultarMax450px">Estado</th>
+                                        <!-- <th class="OcultarMax450px">Calificacion</th> --> 
                                         <th class="OcultarMax450px">Puntaje</th>
                                         <th class="OcultarMax450px">Volver a LLamar</th>
                                         <th class="OcultarMax450px">Fecha Volver a llamar</th>
@@ -254,8 +258,9 @@
                                         <th>{{datos.Gestion.gest_nombrecomercial}}</th>
                                         <th>{{datos.Gestion.gest_actividadeconomica}}</th>
                                         <th>{{datos.Gestion.Gestor.ges_nombres+' '+datos.Gestion.Gestor.ges_apellidos}}   
-                                        <th>{{datos.Servicio}}</th>
-                                        <th>{{datos.Gestion.Estado.est_descripcion}}</th>
+                                        <th>{{datos.Servicio}}</th> 
+                                        <th>{{datos.Estado.est_descripcion}}</th>
+                                        <!-- <th>{{datos.Calificacion.calf_nombre}}</th> --> 
                                         <th>{{datos.Gestion.gest_score}}</th>
                                         <th>{{datos.Gestion.gest_volverallamar == '1' ? 'Si' : 'No'}}</th>
                                         <th>{{datos.Gestion.gest_llam_fecha_volverallamar ==

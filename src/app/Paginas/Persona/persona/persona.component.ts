@@ -203,10 +203,12 @@ export class PersonaComponent implements OnInit {
     per_fecha_desact: new FormControl(this.Fechas.fecha()),
     per_fecha_in: new FormControl(this.Fechas.fecha()),
     per_fecha_mod: new FormControl(this.Fechas.fecha()),
+    per_estado: new FormControl(''),
+    per_id_ultima_gestion: new FormControl(0),
     per_esactivo: new FormControl(true),
     per_fallecido: new FormControl(true),
   }
-   ,
+  ,
   {
     validators: [
       this.validar.ValidatorTipo_Identificacion(
@@ -232,6 +234,8 @@ export class PersonaComponent implements OnInit {
       per_fecha_desact: this.Fechas.fecha(),
       per_fecha_in: this.Fechas.fecha(),
       per_fecha_mod: this.Fechas.fecha(),
+      per_estado: '',
+      per_id_ultima_gestion: 0,
       per_esactivo: true,
       per_fallecido: true,
     });
@@ -252,6 +256,8 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_fecha_desact')?.disable()
       this.PersonaForms.get('per_fecha_in')?.disable()
       this.PersonaForms.get('per_fecha_mod')?.disable()
+      this.PersonaForms.get('per_estado')?.disable();
+      this.PersonaForms.get('per_id_ultima_gestion')?.disable();
       this.PersonaForms.get('per_esactivo')?.disable()
       this.PersonaForms.get('per_fallecido')?.disable()
     }
@@ -269,6 +275,8 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_fecha_desact')?.enable()
       this.PersonaForms.get('per_fecha_in')?.enable()
       this.PersonaForms.get('per_fecha_mod')?.enable()
+      this.PersonaForms.get('per_estado')?.enable();
+      this.PersonaForms.get('per_id_ultima_gestion')?.enable();
       this.PersonaForms.get('per_esactivo')?.enable()
       this.PersonaForms.get('per_fallecido')?.enable()
     }
@@ -303,7 +311,6 @@ export class PersonaComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
   }
 
   CerrarAgregarEditarElemento() {
@@ -346,7 +353,7 @@ export class PersonaComponent implements OnInit {
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-           
+          
           }),
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
@@ -413,21 +420,23 @@ export class PersonaComponent implements OnInit {
   CargarElemento(datos: any, num: number) {
     console.log(datos);
     this.PersonaForms.patchValue({
-       per_id: datos.per_id,
-       per_idtipodeidentificacion: datos.per_idtipodeidentificacion,
-       per_identificacion: datos.per_identificacion,
-       per_nombrecompleto: datos.per_nombrecompleto,
-       per_fechanacimiento: this.Fechas.fechaActualCortaEnvio(datos.per_fechanacimiento),
-       per_genero: datos.per_genero,
-       per_idestadocivil: datos.per_idestadocivil,
-       per_fallecido: datos.per_fallecido === '1' ? true : false,
-       per_esempresa: datos.per_esempresa === '1' ? true : false,
-       per_descripcion: datos.per_descripcion,
-       per_fecha_act: this.Fechas.fechaFormato(datos.per_fecha_act),
-       per_fecha_desact: this.Fechas.fechaFormato(datos.per_fecha_desact),
-       per_fecha_in: this.Fechas.fechaFormato(datos.per_fecha_in),
-       per_fecha_mod: this.Fechas.fechaFormato(datos.per_fecha_mod),
-       per_esactivo: datos.per_esactivo === '1' ? true : false,
+      per_id: datos.per_id,
+      per_idtipodeidentificacion: datos.per_idtipodeidentificacion,
+      per_identificacion: datos.per_identificacion,
+      per_nombrecompleto: datos.per_nombrecompleto,
+      per_fechanacimiento: this.Fechas.fechaActualCortaEnvio(datos.per_fechanacimiento),
+      per_genero: datos.per_genero,
+      per_idestadocivil: datos.per_idestadocivil,
+      per_fallecido: datos.per_fallecido === '1' ? true : false,
+      per_esempresa: datos.per_esempresa === '1' ? true : false,
+      per_descripcion: datos.per_descripcion,
+      per_fecha_act: this.Fechas.fechaFormato(datos.per_fecha_act),
+      per_fecha_desact: this.Fechas.fechaFormato(datos.per_fecha_desact),
+      per_fecha_in: this.Fechas.fechaFormato(datos.per_fecha_in),
+      per_fecha_mod: this.Fechas.fechaFormato(datos.per_fecha_mod),
+      per_estado: datos.per_estado,
+      per_id_ultima_gestion: datos.per_id_ultima_gestion,
+      per_esactivo: datos.per_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);
