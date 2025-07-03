@@ -1,4 +1,4 @@
-import { Component, Injectable, OnInit } from '@angular/core';
+import { Component, Injectable, OnInit, ElementRef, ViewChild  } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
@@ -6,7 +6,7 @@ import { catchError, map } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { Cliente_ContratoI, EstadoI, EstadoSeguimientoI, GestorI, Tipo_CorreoI, Tipo_ServicioI, Tipo_TelefonoI } from 'src/app/Modelos/response.interface';
+import { ArchivoEliminar, Cliente_ContratoI, DetalleDocumentosI, EstadoI, EstadoSeguimientoI, GestorI, Tipo_CorreoI, Tipo_ServicioI, Tipo_TelefonoI, CabeceraDocumentos } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 
@@ -17,36 +17,35 @@ import { ApiService } from 'src/app/service/api.service';
 })
 export class ClientecontratoComponent implements OnInit {
   constructor(
-    private api: ApiService, 
-    private alerta: Alertas, 
+    private api: ApiService,
+    private alerta: Alertas,
     public Fechas: Fechas,
     private router: Router,
     private route: ActivatedRoute,
 
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-        const contid = this.route.snapshot.paramMap.get('contid');
-        const gesidg=this.route.snapshot.paramMap.get('gesidg');
-        if(contid)
-        {
-          this.TituloFormulario='Agregar'
-          this.ListarEstadoSeguimientos();
-          this.ListarGestores();
-            this.ClienteCForms.get('cont_id')?.patchValue(Number(contid));
-            this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesidg));
-            this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
-
-        }else
-        {
-                this.TituloFormulario = '';
-                this.ListarElementos(1);
-        }
+    const contid = this.route.snapshot.paramMap.get('contid');
+    const gesidg = this.route.snapshot.paramMap.get('gesidg');
+    if (contid) {
+      this.TituloFormulario = 'Agregar'
+      this.ListarEstadoSeguimientos();
+      this.ListarGestores();
+      this.ClienteCForms.get('cont_id')?.patchValue(Number(contid));
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesidg));
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
+      this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
+      this.getContrato(contid);
+    } else {
+      this.TituloFormulario = '';
+      this.ListarElementos(1);
+    }
   }
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
-  Usuario: ResultadoGestorI = this.permisos.gestor;  
-  MenuAcceso: ResultadoMenuI[] = this.permisos.menu;  
+  Usuario: ResultadoGestorI = this.permisos.gestor;
+  MenuAcceso: ResultadoMenuI[] = this.permisos.menu;
   PaginaActual: ResultadoMenuI = this.MenuAcceso.find((elemento) => {
     return elemento.men_url === 'clientecontrato';
   }) as ResultadoMenuI;
@@ -57,8 +56,26 @@ export class ClientecontratoComponent implements OnInit {
 
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
+  contrato: any;
+  getContrato(valor: string) {
+    this.api
+      .GetContratoFiltrarContratoUnico(valor, 1)
+      .pipe(
+        map((tracks) => {
+          this.contrato = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
 
-   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  }
+
+
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Descripción',
@@ -106,11 +123,12 @@ export class ClientecontratoComponent implements OnInit {
 
     this.ListaClienteC = [];
     this.loading = true;
-    let listadoObjeto:any[] = [];
+    let listadoObjeto: any[] = [];
     this.api
       .GetClienteContratoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
         map((tracks) => {
+          console.log(tracks['data']);
           this.ListaClienteC = tracks['data'];
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this.ListaClienteC.length === 0) {
@@ -151,7 +169,7 @@ export class ClientecontratoComponent implements OnInit {
     }
   }
 
-  GetFiltrarElemento(valor: string, tipo: number){
+  GetFiltrarElemento(valor: string, tipo: number) {
     this.ListaClienteC = [];
     this.loading = true;
 
@@ -181,41 +199,39 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
-ListaEstadoS: EstadoSeguimientoI[] = [];
-ListarEstadoSeguimientos()
-  {
-      this.ListaEstadoS = [];
-      this.api
+  ListaEstadoS: EstadoSeguimientoI[] = [];
+  ListarEstadoSeguimientos() {
+    this.ListaEstadoS = [];
+    this.api
       .GetEstado_SeguimientoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
-      map((tracks) => {
-        this.ListaEstadoS = tracks['data'];
-        if (this.ListaEstadoS.length === 0) {
+        map((tracks) => {
+          this.ListaEstadoS = tracks['data'];
+          if (this.ListaEstadoS.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+
+          }
+        }),
+        catchError((error) => {
           this.loading = false;
-          this.alerta.NoExistenDatos();
-        } else {
-         
-        }
-      }),
-      catchError((error) => {
-        this.loading = false;
-        this.alerta.ErrorAlRecuperarElementos();
-        throw new Error(error);
-      })
-    )
-    .subscribe();
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
   }
-    ListaGestor:GestorI[]=[];
-  
-  ListarGestores()
-  {
+  ListaGestor: GestorI[] = [];
+
+  ListarGestores() {
     this.ListaGestor = [];
-        this.api
-        .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
-        .pipe(
+    this.api
+      .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
+      .pipe(
         map((tracks) => {
           this.ListaGestor = tracks['data'];
-          if (this. ListaGestor.length === 0) {
+          if (this.ListaGestor.length === 0) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
@@ -234,66 +250,70 @@ ListarEstadoSeguimientos()
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   ClienteCForms = new FormGroup({
-     cli_con_id: new FormControl(0, Validators.required),
-     cont_id: new FormControl(0, Validators.required),
-     ests_id: new FormControl(null, Validators.required),
-     clicon_entrega_documentos_gestor: new FormControl(0, Validators.required),
-     clicon_entrega_documentos_coordinador: new FormControl(0, Validators.required),
-     clicon_fecha_act: new FormControl(this.Fechas.fecha()),
-     clicon_fecha_desact: new FormControl(this.Fechas.fecha()),
-     clicon_fecha_in: new FormControl(this.Fechas.fecha()),
-     clicon_fecha_mod: new FormControl(this.Fechas.fecha()),
-     clicon_esactivo: new FormControl(true),
+    cli_con_id: new FormControl(0, Validators.required),
+    cont_id: new FormControl(0, Validators.required),
+    ests_id: new FormControl(null, Validators.required),
+    clicon_entrega_documentos_gestor: new FormControl(0, Validators.required),
+    clicon_entrega_documentos_coordinador: new FormControl(0, Validators.required),
+    ges_id_interactua: new FormControl(0, Validators.required),
+    clicon_fecha_act: new FormControl(this.Fechas.fecha()),
+    clicon_fecha_desact: new FormControl(this.Fechas.fecha()),
+    clicon_fecha_in: new FormControl(this.Fechas.fecha()),
+    clicon_fecha_mod: new FormControl(this.Fechas.fecha()),
+    clicon_esactivo: new FormControl(true)
   });
 
   ResetClienteCForms() {
     this.ClienteCForms.reset({
-       cli_con_id: 0,
-       cont_id: 0,
-       ests_id: 0,
-       clicon_entrega_documentos_gestor: 0,
-       clicon_entrega_documentos_coordinador:0,
-       clicon_fecha_act: this.Fechas.fecha(),
-       clicon_fecha_desact: this.Fechas.fecha(),
-       clicon_fecha_in: this.Fechas.fecha(),
-       clicon_fecha_mod: this.Fechas.fecha(),
-       clicon_esactivo: true
+      cli_con_id: 0,
+      cont_id: 0,
+      ests_id: 0,
+      ges_id_interactua: 0,
+      clicon_entrega_documentos_gestor: 0,
+      clicon_entrega_documentos_coordinador: 0,
+      clicon_fecha_act: this.Fechas.fecha(),
+      clicon_fecha_desact: this.Fechas.fecha(),
+      clicon_fecha_in: this.Fechas.fecha(),
+      clicon_fecha_mod: this.Fechas.fecha(),
+      clicon_esactivo: true
     });
   }
 
-  ActDesControles(num:number){
-    if(num === 0){ //inactivos
+  ActDesControles(num: number) {
+    if (num === 0) { //inactivos
       this.ClienteCForms.get('cli_con_id')?.disable()
       this.ClienteCForms.get('cont_id')?.disable()
       this.ClienteCForms.get('ests_id')?.disable()
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.disable()
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.disable()
+      this.ClienteCForms.get('ges_id_interactua')?.disable()
       this.ClienteCForms.get('clicon_fecha_act')?.disable()
       this.ClienteCForms.get('clicon_fecha_desact')?.disable()
       this.ClienteCForms.get('clicon_fecha_in')?.disable()
       this.ClienteCForms.get('clicon_fecha_mod')?.disable()
       this.ClienteCForms.get('clicon_esactivo')?.disable()
     }
-    if(num === 1){ //activos
-     this.ClienteCForms.get('cli_con_id')?.enable()
+    if (num === 1) { //activos
+      this.ClienteCForms.get('cli_con_id')?.enable()
       this.ClienteCForms.get('cont_id')?.enable()
       this.ClienteCForms.get('ests_id')?.enable()
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.enable()
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.enable()
+      this.ClienteCForms.get('ges_id_interactua')?.enable()
       this.ClienteCForms.get('clicon_fecha_act')?.enable()
       this.ClienteCForms.get('clicon_fecha_desact')?.enable()
       this.ClienteCForms.get('clicon_fecha_in')?.enable()
       this.ClienteCForms.get('clicon_fecha_mod')?.enable()
       this.ClienteCForms.get('clicon_esactivo')?.enable()
     }
-    if(num === 2){ //edicion
+    if (num === 2) { //edicion
       this.ClienteCForms.get('cli_con_id')?.enable()
       this.ClienteCForms.get('cont_id')?.enable()
       this.ClienteCForms.get('ests_id')?.enable()
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.enable()
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.enable()
+      this.ClienteCForms.get('ges_id_interactua')?.enable()
       this.ClienteCForms.get('clicon_esactivo')?.enable()
-
     }
   }
 
@@ -307,45 +327,48 @@ ListarEstadoSeguimientos()
       this.ActDesControles(0);
       this.TituloFormulario = 'Editar';
       this.ActDesControles(2)
-      
+
     }
     if (num === 3) {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
-
-  GuardarObjeto(datos:any) {
+  valorPasar: number = 0;
+  GuardarObjeto(datos: any) {
     console.log(datos)
-    datos.ests_id=Number(datos.ests_id);
-    datos.clicon_entrega_documentos_coordinador=datos.clicon_entrega_documentos_coordinador.toString();
-    datos.clicon_entrega_documentos_gestor=datos.clicon_entrega_documentos_gestor.toString();
-    datos.clicon_esactivo =datos.clicon_esactivo.toString()=== "true" ? '1' : '0';
+    datos.ests_id = Number(datos.ests_id);
+    datos.clicon_entrega_documentos_coordinador = datos.clicon_entrega_documentos_coordinador.toString();
+    datos.clicon_entrega_documentos_gestor = datos.clicon_entrega_documentos_gestor.toString();
+    datos.clicon_esactivo = datos.clicon_esactivo.toString() === "true" ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutClienteContrato(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
-            if(exito == 1){
+            if (exito == 1) {
+              this.valorPasar = tracks['data'];
+
+
+
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             }
-            else{
-              
+            else {
+
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-           
+
           }),
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
@@ -355,26 +378,33 @@ ListarEstadoSeguimientos()
           })
         )
         .subscribe();
-    } else {      
+    } else {
       this.api
         .PostClienteContrato(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
-            if(exito == 1){
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroAgregado();
+            if (exito == 1) {
+              setTimeout(() => {
+                this.CabeceraForms.get('cli_con_id')?.patchValue(tracks['data']);
+                this.AbrirModalAgregarEditar(1); // abre primero
+
+              }, 0);
+
+
+              // this.ListarElementos(1);
+              // this.CerrarAgregarEditarElemento();
+              // this.EncerarComponentes();
+              // this.TextoFiltro.patchValue('');
+              // this.alerta.RegistroAgregado();
             }
-            else{
-              
+            else {
+
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-            
+
           }),
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
@@ -386,22 +416,89 @@ ListarEstadoSeguimientos()
         .subscribe();
     }
   }
+  /************************************** CABECERA ******************************************************** */
+  public CabeceraForms = new FormGroup({
+    cab_doc_id: new FormControl(0, Validators.required),
+    cli_con_id: new FormControl(0, Validators.required),
+    cab_doc_gestorsubeid: new FormControl(0, Validators.required),
+    cab_doc_aprobado: new FormControl(true),
+    cab_doc_observacion: new FormControl('', Validators.required),
+    cab_doc_fecha_in: new FormControl(this.fecha(), Validators.required),
+    cab_doc_fecha_up: new FormControl(this.fecha(), Validators.required),
+    cab_doc_tipo: new FormControl('', Validators.required),
+    cab_doc_tipoSelecionado: new FormControl('', Validators.required),
+    cab_doc_esactivo: new FormControl(true),
+    cab_doc_secarga: new FormControl(true)
+  });
+  /***************************************************************************************************** */
+  fecha() {
+    const fechaActual = new Date();
+    const dia = fechaActual.getDate().toString().padStart(2, '0');
+    const mes = (fechaActual.getMonth() + 1).toString().padStart(2, '0'); // Los meses son base 0, así que sumamos 1
+    const anio = fechaActual.getFullYear().toString();
+
+    // Formatea la fecha en "dd/MM/yyyy"
+    return `${anio}-${mes}-${dia}`;
+  }
+
+  DetalleSuscripcionForms = new FormGroup({
+    iddetsuscripcion: new FormControl(0, Validators.required),
+    idsuscripcion: new FormControl(0, Validators.required),
+    dsusdescripcion: new FormControl('', Validators.required),
+    dsusprecio: new FormControl('', Validators.required),
+    dsuscantidad: new FormControl(0, Validators.required),
+    dsusfecha: new FormControl(this.fecha(), Validators.required),
+    dsusesactivo: new FormControl(true),
+  });
+  TituloDetallesSuscripcion = '';
+  AbrirModalDetallesSuscripcion(num: number) {
+    if (num === 1) {
+      this.TituloDetallesSuscripcion = 'Agregar';
+    } else {
+      this.TituloDetallesSuscripcion = 'Editar';
+    }
+
+    (<HTMLElement>(
+      document.getElementById('ModalDetallesSuscripcion')
+    )).classList.add('modal--show');
+  }
+  CerrarDetalleSuscripcion() {
+    // this.TemporalDetallesSuscripcion = null;
+    this.ResetDetallesSuscripcion();
+    (<HTMLElement>(
+      document.getElementById('ModalDetallesSuscripcion')
+    )).classList.remove('modal--show');
+  }
+
+
+
+
+
+
+
+
 
 
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_TelefonoI) {
-    elemento. tiptelf_esactivo = (
-      elemento. tiptelf_esactivo == '1' ? 0 : 1
+    elemento.tiptelf_esactivo = (
+      elemento.tiptelf_esactivo == '1' ? 0 : 1
     ).toString();
     this.api.PutTipo_Telefono(elemento).subscribe((x) => this.ListarElementos(1));
   }
-  EliminarElemento(elemento: Tipo_TelefonoI) {
+  EliminarElemento(elemento: string) {
+    console.log(elemento);
+    //const archivo:ArchivoEliminar={  url: 'E:\\bakendEquifax\\BackEndEquifax\\BackEndEquifax\\wwwroot\\Archivos\\' + elemento};
+    const archivo: ArchivoEliminar = { url: elemento };
+    console.log(archivo)
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
-        elemento. tiptelf_esactivo = '3';
-        this.api.PutTipo_Telefono(elemento).subscribe((x) => {
-          this.ListarElementos(1);
+        const archivo: ArchivoEliminar = { url: elemento };
+
+        this.api.PostEliminarArchivoSubido(archivo).subscribe((x) => {
+          this.eliminarDeLista(archivo.url);
+
           this.alerta.RegistroEliminado();
         });
       }
@@ -409,16 +506,16 @@ ListarEstadoSeguimientos()
   }
   CargarElemento(datos: any, num: number) {
     this.ClienteCForms.patchValue({
-       cli_con_id: datos.cli_con_id,
-       cont_id: datos.cont_id,
-       ests_id: datos.ests_id,
-       clicon_entrega_documentos_gestor: datos.clicon_entrega_documentos_gestor,
-       clicon_entrega_documentos_coordinador: datos.clicon_entrega_documentos_coordinador,
-       clicon_fecha_act: this.Fechas.fechaFormato(datos.clicon_fecha_act),
-       clicon_fecha_desact: this.Fechas.fechaFormato(datos.clicon_fecha_desact),
-       clicon_fecha_in: this.Fechas.fechaFormato(datos.clicon_fecha_in),
-       clicon_fecha_mod: this.Fechas.fechaFormato(datos.clicon_fecha_mod),
-       clicon_esactivo: datos. clicon_esactivo === '1' ? true : false,
+      cli_con_id: datos.cli_con_id,
+      cont_id: datos.cont_id,
+      ests_id: datos.ests_id,
+      clicon_entrega_documentos_gestor: datos.clicon_entrega_documentos_gestor,
+      clicon_entrega_documentos_coordinador: datos.clicon_entrega_documentos_coordinador,
+      clicon_fecha_act: this.Fechas.fechaFormato(datos.clicon_fecha_act),
+      clicon_fecha_desact: this.Fechas.fechaFormato(datos.clicon_fecha_desact),
+      clicon_fecha_in: this.Fechas.fechaFormato(datos.clicon_fecha_in),
+      clicon_fecha_mod: this.Fechas.fechaFormato(datos.clicon_fecha_mod),
+      clicon_esactivo: datos.clicon_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);
@@ -440,6 +537,21 @@ ListarEstadoSeguimientos()
     this.TituloFormulario = '';
 
     this.ActDesControles(0);
+  }
+  ResetearModalCabeceraDetalle() {
+    this.CabeceraForms.reset({
+      cab_doc_id:0,
+      cli_con_id:0,
+      cab_doc_gestorsubeid:0,
+      cab_doc_aprobado: true,
+      cab_doc_observacion:'',
+      cab_doc_fecha_in: this.fecha(),
+      cab_doc_fecha_up: this.fecha(),
+      cab_doc_tipo:'',
+      cab_doc_tipoSelecionado:'',
+      cab_doc_esactivo:true,
+      cab_doc_secarga:true
+    });
   }
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
@@ -489,6 +601,17 @@ ListarEstadoSeguimientos()
       this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
       this.FraccionarValores();
     }
+  }
+  ResetDetallesSuscripcion() {
+    this.DetalleSuscripcionForms.reset({
+      iddetsuscripcion: 0,
+      idsuscripcion: 0,
+      dsusdescripcion: '',
+      dsusprecio: '',
+      dsuscantidad: 0,
+      dsusfecha: this.fecha(),
+      dsusesactivo: true,
+    });
   }
 
   EncerarVariablesPaginacion() {
@@ -559,5 +682,190 @@ ListarEstadoSeguimientos()
       this.ConstanteFraccion
     );
   }
+  CerrarModales() {
+    this.EncerarComponentes();
+    (<HTMLElement>(
+      document.getElementById('ModalAgregarEditarCabecera')
+    )).classList.remove('modal--show');
+
+    (<HTMLElement>(
+      document.getElementById('VistaCabecera')
+    )).classList.remove('modal--show');
+  }
+  TituloSuscripcion = '';
+  DetallesSuscripcion: DetalleDocumentosI[] = [];
+
+  AbrirModalAgregarEditar(num: number) {
+    this.TituloSuscripcion = num === 1 ? 'Agregar' : 'Editar';
+    this.valorPasar = num; // Asegúrate de que el *ngIf se cumpla
+    setTimeout(() => {
+      const modal = document.getElementById('ModalAgregarEditarCabecera');
+      if (modal) {
+        modal.classList.add('modal--show');
+      }
+    }, 0);
+  }
+  TipoArchivo: any[] = [
+    { id: 1, name: 'IMAGEN', value: '1' },
+    { id: 2, name: 'PDF', value: '2' },
+  ];
+
+  form = new FormGroup({
+    title: new FormControl(''),
+    archivos: new FormControl([]), // ahora es un array de archivos
+  });
+  archivos: File[] = [];
+
+  LeerArchivos(event: any): void {
+    const files = (event.target as HTMLInputElement).files;
+    if (files && files.length > 0) {
+      this.archivos = Array.from(files); // convierte FileList a array
+      this.form.patchValue({ archivos: this.archivos });
+      this.form.get('archivos')!.updateValueAndValidity();
+    }
+  }
+  limpiarArchivos()
+  {
+
+  }
+  subirArchivos() {
+    const archivoControl = this.form.get('archivos');
+    if (archivoControl) {
+      const archivos = archivoControl.value as File[];
+      if (archivos && archivos.length > 0) {
+        this.api.PostSubirArchivos(archivos).subscribe((respuesta) => {
+          if (respuesta.exito === 1) {
+            const valorseleccionado: string = this.CabeceraForms.get('cab_doc_tipo')?.value;
+            this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(Number(this.Usuario.ges_id));
+            if (this.CabeceraForms.get('cab_doc_tipoSelecionado')) {
+              this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue(valorseleccionado);
+            }
+            this.listaArchivosTabla = respuesta.data.map((url: string) => ({
+              nombre: this.obtenerNombresDeArchvio(url),
+              url,
+              observacion: '',
+              extension: this.obtenerExtensionDeArchvio(url),
+              estado: ''
+            }));
+
+
+            this.alerta.ArchivoCargado();
+          } else {
+            this.alerta.ErrorEnLaOperacion();
+          }
+        });
+      } else {
+        this.alerta.ErrorEnLaPeticion('No hay archivos para subir');
+      }
+
+    }
+  }
+  EditarSuscripcionDetalle(datos: DetalleDocumentosI) {
+    // this.TemporalDetallesSuscripcion = datos;
+
+    // this.DetalleSuscripcionForms.get('iddetsuscripcion')!.setValue(
+    //   datos.iddetsuscripcion!
+    // );
+    // this.DetalleSuscripcionForms.get('idsuscripcion')!.setValue(
+    //   datos.idsuscripcion
+    // );
+    // this.DetalleSuscripcionForms.get('dsusdescripcion')!.setValue(
+    //   datos.dsusdescripcion
+    // );
+    // this.DetalleSuscripcionForms.get('dsusprecio')!.setValue(datos.dsusprecio);
+    // this.DetalleSuscripcionForms.get('dsuscantidad')!.setValue(
+    //   datos.dsuscantidad
+    // );
+    //var date = new Date(datos.d);
+    //let f1 = date.toISOString().slice(0, 10);
+    //this.DetalleSuscripcionForms.get('dsusfecha')!.setValue(f1);
+    this.DetalleSuscripcionForms.get('dsusesactivo')!.setValue(
+      datos.det_doc_esactivo === '1' ? true : false
+    );
+    this.AbrirModalDetallesSuscripcion(2);
+  }
+  GuardarCabeceraDetalle(datos: any) {
+    const listaParaGuardar: DetalleDocumentosI[] = this.listaArchivosTabla.map(item => ({
+      det_doc_ruta: item.url,
+      det_doc_nombre: item.nombre,
+      det_doc_observacion: item.observacion === "" ? null : item.observacion,
+      det_doc_extension: item.extension,
+      det_doc_esactivo: item.estado
+    }));
+    const cab: CabeceraDocumentos =
+    {
+      cli_con_id: this.CabeceraForms.get('cli_con_id').value,
+      cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
+      cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
+      cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
+      cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
+      cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
+      cab_doc_secarga: this.CabeceraForms.get('cab_doc_secarga').value === true ? '1' : '0',
+      contid:Number(this.route.snapshot.paramMap.get('contid')),
+      detalles: listaParaGuardar
+    };
+    this.api
+      .PostCD(cab)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            //this.ListarElementos(1);
+            //this.CerrarAgregarEditarElemento();
+            //this.EncerarComponentes();
+            //this.TextoFiltro.patchValue('');
+            this.alerta.RegistroAgregado();
+          }
+          else {
+
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+            this.ActDesControles(0);
+            this.ActDesControles(2);
+          }
+
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          this.ActDesControles(0);
+          this.ActDesControles(2);
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+
+
+  obtenerNombresDeArchvio(url: string): string {
+    const partes = url.split('/');
+    return partes[partes.length - 1];
+
+  }
+  obtenerExtensionDeArchvio(url: string): string {
+    const partes = url.split('.');
+    return partes[partes.length - 1];
+  }
+  listaArchivosTabla: ArchivoTabla[] = [];
+  eliminarDeLista(url: string) {
+    this.listaArchivosTabla = this.listaArchivosTabla.filter(item => item.url !== url);
+  }
+  getEstadoCheckbox(index: number): boolean {
+    return this.listaArchivosTabla[index].estado === '1';
+  }
+
+  setEstadoCheckbox(index: number, event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const valor = inputElement.checked;
+    this.listaArchivosTabla[index].estado = valor ? '1' : '0';
+  }
+
 }
+interface ArchivoTabla {
+  nombre: string;
+  url: string;
+  observacion: string;
+  extension: string;
+  estado: string
+}
+
 

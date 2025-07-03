@@ -12,7 +12,6 @@
                             <div class="btn-group" role="group">
                                 <button class="btnHome" (click)="ListarElementos(1)"><i
                                         class="fa-solid fa-house"></i></button>
-
                             </div>
                             <div class="btn-group float-right" role="group">
 
@@ -87,6 +86,77 @@
                                     class="btn btn-close float-right"></button>
                                 <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
                             </div>
+                            <div class="card direct-chat direct-chat-primary">
+                                <div class="card-header card-info card-outline">
+                                    <h3 class="card-title">Datos del Cliente</h3>
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body small">
+                                    <div class="container" *ngIf="contrato">
+                                        <div class="row mb-4">
+                                            <!-- Foto y nombre -->
+                                            <div class="col-md-3 text-center mb-3">
+                                                <img class="img-fluid rounded-circle mb-2"
+                                                    style="width: 100px; height: 100px;"
+                                                    src="./assets/Imagenes/user2-160x160.jpg" alt="Foto de perfil">
+                                                <h5 class="mb-0"><strong>{{ contrato.per_nombrecompleto }}</strong></h5>
+                                                <small class="text-muted"><strong>ID:</strong>{{
+                                                    contrato.per_identificacion }}</small>
+                                            </div>
+
+                                            <!-- Datos generales -->
+                                            <div class="col-md-9">
+                                                <div class="row mb-2">
+                                                    <div class="col-sm-6">
+                                                        <strong>A.Comercial:</strong> {{
+                                                        contrato.cont_actividadcomercial }}
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <strong>Contactos:</strong> {{ contrato.cont_contactos }}
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-2">
+                                                    <div class="col-sm-6">
+                                                        <strong>Correos:</strong><br />
+                                                        <span class="text-muted">{{ contrato.cont_correos }}</span>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <strong>Dirección:</strong><br />
+                                                        <span class="text-muted">{{ contrato.cont_direccion }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-2">
+                                                    <div class="col-sm-6">
+                                                        <strong>Monto:</strong> <span class="text-muted">{{
+                                                            contrato.cont_monto }}</span><br />
+                                                        <strong>Razón Social:</strong> <span class="text-muted">{{
+                                                            contrato.cont_razonsocial }}</span><br />
+                                                        <strong>Referencia:</strong> <span class="text-muted">{{
+                                                            contrato.cont_referencia }}</span><br />
+                                                        <strong>RUC:</strong> <span class="text-muted">{{
+                                                            contrato.cont_ruc }}</span>
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <strong>Tipo Plan:</strong> <span class="text-muted">{{
+                                                            contrato.cont_tipoplan }}</span><br />
+                                                        <strong>Descripcion:</strong> <span class="text-muted">{{
+                                                            contrato.tplea_descripcion }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                                 <form [formGroup]="ClienteCForms">
                                     <div class="row">
@@ -113,7 +183,7 @@
                                                 </Section>
                                             </div>
                                         </div>
-                                         <div class="col-lg-8 col-lg-4 col-12">
+                                        <div class="col-lg-8 col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
                                                     <span><small>*</small>Seleccionar el Estado de Seguimiento</span>
@@ -147,7 +217,6 @@
                                                             {{s.ges_nombres + ' ' + s.ges_apellidos}}
                                                         </option>
                                                     </select>
-
                                                     <Section>
                                                         <div class="error-message" *ngIf="ClienteCForms.get('clicon_entrega_documentos_gestor')?.hasError('required') 
                                                     && ClienteCForms.get('clicon_entrega_documentos_gestor')?.touched">
@@ -171,8 +240,30 @@
                                                     </select>
 
                                                     <Section>
-                                                        <div class="error-message" *ngIf="ClienteCForms.get('clicon_entrega_documentos_coordinador')?.hasError('required') 
+                                                        <div class="error-message"
+                                                            *ngIf="ClienteCForms.get('clicon_entrega_documentos_coordinador')?.hasError('required') 
                                                     && ClienteCForms.get('clicon_entrega_documentos_coordinador')?.touched">
+                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                        </div>
+                                                    </Section>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8 col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span><small>*</small>Gestor que Interactua</span>
+                                                    <select class="form-select"
+                                                        style="height: 40px; pointer-events: none; background-color: #e9ecef;"
+                                                        formControlName="ges_id_interactua">
+                                                        <option value="" disabled>Seleccione ...</option>
+                                                        <option *ngFor="let s of ListaGestor" [value]="s.ges_id">
+                                                            {{s.ges_nombres + ' ' + s.ges_apellidos}}
+                                                        </option>
+                                                    </select>
+                                                    <Section>
+                                                        <div class="error-message" *ngIf="ClienteCForms.get('ges_id_interactua')?.hasError('required') 
+                                                    && ClienteCForms.get('ges_id_interactua')?.touched">
                                                             <span style="color: brown;">*Campo obligatorio.</span>
                                                         </div>
                                                     </Section>
@@ -241,6 +332,10 @@
                                     </div>
                                 </form>
                             </div>
+
+
+
+
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
                                     <small>
@@ -288,8 +383,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md"
-                                *ngIf="ListaClienteC.length != 0">
+                            <table class="table table-bordered table-responsive-md" *ngIf="ListaClienteC.length != 0">
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
@@ -399,6 +493,338 @@
 
             </div>
         </section>
+        <section class="modal" id="ModalAgregarEditarCabecera" *ngIf="valorPasar!=0">
+            <div class="modal__container">
+                <div class="col-sm alert alert-success ">
+                    <button type="button" (click)="CerrarModales()" class="btn btn-close float-right"></button>
+                    <h2 class="modal__title Centrar">{{TituloSuscripcion}} Cabecera</h2>
+                    <div class="table-responsive-md alert alert-success">
+                        <form [formGroup]="CabeceraForms">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-8 col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <select class="form-select" style="width: 200px;"
+                                                    formControlName="cab_doc_tipo">
+                                                    <option *ngFor="let s of TipoArchivo" [value]="s.name">
+                                                        {{ s.name }}
+                                                    </option>
+                                                    <option *ngIf="TipoArchivo.length == 0" disabled>
+                                                        Cargando ...
+                                                    </option>
+                                                </select>
+                                                <input type="file" (change)="LeerArchivos($event)" multiple
+                                                    class="form-control" style="width: 250px;" />
+                                                <button type="button" class="btnAceptar btn-flat"
+                                                    (click)="subirArchivos()">
+                                                    <i class="bi bi-upload"></i>
+                                                </button>
+                                                <button type="button" class="btnCancelar btn-flat" (click)="limpiarArchivos()"><i class="bi bi-eraser"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h2 class="modal__title Centrar">Cabecera</h2>
+                                <div class="row">
+                                    <div class="col-md-8 col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div id="descripcion"
+                                                    class="{{TituloFormulario == 'Agregar'?'col-lg-5':'col-lg-4'}} col-12">
+                                                    <div class="form-floating mb-2">
+                                                        <input formControlName="cli_con_id" type="number"
+                                                            class="form-control" />
+                                                        <label class="truncate-text" for="cli_con_id">Id</label>
+                                                        <Section>
+                                                            <div class="error-message" *ngIf="ClienteCForms.get('cli_con_id')?.hasError('required') 
+                                                    && ClienteCForms.get('cli_con_id')?.touched">
+                                                                <span style="color: brown;">*Este campo es
+                                                                    obligatorio.</span>
+                                                            </div>
+                                                        </Section>
+                                                    </div>
+                                                </div>
+                                                <div id="descripcion"
+                                                    class="{{TituloFormulario == 'Agregar'?'col-lg-5':'col-lg-4'}} col-12">
+                                                    <div class="form-floating mb-2">
+                                                        <input formControlName="cab_doc_observacion" type="text"
+                                                            class="form-control" />
+                                                        <label class="truncate-text"
+                                                            for="cab_doc_observacion">Observacion</label>
+                                                        <Section>
+                                                            <div class="error-message" *ngIf="ClienteCForms.get('cab_doc_observacion')?.hasError('required') 
+                                                    && ClienteCForms.get('cab_doc_observacion')?.touched">
+                                                                <span style="color: brown;">*Este campo es
+                                                                    obligatorio.</span>
+                                                            </div>
+                                                        </Section>
+                                                    </div>
+                                                </div>
+                                                <div id="descripcion"
+                                                    class="{{TituloFormulario == 'Agregar'?'col-lg-5':'col-lg-4'}} col-12">
+                                                    <div class="form-floating mb-2">
+                                                        <input formControlName="cab_doc_tipoSelecionado" type="text"
+                                                            class="form-control" [readonly]="true" />
+                                                        <label class="truncate-text"
+                                                            for="cab_doc_tipoSelecionado">Tipo</label>
+                                                        <Section>
+                                                            <div class="error-message" *ngIf="ClienteCForms.get('cab_doc_tipoSelecionado')?.hasError('required') 
+                                                    && ClienteCForms.get('cab_doc_tipoSelecionado')?.touched">
+                                                                <span style="color: brown;">*Este campo es
+                                                                    obligatorio.</span>
+                                                            </div>
+                                                        </Section>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-12">
+                                                    <div class="Centrar">
+                                                        <div class="btn-group">
+                                                            <div class="form-group">
+                                                                <label class="truncate-text"
+                                                                    for="cab_doc_secarga">Estado</label>&nbsp;
+                                                                <div class="custom-control custom-switch Centrar"
+                                                                    title="Estado">
+                                                                    <input type="checkbox" class="custom-control-input"
+                                                                        formControlName="cab_doc_secarga" name="estado"
+                                                                        id="cab_doc_secarga">
+                                                                    <label class="custom-control-label"
+                                                                        for="cab_doc_secarga">{{
+                                                                        CabeceraForms.get('cab_doc_secarga')?.value ===
+                                                                        false ? 'Entrega' : 'Carga' }}</label>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8 col-sm-6 col-12">
+                                        <div class="mb-3">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div id="descripcion"
+                                                    class="{{TituloFormulario == 'Agregar'?'col-lg-5':'col-lg-4'}} col-12">
+                                                    <div class="form-floating mb-2">
+                                                        <span><small>*</small>Gestor que carga/Entrega</span>
+                                                        <select class="form-select"
+                                                            style="height: 40px; pointer-events: none; background-color: #e9ecef;"
+                                                            formControlName="cab_doc_gestorsubeid">
+                                                            <option value="" disabled>Seleccione ...</option>
+                                                            <option *ngFor="let s of ListaGestor" [value]="s.ges_id">
+                                                                {{s.ges_nombres + ' ' + s.ges_apellidos}}
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-12">
+                                                    <div class="Centrar">
+                                                        <div class="btn-group">
+                                                            <div class="form-group">
+                                                                <label class="truncate-text"
+                                                                    for="cab_doc_aprobado">Estado</label>&nbsp;
+                                                                <div class="custom-control custom-switch Centrar"
+                                                                    title="Estado">
+                                                                    <input type="checkbox" class="custom-control-input"
+                                                                        formControlName="cab_doc_aprobado" name="estado"
+                                                                        id="cab_doc_aprobado">
+                                                                    <label class="custom-control-label"
+                                                                        for="cab_doc_aprobado">{{
+                                                                        CabeceraForms.get('cab_doc_aprobado')?.value ===
+                                                                        false ? 'Incorrecto' : 'Correcto' }}</label>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-12">
+                                                    <div class="Centrar">
+                                                        <div class="btn-group">
+                                                            <div class="form-group">
+                                                                <label class="truncate-text"
+                                                                    for="cab_doc_esactivo">Estado</label>&nbsp;
+                                                                <div class="custom-control custom-switch Centrar"
+                                                                    title="Estado">
+                                                                    <input type="checkbox" class="custom-control-input"
+                                                                        formControlName="cab_doc_esactivo" name="estado"
+                                                                        id="cab_doc_esactivo">
+                                                                    <label class="custom-control-label"
+                                                                        for="cab_doc_esactivo">{{
+                                                                        CabeceraForms.get('cab_doc_esactivo')?.value ===
+                                                                        false ? 'Inactivo' : 'Activo' }}</label>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                        <h2 class="modal__title Centrar">Detalles de los documentos</h2>
+                        <table class="table table-bordered table-responsive-md">
+                            <thead>
+                                <tr>
+                                    <th>Url</th>
+                                    <th>Nombre</th>
+                                    <th>Observación</th>
+                                    <th>Extensión</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let archivo of listaArchivosTabla; let i = index">
+                                    <td>
+                                        {{archivo.url}}
+                                    </td>
+                                    <td>
+                                        {{archivo.nombre}}
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" [(ngModel)]="archivo.observacion"
+                                            name="observacion{{i}}" />
+                                    </td>
+                                    <td>
+                                        {{archivo.extension}}
+                                    </td>
+                                    <td>
+                                        <div class="custom-control custom-switch">
+                                            <input type="checkbox" class="custom-control-input" id="estado_{{i}}"
+                                                [checked]="getEstadoCheckbox(i)" (change)="setEstadoCheckbox(i, $event)"
+                                                name="estado{{i}}" />
+                                            <label class="custom-control-label" for="estado_{{i}}"></label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
+                                            (click)="EliminarElemento(archivo.url)"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="card-footer clearfix">
+                            <ul class="pagination pagination-sm m-0 float-right">
+                                <small>
+                                    <!-- <button (click)="BtnPreviousP()" *ngIf="InicioPaginacion !== 0" type="button"
+                                        class="BtnNextPrevious" aria-label="" style="display: inline-block;"><i
+                                            class="bi bi-arrow-left-circle"></i>
+                                        Anterior</button>
+
+                                    <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos"
+                                        (click)="BtnNextP()" type="button" class="BtnNextPrevious ml-2 " aria-label=""
+                                        style="display: inline-block;">Siguiente <i
+                                            class="bi bi-arrow-right-circle"></i></button> -->
+                                </small>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- ****************************************** -->
+                    <div class="row Centrar  "><small>
+                            <button class="btnAceptar" id="btnAgregar" [disabled]="CabeceraForms.invalid"
+                                (click)="GuardarCabeceraDetalle(CabeceraForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModales()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- <section class="modal" id="ModalDetallesSuscripcion">
+            <div class="modal__container ">
+                <div class="col-sm alert alert-success ">
+                    <button type="button" (click)="CerrarDetalleSuscripcion()"
+                        class="btn btn-close float-right"></button>
+                    <h2 class="modal__title Centrar">{{TituloDetallesSuscripcion}} Detalle de Suscripción</h2>
+                    <div class="table-responsive-md alert alert-success">
+                        <form [formGroup]="DetalleSuscripcionForms">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td class="btn-group">
+                                            <div class="animated-input">
+                                                <input type="date" class="form-control cajatexto"
+                                                    style="min-width:100px;" formControlName="dsusfecha">
+                                                <label for="usrcedula">Fecha</label>
+                                            </div>
+                                        </td>
+                                        <td class="btn-group">
+                                            <div class="animated-input">
+                                                <input type="text" class="form-control cajatexto"
+                                                    style="min-width:100px;" formControlName="dsusdescripcion" required>
+                                                <label for="usrcedula">Descripción</label>
+                                            </div>
+                                        </td>
+                                        <td class="btn-group">
+                                            <div class="animated-input">
+                                                <input type="number" class="form-control cajatexto"
+                                                    style="min-width:100px;" formControlName="dsuscantidad" required>
+                                                <label for="usrcedula">Cantidad de usuarios</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="btn-group">
+                                            <div class="animated-input">
+                                                <input type="text" class="form-control cajatexto"
+                                                    style="min-width:100px;" formControlName="dsusprecio" required>
+                                                <label for="usrcedula">Precio</label>
+                                            </div>
+                                        </td>
+
+                                        <td class="btn-group">
+                                            <strong>Estado</strong>
+                                            <div class="custom-control custom-switch Centrar">&nbsp;
+                                                <input type="checkbox" class="custom-control-input"
+                                                    formControlName="dsusesactivo" name="estado" id="chkActivo2">
+                                                <label class="custom-control-label"
+                                                    for="chkActivo2">{{DetalleSuscripcionForms.get('dsusesactivo')!.value!
+                                                    ===
+                                                    false
+                                                    ?
+                                                    'Inactivo' :
+                                                    'Activo'}}</label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </form>
+                    </div>
+                    <div class="row Centrar  "><small>
+                            <button class="btnAceptar" [disabled]="DetalleSuscripcionForms.invalid" id="btnAgregar"
+                                (click)="AgregarDetalleSuscripcion(DetalleSuscripcionForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarDetalleSuscripcion()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+        </section> -->
+
+
+
+
+
+
+
+
         <router-outlet></router-outlet>
     </div>
 </div>

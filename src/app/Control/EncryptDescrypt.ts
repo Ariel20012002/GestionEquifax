@@ -29,7 +29,10 @@ import {
     Tipo_ServicioI,
     Tipo_TelefonoI,
     UsuariosI,
-    ContratoI
+    ContratoI,
+    Cliente_ContratoI,
+    ArchivoEliminar,
+    CabeceraDocumentos
 } from '../Modelos/response.interface';
 
 export class Encriptacion { 
@@ -64,7 +67,10 @@ export class Encriptacion {
       |CorreoI
       |TelefonoI
       |DireccionI
+      |Cliente_ContratoI
       |ContratoI
+      |ArchivoEliminar
+      |CabeceraDocumentos
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);

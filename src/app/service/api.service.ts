@@ -51,7 +51,10 @@ import {
   ContratoI,
   FiltroBuscarAsignacionesGestores,
   FiltroAsignacionesGestoresGestion,
-  GestionGC
+  GestionGC,
+  Cliente_ContratoI,
+  ArchivoEliminar,
+  CabeceraDocumentos
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -584,7 +587,113 @@ constructor(
       })
     );
   }
+  /**********************************SUBIR 1 o * ARCHIVOS*********************************************** */
+  PostSubirArchivos(data: File[]): Observable<any> {
+  let direccion = this.url + 'FilesUpload/upload';
+  const formData = new FormData();
 
+  if (Array.isArray(data)) {
+    data.forEach((archivo) => {
+      formData.append('archivos', archivo); 
+    });
+  }
+  formData.append('url', this.url.substring(0, this.url.length - 5));
+  return this.http.post<any>(direccion, formData).pipe(
+    map((data) => {
+      return JSON.parse(this.objeto.decrypt(data['valor']));
+    }),
+    catchError((error) => {
+      if ([undefined].indexOf(error.status) !== -1) {
+        this.alerta.ErrorAlRecuperarElementosError(
+          'Encriptar-ES8',
+          'Error al desencriptar los datos'
+        );
+      }
+      throw error;
+    })
+  );
+}
+PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'FilesUpload/eliminar';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+//********************* CABECERA_DETALLE_DOCUMENTOS *********************** */
+  GetCDL(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Cabecera_Documentos/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  GetCDLFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Cabecera_Documentos/Filtro' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+  PostCD(elemento: CabeceraDocumentos): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Cabecera_Documentos';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
   //********************* MENU *********************** */
   GetMenuFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Menu/Todos' + codigo + ',' + rango;
@@ -2252,7 +2361,23 @@ constructor(
       })
     );
   }
-
+  GetContratoFiltrarContratoUnico(codigo: string, tipo: number): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato/FiltrarContratoUnico' + codigo + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
   GetContratoDesactivados(
     codigo: number,
     rango: number,
@@ -2992,7 +3117,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
-  PostClienteContrato(elemento: ParroquiaI): Observable<any> {
+  PostClienteContrato(elemento:Cliente_ContratoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -3014,7 +3139,7 @@ GetBusquedaExterna(variable: string, tipo: number): Observable<ResponseI> {
     );
   }
 
-  PutClienteContrato(elemento: ParroquiaI): Observable<any> {
+  PutClienteContrato(elemento:Cliente_ContratoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };

@@ -456,32 +456,21 @@ export interface Detalle_DocumentosI
   det_doc_esactivo: string;
 }
 export interface DetalleDocumentosI{
-  det_doc_id: number;
-  cab_doc_id: number;
   det_doc_nombre?: string;
   det_doc_extension?: string;
-  det_dic_ruta?: string;
+  det_doc_ruta?: string;
   det_doc_observacion?: string;
   det_doc_esactivo?: string;
 }
 export interface CabeceraDocumentos{
-  cab_doc_id: number;
   cli_con_id: number;
   cab_doc_gestorsubeid: number;
   cab_doc_aprobado: string;
   cab_doc_observacion?: string;
-  cab_doc_gestor_in?: string;
-  cab_doc_gestor_up?: string;
-  cab_doc_gestor_rem?: string;
-  cab_doc_gestor_act?: string;
-  cab_doc_gestor_desact?: string;
-  cab_doc_fecha_act?: string;
-  cab_doc_fecha_desact?: string;
-  cab_doc_fecha_in?: string;
-  cab_doc_fecha_rem?: string;
-  cab_doc_fecha_up?: string;
   cab_doc_tipo?: string;
   cab_doc_esactivo?: string;
+  cab_doc_secarga?: string;
+  contid:number;
   detalles:DetalleDocumentosI[];
 }
 ////////////////////////////////////////////////  COMPLEMENTOS NECESARIOS ////////////////////////////////////////////////////////////
@@ -558,5 +547,9 @@ export interface GestionGC {
   codigo: number;
   rango: number;  
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
+export interface ArchivoEliminar
+{
+  url:string
 }
 

@@ -44,6 +44,20 @@
     transform: var(--transform);
     transition:var(--transition);
   }
+  .modal__container2{
+    margin: auto;
+  width: 80%;              /* forzar ancho fijo */
+  max-width: 1000px;       /* limitar ancho máximo */
+  min-width: 400px;        /* limitar ancho mínimo */
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1em;            /* mejor margen interno */
+  display: block;          /* quitar grid si no lo usas a propósito */
+  transform: var(--transform);
+  transition: var(--transition);
+  }
+
+
   
   .modal__title{
     /* font-size: 2.5rem; */
