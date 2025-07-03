@@ -466,6 +466,8 @@ export class GestionesComponent implements OnInit {
   }
 
   ResetGestionLlamadaFormsModal() {
+    this.ListaEstado = [];
+    this.ListaCalificacion = [];
     this.GestionLlamadaFormsModal.reset({ 
       gest_id: 0,
       ges_id: 0,
@@ -1620,7 +1622,7 @@ export class GestionesComponent implements OnInit {
     (<HTMLElement>(
       document.getElementById('ModalGestionReciente')
     )).classList.remove('modal--show');
-    this.ResetGestionLlamadaForms();
+    this.ResetGestionLlamadaFormsModal();
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
