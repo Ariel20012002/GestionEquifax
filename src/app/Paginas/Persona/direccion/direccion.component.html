@@ -283,7 +283,7 @@
                                                 <span><small>*</small>Provincia</span>
                                                 <select style="height: 35px;" class="form-select"
                                                     (ngModelChange)="DireccionesForms.get('pro_id')?.value == ''?null: SeleccionarProvincia()"    
-                                                    (click)="ProvinciaList.length != 0?null:ListarProvincia('pais_id')"
+                                                    (click)="ProvinciaList.length != 0 ? null : ListarProvincia(DireccionesForms.get('pais_id')?.value)"
                                                     formControlName="pro_id">
                                                     <option value="" disabled selected>
                                                         Seleccione ...
@@ -308,7 +308,7 @@
                                                 <span><small>*</small>Canton</span>
                                                 <select style="height: 35px;" class="form-select"
                                                     (ngModelChange)="DireccionesForms.get('cant_id')?.value == ''?null: SeleccionarCanton()"    
-                                                    (click)="CantonList.length != 0?null:ListarCanton('pro_id')"                                                
+                                                    (click)="CantonList.length != 0 ? null : ListarCanton(DireccionesForms.get('pro_id')?.value)"                                               
                                                     formControlName="cant_id">
                                                     <option value="" disabled selected>
                                                         Seleccione ...

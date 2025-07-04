@@ -66,14 +66,15 @@ export class SidebarComponent implements OnInit{
         elemento.men_url === 'persona' ||
         elemento.men_url === 'telefono'||
         elemento.men_url === 'contrato'||
-        elemento.men_url==='clientecontrato'
+        elemento.men_url === 'clientecontrato'
         
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
     this.Menus1 = this.Menus.filter((elemento: any, index: any) => {
       return (
-        elemento.men_url === 'contratogenerado' ||
+        //elemento.men_url === 'contratogenerado' ||
+        elemento.men_url === 'contrato' ||
         elemento.men_url === 'descargarcertificado'||
         elemento.men_url === 'cargar' ||
         elemento.men_url === 'configuracion' ||

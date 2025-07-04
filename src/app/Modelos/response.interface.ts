@@ -368,7 +368,8 @@ export interface GestionLlamadasI {
   gest_llam_fecha_up: Date;
   gest_llam_fecha_gestion: Date;
   gest_llam_fecha_volverallamar: Date;
-  gest_llam_contactado: string;
+  gest_llam_contactos: string;
+  gest_llam_correos: string;
   gest_esactivo: string;
 }
 export interface Cliente_ContratoI

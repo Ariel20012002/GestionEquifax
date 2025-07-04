@@ -61,14 +61,14 @@ const routes: Routes = [
   { path: 'persona', component: PersonaComponent, canActivate: [TokenGuard] },
   { path: 'telefono', component: TelefonoComponent, canActivate: [TokenGuard] },
   { path: 'correo', component: CorreoComponent, canActivate: [TokenGuard] },
-  { path: 'gestionesrealizadas', component: GestionesrealizadasComponent, canActivate: [TokenGuard]},
-  { path: 'contrato', component: ContratoComponent, canActivate: [TokenGuard]},
-  { path: 'gestiones', component: GestionesComponent, canActivate: [TokenGuard]},
-  { path: 'gestiones/:id', component: GestionesComponent, canActivate: [TokenGuard]},
-  { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard]},
-  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard]},
-  {path:'clientecontrato',component:ClientecontratoComponent,canActivate:[TokenGuard]},
-  {path:'clientecontrato/:contid/:gesidg',component:ClientecontratoComponent,canActivate:[TokenGuard]}
+  { path: 'gestionesrealizadas', component: GestionesrealizadasComponent, canActivate: [TokenGuard] },
+  { path: 'contrato', component: ContratoComponent, canActivate: [TokenGuard] },
+  { path: 'gestiones', component: GestionesComponent, canActivate: [TokenGuard] },
+  { path: 'gestiones/:id', component: GestionesComponent, canActivate: [TokenGuard] },
+  { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard] },
+  { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard] },
+  { path: 'clientecontrato', component: ClientecontratoComponent, canActivate: [TokenGuard] },
+  { path: 'clientecontrato/:contid/:gesidg', component: ClientecontratoComponent, canActivate: [TokenGuard] }
 
 ];
 

@@ -640,7 +640,7 @@
                                                                                 <div class="col-sm-3">
                                                                                     <div class="form-group">
                                                                                         <span title="Contesta">
-                                                                                            Contesta:
+                                                                                            <small>*</small>Contesta:
                                                                                         </span>
                                                                                         <select style="height: 35px;" 
                                                                                             class="form-select" formControlName="gest_contesta">
@@ -652,6 +652,12 @@
                                                                                                 {{s.name}}
                                                                                             </option>
                                                                                         </select>       
+                                                                                        <Section>
+                                                                                            <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_contesta')?.hasError('required') 
+                                                                                            && GestionLlamadaForms.get('gest_contesta')?.touched">
+                                                                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                                                                            </div>
+                                                                                        </Section>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-md-3">
@@ -668,7 +674,13 @@
                                                                                                 [value]="s.id">
                                                                                                 {{s.name}}
                                                                                             </option>
-                                                                                        </select>       
+                                                                                        </select>
+                                                                                        <Section>
+                                                                                            <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_califica')?.hasError('required') 
+                                                                                            && GestionLlamadaForms.get('gest_califica')?.touched">
+                                                                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                                                                            </div>
+                                                                                        </Section>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-md-3">
@@ -698,7 +710,7 @@
                                                                                 <div class="col-md-3">
                                                                                     <div class="form-group">
                                                                                         <span title="Pendiente">
-                                                                                            Pendiente:
+                                                                                            <small>*</small>Pendiente:
                                                                                         </span>
                                                                                         <select style="height: 35px;" 
                                                                                             class="form-select" formControlName="gest_llam_pendiente">
@@ -709,6 +721,12 @@
                                                                                                 [value]="s.id">
                                                                                                 {{s.name}}
                                                                                             </option>
+                                                                                            <Section>
+                                                                                                <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_llam_pendiente')?.hasError('required') 
+                                                                                                && GestionLlamadaForms.get('gest_llam_pendiente')?.touched">
+                                                                                                    <span style="color: brown;">*Campo obligatorio.</span>
+                                                                                                </div>
+                                                                                            </Section>
                                                                                         </select>       
                                                                                     </div>
                                                                                 </div>
@@ -778,12 +796,108 @@
                                                                             <div class="row">
                                                                                 <br>
                                                                                 <div class="col-md-11">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Contactados">
-                                                                                            Contactados:
-                                                                                        </span>
-                                                                                        <textarea type="text" class="form-control" id="gest_llam_contactado"
-                                                                                        placeholder="" formControlName="gest_llam_contactado"></textarea>
+                                                                                    <span title="Contactos Contestados">
+                                                                                            Contactos Contestados:
+                                                                                    </span>
+                                                                                    <div class="pestanas-contenedor">
+                                                                                        <ul class="nav nav-tabs">
+                                                                                            <li class="nav-item">
+                                                                                                <a class="nav-link" [class.active]="PestanaActiva === 'telefonos'"
+                                                                                                    (click)="PestanaActiva = 'telefonos'" href="javascript:void(0)">
+                                                                                                    Teléfonos
+                                                                                                </a>
+                                                                                            </li>
+                                                                                            <li class="nav-item">
+                                                                                                <a class="nav-link" [class.active]="PestanaActiva === 'correos'"
+                                                                                                    (click)="PestanaActiva = 'correos'" href="javascript:void(0)">
+                                                                                                    Correos
+                                                                                                </a>
+                                                                                            </li>
+                                                                                        </ul>
+                                                                                        <div class="tab-content p-3 border border-top-0">
+                                                                                            <div *ngIf="PestanaActiva === 'telefonos'">
+                                                                                                <table class="table table-striped table-bordered">
+                                                                                                    <thead>
+                                                                                                        <tr>
+                                                                                                            <th>Número</th>
+                                                                                                            <th>Seleccionar</th>
+                                                                                                        </tr>
+                                                                                                    </thead>
+                                                                                                    <tbody formArrayName="telefonos">
+                                                                                                        <tr *ngFor="let control of telefonos.controls; let i = index"
+                                                                                                            [formGroupName]="i">
+                                                                                                            <td>{{ ListaTelefonos[i]?.telf_numero }}</td>
+                                                                                                            <td>
+                                                                                                                <input type="checkbox"
+                                                                                                                    formControlName="seleccionado"
+                                                                                                                    (change)="ObtenerSeleccionadosC()" />
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                    </tbody>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                            <div *ngIf="PestanaActiva === 'correos'">
+                                                                                                <table class="table table-striped table-bordered">
+                                                                                                    <thead>
+                                                                                                        <tr>
+                                                                                                            <th>Correo</th>
+                                                                                                            <th>Seleccionar</th>
+                                                                                                        </tr>
+                                                                                                    </thead>
+                                                                                                    <tbody formArrayName="correos">
+                                                                                                        <tr *ngFor="let control of correos.controls; let i = index"
+                                                                                                            [formGroupName]="i">
+                                                                                                            <td>{{ListaCorreos[i]?.cor_mail}}</td>
+                                                                                                            <td>
+                                                                                                                <input type="checkbox"
+                                                                                                                    formControlName="seleccionado"
+                                                                                                                    (change)="ObtenerSeleccionadosC()" />
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                    </tbody>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <br>
+                                                                            <div class="row" hidden>
+                                                                                <br>
+                                                                                <div class="col-md-11">
+                                                                                    <div id="gest_llam_contactos"
+                                                                                        class="form-group">
+                                                                                        <div class="form-floating mb-3">
+                                                                                            <span title="Telefonos">
+                                                                                                Telefonos:
+                                                                                            </span>
+                                                                                            <textarea type="text" class="form-control" id="gest_llam_contactos"
+                                                                                                placeholder="" formControlName="gest_llam_contactos"></textarea>
+                                                                                            <Section>
+                                                                                                <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_llam_contactos')?.hasError('required') 
+                                                                                                && GestionLlamadaForms.get('gest_llam_contactos')?.touched">
+                                                                                                    <span style="color: brown;">*Este campo es
+                                                                                                        obligatorio.</span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div id="gest_llam_correos"
+                                                                                        class="form-group">
+                                                                                        <div class="form-floating mb-3">
+                                                                                            <span title="Correos">
+                                                                                                Correos:
+                                                                                            </span>
+                                                                                            <textarea type="text" class="form-control" id="gest_llam_correos" placeholder=""
+                                                                                                formControlName="gest_llam_correos"></textarea>                                   
+                                                                                            <Section>
+                                                                                                <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_llam_correos')?.hasError('required') 
+                                                                                                && GestionLlamadaForms.get('gest_llam_correos')?.touched">
+                                                                                                    <span style="color: brown;">*Este campo es
+                                                                                                        obligatorio.</span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -802,7 +916,7 @@
                                                                                 <div class="col-md-3">
                                                                                     <div class="form-group">
                                                                                         <span title="Estado Ruc">
-                                                                                            Estado RUC:
+                                                                                            <small>*</small>Estado RUC:
                                                                                         </span>
                                                                                         <select style="height: 35px;" 
                                                                                             class="form-select" formControlName="gest_estadoruc">
@@ -814,6 +928,12 @@
                                                                                                 {{s.name}}
                                                                                             </option>
                                                                                         </select>
+                                                                                        <Section>
+                                                                                            <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_estadoruc')?.hasError('required') 
+                                                                                            && GestionLlamadaForms.get('gest_estadoruc')?.touched">
+                                                                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                                                                            </div>
+                                                                                        </Section>
                                                                                     </div>
                                                                                 </div>
 
@@ -872,12 +992,12 @@
                                                                     Cancelar
                                                                 </button>
                                                                 <button class="btnInfo ml-2"
-                                                                (click)="ResetGestionFormsLimpiar()">
+                                                                (click)="ResetGestionFormsLimpiar();ResetSeleccionadosCheckBox()">
                                                                     Limpiar
                                                                 </button>
                                                                 <button class="btnInfo3 ml-2"
                                                                 *ngIf="TituloFormulario != 'Editar'"
-                                                                (click)="ResetGestionFormsLimpiar();ResetGestionFormsNoContactado()">
+                                                                (click)="ResetGestionFormsLimpiar();ResetGestionFormsNoContactado();ResetSeleccionadosCheckBox()">
                                                                     No Contactado
                                                                 </button>
                                                                 <button class="btnInfo4 ml-2"
@@ -1776,19 +1896,28 @@
                             </div>
                         </div>
                         <div class="col-md-6">
+                            <span title="Telefonos">
+                                Telefonos:
+                            </span>
+                            <textarea type="text" class="form-control" id="gest_llam_contactos"
+                                placeholder="" formControlName="gest_llam_contactos"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Correos">
+                                Correos:
+                            </span>
+                            <textarea type="text" class="form-control" id="gest_llam_correos" placeholder=""
+                                formControlName="gest_llam_correos"></textarea>   
+                        </div>
+                        <div class="col-md-6">
                             <span title="Detalle de Gestion">
                                 Detalle de Gestion:
                             </span>
                             <textarea type="text" class="form-control" id="gest_detalle"
                             placeholder="" formControlName="gest_detalle"></textarea>
                         </div>
-                        <div class="col-md-6">
-                            <span title="Contactados">
-                                Contactados:
-                            </span>
-                            <textarea type="text" class="form-control" id="gest_llam_contactado"
-                            placeholder="" formControlName="gest_llam_contactado"></textarea>
-                        </div>
+
+
                         <div class="col-md-6">
                             <span title="Estado Ruc">
                                 Estado RUC:

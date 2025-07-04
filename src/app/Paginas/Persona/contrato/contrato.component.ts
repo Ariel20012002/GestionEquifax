@@ -303,7 +303,7 @@ ListarGestores()
       .subscribe();
   }
   resultado: string = '';
-  resultado2:string='';
+  resultado2: string = '';
   pestanaActiva: string = 'telefonos';
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -724,6 +724,7 @@ get telefonos(): FormArray {
 get correos(): FormArray {
   return this.ContratoForms.get('correos') as FormArray;
 }
+
 resetSeleccionados() {
   if(this.pestanaActiva==='telefonos')
     {
