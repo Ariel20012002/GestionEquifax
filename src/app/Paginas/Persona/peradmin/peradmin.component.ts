@@ -39,7 +39,7 @@ export class PeradminComponent implements OnInit {
         elemento.men_url === 'persona' ||
         elemento.men_url === 'telefono' ||
         elemento.men_url === 'contrato' ||
-        elemento.men_url==='clientecontrato'
+        elemento.men_url === 'clientecontrato'
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
   }
