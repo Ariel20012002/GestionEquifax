@@ -7,7 +7,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import { catchError, map } from 'rxjs';
+import { catchError, forkJoin, map, of } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
@@ -62,6 +62,13 @@ export class GestionesComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
+
+    this.GestionLlamadaForms.get('per_id')?.valueChanges.subscribe((per_id) => {
+      if (per_id) {
+        this.CargarDatosPersona(per_id);  // llama al método con el id de la persona
+      }
+    });
+
     if (id == 'O') {
       this.PaginaEstilo = id;
     } else {
@@ -135,6 +142,8 @@ export class GestionesComponent implements OnInit {
   LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
+  ListaTelefonosObj: TelefonoI[]=[];
+  ListaCorreosObj: CorreoI[]=[];
 
   ServiciosGestor() {
     for (let datos of this.Servicio) {
@@ -671,8 +680,8 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_fecha_gestion').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
       //this.GestionLlamadaForms.get('gest_llam_contactado').enable();
-      this.GestionLlamadaFormsModal.get('gest_llam_contactos').enable();
-      this.GestionLlamadaFormsModal.get('gest_llam_correos').enable();
+      this.GestionLlamadaForms.get('gest_llam_contactos').enable();
+      this.GestionLlamadaForms.get('gest_llam_correos').enable();
       this.GestionLlamadaForms.get('gest_esactivo').enable();
 
       this.InformacionForms.get('tipo_servicio').disable();
@@ -938,18 +947,18 @@ export class GestionesComponent implements OnInit {
   }
 
   BuscarInfPersona(dato: any, tipo: number) {
-  const CargandoLoad = document.getElementById(
-    'Cargando'
-  ) as HTMLInputElement;
-  CargandoLoad.classList.add('modal--show');
-  this.TipoVistaInfPersona = tipo;
-  this.TituloFormulario = 'Gestionar';
-  this.ActDesControles(1);
-  let filtro: GestionarPropio = {
-    tipo: 0,
-    identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
-    servicio: dato.serv_id,
-  };
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    this.TipoVistaInfPersona = tipo;
+    this.TituloFormulario = 'Gestionar';
+    this.ActDesControles(1);
+    let filtro: GestionarPropio = {
+      tipo: 0,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      servicio: dato.serv_id,
+    };
 
   this.api
     .GetGestionarFracionadoFiltro(filtro)
@@ -1065,7 +1074,6 @@ export class GestionesComponent implements OnInit {
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS Y CORREOS *****************************************************************
 
-  /*
   get telefonosFormArray(): FormArray {
     return this.GestionLlamadaForms.get('telefonos') as FormArray;
   }
@@ -1081,6 +1089,11 @@ export class GestionesComponent implements OnInit {
   get correos(): FormArray {
     return this.GestionLlamadaForms.get('correos') as FormArray;
   }
+
+  CambiarPestana(pestana: string) {
+    this.PestanaActiva = pestana;
+    this.ResetSeleccionados();
+  }
   
   ResetSeleccionados() {
     if(this.PestanaActiva==='telefonos')
@@ -1094,13 +1107,49 @@ export class GestionesComponent implements OnInit {
     });
   }
 
+
   ObtenerSeleccionadosC() {
-    this.Resultado = this.ListaTelefonos.filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
-    this.Resultado2 = this.ListaCorreos.filter((_, i) => this.correosFormArray.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
+    this.Resultado = this.ListaTelefonosObj.filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
+    this.Resultado2 = this.ListaCorreosObj.filter((_, i) => this.correosFormArray.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
     this.GestionLlamadaForms.get('gest_llam_contactos')?.patchValue(this.Resultado);
     this.GestionLlamadaForms.get('gest_llam_correos')?.patchValue(this.Resultado2);
+    console.log(this.Resultado);
+    console.log(this.Resultado2);
   }
-*/
+
+  CargarDatosPersona(per_id: number) {
+    this.loading = true;
+    forkJoin({
+      telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(),6),
+      correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(),7),
+    })
+    .pipe(
+      catchError(error => {
+        this.alerta.ErrorAlRecuperarElementos();
+        return of({ telefonos: [], correos: [], gestiones: [] });
+      })
+    )
+    .subscribe(({ telefonos, correos}) => {
+      this.ListaTelefonosObj = telefonos['data'];
+      this.ListaCorreosObj = correos['data'];
+      this.telefonosFormArray.clear();
+      this.ListaTelefonosObj.forEach(() => 
+          this.telefonosFormArray.push(
+          new FormGroup({ seleccionado: new FormControl(false) })
+        )
+      );
+      this.correosFormArray.clear();
+      this.ListaCorreosObj.forEach(() => 
+        this.correosFormArray.push(
+          new FormGroup({ seleccionado: new FormControl(false) })
+        )
+      );
+   
+      this.loading = false;
+
+    });
+  }
+
   // ****************************************** LLAMADA A METODOS PARA LA GESTION *****************************************************************
   CamposVisuales = new FormControl<number>(0);
 
