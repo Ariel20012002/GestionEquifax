@@ -682,16 +682,23 @@ export class ClientecontratoComponent implements OnInit {
       this.ConstanteFraccion
     );
   }
-  CerrarModales() {
-    this.EncerarComponentes();
-    (<HTMLElement>(
-      document.getElementById('ModalAgregarEditarCabecera')
-    )).classList.remove('modal--show');
+ CerrarModales() {
+  this.valorPasar = 0;
 
-    (<HTMLElement>(
-      document.getElementById('VistaCabecera')
-    )).classList.remove('modal--show');
+  // primero remueve la clase si el modal existe
+  const modalPreview = document.getElementById('ModalPreview');
+  if (modalPreview) {
+    modalPreview.classList.remove('modal--show');
   }
+
+  // luego borra la ruta
+  this.pdfSrc = "";
+
+  const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
+  if (modalAgregarEditar) {
+    modalAgregarEditar.classList.remove('modal--show');
+  }
+}
   TituloSuscripcion = '';
   DetallesSuscripcion: DetalleDocumentosI[] = [];
 
@@ -810,6 +817,7 @@ export class ClientecontratoComponent implements OnInit {
         map((tracks) => {
           const exito = tracks['exito'];
           if (exito == 1) {
+            this.CerrarModales();
             //this.ListarElementos(1);
             //this.CerrarAgregarEditarElemento();
             //this.EncerarComponentes();
@@ -834,8 +842,25 @@ export class ClientecontratoComponent implements OnInit {
       .subscribe();
   }
 
-
-
+pdfSrc: string | undefined;
+abrirPDF(ruta: string | undefined) {
+  if (ruta) {
+    this.pdfSrc = ruta;
+    console.log(this.pdfSrc);
+    this.AbrirModalPreview(this.pdfSrc);
+    
+  }
+}
+bTipo:string="";
+AbrirModalPreview(ruta: string) {
+    this.bTipo=this.obtenerExtensionDeArchvio(ruta)
+      setTimeout(() => {
+      const modal = document.getElementById('ModalPreview');
+      if (modal) {
+        modal.classList.add('modal--show');
+      }
+    }, 0);
+  }
   obtenerNombresDeArchvio(url: string): string {
     const partes = url.split('/');
     return partes[partes.length - 1];
