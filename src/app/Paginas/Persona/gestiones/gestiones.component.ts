@@ -142,8 +142,8 @@ export class GestionesComponent implements OnInit {
   LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
-  ListaTelefonosObj: TelefonoI[]=[];
-  ListaCorreosObj: CorreoI[]=[];
+  ListaTelefonosObj: TelefonoI[] = [];
+  ListaCorreosObj: CorreoI[] = [];
 
   ServiciosGestor() {
     for (let datos of this.Servicio) {
@@ -391,13 +391,13 @@ export class GestionesComponent implements OnInit {
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
       gest_detalleplan: new FormControl(''),
-      gest_contesta: new FormControl(''),
-      gest_califica: new FormControl(''),
+      gest_contesta: new FormControl('', Validators.required),
+      gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
       gest_pendientevolverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
       est_id: new FormControl(''),
-      gest_llam_pendiente: new FormControl(''),
+      gest_llam_pendiente: new FormControl('', Validators.required),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
@@ -406,8 +406,8 @@ export class GestionesComponent implements OnInit {
       gest_llam_contactos: new FormControl(''),
       gest_llam_correos: new FormControl(''),
       gest_esactivo: new FormControl(true),
-      correos:new FormArray([]),
-      telefonos:new FormArray([]),
+      correos: new FormArray([]),
+      telefonos: new FormArray([]),
       editable: new FormControl(0),
     },
     {
@@ -552,6 +552,16 @@ export class GestionesComponent implements OnInit {
       gest_llam_pendiente: '',
       gest_llam_fecha_volverallamar: '',
       editable: 0,
+    });    
+  }
+
+  ResetSeleccionadosCheckBox() {
+    this.correosFormArray.controls.forEach(control => {
+      control.get('seleccionado')?.setValue(false);
+    });
+      
+    this.telefonosFormArray.controls.forEach(control => {
+      control.get('seleccionado')?.setValue(false);
     });
   }
 
@@ -846,15 +856,6 @@ export class GestionesComponent implements OnInit {
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   CargarElemento(datos: any, num: number) {
-    this.BusquedaCedulaForms.patchValue({
-      per_identificacion: datos.per_identificacion
-    });
-    
-    this.PersonaConsultaForms.patchValue({
-      per_identificacion: datos.per_identificacion,
-      per_nombrecompleto: datos.per_nombrecompleto
-    });
-
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       ges_id: datos.ges_id,
@@ -866,13 +867,13 @@ export class GestionesComponent implements OnInit {
       gest_nombrecomercial: datos.gest_nombrecomercial,
       gest_nombrereplegal: datos.gest_nombrereplegal,
       gest_actividadeconomica: datos.gest_actividadeconomica,
-      calf_id: datos.calf_id,
+      calf_id: datos.calf_id ? datos.calf_id: '',
       gest_score: datos.gest_score,
       gest_detalleplan: datos.gest_detalleplan,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
-      gest_pendientevolverallamar: datos.gest_pendientevolverallamar,
+      gest_pendientevolverallamar: datos.gest_pendientevolverallamar == '1' ? true : false,
       gest_detalle: datos.gest_detalle,
       est_id: datos.est_id,
       gest_llam_pendiente: datos.gest_llam_pendiente,
@@ -881,11 +882,33 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
       gest_llam_fecha_volverallamar: datos.gest_llam_fecha_volverallamar == '0' 
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
-      //gest_llam_contactado: datos.gest_llam_contactado,  
       gest_llam_contactos: datos.gest_llam_contactos,
       gest_llam_correos: datos.gest_llam_correos,
       gest_esactivo: datos.gest_esactivo == '1' ? true : false
     });
+
+    const contactosSeleccionados = datos.gest_llam_contactos
+      ? datos.gest_llam_contactos.split(',').map((x: string) => x.trim())
+      : [];
+    const correosSeleccionados = datos.gest_llam_correos
+      ? datos.gest_llam_correos.split(',').map((x: string) => x.trim())
+      : [];
+
+    this.CargarDatosPersona(datos.per_id);
+
+    setTimeout(() => {
+      this.ListaTelefonosObj.forEach((tel, i) => {
+        const seleccionado = contactosSeleccionados.includes(tel.telf_numero);
+        this.telefonosFormArray.at(i).get('seleccionado')?.setValue(seleccionado);
+      });
+
+      this.ListaCorreosObj.forEach((cor, i) => {
+        const seleccionado = correosSeleccionados.includes(cor.cor_mail);
+        this.correosFormArray.at(i).get('seleccionado')?.setValue(seleccionado);
+      });
+
+      this.ObtenerSeleccionadosC(); 
+    }, 500); 
 
     this.GestionLlamadaFormsModal.patchValue({
       gest_id: 0,
@@ -913,7 +936,6 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
       gest_llam_fecha_volverallamar: datos.gest_llam_fecha_volverallamar == '0' 
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
-      //gest_llam_contactado: datos.gest_llam_contactado,
       gest_llam_contactos: datos.gest_llam_contactos,
       gest_llam_correos: datos.gest_llam_correos,
       gest_esactivo: datos.gest_esactivo == '1' ? true : false
@@ -1073,7 +1095,6 @@ export class GestionesComponent implements OnInit {
   }
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS Y CORREOS *****************************************************************
-
   get telefonosFormArray(): FormArray {
     return this.GestionLlamadaForms.get('telefonos') as FormArray;
   }
@@ -1107,14 +1128,11 @@ export class GestionesComponent implements OnInit {
     });
   }
 
-
   ObtenerSeleccionadosC() {
     this.Resultado = this.ListaTelefonosObj.filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
     this.Resultado2 = this.ListaCorreosObj.filter((_, i) => this.correosFormArray.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
     this.GestionLlamadaForms.get('gest_llam_contactos')?.patchValue(this.Resultado);
     this.GestionLlamadaForms.get('gest_llam_correos')?.patchValue(this.Resultado2);
-    console.log(this.Resultado);
-    console.log(this.Resultado2);
   }
 
   CargarDatosPersona(per_id: number) {
@@ -1144,7 +1162,7 @@ export class GestionesComponent implements OnInit {
           new FormGroup({ seleccionado: new FormControl(false) })
         )
       );
-   
+  
       this.loading = false;
 
     });
