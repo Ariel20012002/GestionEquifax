@@ -69,6 +69,27 @@ export class GestionesComponent implements OnInit {
       }
     });
 
+    this.DireccionesForms.get('pais_id')?.valueChanges.subscribe(pais_id => {
+      this.ProvinciaList = [];
+      this.CantonList = [];
+      this.ParroquiaList = [];
+      this.DireccionesForms.patchValue({ pro_id: '', cant_id: '', parr_id: '' });
+      if (pais_id) this.ListarProvincia(pais_id);
+    });
+
+    this.DireccionesForms.get('pro_id')?.valueChanges.subscribe(pro_id => {
+      this.CantonList = [];
+      this.ParroquiaList = [];
+      this.DireccionesForms.patchValue({ cant_id: '', parr_id: '' });
+      if (pro_id) this.ListarCanton(pro_id);
+    });
+
+    this.DireccionesForms.get('cant_id')?.valueChanges.subscribe(cant_id => {
+      this.ParroquiaList = [];
+      this.DireccionesForms.patchValue({ parr_id: '' });
+      if (cant_id) this.ListarParroquia(cant_id);
+    });
+
     if (id == 'O') {
       this.PaginaEstilo = id;
     } else {
