@@ -455,16 +455,21 @@ export class DireccionComponent implements OnInit {
     if (num != 1) {
       this.ListarTipoDirecciones();
       this.ListarPais();
-      this.ListarProvincia(datos.pro_id);
-      this.ListarCanton(datos.cant_id);
-      this.ListarParroquia(datos.parr_id);
+      const paisId = datos.pais_id?.toString();
+      const proId = datos.pro_id?.toString();
+      const cantId = datos.cant_id?.toString();
+
+      this.ListarProvincia(paisId).add(() => {
+        this.ListarCanton(proId).add(() => {
+          this.ListarParroquia(cantId);
+        });
+      });
       this.ClienteInf.patchValue(datos.per_nombrecompleto);
     }
     this.AgregarEditarElemento(num);
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
-  
   PersonaSeleccionado!: PersonaI | null;
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - PERSONA   ////////////////////////////////////////////////
@@ -574,62 +579,77 @@ export class DireccionComponent implements OnInit {
 
   SeleccionarPais() {
     let pais_id = this.DireccionesForms.get('pais_id')?.value;
-    if (pais_id != null) {
-      this.ListarProvincia(pais_id!.toString());
+    this.ProvinciaList = [];
+    this.CantonList = [];
+    this.ParroquiaList = [];
+
+    this.DireccionesForms.patchValue({
+      pro_id: '',
+      cant_id: '',
+      parr_id: ''
+    });
+
+    if (pais_id) {
+      this.ListarProvincia(pais_id.toString());
     }
   }
 
   ProvinciaList: any[] = [];
   ListarProvincia(pais_id: string) {
-    this.api
+  return this.api
     .GetProvinciaFracionadoFiltro(pais_id, 9)
-    .pipe(
-      map((tracks) => {
-        let datos = tracks['data'];
-        this.ProvinciaList = datos;
-      })
-    )
+    .pipe(map((tracks) => {
+      this.ProvinciaList = tracks['data'];
+    }))
     .subscribe();
-  }  
+  }
 
   SeleccionarProvincia() {
     let pro_id = this.DireccionesForms.get('pro_id')?.value;
-    if (pro_id != null) {
-      this.ListarCanton(pro_id!.toString());
+    this.CantonList = [];
+    this.ParroquiaList = [];
+
+    this.DireccionesForms.patchValue({
+      cant_id: '',
+      parr_id: ''
+    });
+
+    if (pro_id) {
+      this.ListarCanton(pro_id.toString());
     }
   }
 
   CantonList: any[] = [];
-  ListarCanton(pro_id: string) {
-    this.api
+ ListarCanton(pro_id: string) {
+  return this.api
     .GetCantonFracionadoFiltro(pro_id, 9)
-    .pipe(
-      map((tracks) => {
-        let datos = tracks['data'];
-        this.CantonList = datos;
-      })
-    )
+    .pipe(map((tracks) => {
+      this.CantonList = tracks['data'];
+    }))
     .subscribe();
   }
   
   SeleccionarCanton() {
     let cant_id = this.DireccionesForms.get('cant_id')?.value;
-    if (cant_id != null) {
-      this.ListarParroquia(cant_id!.toString());
+    this.ParroquiaList = [];
+
+    this.DireccionesForms.patchValue({
+      parr_id: ''
+    });
+
+    if (cant_id) {
+      this.ListarParroquia(cant_id.toString());
     }
   }
 
   ParroquiaList: any[] = [];
   ListarParroquia(cant_id: string) {
-    this.api
-    .GetParroquiaFracionadoFiltro(cant_id, 9)
-    .pipe(
-      map((tracks) => {
-        let datos = tracks['data'];
-        this.ParroquiaList = datos;
-      })
-    )
-    .subscribe();
+    return this.api
+      .GetParroquiaFracionadoFiltro(cant_id, 9)
+      .pipe(map((tracks) => {
+        this.ParroquiaList = tracks['data'];
+      }))
+      .subscribe();
   }
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
