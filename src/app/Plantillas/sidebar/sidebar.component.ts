@@ -14,7 +14,7 @@ import { ApiService } from '../../service/api.service';
 })
 export class SidebarComponent implements OnInit{
 
-   ImgPerfil: string = '';
+  ImgPerfil: string = '';
   constructor(
     private router: Router,
     private api: ApiService,
