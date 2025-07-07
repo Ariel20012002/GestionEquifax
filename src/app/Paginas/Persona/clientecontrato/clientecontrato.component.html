@@ -189,7 +189,7 @@
                                                     <span><small>*</small>Seleccionar el Estado de Seguimiento</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="ests_id">
-                                                        <option value="" disabled selected>
+                                                        <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
                                                         <option *ngFor="let s of ListaEstadoS" [value]="s.ests_id">

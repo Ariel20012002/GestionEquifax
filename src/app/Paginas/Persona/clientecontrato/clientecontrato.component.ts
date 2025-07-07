@@ -252,7 +252,7 @@ export class ClientecontratoComponent implements OnInit {
   ClienteCForms = new FormGroup({
     cli_con_id: new FormControl(0, Validators.required),
     cont_id: new FormControl(0, Validators.required),
-    ests_id: new FormControl(null, Validators.required),
+    ests_id: new FormControl(0, Validators.required),
     clicon_entrega_documentos_gestor: new FormControl(0, Validators.required),
     clicon_entrega_documentos_coordinador: new FormControl(0, Validators.required),
     ges_id_interactua: new FormControl(0, Validators.required),
@@ -336,8 +336,16 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-    this.EncerarComponentes();
+    let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    if (contid && gesidg) {
+      this.router.navigate(['/contrato']);
+    } else {
+      this.EncerarComponentes();
+      this.ListarElementos(1);
+    }
   }
+
   valorPasar: number = 0;
   GuardarObjeto(datos: any) {
     console.log(datos)
