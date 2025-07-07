@@ -168,8 +168,8 @@
                                             </div>
                                         </div>
                                         <div id="contactos"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3" hidden>
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
+                                            <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_contactos"
                                                     placeholder="" formControlName="cont_contactos">
                                                 <label class="truncate-text" for="cont_contactos">Telefonos</label>
@@ -183,8 +183,8 @@
                                             </div>
                                         </div>
                                         <div id="cont_correos"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3" hidden>
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
+                                            <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_correos" placeholder=""
                                                     formControlName="cont_correos">
                                                 <label class="truncate-text" for="cont_correos">Correos</label>
@@ -351,7 +351,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_idgestion"
                                                     placeholder="" formControlName="cont_idgestion">
-                                                <label class="truncate-text" for="cont_idgestion">id Gestion</label>
+                                                <label class="truncate-text" for="cont_idgestion">Id Gestion</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ContratoForms.get('cont_idgestion')?.hasError('required') 
                                                     && ContratoForms.get('cont_idgestion')?.touched">
@@ -515,7 +515,14 @@
                                                     (click)="FiltrarPor('Identificacion')">
                                                     <a>Identificacion</a>
                                                 </li>
-
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Nombre')">
+                                                    <a>Nombre</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Forma de Pago')">
+                                                    <a>Forma de Pago</a>
+                                                </li>
                                             </ul>
                                         </div>
 
@@ -537,12 +544,10 @@
                                         <th>Generar</th>
                                         <th id="ThIdentificacion">Identificacion</th>
                                         <th id="ThNombre">Nombre</th>
-                                        <th id="ThTipo">A.Comercial</th>
-                                        <th id="ThMail">Correos</th>
-                                        <th id="ThDescripcion">Contactos</th>
+                                        <th id="ThAComercial">A. Comercial</th>
                                         <th>Razon Social</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
+                                        <th id="ThFormaPago">Forma de Pago</th>
+                                        <th>Tipo de Plan</th>
                                         <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
@@ -560,13 +565,9 @@
                                         <th>{{datos.per_identificacion}}</th>
                                         <th>{{datos.per_nombrecompleto}}</th>
                                         <th>{{datos.cont_actividadcomercial}}</th>
-                                        <th>{{datos.cont_correos}}</th>
-                                        <th>{{datos.cont_contactos}}</th>
                                         <th>{{datos.cont_razonsocial}}</th>
-                                        <th class="OcultarMax450px">{{datos.cont_fecha_in ==
-                                            null?'':Fechas.fechaCortaAbt(datos.cont_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.cont_fecha_mod ==
-                                            null?'':Fechas.fechaCortaAbt(datos.cont_fecha_mod)}}</th>
+                                        <th>{{datos.cont_formapago}}</th>
+                                        <th>{{datos.cont_tipoplan}}</th>
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
@@ -574,7 +575,7 @@
                                                     [checked]="datos.cont_esactivo==='1'?true:false" name="estado"
                                                     (change)="ActualizaEstado(datos)">
                                                 <label class="custom-control-label"
-                                                    for="idEstado_{{datos. per_id}}"></label>
+                                                    for="idEstado_{{datos.per_id}}"></label>
                                             </div>
                                         </th>
                                         <th>

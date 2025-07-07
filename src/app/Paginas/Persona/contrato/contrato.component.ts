@@ -88,7 +88,7 @@ export class ContratoComponent implements OnInit {
   ServicioGestor: any[] = [];
   TodasServicios: number[] = [];
   ListaGestor: GestorI[] = [];
-  ListaContrato: CorreoI[] = [];
+  ListaContrato: any[] = [];
   ListaPersonas: PersonaI[] = [];
   ListaTiposLead: Tipo_LeadI[] = [];
   ListaTelefonos: TelefonoI[] = [];
@@ -206,32 +206,6 @@ export class ContratoComponent implements OnInit {
     )
     .subscribe();
   }
-
-  /*
-  ListarTipoLead()
-  {
-    this.ListaTiposLead = [];
-    this.api
-      .GetTipo_LeadFracionado(this.FraccionDatos, this.RangoDatos)
-      .pipe(
-      map((tracks) => {
-        this. ListaTiposLead = tracks['data'];
-        if (this. ListaTiposLead.length === 0) {
-          this.loading = false;
-          this.alerta.NoExistenDatos();
-        } else {
-         
-        }
-      }),
-      catchError((error) => {
-        this.loading = false;
-        this.alerta.ErrorAlRecuperarElementos();
-        throw new Error(error);
-      })
-    )
-    .subscribe();
-  }
-  */
 
   ListarTipoLead() {
     this.ListaTiposLead = [];
@@ -402,7 +376,9 @@ export class ContratoComponent implements OnInit {
       cont_fecha_desact: this.Fechas.fecha(),
       cont_fecha_in: this.Fechas.fecha(),
       cont_fecha_mod: this.Fechas.fecha(),
-      cont_esactivo: true
+      cont_esactivo: true,
+      correos: [],
+      telefonos: []
     });
   }
 
@@ -429,7 +405,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_fecha_desact')?.disable()
       this.ContratoForms.get('cont_fecha_in')?.disable();
       this.ContratoForms.get('cont_fecha_mod')?.disable();
-      this.ContratoForms.get('cor_esactivo')?.disable();
+      this.ContratoForms.get('cont_esactivo')?.disable();
     }
 
     if(num === 1) { //activos
@@ -454,7 +430,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_fecha_desact')?.enable()
       this.ContratoForms.get('cont_fecha_in')?.enable()
       this.ContratoForms.get('cont_fecha_mod')?.enable()
-      this.ContratoForms.get('cor_esactivo')?.enable()
+      this.ContratoForms.get('cont_esactivo')?.enable()
     }
 
     if(num === 2) { //edicion
@@ -579,11 +555,11 @@ export class ContratoComponent implements OnInit {
     this.api.PutContrato(elemento).subscribe((x) => this.ListarElementos(1));
   }
 
-  EliminarElemento(elemento: CorreoI) {
+  EliminarElemento(elemento: ContratoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
-        elemento.cor_esactivo = '3';
-        this.api.PutCorreo(elemento).subscribe((x) => {
+        elemento.cont_esactivo = '3';
+        this.api.PutContrato(elemento).subscribe((x) => {
           this.ListarElementos(1);
           this.alerta.RegistroEliminado();
         });
@@ -800,11 +776,22 @@ export class ContratoComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
+    
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
 
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+
+    const ThFormaPago = document.getElementById(
+      'ThFormaPago'
+    ) as HTMLInputElement;
+
     ThIdentificacion.style.color = '';
+    ThNombre.style.color = '';
+    ThFormaPago.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -816,11 +803,20 @@ export class ContratoComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
+
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+
+    const ThFormaPago = document.getElementById(
+      'ThFormaPago'
+    ) as HTMLInputElement;
+
     if (this.FirltroPor === 'Identificacion') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this. ListaContrato.filter((elemento) => {
-          return elemento.cor_descripcion.includes(nombre.toUpperCase());
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
@@ -828,6 +824,36 @@ export class ContratoComponent implements OnInit {
         ThIdentificacion.style.color = 'red';
       } else {
         ThIdentificacion.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'Nombre') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this. ListaContrato.filter((elemento) => {
+          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+      if (contador != 0) {
+        ThNombre.style.color = 'red';
+      } else {
+        ThNombre.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'Forma de Pago') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this. ListaContrato.filter((elemento) => {
+          return elemento.cont_formapago.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+      if (contador != 0) {
+        ThFormaPago.style.color = 'red';
+      } else {
+        ThFormaPago.style.color = '';
       }
     }
   }
@@ -839,7 +865,15 @@ export class ContratoComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+    const ThFormaPago = document.getElementById(
+      'ThFormaPago'
+    ) as HTMLInputElement;
     ThIdentificacion.style.color = '';
+    ThNombre.style.color = '';
+    ThFormaPago.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
