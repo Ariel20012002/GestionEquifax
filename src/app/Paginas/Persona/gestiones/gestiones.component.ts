@@ -18,27 +18,22 @@ import {
   ResultadoPermisosI,
 } from 'src/app/Modelos/login.interface';
 import { ApiService } from 'src/app/service/api.service';
-import Swal from 'sweetalert2';
 import { 
   PersonaI, 
   EstadoI, 
   CorreoI, 
   TelefonoI, 
   DireccionI,
-  FiltroAsignacionesGestores, 
   Persona_Gestor_ServicioI,
   GestionarPropio,
   GestorI,
   Tipo_CorreoI,
   Tipo_DireccionI,
-  Tipo_ServicioI,
   Tipo_TelefonoI,
   FiltroAsignacionesGestoresGestion,
   FiltroGestion,
   CalificacionI,
-  ServicioI,
-  GestionarPropioContrato,
-  Tipo_LeadI
+  ServicioI
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -53,7 +48,6 @@ export class GestionesComponent implements OnInit {
     private api: ApiService,
     private alerta: Alertas,
     public fechas: Fechas,
-    private cookeService: CookieService,
     private route: ActivatedRoute,
     public validar: TipoDeTexto,
     private router: Router
@@ -141,7 +135,7 @@ export class GestionesComponent implements OnInit {
         } else {
           this.ListarElementos(1);
         }
-          
+        
       }
     }
   }
@@ -227,7 +221,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListaCalificacion: CalificacionI[] = [];
@@ -245,7 +239,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListaGestores: GestorI[] = [];
@@ -263,7 +257,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GetFiltrarElemento(datos: any) {
@@ -447,58 +441,6 @@ export class GestionesComponent implements OnInit {
       ]
     }
   );
-
-  ContratoForms = new FormGroup({
-    cont_id: new FormControl( 0, Validators.required),
-    per_id: new FormControl(0, Validators.required),
-    tplea_id: new FormControl(0, Validators.required),
-    cont_contactos: new FormControl(''),
-    cont_correos: new FormControl(''),
-    cont_direccion: new FormControl('', Validators.required),
-    cont_expertenecalificacion: new FormControl(0, Validators.required),
-    cont_actividadcomercial: new FormControl('', Validators.required),
-    cont_formapago: new FormControl('', Validators.required),
-    cont_gestorquegenera: new FormControl(0, Validators.required),
-    cont_monto: new FormControl('', Validators.required),
-    cont_razonsocial: new FormControl('', Validators.required),
-    cont_referencia: new FormControl('', Validators.required),
-    cont_ruc: new FormControl('', Validators.required),
-    cont_tipoplan: new FormControl('', Validators.required),
-    cont_idgestion: new FormControl(0),
-    cont_fecha_act: new FormControl(this.fechas.fecha()),
-    cont_fecha_desact: new FormControl(this.fechas.fecha()),
-    cont_fecha_in: new FormControl(this.fechas.fecha()),
-    cont_fecha_mod: new FormControl(this.fechas.fecha()),
-    cont_esactivo: new FormControl(true),
-    correos2: new FormArray([]),
-    telefonos2: new FormArray([])
-  });
-
-  ResetContratoForms() {
-    this.ContratoForms.reset({
-      cont_id: 0,
-      per_id: 0,
-      tplea_id: 0,
-      cont_contactos: '',
-      cont_correos: '',
-      cont_direccion: '',
-      cont_expertenecalificacion: 0,
-      cont_actividadcomercial: '',
-      cont_formapago: '',
-      cont_gestorquegenera: 0,
-      cont_monto: '',
-      cont_razonsocial: '',
-      cont_referencia: '',
-      cont_ruc: '',
-      cont_tipoplan: '',
-      cont_idgestion: 0,
-      cont_fecha_act: this.fechas.fecha(),
-      cont_fecha_desact: this.fechas.fecha(),
-      cont_fecha_in: this.fechas.fecha(),
-      cont_fecha_mod: this.fechas.fecha(),
-      cont_esactivo: true
-    });
-  }
 
   GestionLlamadaFormsModal = new FormGroup(
     {
@@ -744,29 +686,6 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_contactos').disable();
       this.GestionLlamadaForms.get('gest_llam_correos').disable();
       this.GestionLlamadaForms.get('gest_esactivo').disable();
-
-      this.ContratoForms.get('cont_id')?.disable()
-      this.ContratoForms.get('per_id')?.disable()
-      this.ContratoForms.get('tpl_id')?.disable()
-      this.ContratoForms.get('cont_contactos')?.disable()
-      this.ContratoForms.get('cont_correos')?.disable()
-      this.ContratoForms.get('cont_direccion')?.disable()
-      this.ContratoForms.get('cont_expertenecalificacion')?.disable()
-      this.ContratoForms.get('cont_actividadcomercial')?.disable()
-      this.ContratoForms.get('cont_formapago')?.disable()
-      this.ContratoForms.get('cont_gestorquegenera')?.disable()
-      this.ContratoForms.get('cont_monto')?.disable()
-      this.ContratoForms.get('cont_razonsocial')?.disable()
-      this.ContratoForms.get('cont_referencia')?.disable();
-      this.ContratoForms.get('cont_ruc')?.disable()
-      this.ContratoForms.get('cont_monto')?.disable()
-      this.ContratoForms.get('cont_tipoplan')?.disable();
-      this.ContratoForms.get('cont_idgestion')?.disable();
-      this.ContratoForms.get('cont_fecha_act')?.disable()
-      this.ContratoForms.get('cont_fecha_desact')?.disable()
-      this.ContratoForms.get('cont_fecha_in')?.disable();
-      this.ContratoForms.get('cont_fecha_mod')?.disable();
-      this.ContratoForms.get('cor_esactivo')?.disable();
     }
     if (num === 1) {
       //activos
@@ -799,29 +718,6 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_contactos').enable();
       this.GestionLlamadaForms.get('gest_llam_correos').enable();
       this.GestionLlamadaForms.get('gest_esactivo').enable();
-
-      this.ContratoForms.get('cont_id')?.enable()
-      this.ContratoForms.get('per_id')?.enable()
-      this.ContratoForms.get('tpl_id')?.enable()
-      this.ContratoForms.get('cont_contactos')?.enable()
-      this.ContratoForms.get('cont_correos')?.enable()
-      this.ContratoForms.get('cont_direccion')?.enable()
-      this.ContratoForms.get('cont_expertenecalificacion')?.enable()
-      this.ContratoForms.get('cont_actividadcomercial')?.enable()
-      this.ContratoForms.get('cont_formapago')?.enable()
-      this.ContratoForms.get('cont_gestorquegenera')?.enable()
-      this.ContratoForms.get('cont_monto')?.enable()
-      this.ContratoForms.get('cont_razonsocial')?.enable()
-      this.ContratoForms.get('cont_referencia')?.enable()
-      this.ContratoForms.get('cont_ruc')?.enable()
-      this.ContratoForms.get('cont_monto')?.enable()
-      this.ContratoForms.get('cont_tipoplan')?.enable()
-      this.ContratoForms.get('cont_idgestion')?.enable()
-      this.ContratoForms.get('cont_fecha_act')?.enable()
-      this.ContratoForms.get('cont_fecha_desact')?.enable()
-      this.ContratoForms.get('cont_fecha_in')?.enable()
-      this.ContratoForms.get('cont_fecha_mod')?.enable()
-      this.ContratoForms.get('cor_esactivo')?.enable()
 
       this.InformacionForms.get('tipo_servicio').disable();
       this.InformacionForms.get('servicio').disable();
@@ -1416,7 +1312,6 @@ export class GestionesComponent implements OnInit {
   }
 
   GuardarObjetoCorreo(datos: any) {
-
     datos.per_id = Number(datos.per_id);
     datos.corr_tip_id = Number(datos.corr_tip_id);
     datos.cor_predeterminado = datos.cor_predeterminado.toString() === 'true' ? '1' : '0';

@@ -128,11 +128,11 @@
                                                 <div class="col-sm">
                                                     <span><small>*</small>Seleccionar el tipo Lead</span>
                                                     <select style="height: 35px;" class="form-select"
-                                                        formControlName="tplea_id">
+                                                        formControlName="tplea_id" (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
                                                         <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
-                                                        <option *ngFor="let s of ListaTipos" [value]="s.tplea_id">
+                                                        <option *ngFor="let s of ListaTiposLead" [value]="s.tplea_id">
                                                             {{s.tplea_descripcion}}
                                                         </option>
                                                     </select>
@@ -422,9 +422,9 @@
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cor_fecha_act"
-                                                    placeholder="" formControlName="cor_fecha_act">
-                                                <label class="truncate-text" for="cor_fecha_act">Fecha de
+                                                <input type="text" class="form-control" id="cont_fecha_act"
+                                                    placeholder="" formControlName="cont_fecha_act">
+                                                <label class="truncate-text" for="cont_fecha_act">Fecha de
                                                     Activacion
                                                 </label>
                                             </div>
@@ -540,6 +540,7 @@
                                         <th id="ThTipo">A.Comercial</th>
                                         <th id="ThMail">Correos</th>
                                         <th id="ThDescripcion">Contactos</th>
+                                        <th>Razon Social</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
@@ -561,6 +562,7 @@
                                         <th>{{datos.cont_actividadcomercial}}</th>
                                         <th>{{datos.cont_correos}}</th>
                                         <th>{{datos.cont_contactos}}</th>
+                                        <th>{{datos.cont_razonsocial}}</th>
                                         <th class="OcultarMax450px">{{datos.cont_fecha_in ==
                                             null?'':Fechas.fechaCortaAbt(datos.cont_fecha_in)}}</th>
                                         <th class="OcultarMax450px">{{datos.cont_fecha_mod ==

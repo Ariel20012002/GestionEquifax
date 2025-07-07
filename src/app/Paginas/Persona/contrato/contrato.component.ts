@@ -33,7 +33,7 @@ export class ContratoComponent implements OnInit {
     let ultges = this.route.snapshot.paramMap.get('ultges');
 
     this.ListarPersonas()
-    this.ListarTipoCorreos();
+    this.ListarTipoLead();
     this.ListarGestores();
     this.ContratoForms.get('per_id')?.valueChanges.subscribe((per_id) => {
       if (per_id) {
@@ -90,7 +90,7 @@ export class ContratoComponent implements OnInit {
   ListaGestor: GestorI[] = [];
   ListaContrato: CorreoI[] = [];
   ListaPersonas: PersonaI[] = [];
-  ListaTipos: Tipo_LeadI[] = [];
+  ListaTiposLead: Tipo_LeadI[] = [];
   ListaTelefonos: TelefonoI[] = [];
   ListaCorreos: CorreoI[] = [];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
@@ -179,7 +179,6 @@ export class ContratoComponent implements OnInit {
 
     this.ListaContrato = [];
     this.loading = true;
-    let listadoObjeto: any[] = [];
     this.api
     .GetContratoFracionado(this.FraccionDatos, this.RangoDatos)
     .pipe(
@@ -208,15 +207,16 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  ListarTipoCorreos()
+  /*
+  ListarTipoLead()
   {
-    this.ListaTipos = [];
+    this.ListaTiposLead = [];
     this.api
       .GetTipo_LeadFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
       map((tracks) => {
-        this. ListaTipos = tracks['data'];
-        if (this. ListaTipos.length === 0) {
+        this. ListaTiposLead = tracks['data'];
+        if (this. ListaTiposLead.length === 0) {
           this.loading = false;
           this.alerta.NoExistenDatos();
         } else {
@@ -229,6 +229,24 @@ export class ContratoComponent implements OnInit {
         throw new Error(error);
       })
     )
+    .subscribe();
+  }
+  */
+
+  ListarTipoLead() {
+    this.ListaTiposLead = [];
+    this.api
+      .GetTipo_LeadFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaTiposLead = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
     .subscribe();
   }
 
@@ -578,7 +596,7 @@ export class ContratoComponent implements OnInit {
     this.ContratoForms.patchValue({
       cont_id: datos.cont_id,
       per_id: datos.per_id,
-      tplea_id: datos.tpl_id,
+      tplea_id: datos.tplea_id,
       cont_contactos: datos.cont_contactos,
       cont_correos: datos.cont_correos,
       cont_direccion: datos.cont_direccion,
@@ -587,6 +605,7 @@ export class ContratoComponent implements OnInit {
       cont_gestorquegenera: datos.cont_gestorquegenera,
       cont_monto: datos.cont_monto,
       cont_razonsocial: datos.cont_razonsocial,
+      cont_actividadcomercial: datos.cont_actividadcomercial,
       cont_referencia: datos.cont_referencia,
       cont_ruc: datos.cont_ruc,
       cont_tipoplan: datos.cont_tipoplan,
@@ -598,6 +617,28 @@ export class ContratoComponent implements OnInit {
       cont_esactivo: datos.cont_esactivo === '1' ? true : false
     });
 
+    const contactosSeleccionados = datos.cont_contactos
+      ? datos.cont_contactos.split(',').map((x: string) => x.trim())
+      : [];
+    const correosSeleccionados = datos.cont_correos
+      ? datos.cont_correos.split(',').map((x: string) => x.trim())
+      : [];
+
+    setTimeout(() => {
+      this.ListaTelefonos.forEach((tel, i) => {
+        const seleccionado = contactosSeleccionados.includes(tel.telf_numero);
+        this.telefonosFormArray.at(i).get('seleccionado')?.setValue(seleccionado);
+      });
+
+      this.ListaCorreos.forEach((cor, i) => {
+        const seleccionado = correosSeleccionados.includes(cor.cor_mail);
+        this.correosFormArray.at(i).get('seleccionado')?.setValue(seleccionado);
+      });
+
+      this.obtenerSeleccionadosC(); 
+    }, 500); 
+
+    this.ListarTipoLead();
     this.AgregarEditarElemento(num);
   }
 
@@ -605,6 +646,8 @@ export class ContratoComponent implements OnInit {
   EncerarComponentes() {
     // this.UsuarioVista = null;
     this.ResetContratoForms();
+    this.ListaTiposLead = [];
+
     /************ variables de Contenido ********** */
     this.loading = false;
     // this.visible = false;
