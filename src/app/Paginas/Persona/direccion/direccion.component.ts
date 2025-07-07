@@ -829,7 +829,7 @@ export class DireccionComponent implements OnInit {
   }
 
   TipoDireccionesForms = new FormGroup({
-    dir_tip_id: new FormControl( 0, Validators.required),
+    dir_tip_id: new FormControl(0, Validators.required),
     dir_tip_descripcion: new FormControl('', Validators.required),
     dir_tip_fecha_act: new FormControl(this.Fechas.fecha()),
     dir_tip_fecha_desact: new FormControl(this.Fechas.fecha()),

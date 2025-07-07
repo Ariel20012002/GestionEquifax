@@ -473,7 +473,7 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: new FormControl(''),
       gest_esactivo: new FormControl(true),
       correos: new FormArray([]),
-      telefonos:new FormArray([]),
+      telefonos: new FormArray([]),
       editable: new FormControl(0),
     }
   );
@@ -504,10 +504,11 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
       gest_llam_fecha_volverallamar: '',
-      //gest_llam_contactado: '',
       gest_llam_contactos: '',
       gest_llam_correos: '',
       gest_esactivo: true,
+      correos: [],
+      telefonos: []
     });
     this.CamposVisuales.patchValue(0);
   }
