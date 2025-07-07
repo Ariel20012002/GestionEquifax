@@ -107,7 +107,7 @@
                                                     <span><small>*</small>Seleccione a la Persona</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="per_id">
-                                                        <option value="" disabled selected>
+                                                        <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
                                                         <option *ngFor="let s of ListaPersonas" [value]="s.per_id">
@@ -129,7 +129,7 @@
                                                     <span><small>*</small>Seleccionar el tipo Lead</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="tplea_id">
-                                                        <option value="" disabled selected>
+                                                        <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
                                                         <option *ngFor="let s of ListaTipos" [value]="s.tplea_id">
@@ -151,7 +151,7 @@
                                                     <span><small>*</small>Seleccionar el experto en calificacion</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="cont_expertenecalificacion">
-                                                        <option value="" disabled selected>
+                                                        <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
                                                         <option *ngFor="let s of ExpertosCalificacion" [value]="s.id">
@@ -169,7 +169,7 @@
                                         </div>
                                         <div id="contactos"
                                             class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
+                                            <div class="form-floating mb-3" hidden>
                                                 <input type="text" class="form-control" id="cont_contactos"
                                                     placeholder="" formControlName="cont_contactos">
                                                 <label class="truncate-text" for="cont_contactos">Telefonos</label>
@@ -184,7 +184,7 @@
                                         </div>
                                         <div id="cont_correos"
                                             class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
+                                            <div class="form-floating mb-3" hidden>
                                                 <input type="text" class="form-control" id="cont_correos" placeholder=""
                                                     formControlName="cont_correos">
                                                 <label class="truncate-text" for="cont_correos">Correos</label>
@@ -389,9 +389,11 @@
                                                             <tr *ngFor="let control of telefonos.controls; let i = index"
                                                                 [formGroupName]="i">
                                                                 <td>{{ ListaTelefonos[i]?.telf_numero }}</td>
-                                                                <td><input type="checkbox"
-                                                                        formControlName="seleccionado"
-                                                                        (change)="obtenerSeleccionadosC()" /></td>
+                                                                <td>
+                                                                    <input type="checkbox" 
+                                                                    formControlName="seleccionado"
+                                                                    (change)="obtenerSeleccionadosC()" />
+                                                                </td>
                                                             </tr>
                                                         </tbody>
                                                     </table>

@@ -312,6 +312,7 @@ export class GestionesComponent implements OnInit {
       '/contrato',
       datos.per_id,
       datos.ges_id,
+      datos.per_id_ultima_gestion
     ]);
   }
 
@@ -529,7 +530,7 @@ export class GestionesComponent implements OnInit {
       gest_llam_contactos: new FormControl(''),
       gest_llam_correos: new FormControl(''),
       gest_esactivo: new FormControl(true),
-      correos:new FormArray([]),
+      correos: new FormArray([]),
       telefonos:new FormArray([]),
       editable: new FormControl(0),
     }

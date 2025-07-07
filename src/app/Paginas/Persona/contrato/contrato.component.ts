@@ -7,7 +7,8 @@ import { Fechas } from 'src/app/Control/Fechas';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
 import { ApiService } from 'src/app/service/api.service';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI, ResultadoServicioI } from 'src/app/Modelos/login.interface';
-import { ContratoI, CorreoI, GestorI, PersonaI, TelefonoI, Tipo_LeadI, GestionLlamadasI, GestionarPropioContrato, Persona_Gestor_ServicioI } from 'src/app/Modelos/response.interface';
+import { ContratoI, CorreoI, GestorI, PersonaI, TelefonoI, Tipo_LeadI, 
+  GestionarPropioContrato, Persona_Gestor_ServicioI } from 'src/app/Modelos/response.interface';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -27,11 +28,10 @@ export class ContratoComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
     let ges = this.route.snapshot.paramMap.get('ges');
+    let ultges = this.route.snapshot.paramMap.get('ultges');
 
-    this.ListarElementos(1);
     this.ListarPersonas()
     this.ListarTipoCorreos();
     this.ListarGestores();
@@ -41,10 +41,11 @@ export class ContratoComponent implements OnInit {
       }
     });
 
-    if (per && ges) {
+    if (per && ges && ultges) {
       this.TituloFormulario = 'Agregar'
       this.ContratoForms.get('per_id')?.patchValue(Number(per));
       this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
+      this.ContratoForms.get('cont_idgestion')?.patchValue(Number(ultges));
     } else {
       this.TituloFormulario = '';
       this.ListarElementos(1);
@@ -74,7 +75,6 @@ export class ContratoComponent implements OnInit {
     this.ContratoForms.get('cont_contactos')?.patchValue(this.resultado);
     this.ContratoForms.get('cont_correos')?.patchValue(this.resultado2);
     this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
-    //this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
 
     console.log('Formulario actual:', this.ContratoForms.value);
   }
@@ -388,7 +388,7 @@ export class ContratoComponent implements OnInit {
     });
   }
 
-  ActDesControles(num:number) {
+  ActDesControles(num: number) {
     if(num === 0) { //inactivos
       this.ContratoForms.get('cont_id')?.disable()
       this.ContratoForms.get('per_id')?.disable()
@@ -478,7 +478,15 @@ export class ContratoComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-    this.EncerarComponentes();
+    let per = this.route.snapshot.paramMap.get('per');
+    let ges = this.route.snapshot.paramMap.get('ges');
+    let ultges = this.route.snapshot.paramMap.get('ultges');
+    if (per && ges && ultges) {
+      this.router.navigate(['/gestiones']);
+    } else {
+      this.EncerarComponentes();
+      this.ListarElementos(1);
+    }
   }
 
   GuardarObjeto(datos: any) {
