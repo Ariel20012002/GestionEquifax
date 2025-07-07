@@ -25,6 +25,7 @@ import {
   GestionLlamadasI,
   GestorI,
   GestionarPropio,
+  GestionarPropioContrato,
   EntidadEncriptado,
   EstadoI,
   EstadoSeguimientoI,
@@ -2886,6 +2887,25 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
 
   GetGestionFracionadoFiltro(filtro: FiltroGestion): Observable<ResponseI> {
     let direccion = this.url + 'Gestion/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
+  GetGestionPersona(filtro: GestionarPropioContrato): Observable<ResponseI> {
+    let direccion = this.url + 'Gestion/Persona';
     const params = new HttpParams({ fromObject: filtro });
     return this.http.get<any>(direccion, { params }).pipe(
       map((data) => {

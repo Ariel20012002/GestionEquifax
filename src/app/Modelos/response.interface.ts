@@ -510,6 +510,12 @@ export interface GestionarPropioUnico {
   [key: string]: string | number | string[] | number[];
 }
 
+export interface GestionarPropioContrato {
+  tipo: number;
+  identificacion: string;
+  [key: string]: string | number | string[] | number[];
+}
+
 export interface FiltroAsignacionesGestores {
   tipo: number;
   identificacion: string;
