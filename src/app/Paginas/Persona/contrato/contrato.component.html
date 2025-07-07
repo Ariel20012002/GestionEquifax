@@ -409,8 +409,9 @@
                                                                 [formGroupName]="i">
                                                                 <td>{{ListaCorreos[i]?.cor_mail}}</td>
                                                                 <td><input type="checkbox"
-                                                                        formControlName="seleccionado"
-                                                                        (change)="obtenerSeleccionadosC()" /></td>
+                                                                    formControlName="seleccionado"
+                                                                    (change)="obtenerSeleccionadosC()" />
+                                                                </td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -422,7 +423,8 @@
                                                 <input type="text" class="form-control" id="cor_fecha_act"
                                                     placeholder="" formControlName="cor_fecha_act">
                                                 <label class="truncate-text" for="cor_fecha_act">Fecha de
-                                                    Activacion</label>
+                                                    Activacion
+                                                </label>
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
@@ -430,7 +432,8 @@
                                                 <input type="text" class="form-control" id="cont_fecha_desact"
                                                     placeholder="" formControlName="cont_fecha_desact">
                                                 <label class="truncate-text" for="cont_fecha_desact">Fecha de
-                                                    Desactivacion</label>
+                                                    Desactivacion
+                                                </label>
                                             </div>
 
                                         </div>
@@ -439,18 +442,18 @@
                                                 <input type="text" class="form-control" id="cont_fecha_in"
                                                     placeholder="" formControlName="cont_fecha_in">
                                                 <label class="truncate-text" for="cont_fecha_in">Fecha de
-                                                    Ingreso</label>
+                                                    Ingreso
+                                                </label>
                                             </div>
-
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_fecha_mod"
                                                     placeholder="" formControlName="cont_fecha_mod">
                                                 <label class="truncate-text" for="cont_fecha_mod">Fecha de
-                                                    Actualización</label>
+                                                    Actualización
+                                                </label>
                                             </div>
-
                                         </div>
                                         <div class="col-lg-4 col-12">
                                             <div class="Centrar">
@@ -547,7 +550,8 @@
                                         <th>
                                             <div class="btn-group" role="group">
                                                 <button class="btnAgregar" (click)="Generar(datos)">
-                                                    <i class="fa-regular fa-file-lines"></i></button>
+                                                    <i class="fa-regular fa-file-lines"></i>
+                                                </button>
                                             </div>
                                         </th>
                                         <th>{{datos.per_identificacion}}</th>
@@ -572,14 +576,16 @@
                                         <th>
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)">
-                                                    <i class="fa-regular fa-eye"></i></button>
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
                                                     (click)="CargarElemento(datos,2)">
-                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
                                                     (click)="EliminarElemento(datos)">
-                                                    <i class="bi bi-trash"></i></button>
-
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </th>
 
@@ -609,7 +615,6 @@
                                 </div>
                                 <div class="col-lg-2 col-6">
                                     <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
-
                                 </div>
                                 <div class="col-lg-4 col-12">
                                     <div class="form-group">
@@ -621,14 +626,15 @@
                                                     class="BtnNextPrevious" aria-label=""
                                                     style="display: inline-block;"><i
                                                         class="bi bi-arrow-left-circle"></i>
-                                                    Anterior</button>
+                                                    Anterior
+                                                </button>
 
                                                 <button
                                                     *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
                                                     (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
                                                     type="button" class="BtnNextPrevious ml-2 " aria-label=""
-                                                    style="display: inline-block;">Siguiente <i
-                                                        class="bi bi-arrow-right-circle"></i></button>
+                                                    style="display: inline-block;">Siguiente <i class="bi bi-arrow-right-circle"></i>
+                                                </button>
                                             </small>
 
                                         </div>

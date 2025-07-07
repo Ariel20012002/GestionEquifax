@@ -10,19 +10,19 @@ import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Mo
 import { ContratoI, CorreoI, GestorI, PersonaI, TelefonoI, Tipo_LeadI } from 'src/app/Modelos/response.interface';
 import { Router } from '@angular/router';
 
-
 @Component({
   selector: 'app-contrato',
   templateUrl: './contrato.component.html',
   styleUrl: './contrato.component.css'
 })
+
 export class ContratoComponent implements OnInit {
   constructor(
     private api: ApiService, 
     private alerta: Alertas, 
     public Fechas: Fechas,
     public validar: TipoDeTexto,
-     private router: Router
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -30,15 +30,14 @@ export class ContratoComponent implements OnInit {
     this.ListarPersonas()
     this.ListarTipoCorreos();
     this.ListarGestores();
-     this.ContratoForms.get('per_id')?.valueChanges.subscribe((per_id) => {
-    if (per_id) {
-      this.CargarDatosPersona(per_id);  // llama al método con el id de la persona
-    }
-  });
-
+    this.ContratoForms.get('per_id')?.valueChanges.subscribe((per_id) => {
+      if (per_id) {
+        this.CargarDatosPersona(per_id);  // llama al método con el id de la persona
+      }
+    });
   }
 
- cambiarPestana(pestana: string) {
+  cambiarPestana(pestana: string) {
     this.pestanaActiva = pestana;
     this.resetSeleccionados();
   }
@@ -51,26 +50,28 @@ export class ContratoComponent implements OnInit {
     return this.ContratoForms.get('correos') as FormArray;
   }
 
-obtenerSeleccionadosC() {
-  this.resultado=this.ListaTelefonos.filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
-  this.resultado2=this.ListaCorreos.filter((_, i) => this.correosFormArray.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
-  this.ContratoForms.get('cont_contactos')?.patchValue(this.resultado);
-  this.ContratoForms.get('cont_correos')?.patchValue(this.resultado2);
-  this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
+  obtenerSeleccionadosC() {
+    this.resultado=this.ListaTelefonos.filter((_, i) => this.telefonosFormArray.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
+    this.resultado2=this.ListaCorreos.filter((_, i) => this.correosFormArray.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
+    this.ContratoForms.get('cont_contactos')?.patchValue(this.resultado);
+    this.ContratoForms.get('cont_correos')?.patchValue(this.resultado2);
+    this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
 
     console.log('Formulario actual:', this.ContratoForms.value);
-}
- ExpertosCalificacion: any[] = [
+  }
+
+  ExpertosCalificacion: any[] = [
     { id: 1, name: 'Experto nivel 1', value:'1'},
     { id: 2, name: 'Experto nivel 2', value:'2'},
     { id: 3, name: 'Experto nivel 3', value:'3'},
   ];
-  ListaGestor:GestorI[]=[];
+
+  ListaGestor: GestorI[] = [];
   ListaContrato: CorreoI[] = [];
-  ListaPersonas:PersonaI[]=[];
-  ListaTipos:Tipo_LeadI[]=[];
-  ListaTelefonos:TelefonoI[]=[];
-  ListaCorreos:CorreoI[]=[];
+  ListaPersonas: PersonaI[] = [];
+  ListaTipos: Tipo_LeadI[] = [];
+  ListaTelefonos: TelefonoI[] = [];
+  ListaCorreos: CorreoI[] = [];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;  
   MenuAcceso: ResultadoMenuI[] = this.permisos.menu;  
@@ -85,7 +86,7 @@ obtenerSeleccionadosC() {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
-   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Identificacion',
@@ -100,8 +101,8 @@ obtenerSeleccionadosC() {
     // { name: 'Eliminados', value: 3 },
   ];
 
-  itemBusqueda = new FormControl('', [Validators.required]);
-  txtBusqueda = new FormControl('', [Validators.required]);
+  itemBusqueda = new FormControl('', [ Validators.required ]);
+  txtBusqueda = new FormControl('', [ Validators.required ]);
 
   GetBusquedaPor(item: string) {
     this.itemBusqueda.patchValue(item);
@@ -120,7 +121,8 @@ obtenerSeleccionadosC() {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
-   Generar(datos: any) {
+
+  Generar(datos: any) {
     this.router.navigate([
       '/clientecontrato',
       datos.cont_id,
@@ -198,58 +200,48 @@ obtenerSeleccionadosC() {
   ListarPersonas()
   {
     this. ListaPersonas = [];
-        this.api
-        .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
-        .pipe(
-        map((tracks) => {
-          this. ListaPersonas = tracks['data'];
-          if (this. ListaPersonas.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-          }
-        }),
-        catchError((error) => {
+    this.api
+    .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
+    .pipe(
+      map((tracks) => {
+        this. ListaPersonas = tracks['data'];
+        if (this. ListaPersonas.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.alerta.NoExistenDatos();
+        } else {
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
-ListarGestores()
+
+  ListarGestores()
   {
     this.ListaGestor = [];
-        this.api
-        .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
-        .pipe(
-        map((tracks) => {
-          this.ListaGestor = tracks['data'];
-          if (this. ListaGestor.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-          }
-        }),
-        catchError((error) => {
+    this.api
+    .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
+    .pipe(
+      map((tracks) => {
+        this.ListaGestor = tracks['data'];
+        if (this. ListaGestor.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.alerta.NoExistenDatos();
+        } else {
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
-
-
-
-
-
-
-
-
-
-
-
 
   FiltrarElemento() {
     const valor: any = this.txtBusqueda.value?.toString();
@@ -272,36 +264,37 @@ ListarGestores()
     }
   }
 
-  GetFiltrarElemento(valor: string, tipo: number){
+  GetFiltrarElemento(valor: string, tipo: number) {
     this.ListaContrato = [];
     this.loading = true;
 
-   this.api
-      .GetTipo_TelefonoFracionadoFiltro(valor, tipo)
-      .pipe(
-        map((tracks) => {
-          this.ListaContrato = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaContrato.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this.ListaContrato.length;
-            this.FraccionarValores(
-              this.ListaContrato,
-              this.ConstanteFraccion
-            );
-          }
-        }),
-        catchError((error) => {
+    this.api
+    .GetTipo_TelefonoFracionadoFiltro(valor, tipo)
+    .pipe(
+      map((tracks) => {
+        this.ListaContrato = tracks['data'];
+        this.DatosTemporalesBusqueda = tracks['data'];
+        if (this.ListaContrato.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.alerta.NoExistenDatos();
+        } else {
+          this.loading = false;
+          this.ContadorDatosGeneral = this.ListaContrato.length;
+          this.FraccionarValores(
+            this.ListaContrato,
+            this.ConstanteFraccion
+          );
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
+
   resultado: string = '';
   resultado2: string = '';
   pestanaActiva: string = 'telefonos';
@@ -333,6 +326,7 @@ ListarGestores()
     correos:new FormArray([]),
     telefonos:new FormArray([])
   });
+
   ResetContratoForms() {
     this.ContratoForms.reset({
       cont_id:0,
@@ -358,7 +352,8 @@ ListarGestores()
       cont_esactivo:true
     });
   }
-  ActDesControles(num:number){
+
+  ActDesControles(num:number) {
     if(num === 0){ //inactivos
       this.ContratoForms.get('cont_id')?.disable()
       this.ContratoForms.get('per_id')?.disable()
@@ -383,7 +378,8 @@ ListarGestores()
       this.ContratoForms.get('cont_fecha_mod')?.disable();
       this.ContratoForms.get('cor_esactivo')?.disable();
     }
-    if(num === 1){ //activos
+
+    if(num === 1) { //activos
       this.ContratoForms.get('cont_id')?.enable()
       this.ContratoForms.get('per_id')?.enable()
       this.ContratoForms.get('tpl_id')?.enable()
@@ -407,8 +403,9 @@ ListarGestores()
       this.ContratoForms.get('cont_fecha_mod')?.enable()
       this.ContratoForms.get('cor_esactivo')?.enable()
     }
-    if(num === 2){ //edicion
-     this.ContratoForms.get('per_id')?.enable()
+
+    if(num === 2) { //edicion
+      this.ContratoForms.get('per_id')?.enable()
       this.ContratoForms.get('tpl_id')?.enable()
       this.ContratoForms.get('cont_contactos')?.enable()
       this.ContratoForms.get('cont_correos')?.enable()
@@ -426,6 +423,7 @@ ListarGestores()
       this.ContratoForms.get('cont_esactivo')?.enable()
     }
   }
+
   AgregarEditarElemento(num: number) {
     if (num === 1) {
       this.ActDesControles(0);
@@ -441,79 +439,77 @@ ListarGestores()
     if (num === 3) {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
-    }
-   
+    } 
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
-    datos.per_id=Number(datos.per_id);
-    datos.tplea_id=Number(datos.tplea_id);
-    datos.cont_expertenecalificacion=Number(datos.cont_expertenecalificacion);
-    datos.cont_gestorquegenera=datos.cont_gestorquegenera.toString();
-    datos.cont_esactivo =datos.cont_esactivo.toString() === 'true' ? '1' : '0';
+    datos.per_id = Number(datos.per_id);
+    datos.tplea_id = Number(datos.tplea_id);
+    datos.cont_expertenecalificacion = Number(datos.cont_expertenecalificacion);
+    datos.cont_gestorquegenera = datos.cont_gestorquegenera.toString();
+    datos.cont_esactivo = datos.cont_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
-        .PutContrato(datos)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if(exito == 1){
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroActualizado();
-            }
-            else { 
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(0);
-              this.ActDesControles(2);
-            }
-           
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
+      .PutContrato(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if(exito == 1){
+            this.ListarElementos(1);
+            this.CerrarAgregarEditarElemento();
+            this.EncerarComponentes();
+            this.TextoFiltro.patchValue('');
+            this.alerta.RegistroActualizado();
+          }
+          else { 
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             this.ActDesControles(0);
             this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
+          }
+          
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          this.ActDesControles(0);
+          this.ActDesControles(2);
+          throw new Error(error);
+        })
+      )
+      .subscribe();
     } else {      
       this.api
-        .PostContrato(datos)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if(exito == 1){
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroAgregado();
-            }
-            else{
-              
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(0);
-              this.ActDesControles(2);
-            }
-            
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
+      .PostContrato(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if(exito == 1) {
+            this.ListarElementos(1);
+            this.CerrarAgregarEditarElemento();
+            this.EncerarComponentes();
+            this.TextoFiltro.patchValue('');
+            this.alerta.RegistroAgregado();
+          }
+          else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             this.ActDesControles(0);
             this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
+          }          
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          this.ActDesControles(0);
+          this.ActDesControles(2);
+          throw new Error(error);
+        })
+      )
+      .subscribe();
     }
   }
+
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: ContratoI) {
     elemento.cont_esactivo = (
@@ -522,7 +518,7 @@ ListarGestores()
     this.api.PutContrato(elemento).subscribe((x) => this.ListarElementos(1));
   }
 
-  EliminarElemento(elemento:CorreoI) {
+  EliminarElemento(elemento: CorreoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
         elemento.cor_esactivo = '3';
@@ -577,6 +573,7 @@ ListarGestores()
     this.TituloFormulario = '';
     this.ActDesControles(0);
   }
+  
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -584,6 +581,7 @@ ListarGestores()
   RangoPaginacion: number = 0;
   InicioPaginacion: number = 0;
   FinalPaginacion: number = 0;
+  
   FraccionarValores(datos?: any, rango?: number) {
     if (rango != null && datos != null) {
       this.EncerarVariablesPaginacion();
@@ -602,6 +600,7 @@ ListarGestores()
       );
     }
   }
+
   BtnNextUser(rango?: number) {
     if (rango != null) {
       this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
@@ -611,6 +610,7 @@ ListarGestores()
     this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
     this.FraccionarValores();
   }
+
   BtnPreviousUser(rango?: number) {
     if (rango != null) {
       this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
@@ -622,6 +622,7 @@ ListarGestores()
       this.FraccionarValores();
     }
   }
+
   EncerarVariablesPaginacion() {
     this.ContadorDatos = 0;
     this.RangoPaginacion = 0;
@@ -629,12 +630,14 @@ ListarGestores()
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
   TextoFiltro = new FormControl({ value: '', disabled: true }, [
     Validators.required,
   ]);
+
   FiltrarPor(filtro: string) {
     this.FirltroPor = filtro;
     this.TextoFiltro.patchValue('');
@@ -649,6 +652,7 @@ ListarGestores()
     inputElement.disabled = false;
     inputElement.focus();
   }
+
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
@@ -671,6 +675,7 @@ ListarGestores()
       }
     }
   }
+
   VaciarFiltro() {
     const inputElement = document.getElementById(
       'TxtFiltro'
@@ -687,56 +692,58 @@ ListarGestores()
       this.ConstanteFraccion
     );
   }
-  CargarDatosPersona(per_id: number) {
-  this.loading = true;
-  forkJoin({
-    telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(),6),
-    correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(),7),
-  })
-  .pipe(
-    catchError(error => {
-      this.alerta.ErrorAlRecuperarElementos();
-      return of({ telefonos: [], correos: [], gestiones: [] });
-    })
-  )
-  .subscribe(({ telefonos, correos}) => {
-    this.ListaTelefonos = telefonos['data'];
-    this.ListaCorreos = correos['data'];
-    this.telefonosFormArray.clear();
-    this.ListaTelefonos.forEach(() => 
-    this.telefonosFormArray.push(
-    new FormGroup({ seleccionado: new FormControl(false) })
-  )
-);
-    this.correosFormArray.clear();
-this.ListaCorreos.forEach(() => 
-  this.correosFormArray.push(
-    new FormGroup({ seleccionado: new FormControl(false) })
-  )
-);
- 
-    this.loading = false;
-  });
-}
-get telefonos(): FormArray {
-  return this.ContratoForms.get('telefonos') as FormArray;
-}
-get correos(): FormArray {
-  return this.ContratoForms.get('correos') as FormArray;
-}
 
-resetSeleccionados() {
-  if(this.pestanaActiva==='telefonos')
+  CargarDatosPersona(per_id: number) {
+    this.loading = true;
+    forkJoin({
+      telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(),6),
+      correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(),7),
+    })
+    .pipe(
+      catchError(error => {
+        this.alerta.ErrorAlRecuperarElementos();
+        return of({ telefonos: [], correos: [], gestiones: [] });
+      })
+    )
+    .subscribe(({ telefonos, correos }) => {
+      this.ListaTelefonos = telefonos['data'];
+      this.ListaCorreos = correos['data'];
+      this.telefonosFormArray.clear();
+      this.ListaTelefonos.forEach(() => 
+      this.telefonosFormArray.push(
+        new FormGroup({ seleccionado: new FormControl(false) })
+      )
+    );
+    this.correosFormArray.clear();
+    this.ListaCorreos.forEach(() => 
+      this.correosFormArray.push(
+        new FormGroup({ seleccionado: new FormControl(false) })
+      )
+    );
+  
+    this.loading = false;
+    });
+  }
+
+  get telefonos(): FormArray {
+    return this.ContratoForms.get('telefonos') as FormArray;
+  }
+
+  get correos(): FormArray {
+    return this.ContratoForms.get('correos') as FormArray;
+  }
+
+  resetSeleccionados() {
+    if(this.pestanaActiva==='telefonos')
     {
-          this.correosFormArray.controls.forEach(control => {
+      this.correosFormArray.controls.forEach(control => {
         control.get('seleccionado')?.setValue(false);
       });
     }
-  this.telefonosFormArray.controls.forEach(control => {
-    control.get('seleccionado')?.setValue(false);
-  });
 
- 
-
-}
+    this.telefonosFormArray.controls.forEach(control => {
+      control.get('seleccionado')?.setValue(false);
+    });
+  }
+  
 }
