@@ -519,10 +519,6 @@
                                                     (click)="FiltrarPor('Nombre')">
                                                     <a>Nombre</a>
                                                 </li>
-                                                <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Forma de Pago')">
-                                                    <a>Forma de Pago</a>
-                                                </li>
                                             </ul>
                                         </div>
 
@@ -546,8 +542,8 @@
                                         <th id="ThNombre">Nombre</th>
                                         <th id="ThAComercial">A. Comercial</th>
                                         <th>Razon Social</th>
-                                        <th id="ThFormaPago">Forma de Pago</th>
-                                        <th>Tipo de Plan</th>
+                                        <th class="OcultarMax450px">Ingreso</th>
+                                        <th class="OcultarMax450px">Actualización</th>
                                         <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
@@ -566,8 +562,10 @@
                                         <th>{{datos.per_nombrecompleto}}</th>
                                         <th>{{datos.cont_actividadcomercial}}</th>
                                         <th>{{datos.cont_razonsocial}}</th>
-                                        <th>{{datos.cont_formapago}}</th>
-                                        <th>{{datos.cont_tipoplan}}</th>
+                                        <th class="OcultarMax450px">{{datos.cont_fecha_in ==
+                                            null?'':Fechas.fechaCortaAbt(datos.cont_fecha_in)}}</th>
+                                        <th class="OcultarMax450px">{{datos.cont_fecha_mod ==
+                                            null?'':Fechas.fechaCortaAbt(datos.cont_fecha_mod)}}</th>
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"

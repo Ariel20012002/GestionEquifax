@@ -784,14 +784,9 @@ export class ContratoComponent implements OnInit {
     const ThNombre = document.getElementById(
       'ThNombre'
     ) as HTMLInputElement;
-
-    const ThFormaPago = document.getElementById(
-      'ThFormaPago'
-    ) as HTMLInputElement;
-
+    
     ThIdentificacion.style.color = '';
     ThNombre.style.color = '';
-    ThFormaPago.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -806,10 +801,6 @@ export class ContratoComponent implements OnInit {
 
     const ThNombre = document.getElementById(
       'ThNombre'
-    ) as HTMLInputElement;
-
-    const ThFormaPago = document.getElementById(
-      'ThFormaPago'
     ) as HTMLInputElement;
 
     if (this.FirltroPor === 'Identificacion') {
@@ -841,21 +832,6 @@ export class ContratoComponent implements OnInit {
         ThNombre.style.color = '';
       }
     }
-
-    if (this.FirltroPor === 'Forma de Pago') {
-      let nombre = this.TextoFiltro.value!;
-      if (num === 0) {
-        const resultado = this. ListaContrato.filter((elemento) => {
-          return elemento.cont_formapago.includes(nombre.toUpperCase());
-        });
-        this.FraccionarValores(resultado, this.ConstanteFraccion);
-      }
-      if (contador != 0) {
-        ThFormaPago.style.color = 'red';
-      } else {
-        ThFormaPago.style.color = '';
-      }
-    }
   }
 
   VaciarFiltro() {
@@ -868,12 +844,8 @@ export class ContratoComponent implements OnInit {
     const ThNombre = document.getElementById(
       'ThNombre'
     ) as HTMLInputElement;
-    const ThFormaPago = document.getElementById(
-      'ThFormaPago'
-    ) as HTMLInputElement;
     ThIdentificacion.style.color = '';
     ThNombre.style.color = '';
-    ThFormaPago.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
