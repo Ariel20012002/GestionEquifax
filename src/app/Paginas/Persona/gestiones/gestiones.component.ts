@@ -166,13 +166,6 @@ export class GestionesComponent implements OnInit {
   loading: boolean = false;
   ListaTelefonosObj: TelefonoI[] = [];
   ListaCorreosObj: CorreoI[] = [];
-  ListaTipos: Tipo_LeadI[] = [];
-
-  ExpertosCalificacion: any[] = [
-    { id: 1, name: 'Experto nivel 1', value:'1'},
-    { id: 2, name: 'Experto nivel 2', value:'2'},
-    { id: 3, name: 'Experto nivel 3', value:'3'},
-  ];
 
   ServiciosGestor() {
     for (let datos of this.Servicio) {
@@ -290,28 +283,36 @@ export class GestionesComponent implements OnInit {
     this.ListaGestionar = [];
     this.loading = true;
     this.api
-      .GetAsignacionGestorFiltro(filtro)
-      .pipe(
-        map((tracks) => {
-          console.log(tracks['data']);
-          this.ListaGestionar = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaGestionar.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this.ListaGestionar.length;
-            this.FraccionarValores(this.ListaGestionar, this.ConstanteFraccion);
-          }
-        }),
-        catchError((error) => {
+    .GetAsignacionGestorFiltro(filtro)
+    .pipe(
+      map((tracks) => {
+        console.log(tracks['data']);
+        this.ListaGestionar = tracks['data'];
+        this.DatosTemporalesBusqueda = tracks['data'];
+        if (this.ListaGestionar.length === 0) {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+          this.alerta.NoExistenDatos();
+        } else {
+          this.loading = false;
+          this.ContadorDatosGeneral = this.ListaGestionar.length;
+          this.FraccionarValores(this.ListaGestionar, this.ConstanteFraccion);
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+  }
+
+  GenerarContrato(datos: any) {
+    this.router.navigate([
+      '/contrato',
+      datos.per_id,
+      datos.ges_id,
+    ]);
   }
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
@@ -319,7 +320,6 @@ export class GestionesComponent implements OnInit {
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
   PestanaActiva: string = 'telefonos';
-  pestanaActiva: string = 'telefonos2';
   Resultado: string = '';
   Resultado2: string = '';
   
@@ -1207,47 +1207,6 @@ export class GestionesComponent implements OnInit {
     .subscribe();
   }
 
-  BuscarInfPersonaContrato(dato: any, tipo: number) {
-    const CargandoLoad = document.getElementById(
-      'Cargando'
-    ) as HTMLInputElement;
-    CargandoLoad.classList.add('modal--show');
-    this.TipoVistaInfPersona = tipo;
-    this.TituloFormulario = 'Contrato';
-    this.ActDesControles(1);
-    let filtro: GestionarPropioContrato = {
-      tipo: 0,
-      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!
-    };
-    
-    this.api
-    .GetGestionPersona(filtro)   
-    .pipe(
-      map((tracks) => {
-        const datos = tracks['data'];
-        if (!datos) {
-          this.alerta.NoExistenDatos();
-        } else {
-          this.PersonaInf = datos.persona;
-          this.Persona = this.PersonaInf!.per_nombrecompleto;
-          this.AsignacionInf = datos.asignacion;
-          this.ContratoForms.patchValue({
-            per_id: datos.persona.per_id,
-            cont_gestorquegenera: datos.asignacion.ges_idasignado
-          });
-          
-        }
-        CargandoLoad.classList.remove('modal--show');  
-      }),
-      catchError((error) => {
-        CargandoLoad.classList.remove('modal--show');
-        this.alerta.ErrorAlRecuperarElementos();
-        throw new Error(error);
-      })
-    )
-    .subscribe();
-  }
-
   BuscarComplementos(dato: any) {
     (dato.tipo = 1),
     this.api
@@ -1394,83 +1353,6 @@ export class GestionesComponent implements OnInit {
   
       this.loading = false;
 
-    });
-  }
-
-  cambiarPestana(pestana: string) {
-    this.pestanaActiva = pestana;
-    this.resetSeleccionados();
-  }
-
-  get telefonosFormArray2(): FormArray {
-    return this.ContratoForms.get('telefonos2') as FormArray;
-  }
-
-  get correosFormArray2(): FormArray {
-    return this.ContratoForms.get('correos2') as FormArray;
-  }
-
-  obtenerSeleccionadosC() {
-    this.Resultado = this.ListaTelefonos.filter((_, i) => this.telefonosFormArray2.at(i).value.seleccionado).map(t => t.telf_numero).join(', ');
-    this.Resultado2 = this.ListaCorreos.filter((_, i) => this.correosFormArray2.at(i).value.seleccionado).map(c => c.cor_mail).join(', ');
-    this.ContratoForms.get('cont_contactos')?.patchValue(this.Resultado);
-    this.ContratoForms.get('cont_correos')?.patchValue(this.Resultado2);
-    this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
-    //this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(this.Usuario.ges_id));
-
-    console.log('Formulario actual:', this.ContratoForms.value);
-  }
-
-  CargarDatosPersonaContrato(per_id: number) {
-    this.loading = true;
-    forkJoin({
-      telefonos2: this.api.GetTelefonoFracionadoFiltro( per_id.toString(), 6),
-      correos2: this.api.GetCorreoFracionadoFiltro( per_id.toString(), 7),
-    })
-    .pipe(
-      catchError(error => {
-        this.alerta.ErrorAlRecuperarElementos();
-        return of({ telefonos2: [], correos2: [], gestiones2: [] });
-      })
-    )
-    .subscribe(({ telefonos2, correos2 }) => {
-      this.ListaTelefonos = telefonos2['data'];
-      this.ListaCorreos = correos2['data'];
-      this.telefonosFormArray2.clear();
-      this.ListaTelefonos.forEach(() => 
-      this.telefonosFormArray2.push(
-        new FormGroup({ seleccionado: new FormControl(false) })
-      )
-    );
-    this.correosFormArray2.clear();
-    this.ListaCorreos.forEach(() => 
-      this.correosFormArray2.push(
-        new FormGroup({ seleccionado: new FormControl(false) })
-      )
-    );
-  
-    this.loading = false;
-    });
-  }
-
-  get telefonos2(): FormArray {
-    return this.ContratoForms.get('telefonos2') as FormArray;
-  }
-
-  get correos2(): FormArray {
-    return this.ContratoForms.get('correos2') as FormArray;
-  }
-
-  resetSeleccionados() {
-    if(this.pestanaActiva === 'telefonos2')
-    {
-      this.correosFormArray2.controls.forEach(control => {
-        control.get('seleccionado')?.setValue(false);
-      });
-    }
-
-    this.telefonosFormArray2.controls.forEach(control => {
-      control.get('seleccionado')?.setValue(false);
     });
   }
 

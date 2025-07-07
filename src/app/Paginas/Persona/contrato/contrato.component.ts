@@ -41,28 +41,15 @@ export class ContratoComponent implements OnInit {
       }
     });
 
-    if (id == 'O') {
-      this.PaginaEstilo = id;
+    if (per && ges) {
+      this.TituloFormulario = 'Agregar'
+      this.ContratoForms.get('per_id')?.patchValue(Number(per));
+      this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
     } else {
-      if (per) {
-        let varin = {
-          identificacion: per
-        };
-        this.BuscarInfPersona(varin, 0);   
-      } else {
-        this.ServiciosGestor();
-        
-        if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR') {
-          
-          // this.BuscarForms.patchValue({
-          //   servicio: this.TodasServicios[this.TodasServicios.length - 1],
-          // });
-          
-        } else {
-          this.ListarElementos(1);
-        }  
-      }
+      this.TituloFormulario = '';
+      this.ListarElementos(1);
     }
+    
   }
 
   PaginaEstilo: string = '';

@@ -1138,8 +1138,8 @@
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 
-                                                && !['CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION'].includes(datos.estado_pgs)" 
-                                                class="ml-2 btnContrato" (click)="BuscarInfPersonaContrato(datos, 0)">
+                                                && !['CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO'].includes(datos.estado_pgs)" 
+                                                class="ml-2 btnContrato" (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>
                                                 </button>
                                             </div>
