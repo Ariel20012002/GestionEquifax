@@ -403,7 +403,7 @@ export class ClientecontratoComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-              this.getBuscarES(this.ClienteCForms.get('ests_id')?.value, 1)
+              this.getBuscarES(this.ClienteCForms.get('ests_id')?.value.toString(), 1)
                 .subscribe((res) => {
                   this.estadoSeguimiento = res['data'];
                   if (this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR' || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS' || this.estadoSeguimiento.ests_descripcion === 'APRUEBA DOCUMENTOS' || this.estadoSeguimiento.ests_descripcion === 'NO APRUEBA EQUIFAX' || this.estadoSeguimiento.ests_descripcion === 'LLAMADA DE BIENVENIDA' || this.estadoSeguimiento.ests_descripcion === 'APRUEBA EQUIFAX') {
