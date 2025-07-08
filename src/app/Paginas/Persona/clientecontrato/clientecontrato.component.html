@@ -770,7 +770,7 @@
                     </div>
                     <div class="d-flex justify-content-center align-items-center"
                         style="width: 100%; height: calc(100% - 50px);">
-                        <img *ngIf="bTipo === 'jpg'" [src]="pdfSrc"
+                        <img *ngIf="bTipo === 'jpg' || bTipo === 'png' || bTipo === 'jpeg' || bTipo === 'svg'" [src]="pdfSrc"
                             style="max-width: 100%; max-height: 100%; object-fit: contain;" />
                         <ngx-extended-pdf-viewer *ngIf="bTipo === 'pdf'" [src]="pdfSrc" [handTool]="false"
                             [showHandToolButton]="true" style="width: 100%; height: 100%;">
