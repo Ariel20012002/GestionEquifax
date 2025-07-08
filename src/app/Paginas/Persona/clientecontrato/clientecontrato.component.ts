@@ -453,7 +453,7 @@ export class ClientecontratoComponent implements OnInit {
     cab_doc_observacion: new FormControl('', Validators.required),
     cab_doc_fecha_in: new FormControl(this.fecha(), Validators.required),
     cab_doc_fecha_up: new FormControl(this.fecha(), Validators.required),
-    cab_doc_tipo: new FormControl('', Validators.required),
+    cab_doc_tipo: new FormControl(''),
     cab_doc_tipoSelecionado: new FormControl('', Validators.required),
     cab_doc_esactivo: new FormControl(true),
     cab_doc_secarga: new FormControl(true)
@@ -852,7 +852,7 @@ export class ClientecontratoComponent implements OnInit {
         cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
         cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
         cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
-        cab_doc_secarga: this.CabeceraForms.get('cab_doc_secarga').value === true ? '1' : '0',
+        cab_doc_secarga:'N',
         contid: Number(this.route.snapshot.paramMap.get('contid')),
         detalles: listaParaGuardar
       };
