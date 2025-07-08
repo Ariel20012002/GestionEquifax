@@ -336,11 +336,8 @@ export class CorreoComponent implements OnInit {
     console.log(datos)
     datos.per_id=Number(datos.per_id);
     datos.corr_tip_id=Number(datos.corr_tip_id);
-
     datos.cor_esactivo =datos.cor_esactivo.toString() === 'true' ? '1' : '0';
-
     datos.cor_predeterminado=datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
-
 
     if (this.TituloFormulario === 'Editar') {
       this.api

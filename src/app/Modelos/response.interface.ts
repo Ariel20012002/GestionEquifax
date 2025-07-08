@@ -394,33 +394,33 @@ export interface Cliente_ContratoI
 }
 export interface ContratoI
 {
-  cont_id:number;
-  per_id:number;
-  cont_gestorquegenera:string
-  tplea_id:number;
-  cont_idgestion:number;
-  cont_expertenecalificacion:number;
-  cont_ruc:string;
-  cont_razonsocial:string;
-  cont_actividadcomercial:string
-  cont_contactos:string;
-  cont_correos:string;
-  cont_tipoplan:string;
-  cont_formapago:string;
-  cont_direccion:string
-  cont_referencia:string;
-  cont_monto:string;
-  cont_gestor_in:string;
-  cont_gestor_mod:string;
-  cont_gestor_rem:string;
-  cont_gestor_act:string;
-  cont_gestor_desact:string;
-  cont_fecha_in:Date;
-  cont_fecha_mod:Date;
-  cont_fecha_rem:Date;
-  cont_fecha_act:Date;
-  cont_fecha_desact:Date;
-  cont_esactivo:string
+  cont_id: number;
+  per_id: number;
+  cont_gestorquegenera: string
+  tplea_id: number;
+  cont_idgestion: number;
+  cont_expertenecalificacion: number;
+  cont_ruc: string;
+  cont_razonsocial: string;
+  cont_actividadcomercial: string
+  cont_contactos: string;
+  cont_correos: string;
+  cont_tipoplan: string;
+  cont_formapago: string;
+  cont_direccion: string
+  cont_referencia: string;
+  cont_monto: string;
+  cont_gestor_in: string;
+  cont_gestor_mod: string;
+  cont_gestor_rem: string;
+  cont_gestor_act: string;
+  cont_gestor_desact: string;
+  cont_fecha_in: Date;
+  cont_fecha_mod: Date;
+  cont_fecha_rem: Date;
+  cont_fecha_act: Date;
+  cont_fecha_desact: Date;
+  cont_esactivo: string
 }
 export interface Cabercera_DocumentosI
 {

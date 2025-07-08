@@ -128,11 +128,11 @@
                                                 <div class="col-sm">
                                                     <span><small>*</small>Seleccionar el tipo Lead</span>
                                                     <select style="height: 35px;" class="form-select"
-                                                        formControlName="tplea_id">
+                                                        formControlName="tplea_id" (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
                                                         <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
-                                                        <option *ngFor="let s of ListaTipos" [value]="s.tplea_id">
+                                                        <option *ngFor="let s of ListaTiposLead" [value]="s.tplea_id">
                                                             {{s.tplea_descripcion}}
                                                         </option>
                                                     </select>
@@ -168,8 +168,8 @@
                                             </div>
                                         </div>
                                         <div id="contactos"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3" hidden>
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
+                                            <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_contactos"
                                                     placeholder="" formControlName="cont_contactos">
                                                 <label class="truncate-text" for="cont_contactos">Telefonos</label>
@@ -183,8 +183,8 @@
                                             </div>
                                         </div>
                                         <div id="cont_correos"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3" hidden>
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
+                                            <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_correos" placeholder=""
                                                     formControlName="cont_correos">
                                                 <label class="truncate-text" for="cont_correos">Correos</label>
@@ -351,7 +351,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_idgestion"
                                                     placeholder="" formControlName="cont_idgestion">
-                                                <label class="truncate-text" for="cont_idgestion">id Gestion</label>
+                                                <label class="truncate-text" for="cont_idgestion">Id Gestion</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ContratoForms.get('cont_idgestion')?.hasError('required') 
                                                     && ContratoForms.get('cont_idgestion')?.touched">
@@ -361,7 +361,7 @@
                                                 </Section>
                                             </div>
                                         </div>
-                                        <div class="pestanas-contenedor">
+                                        <div class="pestanas-contenedor" *ngIf="TituloFormulario != 'Visualizar'">
                                             <ul class="nav nav-tabs">
                                                 <li class="nav-item">
                                                     <a class="nav-link" [class.active]="pestanaActiva === 'telefonos'"
@@ -422,9 +422,9 @@
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cor_fecha_act"
-                                                    placeholder="" formControlName="cor_fecha_act">
-                                                <label class="truncate-text" for="cor_fecha_act">Fecha de
+                                                <input type="text" class="form-control" id="cont_fecha_act"
+                                                    placeholder="" formControlName="cont_fecha_act">
+                                                <label class="truncate-text" for="cont_fecha_act">Fecha de
                                                     Activacion
                                                 </label>
                                             </div>
@@ -482,6 +482,26 @@
 
                                     </div>
                                 </form>
+                                <form [formGroup]="ContratoFormsObj">
+                                    <div class="row" *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
+                                        <div id="contactos"
+                                            class="col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="cont_contactos"
+                                                    placeholder="" formControlName="cont_contactos">
+                                                <label class="truncate-text" for="cont_contactos">Telefonos</label>
+                                            </div>
+                                        </div>
+                                        <div id="cont_correos"
+                                            class="col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="cont_correos" placeholder=""
+                                                    formControlName="cont_correos">
+                                                <label class="truncate-text" for="cont_correos">Correos</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
@@ -515,7 +535,10 @@
                                                     (click)="FiltrarPor('Identificacion')">
                                                     <a>Identificacion</a>
                                                 </li>
-
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Nombre')">
+                                                    <a>Nombre</a>
+                                                </li>
                                             </ul>
                                         </div>
 
@@ -537,9 +560,8 @@
                                         <th>Generar</th>
                                         <th id="ThIdentificacion">Identificacion</th>
                                         <th id="ThNombre">Nombre</th>
-                                        <th id="ThTipo">A.Comercial</th>
-                                        <th id="ThMail">Correos</th>
-                                        <th id="ThDescripcion">Contactos</th>
+                                        <th id="ThAComercial">A. Comercial</th>
+                                        <th>Razon Social</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>
                                         <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
@@ -559,8 +581,7 @@
                                         <th>{{datos.per_identificacion}}</th>
                                         <th>{{datos.per_nombrecompleto}}</th>
                                         <th>{{datos.cont_actividadcomercial}}</th>
-                                        <th>{{datos.cont_correos}}</th>
-                                        <th>{{datos.cont_contactos}}</th>
+                                        <th>{{datos.cont_razonsocial}}</th>
                                         <th class="OcultarMax450px">{{datos.cont_fecha_in ==
                                             null?'':Fechas.fechaCortaAbt(datos.cont_fecha_in)}}</th>
                                         <th class="OcultarMax450px">{{datos.cont_fecha_mod ==
@@ -572,7 +593,7 @@
                                                     [checked]="datos.cont_esactivo==='1'?true:false" name="estado"
                                                     (change)="ActualizaEstado(datos)">
                                                 <label class="custom-control-label"
-                                                    for="idEstado_{{datos. per_id}}"></label>
+                                                    for="idEstado_{{datos.cont_id}}"></label>
                                             </div>
                                         </th>
                                         <th>

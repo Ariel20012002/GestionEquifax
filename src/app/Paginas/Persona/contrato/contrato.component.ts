@@ -33,7 +33,7 @@ export class ContratoComponent implements OnInit {
     let ultges = this.route.snapshot.paramMap.get('ultges');
 
     this.ListarPersonas()
-    this.ListarTipoCorreos();
+    this.ListarTipoLead();
     this.ListarGestores();
     this.ContratoForms.get('per_id')?.valueChanges.subscribe((per_id) => {
       if (per_id) {
@@ -88,9 +88,9 @@ export class ContratoComponent implements OnInit {
   ServicioGestor: any[] = [];
   TodasServicios: number[] = [];
   ListaGestor: GestorI[] = [];
-  ListaContrato: CorreoI[] = [];
+  ListaContrato: any[] = [];
   ListaPersonas: PersonaI[] = [];
-  ListaTipos: Tipo_LeadI[] = [];
+  ListaTiposLead: Tipo_LeadI[] = [];
   ListaTelefonos: TelefonoI[] = [];
   ListaCorreos: CorreoI[] = [];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
@@ -179,7 +179,6 @@ export class ContratoComponent implements OnInit {
 
     this.ListaContrato = [];
     this.loading = true;
-    let listadoObjeto: any[] = [];
     this.api
     .GetContratoFracionado(this.FraccionDatos, this.RangoDatos)
     .pipe(
@@ -208,27 +207,20 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  ListarTipoCorreos()
-  {
-    this.ListaTipos = [];
+  ListarTipoLead() {
+    this.ListaTiposLead = [];
     this.api
-      .GetTipo_LeadFracionado(this.FraccionDatos, this.RangoDatos)
+      .GetTipo_LeadFracionado(0, 0)
       .pipe(
-      map((tracks) => {
-        this. ListaTipos = tracks['data'];
-        if (this. ListaTipos.length === 0) {
+        map((tracks) => {
+          this.ListaTiposLead = tracks['data'];
+        }),
+        catchError((error) => {
           this.loading = false;
-          this.alerta.NoExistenDatos();
-        } else {
-         
-        }
-      }),
-      catchError((error) => {
-        this.loading = false;
-        this.alerta.ErrorAlRecuperarElementos();
-        throw new Error(error);
-      })
-    )
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
     .subscribe();
   }
 
@@ -304,7 +296,7 @@ export class ContratoComponent implements OnInit {
     this.loading = true;
 
     this.api
-    .GetTipo_TelefonoFracionadoFiltro(valor, tipo)
+    .GetContratoFracionadoFiltro(valor, tipo)
     .pipe(
       map((tracks) => {
         this.ListaContrato = tracks['data'];
@@ -337,7 +329,7 @@ export class ContratoComponent implements OnInit {
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   ContratoForms = new FormGroup({
-    cont_id: new FormControl( 0, Validators.required),
+    cont_id: new FormControl(0, Validators.required),
     per_id: new FormControl(0, Validators.required),
     tplea_id: new FormControl(0, Validators.required),
     cont_contactos: new FormControl(''),
@@ -384,7 +376,23 @@ export class ContratoComponent implements OnInit {
       cont_fecha_desact: this.Fechas.fecha(),
       cont_fecha_in: this.Fechas.fecha(),
       cont_fecha_mod: this.Fechas.fecha(),
-      cont_esactivo: true
+      cont_esactivo: true,
+      correos: [],
+      telefonos: []
+    });
+  }
+
+  ContratoFormsObj = new FormGroup({
+    cont_id: new FormControl(0, Validators.required),
+    cont_contactos: new FormControl(''),
+    cont_correos: new FormControl(''),
+  });
+
+  ResetContratoFormsObj() {
+    this.ContratoFormsObj.reset({
+      cont_id: 0,
+      cont_contactos: '',
+      cont_correos: '',
     });
   }
 
@@ -392,7 +400,7 @@ export class ContratoComponent implements OnInit {
     if(num === 0) { //inactivos
       this.ContratoForms.get('cont_id')?.disable()
       this.ContratoForms.get('per_id')?.disable()
-      this.ContratoForms.get('tpl_id')?.disable()
+      this.ContratoForms.get('tplea_id')?.disable()
       this.ContratoForms.get('cont_contactos')?.disable()
       this.ContratoForms.get('cont_correos')?.disable()
       this.ContratoForms.get('cont_direccion')?.disable()
@@ -411,13 +419,16 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_fecha_desact')?.disable()
       this.ContratoForms.get('cont_fecha_in')?.disable();
       this.ContratoForms.get('cont_fecha_mod')?.disable();
-      this.ContratoForms.get('cor_esactivo')?.disable();
+      this.ContratoForms.get('cont_esactivo')?.disable();
+      this.ContratoFormsObj.get('cont_id')?.disable();
+      this.ContratoFormsObj.get('cont_contactos')?.disable();
+      this.ContratoFormsObj.get('cont_correos')?.disable();
     }
 
     if(num === 1) { //activos
       this.ContratoForms.get('cont_id')?.enable()
       this.ContratoForms.get('per_id')?.enable()
-      this.ContratoForms.get('tpl_id')?.enable()
+      this.ContratoForms.get('tplea_id')?.enable()
       this.ContratoForms.get('cont_contactos')?.enable()
       this.ContratoForms.get('cont_correos')?.enable()
       this.ContratoForms.get('cont_direccion')?.enable()
@@ -436,12 +447,12 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_fecha_desact')?.enable()
       this.ContratoForms.get('cont_fecha_in')?.enable()
       this.ContratoForms.get('cont_fecha_mod')?.enable()
-      this.ContratoForms.get('cor_esactivo')?.enable()
+      this.ContratoForms.get('cont_esactivo')?.enable()
     }
 
     if(num === 2) { //edicion
       this.ContratoForms.get('per_id')?.enable()
-      this.ContratoForms.get('tpl_id')?.enable()
+      this.ContratoForms.get('tplea_id')?.enable()
       this.ContratoForms.get('cont_contactos')?.enable()
       this.ContratoForms.get('cont_correos')?.enable()
       this.ContratoForms.get('cont_direccion')?.enable()
@@ -561,11 +572,11 @@ export class ContratoComponent implements OnInit {
     this.api.PutContrato(elemento).subscribe((x) => this.ListarElementos(1));
   }
 
-  EliminarElemento(elemento: CorreoI) {
+  EliminarElemento(elemento: ContratoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
-        elemento.cor_esactivo = '3';
-        this.api.PutCorreo(elemento).subscribe((x) => {
+        elemento.cont_esactivo = '3';
+        this.api.PutContrato(elemento).subscribe((x) => {
           this.ListarElementos(1);
           this.alerta.RegistroEliminado();
         });
@@ -578,7 +589,7 @@ export class ContratoComponent implements OnInit {
     this.ContratoForms.patchValue({
       cont_id: datos.cont_id,
       per_id: datos.per_id,
-      tplea_id: datos.tpl_id,
+      tplea_id: datos.tplea_id,
       cont_contactos: datos.cont_contactos,
       cont_correos: datos.cont_correos,
       cont_direccion: datos.cont_direccion,
@@ -587,6 +598,7 @@ export class ContratoComponent implements OnInit {
       cont_gestorquegenera: datos.cont_gestorquegenera,
       cont_monto: datos.cont_monto,
       cont_razonsocial: datos.cont_razonsocial,
+      cont_actividadcomercial: datos.cont_actividadcomercial,
       cont_referencia: datos.cont_referencia,
       cont_ruc: datos.cont_ruc,
       cont_tipoplan: datos.cont_tipoplan,
@@ -598,6 +610,34 @@ export class ContratoComponent implements OnInit {
       cont_esactivo: datos.cont_esactivo === '1' ? true : false
     });
 
+    this.ContratoFormsObj.patchValue({
+      cont_id: datos.cont_id,
+      cont_contactos: datos.cont_contactos,
+      cont_correos: datos.cont_correos
+    });
+
+    const contactosSeleccionados = datos.cont_contactos
+      ? datos.cont_contactos.split(',').map((x: string) => x.trim())
+      : [];
+    const correosSeleccionados = datos.cont_correos
+      ? datos.cont_correos.split(',').map((x: string) => x.trim())
+      : [];
+
+    setTimeout(() => {
+      this.ListaTelefonos.forEach((tel, i) => {
+        const seleccionado = contactosSeleccionados.includes(tel.telf_numero);
+        this.telefonosFormArray.at(i).get('seleccionado')?.setValue(seleccionado);
+      });
+
+      this.ListaCorreos.forEach((cor, i) => {
+        const seleccionado = correosSeleccionados.includes(cor.cor_mail);
+        this.correosFormArray.at(i).get('seleccionado')?.setValue(seleccionado);
+      });
+
+      this.obtenerSeleccionadosC(); 
+    }, 500); 
+
+    this.ListarTipoLead();
     this.AgregarEditarElemento(num);
   }
 
@@ -605,6 +645,9 @@ export class ContratoComponent implements OnInit {
   EncerarComponentes() {
     // this.UsuarioVista = null;
     this.ResetContratoForms();
+    this.ResetContratoFormsObj();
+    this.ListaTiposLead = [];
+
     /************ variables de Contenido ********** */
     this.loading = false;
     // this.visible = false;
@@ -757,11 +800,17 @@ export class ContratoComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
+    
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
 
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+    
     ThIdentificacion.style.color = '';
+    ThNombre.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -773,11 +822,16 @@ export class ContratoComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
+
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
+
     if (this.FirltroPor === 'Identificacion') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this. ListaContrato.filter((elemento) => {
-          return elemento.cor_descripcion.includes(nombre.toUpperCase());
+          return elemento.per_identificacion.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
@@ -785,6 +839,21 @@ export class ContratoComponent implements OnInit {
         ThIdentificacion.style.color = 'red';
       } else {
         ThIdentificacion.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'Nombre') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this. ListaContrato.filter((elemento) => {
+          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+      if (contador != 0) {
+        ThNombre.style.color = 'red';
+      } else {
+        ThNombre.style.color = '';
       }
     }
   }
@@ -796,7 +865,11 @@ export class ContratoComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
+    const ThNombre = document.getElementById(
+      'ThNombre'
+    ) as HTMLInputElement;
     ThIdentificacion.style.color = '';
+    ThNombre.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');

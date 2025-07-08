@@ -2385,6 +2385,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+
   GetContratoFiltrarContratoUnico(codigo: string, tipo: number): Observable<ResponseI> {
     let direccion = this.url + 'Contrato/FiltrarContratoUnico' + codigo + ',' + tipo;
     return this.http.get<any>(direccion).pipe(
@@ -2402,6 +2403,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+  
   GetContratoDesactivados(
     codigo: number,
     rango: number,
