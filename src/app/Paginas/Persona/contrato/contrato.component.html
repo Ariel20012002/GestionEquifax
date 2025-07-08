@@ -361,7 +361,7 @@
                                                 </Section>
                                             </div>
                                         </div>
-                                        <div class="pestanas-contenedor">
+                                        <div class="pestanas-contenedor" *ngIf="TituloFormulario != 'Visualizar'">
                                             <ul class="nav nav-tabs">
                                                 <li class="nav-item">
                                                     <a class="nav-link" [class.active]="pestanaActiva === 'telefonos'"
@@ -482,6 +482,26 @@
 
                                     </div>
                                 </form>
+                                <form [formGroup]="ContratoFormsObj">
+                                    <div class="row" *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
+                                        <div id="contactos"
+                                            class="col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="cont_contactos"
+                                                    placeholder="" formControlName="cont_contactos">
+                                                <label class="truncate-text" for="cont_contactos">Telefonos</label>
+                                            </div>
+                                        </div>
+                                        <div id="cont_correos"
+                                            class="col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="cont_correos" placeholder=""
+                                                    formControlName="cont_correos">
+                                                <label class="truncate-text" for="cont_correos">Correos</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
@@ -573,7 +593,7 @@
                                                     [checked]="datos.cont_esactivo==='1'?true:false" name="estado"
                                                     (change)="ActualizaEstado(datos)">
                                                 <label class="custom-control-label"
-                                                    for="idEstado_{{datos.per_id}}"></label>
+                                                    for="idEstado_{{datos.cont_id}}"></label>
                                             </div>
                                         </th>
                                         <th>

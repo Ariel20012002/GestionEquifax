@@ -296,7 +296,7 @@ export class ContratoComponent implements OnInit {
     this.loading = true;
 
     this.api
-    .GetTipo_TelefonoFracionadoFiltro(valor, tipo)
+    .GetContratoFracionadoFiltro(valor, tipo)
     .pipe(
       map((tracks) => {
         this.ListaContrato = tracks['data'];
@@ -329,7 +329,7 @@ export class ContratoComponent implements OnInit {
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   ContratoForms = new FormGroup({
-    cont_id: new FormControl( 0, Validators.required),
+    cont_id: new FormControl(0, Validators.required),
     per_id: new FormControl(0, Validators.required),
     tplea_id: new FormControl(0, Validators.required),
     cont_contactos: new FormControl(''),
@@ -382,11 +382,25 @@ export class ContratoComponent implements OnInit {
     });
   }
 
+  ContratoFormsObj = new FormGroup({
+    cont_id: new FormControl(0, Validators.required),
+    cont_contactos: new FormControl(''),
+    cont_correos: new FormControl(''),
+  });
+
+  ResetContratoFormsObj() {
+    this.ContratoFormsObj.reset({
+      cont_id: 0,
+      cont_contactos: '',
+      cont_correos: '',
+    });
+  }
+
   ActDesControles(num: number) {
     if(num === 0) { //inactivos
       this.ContratoForms.get('cont_id')?.disable()
       this.ContratoForms.get('per_id')?.disable()
-      this.ContratoForms.get('tpl_id')?.disable()
+      this.ContratoForms.get('tplea_id')?.disable()
       this.ContratoForms.get('cont_contactos')?.disable()
       this.ContratoForms.get('cont_correos')?.disable()
       this.ContratoForms.get('cont_direccion')?.disable()
@@ -406,12 +420,15 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_fecha_in')?.disable();
       this.ContratoForms.get('cont_fecha_mod')?.disable();
       this.ContratoForms.get('cont_esactivo')?.disable();
+      this.ContratoFormsObj.get('cont_id')?.disable();
+      this.ContratoFormsObj.get('cont_contactos')?.disable();
+      this.ContratoFormsObj.get('cont_correos')?.disable();
     }
 
     if(num === 1) { //activos
       this.ContratoForms.get('cont_id')?.enable()
       this.ContratoForms.get('per_id')?.enable()
-      this.ContratoForms.get('tpl_id')?.enable()
+      this.ContratoForms.get('tplea_id')?.enable()
       this.ContratoForms.get('cont_contactos')?.enable()
       this.ContratoForms.get('cont_correos')?.enable()
       this.ContratoForms.get('cont_direccion')?.enable()
@@ -435,7 +452,7 @@ export class ContratoComponent implements OnInit {
 
     if(num === 2) { //edicion
       this.ContratoForms.get('per_id')?.enable()
-      this.ContratoForms.get('tpl_id')?.enable()
+      this.ContratoForms.get('tplea_id')?.enable()
       this.ContratoForms.get('cont_contactos')?.enable()
       this.ContratoForms.get('cont_correos')?.enable()
       this.ContratoForms.get('cont_direccion')?.enable()
@@ -593,6 +610,12 @@ export class ContratoComponent implements OnInit {
       cont_esactivo: datos.cont_esactivo === '1' ? true : false
     });
 
+    this.ContratoFormsObj.patchValue({
+      cont_id: datos.cont_id,
+      cont_contactos: datos.cont_contactos,
+      cont_correos: datos.cont_correos
+    });
+
     const contactosSeleccionados = datos.cont_contactos
       ? datos.cont_contactos.split(',').map((x: string) => x.trim())
       : [];
@@ -622,6 +645,7 @@ export class ContratoComponent implements OnInit {
   EncerarComponentes() {
     // this.UsuarioVista = null;
     this.ResetContratoForms();
+    this.ResetContratoFormsObj();
     this.ListaTiposLead = [];
 
     /************ variables de Contenido ********** */
