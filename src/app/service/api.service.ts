@@ -1186,6 +1186,28 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+  GetBuscarES(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Estados_Seguimiento/BuscarES' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
 
   PostEstado_Seguimiento(elemento: EstadoSeguimientoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {

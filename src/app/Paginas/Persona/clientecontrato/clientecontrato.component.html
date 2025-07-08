@@ -506,7 +506,7 @@
                         <form [formGroup]="CabeceraForms">
                             <div class="container-fluid">
                                 <div class="row">
-                                    <div class="col-md-8 col-sm-6 col-12">
+                                    <div class="col-md-8 col-sm-6 col-12" *ngIf="ocultarEs !== 'si'">
                                         <div class="mb-3">
                                             <div class="d-flex align-items-center gap-3">
                                                 <select class="form-select" style="width: 200px;"
@@ -682,8 +682,8 @@
 
                             </div>
                         </form>
-                        <h2 class="modal__title Centrar">Detalles de los documentos</h2>
-                        <table class="table table-bordered table-responsive-md">
+                        <h2 class="modal__title Centrar" *ngIf="ocultarEs !== 'si'">Detalles de los documentos</h2>
+                        <table class="table table-bordered table-responsive-md" *ngIf="ocultarEs !== 'si'">
                             <thead>
                                 <tr>
                                     <th>Url</th>
