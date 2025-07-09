@@ -779,7 +779,7 @@ export class GestionesComponent implements OnInit {
     let ges = this.route.snapshot.paramMap.get('ges');
 
     if (per && serv && ges) {
-      this.router.navigate(['/gestiones']);
+      this.router.navigate(['/gestionesrealizadas']);
     } else {
       if (this.PaginaEstilo.trim() != '') {
         this.EncerarComponentes();
@@ -1778,7 +1778,6 @@ export class GestionesComponent implements OnInit {
     (<HTMLElement>(
       document.getElementById('ModalGestionReciente')
     )).classList.remove('modal--show');
-    this.ResetGestionLlamadaFormsModal();
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
