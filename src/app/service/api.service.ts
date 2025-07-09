@@ -50,7 +50,8 @@ import {
   Cliente_ContratoI,
   ArchivoEliminar,
   CabeceraDocumentos,
-  GestionarPropioUnico
+  GestionarPropioUnico,
+  FiltroAsignacionesGestoresContratos
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2440,6 +2441,27 @@ constructor(
     const cod = encodeURIComponent(variable);
     let direccion = this.url + 'Contrato/Filtro' + cod + ',' + tipo;
     return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+
+  GetContratosGestorFiltro(
+    filtro: FiltroAsignacionesGestoresContratos
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
       }),

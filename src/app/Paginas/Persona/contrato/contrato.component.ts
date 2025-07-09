@@ -158,9 +158,36 @@ export class ContratoComponent implements OnInit {
     );
   }
 
+
+  // ****************************************** CONTROLES *****************************************************************
+
+  BuscarForms = new FormGroup({
+    identificacion: new FormControl('', Validators.required),
+    nombres_persona: new FormControl('', Validators.required),
+    actividad_comercial: new FormControl('', Validators.required),
+    gestor: new FormControl(0, Validators.required),
+  });
+
+  ResetBuscarForms() {
+    this.BuscarForms.reset({
+      identificacion: '',
+      nombres_persona: '',
+      actividad_comercial: '',
+      gestor: 0
+    });
+  }
+
   Generar(datos: any) {
     this.router.navigate([
       '/clientecontrato',
+      datos.cont_id,
+      datos.cont_gestorquegenera
+    ]);
+  }
+
+  ConsultarSeguimiento(datos: any) {
+    this.router.navigate([
+      '/contrato',
       datos.cont_id,
       datos.cont_gestorquegenera
     ]);

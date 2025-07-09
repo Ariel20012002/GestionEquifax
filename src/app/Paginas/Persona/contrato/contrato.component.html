@@ -573,8 +573,11 @@
                                         <th>{{InicioPaginacion + i + 1}}</th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnAgregar" (click)="Generar(datos)">
+                                                <button class="ml-2 btnAgregar" ngbTooltip="Generar Seguimiento" (click)="Generar(datos)">
                                                     <i class="fa-regular fa-file-lines"></i>
+                                                </button>
+                                                <button class="ml-2 btnVer" ngbTooltip="Ver Seguimiento">
+                                                    <i class="fa-regular fa-eye"></i>
                                                 </button>
                                             </div>
                                         </th>
