@@ -716,7 +716,7 @@ export class ClientecontratoComponent implements OnInit {
       this.router.navigate(['/contrato']);
     } else {
       this.valorPasar = 0;
-      this.ocultarEs='';
+      this.ocultarEs = '';
 
       // primero remueve la clase si el modal existe
       const modalPreview = document.getElementById('ModalPreview');
