@@ -731,6 +731,9 @@ export class ClientecontratoComponent implements OnInit {
       if (modalAgregarEditar) {
         modalAgregarEditar.classList.remove('modal--show');
       }
+
+      this.CerrarAgregarEditarElemento();
+      this.TextoFiltro.patchValue('');
     }
   }
 
