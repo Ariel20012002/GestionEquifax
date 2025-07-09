@@ -1,17 +1,12 @@
 import { Injectable } from '@angular/core';
 import {
   HttpClient,
-  HttpEvent,
-  HttpHandler,
-  HttpHeaders,
   HttpParams,
-  HttpRequest,
-  HttpResponse,
 } from '@angular/common/http';
 import { Encriptacion } from '../Control/EncryptDescrypt';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import { Observable, catchError, map, throwError } from 'rxjs';
+import { Observable, catchError, map } from 'rxjs';
 
 import { EditUsuarioI, LoginI } from '../Modelos/login.interface';
 import Swal from 'sweetalert2';
@@ -47,7 +42,6 @@ import {
   Tipo_ServicioI,
   Tipo_TelefonoI,
   TelefonoI,
-  UploadFileI,
   UsuariosI, 
   ContratoI,
   FiltroBuscarAsignacionesGestores,
@@ -62,6 +56,7 @@ import {
 @Injectable({
   providedIn: 'root',
 })
+
 export class ApiService {
 constructor(
     private http: HttpClient,
@@ -69,6 +64,7 @@ constructor(
     private alerta: Alertas,
     private router: Router // private alerta: Alertas // private tokenInterceptor: AuthInterceptorService
   ) {}
+  
   objeto = new Encriptacion();
 
   url: string = 'https://localhost/api/';
@@ -432,6 +428,7 @@ constructor(
       })
     );
   }
+
   GetGestoresFracionado2(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Gestor/Auxiliar' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -589,33 +586,36 @@ constructor(
       })
     );
   }
+
   /**********************************SUBIR 1 o * ARCHIVOS*********************************************** */
   PostSubirArchivos(data: File[]): Observable<any> {
-  let direccion = this.url + 'FilesUpload/upload';
-  const formData = new FormData();
+    let direccion = this.url + 'FilesUpload/upload';
+    const formData = new FormData();
 
-  if (Array.isArray(data)) {
-    data.forEach((archivo) => {
-      formData.append('archivos', archivo); 
-    });
+    if (Array.isArray(data)) {
+      data.forEach((archivo) => {
+        formData.append('archivos', archivo); 
+      });
+    }
+
+    formData.append('url', this.url.substring(0, this.url.length - 5));
+    return this.http.post<any>(direccion, formData).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
   }
-  formData.append('url', this.url.substring(0, this.url.length - 5));
-  return this.http.post<any>(direccion, formData).pipe(
-    map((data) => {
-      return JSON.parse(this.objeto.decrypt(data['valor']));
-    }),
-    catchError((error) => {
-      if ([undefined].indexOf(error.status) !== -1) {
-        this.alerta.ErrorAlRecuperarElementosError(
-          'Encriptar-ES8',
-          'Error al desencriptar los datos'
-        );
-      }
-      throw error;
-    })
-  );
-}
-PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
+
+  PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -636,7 +636,8 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
-//********************* CABECERA_DETALLE_DOCUMENTOS *********************** */
+
+  //********************* CABECERA_DETALLE_DOCUMENTOS *********************** */
   GetCDL(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Cabecera_Documentos/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -655,6 +656,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+
   GetCDLFiltro(
     variable: string,
     tipo: number
@@ -676,6 +678,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+
   PostCD(elemento: CabeceraDocumentos): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -695,6 +698,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
         throw error;
       })
     );
+
   }
   //********************* MENU *********************** */
   GetMenuFracionado(codigo: number, rango: number): Observable<ResponseI> {
@@ -1186,6 +1190,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+
   GetBuscarES(
     variable: string,
     tipo: number
@@ -1252,6 +1257,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
       })
     );
   }
+
   //********************* TIPO_CORREO *********************** */
   GetTipo_CorreoFracionado(
     codigo: number,
@@ -2367,7 +2373,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
     return this.http.put<any>(`${this.url}Telefono/Eliminar/${id}`, {});
   }
 
-//********************* Contrato *********************** */
+  //********************* Contrato *********************** */
   GetContratoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Contrato/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -2489,7 +2495,9 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
         throw error;
       })
     );
-  }  //********************* PARROQUIA *********************** */
+  }  
+  
+  //********************* PARROQUIA *********************** */
   GetParroquiaFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Parroquia/Todos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -3030,7 +3038,7 @@ PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
     );
   }
 
-    GetGestionarFracionadoFiltroObj(filtro: GestionarPropioUnico): Observable<ResponseI> {
+  GetGestionarFracionadoFiltroObj(filtro: GestionarPropioUnico): Observable<ResponseI> {
     let direccion = this.url + 'Gestionar/Filtro';
     const params = new HttpParams({ fromObject: filtro });
     return this.http.get<any>(direccion, { params }).pipe(
