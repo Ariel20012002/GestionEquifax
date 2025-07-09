@@ -174,7 +174,7 @@
                                             <div class="form-floating mb-3">
                                                 <input formControlName="cont_id" type="text" class="form-control"
                                                     [readonly]="true" />
-                                                <label class="truncate-text" for="cont_id">Contrato Id</label>
+                                                <label class="truncate-text" for="cont_id">Id Contrato</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ClienteCForms.get('cont_id')?.hasError('required') 
                                                     && ClienteCForms.get('cont_id')?.touched">
@@ -187,7 +187,7 @@
                                         <div class="col-lg-8 col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Seleccionar el Estado de Seguimiento</span>
+                                                    <span><small>*</small> Seleccionar el Estado de Seguimiento </span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="ests_id">
                                                         <option value="0" disabled selected>
@@ -209,7 +209,7 @@
                                         <div class="col-lg-8 col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Gestor que genero</span>
+                                                    <span><small>*</small> Gestor que genero </span>
                                                     <select class="form-select"
                                                         style="height: 40px; pointer-events: none; background-color: #e9ecef;"
                                                         formControlName="clicon_entrega_documentos_gestor">
@@ -230,7 +230,7 @@
                                         <div class="col-lg-8 col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Gestor en sesión</span>
+                                                    <span><small>*</small> Gestor en sesión </span>
                                                     <select class="form-select"
                                                         style="height: 40px; pointer-events: none; background-color: #e9ecef;"
                                                         formControlName="clicon_entrega_documentos_coordinador">
@@ -253,7 +253,7 @@
                                         <div class="col-lg-8 col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Gestor que Interactua</span>
+                                                    <span><small>*</small> Gestor que Interactua </span>
                                                     <select class="form-select"
                                                         style="height: 40px; pointer-events: none; background-color: #e9ecef;"
                                                         formControlName="ges_id_interactua">

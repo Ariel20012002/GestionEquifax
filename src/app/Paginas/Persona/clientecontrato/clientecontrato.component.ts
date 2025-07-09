@@ -1,21 +1,19 @@
-import { Component, Injectable, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
-import { get } from 'node:http';
 import { catchError, map, Observable } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { ArchivoEliminar, Cliente_ContratoI, DetalleDocumentosI, EstadoI, EstadoSeguimientoI, GestorI, Tipo_CorreoI, Tipo_ServicioI, Tipo_TelefonoI, CabeceraDocumentos } from 'src/app/Modelos/response.interface';
+import { ArchivoEliminar, Cliente_ContratoI, DetalleDocumentosI, EstadoSeguimientoI, GestorI, Tipo_TelefonoI, CabeceraDocumentos } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
-
 
 @Component({
   selector: 'app-clientecontrato',
   templateUrl: './clientecontrato.component.html',
   styleUrl: './clientecontrato.component.css'
 })
+
 export class ClientecontratoComponent implements OnInit {
   constructor(
     private api: ApiService,
@@ -23,7 +21,6 @@ export class ClientecontratoComponent implements OnInit {
     public Fechas: Fechas,
     private router: Router,
     private route: ActivatedRoute,
-
   ) { }
 
   ngOnInit(): void {
@@ -60,21 +57,22 @@ export class ClientecontratoComponent implements OnInit {
   contrato: any;
   getContrato(valor: string) {
     this.api
-      .GetContratoFiltrarContratoUnico(valor, 1)
-      .pipe(
-        map((tracks) => {
-          this.contrato = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-
+    .GetContratoFiltrarContratoUnico(valor, 1)
+    .pipe(
+      map((tracks) => {
+        this.contrato = tracks['data'];
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
+  
   estadoSeguimiento!: EstadoSeguimientoI;
+  
   getBuscarES(valor: string, tipo: number): Observable<any> {
     return this.api.GetBuscarES(valor, tipo).pipe(
       catchError((error) => {
@@ -84,9 +82,6 @@ export class ClientecontratoComponent implements OnInit {
       })
     );
   }
-
-
-
 
   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
@@ -122,6 +117,7 @@ export class ClientecontratoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+  
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaClienteC: Cliente_ContratoI[] = [];
   FraccionDatos: number = 0;
@@ -136,7 +132,6 @@ export class ClientecontratoComponent implements OnInit {
 
     this.ListaClienteC = [];
     this.loading = true;
-    let listadoObjeto: any[] = [];
     this.api
       .GetClienteContratoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
@@ -212,8 +207,10 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
+  
   ListaEstadoS: EstadoSeguimientoI[] = [];
   ocultarEs!: string;
+  
   ListarEstadoSeguimientos() {
     this.ListaEstadoS = [];
     this.api
@@ -259,7 +256,6 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
-
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
@@ -416,7 +412,7 @@ export class ClientecontratoComponent implements OnInit {
                   }
                   this.CabeceraForms.get('cli_con_id')?.patchValue(tracks['data']);
                   setTimeout(() => {
-                    this.AbrirModalAgregarEditar(1); // abre primero
+                    this.AbrirModalAgregarEditar(1);
                   }, 0);
                 });
 
@@ -444,6 +440,7 @@ export class ClientecontratoComponent implements OnInit {
         .subscribe();
     }
   }
+  
   /************************************** CABECERA ******************************************************** */
   public CabeceraForms = new FormGroup({
     cab_doc_id: new FormControl(0, Validators.required),
@@ -458,6 +455,7 @@ export class ClientecontratoComponent implements OnInit {
     cab_doc_esactivo: new FormControl(true),
     cab_doc_secarga: new FormControl(true)
   });
+  
   /***************************************************************************************************** */
   fecha() {
     const fechaActual = new Date();
@@ -478,6 +476,7 @@ export class ClientecontratoComponent implements OnInit {
     dsusfecha: new FormControl(this.fecha(), Validators.required),
     dsusesactivo: new FormControl(true),
   });
+  
   TituloDetallesSuscripcion = '';
   AbrirModalDetallesSuscripcion(num: number) {
     if (num === 1) {
@@ -490,6 +489,7 @@ export class ClientecontratoComponent implements OnInit {
       document.getElementById('ModalDetallesSuscripcion')
     )).classList.add('modal--show');
   }
+
   CerrarDetalleSuscripcion() {
     // this.TemporalDetallesSuscripcion = null;
     this.ResetDetallesSuscripcion();
@@ -498,16 +498,6 @@ export class ClientecontratoComponent implements OnInit {
     )).classList.remove('modal--show');
   }
 
-
-
-
-
-
-
-
-
-
-
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_TelefonoI) {
     elemento.tiptelf_esactivo = (
@@ -515,6 +505,7 @@ export class ClientecontratoComponent implements OnInit {
     ).toString();
     this.api.PutTipo_Telefono(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: string) {
     console.log(elemento);
     //const archivo:ArchivoEliminar={  url: 'E:\\bakendEquifax\\BackEndEquifax\\BackEndEquifax\\wwwroot\\Archivos\\' + elemento};
@@ -532,6 +523,7 @@ export class ClientecontratoComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.ClienteCForms.patchValue({
       cli_con_id: datos.cli_con_id,
@@ -566,6 +558,7 @@ export class ClientecontratoComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   ResetearModalCabeceraDetalle() {
     this.CabeceraForms.reset({
       cab_doc_id: 0,
@@ -581,6 +574,7 @@ export class ClientecontratoComponent implements OnInit {
       cab_doc_secarga: true
     });
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -630,6 +624,7 @@ export class ClientecontratoComponent implements OnInit {
       this.FraccionarValores();
     }
   }
+
   ResetDetallesSuscripcion() {
     this.DetalleSuscripcionForms.reset({
       iddetsuscripcion: 0,
@@ -649,6 +644,7 @@ export class ClientecontratoComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -670,6 +666,7 @@ export class ClientecontratoComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
@@ -710,24 +707,33 @@ export class ClientecontratoComponent implements OnInit {
       this.ConstanteFraccion
     );
   }
+
   CerrarModales() {
-    this.valorPasar = 0;
-    this.ocultarEs='';
+    let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
 
-    // primero remueve la clase si el modal existe
-    const modalPreview = document.getElementById('ModalPreview');
-    if (modalPreview) {
-      modalPreview.classList.remove('modal--show');
-    }
+    if (contid && gesidg) {
+      this.router.navigate(['/contrato']);
+    } else {
+      this.valorPasar = 0;
+      this.ocultarEs='';
 
-    // luego borra la ruta
-    this.pdfSrc = "";
+      // primero remueve la clase si el modal existe
+      const modalPreview = document.getElementById('ModalPreview');
+      if (modalPreview) {
+        modalPreview.classList.remove('modal--show');
+      }
 
-    const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
-    if (modalAgregarEditar) {
-      modalAgregarEditar.classList.remove('modal--show');
+      // luego borra la ruta
+      this.pdfSrc = "";
+
+      const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
+      if (modalAgregarEditar) {
+        modalAgregarEditar.classList.remove('modal--show');
+      }
     }
   }
+
   TituloSuscripcion = '';
   DetallesSuscripcion: DetalleDocumentosI[] = [];
 
@@ -741,6 +747,7 @@ export class ClientecontratoComponent implements OnInit {
       }
     }, 0);
   }
+
   TipoArchivo: any[] = [
     { id: 1, name: 'IMAGEN', value: '1' },
     { id: 2, name: 'PDF', value: '2' },
@@ -760,9 +767,11 @@ export class ClientecontratoComponent implements OnInit {
       this.form.get('archivos')!.updateValueAndValidity();
     }
   }
+
   limpiarArchivos() {
 
   }
+
   subirArchivos() {
     const archivoControl = this.form.get('archivos');
     if (archivoControl) {
@@ -795,6 +804,7 @@ export class ClientecontratoComponent implements OnInit {
 
     }
   }
+  
   EditarSuscripcionDetalle(datos: DetalleDocumentosI) {
     // this.TemporalDetallesSuscripcion = datos;
 
@@ -819,6 +829,7 @@ export class ClientecontratoComponent implements OnInit {
     );
     this.AbrirModalDetallesSuscripcion(2);
   }
+
   GuardarCabeceraDetalle(datos: any) {
     let listaParaGuardar: DetalleDocumentosI[] = [];
     let cab: CabeceraDocumentos;
@@ -897,6 +908,7 @@ export class ClientecontratoComponent implements OnInit {
 
     }
   }
+
   bTipo: string = "";
   AbrirModalPreview(ruta: string) {
     this.bTipo = this.obtenerExtensionDeArchvio(ruta)
@@ -907,19 +919,23 @@ export class ClientecontratoComponent implements OnInit {
       }
     }, 0);
   }
+
   obtenerNombresDeArchvio(url: string): string {
     const partes = url.split('/');
     return partes[partes.length - 1];
 
   }
+
   obtenerExtensionDeArchvio(url: string): string {
     const partes = url.split('.');
     return partes[partes.length - 1];
   }
+
   listaArchivosTabla: ArchivoTabla[] = [];
   eliminarDeLista(url: string) {
     this.listaArchivosTabla = this.listaArchivosTabla.filter(item => item.url !== url);
   }
+
   getEstadoCheckbox(index: number): boolean {
     return this.listaArchivosTabla[index].estado === '1';
   }

@@ -880,66 +880,6 @@ export class GestionesComponent implements OnInit {
     }
   }
 
-  GuardarObjetoContrato(datos: any) {
-    datos.per_id = Number(datos.per_id);
-    datos.tplea_id = Number(datos.tplea_id);
-    datos.cont_expertenecalificacion = Number(datos.cont_expertenecalificacion);
-    datos.cont_gestorquegenera = datos.cont_gestorquegenera.toString();
-    datos.cont_esactivo = datos.cont_esactivo.toString() === 'true' ? '1' : '0';
-    if (this.TituloFormulario === 'Editar') {
-      this.api
-      .PutContrato(datos)
-      .pipe(
-        map((tracks) => {
-          const exito = tracks['exito'];
-          if(exito == 1) {
-            this.ListarElementos(1);
-            this.CerrarAgregarEditarElemento();
-            this.EncerarComponentes();
-            this.TextoFiltro.patchValue('');
-            this.alerta.RegistroActualizado();
-          }
-          else { 
-            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-            this.ActDesControles(0);
-            this.ActDesControles(2);
-          }
-          
-        }),
-        catchError((error) => {
-          this.alerta.ErrorEnLaOperacion();
-          this.ActDesControles(0);
-          this.ActDesControles(2);
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-    } else {      
-      this.api
-      .PostContrato(datos)
-      .pipe(
-        map((tracks) => {
-          const exito = tracks['exito'];
-          if(exito == 1) {
-            this.CerrarAgregarEditarElemento();
-            this.TextoFiltro.patchValue('');
-            this.alerta.RegistroAgregado();
-          }
-          else {
-            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-            this.ActDesControles(1);
-          }          
-        }),
-        catchError((error) => {
-          this.alerta.ErrorEnLaOperacion();
-          this.ActDesControles(1);
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-    }
-  }
-
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   CargarElemento(datos: any, num: number) {
     this.GestionLlamadaForms.patchValue({
@@ -1224,8 +1164,8 @@ export class GestionesComponent implements OnInit {
   CargarDatosPersona(per_id: number) {
     this.loading = true;
     forkJoin({
-      telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(),6),
-      correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(),7),
+      telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString() ,6),
+      correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(), 7),
     })
     .pipe(
       catchError(error => {
