@@ -70,6 +70,7 @@ const routes: Routes = [
   { path: 'gestiones/:per/:serv/:ges', component: GestionesComponent, canActivate: [TokenGuard] },
   { path: 'personagestorservicio', component: PersonagestorservicioComponent, canActivate: [TokenGuard] },
   { path: 'clientecontrato', component: ClientecontratoComponent, canActivate: [TokenGuard] },
+  { path: 'clientecontrato/:id', component: ClientecontratoComponent, canActivate: [TokenGuard] },
   { path: 'clientecontrato/:contid/:gesidg', component: ClientecontratoComponent, canActivate: [TokenGuard] }
 
 ];
