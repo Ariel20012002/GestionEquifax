@@ -1962,12 +1962,15 @@ export class GestionesComponent implements OnInit {
   FiltrarPor(filtro: string) {
     this.FirltroPor = filtro;
     this.TextoFiltro.patchValue('');
+
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
+
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
+
     const ThNombre = document.getElementById(
       'ThNombre'
     ) as HTMLInputElement;
@@ -1985,6 +1988,7 @@ export class GestionesComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion'
     ) as HTMLInputElement;
+    
     const ThNombre = document.getElementById(
       'ThNombre'
     ) as HTMLInputElement;
