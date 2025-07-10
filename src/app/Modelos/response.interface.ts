@@ -396,7 +396,7 @@ export interface ContratoI
 {
   cont_id: number;
   per_id: number;
-  cont_gestorquegenera: string
+  cont_gestorquegenera: number;
   tplea_id: number;
   cont_idgestion: number;
   cont_expertenecalificacion: number;

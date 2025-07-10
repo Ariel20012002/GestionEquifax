@@ -3,86 +3,103 @@
 <div class="content-wrapper">
     <div class="container-fluid">
         <h4 class="NombrePage">{{PaginaNombre}}</h4>
+        <!-- BARRA CON FILTRO PARA MIS CLIENTES -->
+        <section class="content" *ngIf="TituloFormulario == ''">
+            <div class="container-fluid">
+                <form [formGroup]="BuscarForms">
+                    <div class="row mb-2">
+                        <div class="accordion" id="AcordionParametrosBus">
+                            <div class="accordion-item">
+                                <div class="card-header">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="identificacion"
+                                                    placeholder="" formControlName="identificacion">
+                                                <label class="truncate-text" for="identificacion">Cédula</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-5 col-sm-6 col-12 mt-2">
+                                            <button type="button" class="btnBuscar  ml-2"
+                                                (click)="ListarElementos(1)"><i
+                                                    class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
+
+                                            <button type="button" class="btnLimpiar ml-2"
+                                                (click)="ResetBuscarForms()"><i
+                                                    class="fa-solid fa-trash-can"></i>
+                                            </button>
+
+                                            <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
+                                            (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="row  justify-content-end">
+                                                <div class="col">
+                                                    <div class="float-right clearfix">
+                                                        <button class="accordion-button collapsed" type="button"
+                                                            data-bs-toggle="collapse"
+                                                            data-bs-target="#MasParametrosBusqueda"
+                                                            aria-expanded="false" aria-controls="MasParametrosBusqueda">
+                                                            Más opciones &nbsp;
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="MasParametrosBusqueda" class="accordion-collapse collapse"
+                                data-bs-parent="#AcordionParametrosBus">
+                                    <div class="accordion-body">
+                                        <div class="row">
+                                            <div class="col-lg-3 col-md-2 col-sm-3 col-6">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="nombres_persona"
+                                                        placeholder="" formControlName="nombres_persona">
+                                                    <label class="truncate-text"
+                                                        for="nombres_persona">Nombres</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-md-2 col-sm-3 col-6">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="actividad_comercial"
+                                                        placeholder="" formControlName="actividad_comercial">
+                                                    <label class="truncate-text"
+                                                        for="actividad_comercial">Actividad Comercial</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                                                <div class="form-group">
+                                                    <span title="Cantidad de meses sin gestión">Gestor</span>
+
+                                                    <select style="height: 35px;" class="form-select"
+                                                        (click)="ListaGestores.length == 0?ListarGestoresObj():null"
+                                                        formControlName="gestor">
+                                                        <option *ngIf="ListaGestores.length == 0" disabled>
+                                                            Cargando...
+                                                        </option>
+                                                        <option [value]="0">Todos</option>
+                                                        <option *ngFor="let s of ListaGestores"
+                                                            [value]="s.ges_id">
+                                                            {{s.ges_nombres + ' ' + s.ges_apellidos}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
         <section class="content">
             <div class="container-fluid">
                 <div class="card card-default">
-                    <!-- HEADERS -->
-                    <section class="horizontal-center" *ngIf="TituloFormulario == ''">
-                        <div class="card-header" style="background-color: var(--color-formulario-primario);">
-                            <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)"><i
-                                        class="fa-solid fa-house"></i></button>
-
-                            </div>
-                            <div class="btn-group float-right" role="group">
-
-                                <label type="text-info" class="formControl CenterItemColorSecundario center ml-1"
-                                    style="width: 50%;" *ngIf="itemBusqueda.value !== ''">{{itemBusqueda.value}}</label>
-
-                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"><i
-                                        class="bi bi-funnel"></i></button>
-
-                                <div class="OcultarMax450px" style="width: 50%;">
-                                    <input *ngIf="itemBusqueda.value !== '' 
-                                        && (itemBusqueda.value === 'Identificacion' ||
-                                        itemBusqueda.value === 'Nombre' ||
-                                        itemBusqueda.value === 'Nombre Incompleto')" id="txtValorBusqueda"
-                                        [formControl]="txtBusqueda" (keydown.enter)="FiltrarElemento()"
-                                        (keyup)="ConvertirMayusculas()" class="form-control ml-2" type="text"
-                                        placeholder="Buscar" autofocus>
-                                </div>
-                                <div class="ml-2  OcultarMax450px">
-                                    <select class="form-select"
-                                        *ngIf="itemBusqueda.value !== '' && itemBusqueda.value === 'Estado'"
-                                        [formControl]="txtBusqueda" [spellcheck]="false" style="width: 150px;">
-                                        <option *ngFor="let estado of ParametrosEstado" [value]="estado.value">
-                                            {{estado.name}}
-                                        </option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <button type="button" class="btnBuscar ml-2 OcultarMax450px"
-                                        *ngIf="txtBusqueda.value !== ''" (click)="FiltrarElemento()"><i
-                                            class="bi bi-search"></i></button>
-                                </div>
-
-
-                                <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
-                                    (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
-
-                                <div class="dropdown-menu" role="menu">
-                                    <a class="dropdown-item" (click)="GetBusquedaPor(item)"
-                                        *ngFor="let item of ParametrosDeBusqueda">{{item}}</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-header OcultarMin450px"
-                            style="background-color: var(--color-formulario-primario);">
-
-                            <div class="btn-group float-right" role="group">
-                                <input *ngIf="itemBusqueda.value !== '' 
-                                    && (itemBusqueda.value === 'Identificacion' 
-                                    || itemBusqueda.value === 'Nombre'
-                                    || itemBusqueda.value === 'Nombre Incompleto')" id="txtValorBusqueda"
-                                    style="width: 80%;" [formControl]="txtBusqueda" (keydown.enter)="FiltrarElemento()"
-                                    (keyup)="ConvertirMayusculas()" class="form-control ml-2" type="text"
-                                    placeholder="Buscar" autofocus>
-
-                                <select class="form-select"
-                                    *ngIf="itemBusqueda.value !== '' && itemBusqueda.value === 'Estado'"
-                                    [formControl]="txtBusqueda" [spellcheck]="false" style="width: 150px;">
-                                    <option *ngFor="let estado of ParametrosEstado" [value]="estado.value">
-                                        {{estado.name}}
-                                    </option>
-                                </select>
-
-                                <button type="button" class="btnBuscar ml-2" *ngIf="txtBusqueda.value !== ''"
-                                    (click)="FiltrarElemento()"><i class="bi bi-search"></i></button>
-
-                            </div>
-                        </div>
-
-                    </section>
                     <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
                     <section class="vertical-center" *ngIf="TituloFormulario != ''">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);">
@@ -528,7 +545,7 @@
                                         <div class="input-group-prepend">
                                             <button type="button" class="btn btnOk btn-sm dropdown-toggle"
                                                 data-toggle="dropdown" aria-expanded="false">
-                                                {{ FirltroPor}}
+                                                {{ FirltroPor }}
                                             </button>
                                             <ul class="dropdown-menu" x-placement="top-start">
                                                 <li class="dropdown-item" style="cursor: pointer;"
@@ -553,6 +570,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <table class="table table-bordered table-responsive-md" *ngIf=" ListaContrato.length != 0">
                                 <thead>
                                     <tr>
@@ -581,14 +599,14 @@
                                                 </button>
                                             </div>
                                         </th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.cont_actividadcomercial}}</th>
-                                        <th>{{datos.cont_razonsocial}}</th>
-                                        <th class="OcultarMax450px">{{datos.cont_fecha_in ==
-                                            null?'':Fechas.fechaCortaAbt(datos.cont_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.cont_fecha_mod ==
-                                            null?'':Fechas.fechaCortaAbt(datos.cont_fecha_mod)}}</th>
+                                        <th>{{datos.identificacion}}</th>
+                                        <th>{{datos.nombres_per}}</th>
+                                        <th>{{datos.actividad_comercial}}</th>
+                                        <th>{{datos.razon_social}}</th>
+                                        <th class="OcultarMax450px">{{datos.fecha_ingreso ==
+                                            null?'':Fechas.fechaCortaAbt(datos.fecha_ingreso)}}</th>
+                                        <th class="OcultarMax450px">{{datos.fecha_actualizacion ==
+                                            null?'':Fechas.fechaCortaAbt(datos.fecha_actualizacion)}}</th>
                                         <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
@@ -671,14 +689,15 @@
 
                         </div>
                     </section>
-
                 </div>
-
             </div>
         </section>
+
         <router-outlet></router-outlet>
     </div>
 </div>
+
+
 <app-footer></app-footer>
 
 <ng-template #loadingOrError>
@@ -688,3 +707,19 @@
         </div>
     </section>
 </ng-template>
+
+<ng-template #loadingOrError1>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loaderSecundario"></div>
+        </div>
+    </section>
+</ng-template>
+
+<section class="modal" id="Cargando">
+    <section>
+        <div class="CentroSobrepuesto">
+            <div class="loaderLogin"></div>
+        </div>
+    </section>
+</section>
