@@ -50,7 +50,6 @@
                                     </div>
                                 </div>
 
-
                                 <div id="MasParametrosBusqueda" class="accordion-collapse collapse"
                                     data-bs-parent="#AcordionParametrosBus">
                                     <div class="accordion-body">
@@ -1141,11 +1140,6 @@
                                                 class="ml-2 btnContrato" ngbTooltip="Generar Contrato" (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>
                                                 </button>
-                                                <!-- <button *ngIf="LecturaEscritura != 0 
-                                                && !['CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION'].includes(datos.estado_pgs)" 
-                                                class="ml-2 btnContrato" (click)="GenerarContrato(datos)">
-                                                    <i class="fa-solid fa-file-contract"></i>
-                                                </button> -->
                                             </div>
                                         </td>
                                         <td>{{datos.identificacion}}</td>
@@ -1972,11 +1966,11 @@
                         </small>
                     </div>
                 </div> -->
-
             </form>
 
         </div>
     </div>
+</section>
 
 <ng-template #loadingOrError>
     <section>
