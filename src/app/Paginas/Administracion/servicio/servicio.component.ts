@@ -113,8 +113,9 @@ export class ServicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   FiltrarElemento() {
     const valor: any = this.txtBusqueda.value?.toString();
     let tipo: number;
@@ -131,6 +132,7 @@ export class ServicioComponent implements OnInit {
       this.GetFiltrarElemento(valor, tipo);
     }
   }
+
   GetFiltrarElemento(valor: string, tipo: number) {
     this.ListaServicio = [];
     this.loading = true;
@@ -156,8 +158,9 @@ export class ServicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   TipoServicioList: Tipo_ServicioI[] = [];
   ModoTipoServicio: Number = 0;
@@ -171,6 +174,7 @@ export class ServicioComponent implements OnInit {
       )
       .subscribe();
   }
+
   /************************************** OPERACIONES DE OTROS FORMULARIOS  ******************************************************** */
   TipoServicioForms = new FormGroup({
     tippserv_id: new FormControl(0, Validators.required),
@@ -181,6 +185,7 @@ export class ServicioComponent implements OnInit {
     tippserv_fecha_mod: new FormControl(this.Fechas.fecha()),
     tippserv_esactivo: new FormControl(true),
   });
+  
   ResetTipoServicioForms() {
     this.TipoServicioForms.reset({
       tippserv_id: 0,
@@ -249,6 +254,7 @@ export class ServicioComponent implements OnInit {
       )
       .subscribe();
   }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   ServicioForms = new FormGroup({
@@ -276,6 +282,7 @@ export class ServicioComponent implements OnInit {
       serv_esactivo: true,
     });
   }
+
   ActDesControles(num: number) {
     if (num === 0) {
       //inactivos
@@ -405,6 +412,7 @@ export class ServicioComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.ListarTipoServicio();
     this.ServicioForms.patchValue({
@@ -435,6 +443,7 @@ export class ServicioComponent implements OnInit {
     this.TituloFormulario = '';
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -492,6 +501,7 @@ export class ServicioComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';

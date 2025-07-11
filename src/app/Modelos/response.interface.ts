@@ -341,6 +341,31 @@ export interface UsuariosI {
   dias_laborales: DiasLaboralesI[];
 }
 
+export interface Producto_ServicioI {
+  prodserv_id: number;
+  serv_id: number;
+  prodserv_nombre: string;
+  prodserv_descripcion: string;
+  prodserv_fecha_act: Date;
+  prodserv_fecha_desact: Date;
+  prodserv_esactivo: string;
+}
+
+export interface Plan_ServicioI {
+  planserv_id: number;
+  prodserv_id: number;
+  planserv_nombre: string;
+  planserv_descripcion: string;
+  planserv_precio_fijo: string;
+  planserv_numconsultas: string;
+  planserv_meses: string;
+  planserv_precio_x_consulta: string;
+  planserv_precio_x_consulta_adicional: string;
+  planserv_fecha_act: Date;
+  planserv_fecha_desact: Date;
+  planserv_esactivo: string;
+}
+
 export interface GestionLlamadasI {
   gest_id: number;
   ges_id: number;
@@ -348,6 +373,8 @@ export interface GestionLlamadasI {
   per_id: number;
   pgs_id: number;
   gest_id_gestor_asign: number;
+  planserv_id: number;
+  prodserv_id: number;
   gest_estadoruc: string;
   gest_nombrecomercial: string;
   gest_nombrereplegal: string;
@@ -369,6 +396,7 @@ export interface GestionLlamadasI {
   gest_llam_correos: string;
   gest_esactivo: string;
 }
+
 export interface Cliente_ContratoI
 {
   cli_con_id: number;
@@ -389,6 +417,7 @@ export interface Cliente_ContratoI
   ges_id_interactua: number;
   clicon_esactivo?: string; 
 }
+
 export interface ContratoI
 {
   cont_id: number;
@@ -419,6 +448,7 @@ export interface ContratoI
   cont_fecha_desact: Date;
   cont_esactivo: string
 }
+
 export interface Cabercera_DocumentosI
 {
   cab_doc_id: number;
@@ -439,6 +469,7 @@ export interface Cabercera_DocumentosI
   cab_doc_tipo?: string;
   cab_doc_esactivo?: string;
 }
+
 export interface Detalle_DocumentosI
 {
   det_doc_id: number;
@@ -459,6 +490,7 @@ export interface Detalle_DocumentosI
   det_doc_fecha_up?: Date;
   det_doc_esactivo: string;
 }
+
 export interface DetalleDocumentosI{
   det_doc_nombre?: string;
   det_doc_extension?: string;
@@ -466,6 +498,7 @@ export interface DetalleDocumentosI{
   det_doc_observacion?: string;
   det_doc_esactivo?: string;
 }
+
 export interface CabeceraDocumentos{
   cli_con_id: number;
   cab_doc_gestorsubeid: number;
@@ -477,6 +510,7 @@ export interface CabeceraDocumentos{
   contid:number;
   detalles:DetalleDocumentosI[];
 }
+
 ////////////////////////////////////////////////  COMPLEMENTOS NECESARIOS ////////////////////////////////////////////////////////////
 export interface AsignacionFiltroI {
   identificacion: string;
