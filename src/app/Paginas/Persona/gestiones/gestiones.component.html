@@ -624,15 +624,6 @@
                                                                                         placeholder="" formControlName="gest_score">
                                                                                     </div>
                                                                                 </div>
-                                                                                <div class="col-md-6">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Detalle del Plan">
-                                                                                            Detalle del Plan:
-                                                                                        </span>
-                                                                                        <textarea type="text" class="form-control" id="gest_detalleplan"
-                                                                                        placeholder="" formControlName="gest_detalleplan"></textarea>
-                                                                                    </div>
-                                                                                </div>
                                                                             </div>
                                                                             <div class="row">
                                                                                 <br>
@@ -706,29 +697,6 @@
 
                                                                             <div class="row">
                                                                                 <br>
-                                                                                <div class="col-md-3">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Pendiente">
-                                                                                            <small>*</small>Pendiente:
-                                                                                        </span>
-                                                                                        <select style="height: 35px;" 
-                                                                                            class="form-select" formControlName="gest_llam_pendiente">
-                                                                                            <option  value="" disabled selected>
-                                                                                                Seleccione ...
-                                                                                            </option>
-                                                                                            <option *ngFor="let s of LlamadaPendienteOpc"
-                                                                                                [value]="s.id">
-                                                                                                {{s.name}}
-                                                                                            </option>
-                                                                                            <Section>
-                                                                                                <div class="error-message" *ngIf="GestionLlamadaForms.get('gest_llam_pendiente')?.hasError('required') 
-                                                                                                && GestionLlamadaForms.get('gest_llam_pendiente')?.touched">
-                                                                                                    <span style="color: brown;">*Campo obligatorio.</span>
-                                                                                                </div>
-                                                                                            </Section>
-                                                                                        </select>       
-                                                                                    </div>
-                                                                                </div>
                                                                                 <div class="col-md-2 col-sm-6">
                                                                                     <div class="form-group">
                                                                                         <div class="btn-group ml-2" role="group"
@@ -759,24 +727,6 @@
                                                                                         </span>
                                                                                         <input type="date" class="form-control" formControlName="gest_llam_fecha_volverallamar"
                                                                                         id="gest_llam_fecha_volverallamar" placeholder="">
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="col-md-3" *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
-                                                                                    <div class="form-group">
-                                                                                        <div class="btn-group ml-2" role="group"
-                                                                                            aria-label="Basic example">
-                                                                                            <div class="custom-control custom-checkbox">
-                                                                                                <input class="custom-control-input"
-                                                                                                    type="checkbox"
-                                                                                                    formControlName="gest_pendientevolverallamar"
-                                                                                                    id="chkVolverLlamarPendiente" value="0">
-                                                                                                <label class="truncate-text"
-                                                                                                    for="chkVolverLlamarPendiente"
-                                                                                                    class="custom-control-label">Volver a
-                                                                                                    llamar Pendiente
-                                                                                                </label>
-                                                                                            </div>
-                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -1734,7 +1684,6 @@
                                         <td><small>{{datos.gest_nombrereplegal}}</small></td>
                                         <td><small>{{datos.calificacion}}</small></td>
                                         <td><small>{{datos.gest_score}}</small></td>
-                                        <td><small>{{datos.gest_detalleplan}}</small></td>
                                         <td><small>{{datos.gest_detalle}}</small></td>
                                         <td><small>{{datos.gest_llam_fecha_volverallamar ==
                                             null ? "" : fechas.fechaCortaAbt(datos.gest_llam_fecha_volverallamar)}}</small></td>
@@ -1789,13 +1738,6 @@
                             placeholder="" formControlName="gest_score">
                         </div>
                         <div class="col-md-6">
-                            <span title="Detalle del Plan">
-                                Detalle del Plan:
-                            </span>
-                            <textarea type="text" class="form-control" id="gest_detalleplan"
-                            placeholder="" formControlName="gest_detalleplan"></textarea>
-                        </div>
-                        <div class="col-md-6">
                             <span title="Contesta">
                                 Contesta:
                             </span>
@@ -1844,21 +1786,6 @@
                             </select> 
                         </div>
                         <div class="col-md-6">
-                            <span title="Pendiente">
-                                Pendiente:
-                            </span>
-                            <select style="height: 35px;" 
-                                class="form-select" formControlName="gest_llam_pendiente">
-                                <option  value="" disabled selected>
-                                    Seleccione ...
-                                </option>
-                                <option *ngFor="let s of LlamadaPendienteOpc"
-                                    [value]="s.id">
-                                    {{s.name}}
-                                </option>
-                            </select>   
-                        </div>
-                        <div class="col-md-6">
                             <div class="btn-group ml-2" aria-label="Basic example">
                                 <div class="custom-control custom-checkbox">
                                     <input class="custom-control-input"
@@ -1879,21 +1806,6 @@
                             </span>
                             <input type="date" class="form-control" formControlName="gest_llam_fecha_volverallamar"
                             id="gest_llam_fecha_volverallamar" placeholder="">
-                        </div>
-                        <div class="col-md-6">
-                            <div class="btn-group ml-2" aria-label="Basic example">
-                                <div class="custom-control custom-checkbox">
-                                    <input class="custom-control-input"
-                                        type="checkbox"
-                                        formControlName="gest_pendientevolverallamar"
-                                        id="chkVolverLlamarPendiente" value="0">
-                                    <label class="truncate-text"
-                                        for="chkVolverLlamarPendiente"
-                                        class="custom-control-label">Volver a
-                                        llamar Pendiente
-                                    </label>
-                                </div>
-                            </div>
                         </div>
                         <div class="col-md-6">
                             <span title="Telefonos">

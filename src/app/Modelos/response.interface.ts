@@ -354,14 +354,11 @@ export interface GestionLlamadasI {
   gest_actividadeconomica: string;
   calf_id: number;
   gest_score: string;
-  gest_detalleplan: string;
   gest_contesta: string;
   gest_califica: string;
   gest_volverallamar: string;
-  gest_pedientevolverallamar: string;
   gest_detalle: string;
   est_id: number;
-  gest_llam_pendiente: string;
   gest_llam_fecha_act: Date;
   gest_llam_fecha_desact: Date;
   gest_llam_fecha_in: Date;

@@ -415,14 +415,11 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: new FormControl(''),
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
-      gest_detalleplan: new FormControl(''),
       gest_contesta: new FormControl('', Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
-      gest_pendientevolverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
       est_id: new FormControl(''),
-      gest_llam_pendiente: new FormControl('', Validators.required),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
@@ -456,14 +453,11 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: new FormControl(''),
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
-      gest_detalleplan: new FormControl(''),
       gest_contesta: new FormControl(''),
       gest_califica: new FormControl(''),
       gest_volverallamar: new FormControl(false),
-      gest_pendientevolverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
       est_id: new FormControl(''),
-      gest_llam_pendiente: new FormControl(''),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
@@ -492,14 +486,11 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: '',
       calf_id: '', 
       gest_score: '',
-      gest_detalleplan: '',
       gest_contesta: '',
       gest_califica: '',
       gest_volverallamar: false,
-      gest_pendientevolverallamar: false,
       gest_detalle: '',
       est_id: '',
-      gest_llam_pendiente: '',
       gest_llam_fecha_in: this.fechas.fecha(),
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
@@ -529,14 +520,11 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: '',
       calf_id: '', 
       gest_score: '',
-      gest_detalleplan: '',
       gest_contesta: '',
       gest_califica: '',
       gest_volverallamar: false,
-      gest_pendientevolverallamar: false,
       gest_detalle: '',
       est_id: '',
-      gest_llam_pendiente: '',
       gest_llam_fecha_in: this.fechas.fecha(),
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
@@ -551,7 +539,6 @@ export class GestionesComponent implements OnInit {
   ResetGestionLlamadaFormsEspecificos() {
     this.GestionLlamadaForms.patchValue({
       gest_volverallamar: false,
-      gest_pendientevolverallamar: false,
       gest_llam_fecha_volverallamar: ''
     });
   }
@@ -569,13 +556,10 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
-      gest_detalleplan: '',
       gest_score: '',
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
-      gest_pendientevolverallamar: false,
-      gest_llam_pendiente: '',
       gest_llam_fecha_volverallamar: '',
       editable: 0,
     });    
@@ -619,7 +603,6 @@ export class GestionesComponent implements OnInit {
 
   VolverLlamarCheck() {
     this.GestionLlamadaForms.patchValue({
-      gest_pendientevolverallamar: false,
       gest_llam_fecha_volverallamar: ''
     });
   }
@@ -671,14 +654,11 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_actividadeconomica').disable();
       this.GestionLlamadaForms.get('calf_id').disable();
       this.GestionLlamadaForms.get('gest_score').disable();
-      this.GestionLlamadaForms.get('gest_detalleplan').disable();
       this.GestionLlamadaForms.get('gest_contesta').disable();
       this.GestionLlamadaForms.get('gest_califica').disable();
       this.GestionLlamadaForms.get('gest_volverallamar').disable();
-      this.GestionLlamadaForms.get('gest_pendientevolverallamar').disable();
       this.GestionLlamadaForms.get('gest_detalle').disable();
       this.GestionLlamadaForms.get('est_id').disable();
-      this.GestionLlamadaForms.get('gest_llam_pendiente').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_in').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_up').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_gestion').disable();
@@ -703,14 +683,11 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_actividadeconomica').enable();
       this.GestionLlamadaForms.get('calf_id').enable();
       this.GestionLlamadaForms.get('gest_score').enable();
-      this.GestionLlamadaForms.get('gest_detalleplan').enable();
       this.GestionLlamadaForms.get('gest_contesta').enable();
       this.GestionLlamadaForms.get('gest_califica').enable();
       this.GestionLlamadaForms.get('gest_volverallamar').enable();
-      this.GestionLlamadaForms.get('gest_pendientevolverallamar').enable();
       this.GestionLlamadaForms.get('gest_detalle').enable();
       this.GestionLlamadaForms.get('est_id').enable();
-      this.GestionLlamadaForms.get('gest_llam_pendiente').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_in').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_up').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_gestion').enable();
@@ -736,14 +713,11 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaFormsModal.get('gest_actividadeconomica').disable();
       this.GestionLlamadaFormsModal.get('calf_id').disable();
       this.GestionLlamadaFormsModal.get('gest_score').disable();
-      this.GestionLlamadaFormsModal.get('gest_detalleplan').disable();
       this.GestionLlamadaFormsModal.get('gest_contesta').disable();
       this.GestionLlamadaFormsModal.get('gest_califica').disable();
       this.GestionLlamadaFormsModal.get('gest_volverallamar').disable();
-      this.GestionLlamadaFormsModal.get('gest_pendientevolverallamar').disable();
       this.GestionLlamadaFormsModal.get('gest_detalle').disable();
       this.GestionLlamadaFormsModal.get('est_id').disable();
-      this.GestionLlamadaFormsModal.get('gest_llam_pendiente').disable();
       this.GestionLlamadaFormsModal.get('gest_llam_fecha_in').disable();
       this.GestionLlamadaFormsModal.get('gest_llam_fecha_up').disable();
       this.GestionLlamadaFormsModal.get('gest_llam_fecha_gestion').disable();
@@ -819,7 +793,6 @@ export class GestionesComponent implements OnInit {
     datos.gest_califica = datos.gest_califica.toString() === 'true' ? '1' : '0';
     */
     datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
-    datos.gest_pendientevolverallamar = datos.gest_pendientevolverallamar.toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
     //datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
     datos.gest_llam_fecha_volverallamar =
@@ -895,14 +868,11 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: datos.gest_actividadeconomica,
       calf_id: datos.calf_id ? datos.calf_id: '',
       gest_score: datos.gest_score,
-      gest_detalleplan: datos.gest_detalleplan,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
-      gest_pendientevolverallamar: datos.gest_pendientevolverallamar == '1' ? true : false,
       gest_detalle: datos.gest_detalle,
       est_id: datos.est_id,
-      gest_llam_pendiente: datos.gest_llam_pendiente,
       gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
       gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
@@ -949,14 +919,11 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: datos.gest_actividadeconomica,
       calf_id: datos.calf_id,
       gest_score: datos.gest_score,
-      gest_detalleplan: datos.gest_detalleplan,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
-      gest_pendientevolverallamar: datos.gest_pendientevolverallamar,
       gest_detalle: datos.gest_detalle,
       est_id: datos.est_id,
-      gest_llam_pendiente: datos.gest_llam_pendiente,
       gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
       gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
