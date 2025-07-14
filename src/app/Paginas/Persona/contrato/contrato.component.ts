@@ -191,6 +191,7 @@ export class ContratoComponent implements OnInit {
     ]);
   }
 
+  /*
   ConsultarSeguimiento(datos: any) {
     this.router.navigate([
       '/contrato',
@@ -198,7 +199,7 @@ export class ContratoComponent implements OnInit {
       datos.cont_gestorquegenera
     ]);
   }
-  
+  */
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;

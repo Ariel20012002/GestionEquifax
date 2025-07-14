@@ -126,7 +126,7 @@ export class GestionesComponent implements OnInit {
       } else {        
         this.ServiciosGestor();
         
-        if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR') {
+        if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR' || this.Rol == 'AUXILIAR COORDINADOR') {
           
           this.BuscarForms.patchValue({
             servicio: this.TodasServicios[this.TodasServicios.length - 1],

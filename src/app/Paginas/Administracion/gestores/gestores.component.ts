@@ -17,7 +17,7 @@ import { ApiService } from 'src/app/service/api.service';
   styleUrl: './gestores.component.css'
 })
 export class GestoresComponent implements OnInit {
-   constructor(
+  constructor(
     private P_Acceso: PermisosAcceso,
     private api: ApiService,
     private GestorM: Gestor,

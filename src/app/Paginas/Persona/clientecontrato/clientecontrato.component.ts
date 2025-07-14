@@ -68,6 +68,7 @@ export class ClientecontratoComponent implements OnInit {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
   contrato: any;
+  
   getContrato(valor: string) {
     this.api
       .GetContratoFiltrarContratoUnico(valor, 1)
@@ -81,7 +82,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   estadoSeguimiento!: EstadoSeguimientoI;
@@ -171,7 +172,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarCCS(parametro: string, tipo: number) {
@@ -202,7 +203,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /*
@@ -278,7 +279,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   ListaGestor: GestorI[] = [];
 
@@ -301,7 +302,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -498,7 +499,7 @@ export class ClientecontratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1020,7 +1021,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   pdfSrc: string | undefined;
@@ -1078,5 +1079,3 @@ interface ArchivoTabla {
   extension: string;
   estado: string
 }
-
-

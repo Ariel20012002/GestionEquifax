@@ -50,4 +50,4 @@ export interface EditUsuarioI {
     idusuario: number;
     valor: string;
     tipo: number;
-  }
+}
