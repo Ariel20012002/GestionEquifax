@@ -29,8 +29,8 @@
                                                     class="fa-solid fa-trash-can"></i>
                                             </button>
 
-                                            <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
-                                            (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
+                                            <!-- <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
+                                            (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button> -->
                                         </div>
                                         <div class="col">
                                             <div class="row  justify-content-end">
@@ -121,7 +121,7 @@
                                         <div class="col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Seleccione a la Persona</span>
+                                                    <span><small>*</small>Cliente</span>
                                                     <select style="height: 35px; pointer-events: none; background-color: #e9ecef;" class="form-select"
                                                         formControlName="per_id">
                                                         <option value="0" disabled selected>
@@ -143,7 +143,7 @@
                                         <div class="col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Seleccionar el tipo Lead</span>
+                                                    <span><small>*</small>Tipo Lead</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="tplea_id" (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
                                                         <option value="0" disabled selected>
@@ -165,7 +165,7 @@
                                         <div class="col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Seleccionar el experto en calificacion</span>
+                                                    <span><small>*</small>Experto en calificacion</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         formControlName="cont_expertenecalificacion">
                                                         <option value="0" disabled selected>
