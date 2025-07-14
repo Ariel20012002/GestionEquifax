@@ -369,8 +369,10 @@
                                                                                 </th>
                                                                                 <th *ngIf="TipoVistaInfPersona == 0">
                                                                                     Acción</th>
-                                                                                <th>Identificación</th>
                                                                                 <th>Dirección</th>
+                                                                                <th>Provincia</th>
+                                                                                <th>Canton</th>
+                                                                                <th>Parroquia</th>
                                                                                 <th>Tipo</th>
                                                                                 <th>Referencia</th>
                                                                                 <th>Observacion</th>
@@ -393,8 +395,10 @@
                                                                                         </button>
                                                                                     </small>
                                                                                 </td>
-                                                                                <td><small>{{datos.per_identificacion}}</small></td>
                                                                                 <td><small>{{datos.dir_completa}}</small></td>
+                                                                                <td><small>{{datos.pro_nombre}}</small></td>
+                                                                                <td><small>{{datos.cant_nombre}}</small></td>
+                                                                                <td><small>{{datos.parr_nombre}}</small></td>
                                                                                 <td><small>{{datos.dir_tipo_direccion}}</small></td>
                                                                                 <td><small>{{datos.dir_referencia}}</small></td>
                                                                                 <td><small>{{datos.dir_observacion}}</small></td>
@@ -1512,7 +1516,7 @@
                             </Section>
                         </div>
 
-                        <div class="col-md-6">
+                        <!-- <div class="col-md-6">
                             <span>Operadora Telefonica</span>
                             <select class="form-select" style="height: 35px;" formControlName="idoperadoratelefonica">
                                 <option value="" disabled selected>
@@ -1534,7 +1538,7 @@
                                     {{s.name}}
                                 </option>
                             </select>
-                        </div>
+                        </div> -->
 
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
