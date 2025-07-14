@@ -46,10 +46,12 @@ export class ClientecontratoComponent implements OnInit {
       this.TituloFormulario = '';
       //this.ListarElementos(1);
     }
+    /*
     if (!contid || !gesidg) {
       this.TituloFormulario = '';
       this.ListarElementos(1);
     }
+      */
   }
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
@@ -407,6 +409,14 @@ export class ClientecontratoComponent implements OnInit {
     }
   }
 
+  CerrarListaElemento() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    if (pnumerico) 
+    {
+      this.router.navigate(['/contrato']);
+    } 
+  }
+
   valorPasar: number = 0;
   GuardarObjeto(datos: any) {
     datos.ests_id = Number(datos.ests_id);
@@ -718,8 +728,13 @@ export class ClientecontratoComponent implements OnInit {
       'ThUltimoI'
     ) as HTMLInputElement;
 
+    const ThEstado = document.getElementById(
+      'ThEstado'
+    ) as HTMLInputElement;
+
     ThGestor.style.color = '';
     ThUltimoI.style.color = '';
+    ThEstado.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -734,6 +749,10 @@ export class ClientecontratoComponent implements OnInit {
 
     const ThUltimoI = document.getElementById(
       'ThUltimoI'
+    ) as HTMLInputElement;
+
+    const ThEstado = document.getElementById(
+      'ThEstado'
     ) as HTMLInputElement;
 
     if (this.FirltroPor === 'Gestor') {
@@ -767,6 +786,22 @@ export class ClientecontratoComponent implements OnInit {
         ThUltimoI.style.color = '';
       }
     }
+
+    if (this.FirltroPor === 'Estado') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaSegClienteContrato.filter((elemento) => {
+          return elemento.ests_descripcion.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThEstado.style.color = 'red';
+      } else {
+        ThEstado.style.color = '';
+      }
+    }
   }
 
   VaciarFiltro() {
@@ -779,8 +814,12 @@ export class ClientecontratoComponent implements OnInit {
     const ThUltimoI = document.getElementById(
       'ThUltimoI'
     ) as HTMLInputElement;
+    const ThEstado = document.getElementById(
+      'ThEstado'
+    ) as HTMLInputElement;
     ThGestor.style.color = '';
     ThUltimoI.style.color = '';
+    ThEstado.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
