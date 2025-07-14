@@ -181,9 +181,10 @@ export class ContratoComponent implements OnInit {
       datos.cont_gestorquegenera
     ]);
   }
-  VisualizarcG(datos:any)
+
+  VisualizarCG(datos:any)
   {
-    console.log(datos.cont_id,);
+    console.log(datos.cont_id);
     this.router.navigate([
       '/clientecontrato',
       datos.cont_id,

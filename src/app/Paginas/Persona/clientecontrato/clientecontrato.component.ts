@@ -24,14 +24,14 @@ export class ClientecontratoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.ListaClienteC = [];
-    const valor = this.route.snapshot.paramMap.get('pnumerico');
+    this.ListaSegClienteContrato = [];
+    const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
-    if(valor)
-      {
-       this.ListarCCS(valor,5);
-      }
+    
+    if(pnumerico) {
+      this.ListarCCS(pnumerico, 5);
+    }
 
     if (contid && gesidg) {
       this.TituloFormulario = 'Agregar'
@@ -131,6 +131,7 @@ export class ClientecontratoComponent implements OnInit {
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaClienteC: Cliente_ContratoI[] = [];
+  ListaSegClienteContrato: any[] = [];
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
 
@@ -170,24 +171,25 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
+
   ListarCCS(parametro: string, tipo: number) {
-    this.ListaClienteC = [];
+    this.ListaSegClienteContrato = [];
     this.loading = true;
     this.api
       .GetClienteContratoFracionadoFiltro(parametro, tipo)
       .pipe(
         map((tracks) => {
           console.log(tracks['data']);
-          this.ListaClienteC = tracks['data'];
+          this.ListaSegClienteContrato = tracks['data'];
           this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaClienteC.length === 0) {
+          if (this.ListaSegClienteContrato.length === 0) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
             this.loading = false;
-            this.ContadorDatosGeneral = this.ListaClienteC.length;
+            this.ContadorDatosGeneral = this.ListaSegClienteContrato.length;
             this.FraccionarValores(
-              this.ListaClienteC,
+              this.ListaSegClienteContrato,
               this.ConstanteFraccion
             );
           }
@@ -201,6 +203,7 @@ export class ClientecontratoComponent implements OnInit {
       .subscribe();
   }
 
+  /*
   FiltrarElemento() {
     const valor: any = this.txtBusqueda.value?.toString();
     let tipo: number;
@@ -248,6 +251,7 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
+  */
 
   ListaEstadoS: EstadoSeguimientoI[] = [];
   ocultarEs!: string;
@@ -387,13 +391,19 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
-    } else {
-      this.EncerarComponentes();
-      this.ListarElementos(1);
+    } 
+    else if (pnumerico) 
+    {
+      this.router.navigate(['/contrato']);
+    } 
+    else 
+    {
+      this.router.navigate(['/contrato']);
     }
   }
 
@@ -646,7 +656,7 @@ export class ClientecontratoComponent implements OnInit {
   BtnNextUser(rango?: number) {
     if (rango != null) {
       this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
-      this.ListarElementos(2);
+      //this.ListarElementos(2);
     }
     this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
     this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
@@ -656,7 +666,7 @@ export class ClientecontratoComponent implements OnInit {
   BtnPreviousUser(rango?: number) {
     if (rango != null) {
       this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
-      this.ListarElementos(2);
+      //this.ListarElementos(2);
     }
 
     if (this.InicioPaginacion >= this.RangoPaginacion) {
@@ -699,11 +709,17 @@ export class ClientecontratoComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+
+    const ThGestor = document.getElementById(
+      'ThGestor'
     ) as HTMLInputElement;
 
-    ThDescripcion.style.color = '';
+    const ThUltimoI = document.getElementById(
+      'ThUltimoI'
+    ) as HTMLInputElement;
+
+    ThGestor.style.color = '';
+    ThUltimoI.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -712,22 +728,43 @@ export class ClientecontratoComponent implements OnInit {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
     this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThGestor = document.getElementById(
+      'ThGestor'
     ) as HTMLInputElement;
-    if (this.FirltroPor === 'Descripcion') {
+
+    const ThUltimoI = document.getElementById(
+      'ThUltimoI'
+    ) as HTMLInputElement;
+
+    if (this.FirltroPor === 'Gestor') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
-        const resultado = this.ListaClienteC.filter((elemento) => {
-          return elemento.clicon_entrega_documentos_gestor.includes(nombre.toUpperCase());
+        const resultado = this.ListaSegClienteContrato.filter((elemento) => {
+          return elemento.NombreGestor.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
 
       if (contador != 0) {
-        ThDescripcion.style.color = 'red';
+        ThGestor.style.color = 'red';
       } else {
-        ThDescripcion.style.color = '';
+        ThGestor.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'U. Interactuar') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaSegClienteContrato.filter((elemento) => {
+          return elemento.NombreUltimoInteractuar.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThUltimoI.style.color = 'red';
+      } else {
+        ThUltimoI.style.color = '';
       }
     }
   }
@@ -736,10 +773,14 @@ export class ClientecontratoComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThGestor = document.getElementById(
+      'ThGestor'
     ) as HTMLInputElement;
-    ThDescripcion.style.color = '';
+    const ThUltimoI = document.getElementById(
+      'ThUltimoI'
+    ) as HTMLInputElement;
+    ThGestor.style.color = '';
+    ThUltimoI.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
