@@ -24,9 +24,16 @@ export class ClientecontratoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.ListaClienteC = [];
+    const valor = this.route.snapshot.paramMap.get('pnumerico');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
-    if (contid) {
+    if(valor)
+      {
+       this.ListarCCS(valor,5);
+      }
+
+    if (contid && gesidg) {
       this.TituloFormulario = 'Agregar'
       this.ListarEstadoSeguimientos();
       this.ListarGestores();
@@ -36,6 +43,10 @@ export class ClientecontratoComponent implements OnInit {
       this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
       this.getContrato(contid);
     } else {
+      this.TituloFormulario = '';
+      //this.ListarElementos(1);
+    }
+    if (!contid || !gesidg) {
       this.TituloFormulario = '';
       this.ListarElementos(1);
     }
@@ -57,22 +68,22 @@ export class ClientecontratoComponent implements OnInit {
   contrato: any;
   getContrato(valor: string) {
     this.api
-    .GetContratoFiltrarContratoUnico(valor, 1)
-    .pipe(
-      map((tracks) => {
-        this.contrato = tracks['data'];
-      }),
-      catchError((error) => {
-        this.loading = false;
-        this.alerta.ErrorAlRecuperarElementos();
-        throw new Error(error);
-      })
-    )
-    .subscribe();
+      .GetContratoFiltrarContratoUnico(valor, 1)
+      .pipe(
+        map((tracks) => {
+          this.contrato = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
   }
-  
+
   estadoSeguimiento!: EstadoSeguimientoI;
-  
+
   getBuscarES(valor: string, tipo: number): Observable<any> {
     return this.api.GetBuscarES(valor, tipo).pipe(
       catchError((error) => {
@@ -117,7 +128,7 @@ export class ClientecontratoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
-  
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaClienteC: Cliente_ContratoI[] = [];
   FraccionDatos: number = 0;
@@ -134,6 +145,36 @@ export class ClientecontratoComponent implements OnInit {
     this.loading = true;
     this.api
       .GetClienteContratoFracionado(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+        map((tracks) => {
+          console.log(tracks['data']);
+          this.ListaClienteC = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaClienteC.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaClienteC.length;
+            this.FraccionarValores(
+              this.ListaClienteC,
+              this.ConstanteFraccion
+            );
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListarCCS(parametro: string, tipo: number) {
+    this.ListaClienteC = [];
+    this.loading = true;
+    this.api
+      .GetClienteContratoFracionadoFiltro(parametro, tipo)
       .pipe(
         map((tracks) => {
           console.log(tracks['data']);
@@ -207,10 +248,10 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
-  
+
   ListaEstadoS: EstadoSeguimientoI[] = [];
   ocultarEs!: string;
-  
+
   ListarEstadoSeguimientos() {
     this.ListaEstadoS = [];
     this.api
@@ -440,7 +481,7 @@ export class ClientecontratoComponent implements OnInit {
         .subscribe();
     }
   }
-  
+
   /************************************** CABECERA ******************************************************** */
   public CabeceraForms = new FormGroup({
     cab_doc_id: new FormControl(0, Validators.required),
@@ -455,7 +496,7 @@ export class ClientecontratoComponent implements OnInit {
     cab_doc_esactivo: new FormControl(true),
     cab_doc_secarga: new FormControl(true)
   });
-  
+
   /***************************************************************************************************** */
   fecha() {
     const fechaActual = new Date();
@@ -476,7 +517,7 @@ export class ClientecontratoComponent implements OnInit {
     dsusfecha: new FormControl(this.fecha(), Validators.required),
     dsusesactivo: new FormControl(true),
   });
-  
+
   TituloDetallesSuscripcion = '';
   AbrirModalDetallesSuscripcion(num: number) {
     if (num === 1) {
@@ -807,7 +848,7 @@ export class ClientecontratoComponent implements OnInit {
 
     }
   }
-  
+
   EditarSuscripcionDetalle(datos: DetalleDocumentosI) {
     // this.TemporalDetallesSuscripcion = datos;
 
@@ -866,7 +907,7 @@ export class ClientecontratoComponent implements OnInit {
         cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
         cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
         cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
-        cab_doc_secarga:'N',
+        cab_doc_secarga: 'N',
         contid: Number(this.route.snapshot.paramMap.get('contid')),
         detalles: listaParaGuardar
       };

@@ -122,7 +122,7 @@
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
                                                     <span><small>*</small>Seleccione a la Persona</span>
-                                                    <select style="height: 35px;" class="form-select"
+                                                    <select style="height: 35px; pointer-events: none; background-color: #e9ecef;" class="form-select"
                                                         formControlName="per_id">
                                                         <option value="0" disabled selected>
                                                             Seleccione ...
@@ -255,7 +255,7 @@
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
                                                     <span><small>*</small>Seleccionar el Gestor</span>
-                                                    <select style="height: 40px;" class="form-select"
+                                                    <select style="height: 40px; pointer-events: none; background-color: #e9ecef;" class="form-select"
                                                         formControlName="cont_gestorquegenera">
                                                         <option value="" disabled selected>
                                                             Seleccione ...
@@ -364,7 +364,7 @@
                                             </div>
                                         </div>
                                         <div id="cont_idgestion"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cont_idgestion"
                                                     placeholder="" formControlName="cont_idgestion">
@@ -594,7 +594,7 @@
                                                 <button class="ml-2 btnAgregar" ngbTooltip="Generar Seguimiento" (click)="Generar(datos)">
                                                     <i class="fa-regular fa-file-lines"></i>
                                                 </button>
-                                                <button class="ml-2 btnVer" ngbTooltip="Ver Seguimiento">
+                                                <button class="ml-2 btnVer" ngbTooltip="Ver Seguimiento"(click)="VisualizarcG(datos)">
                                                     <i class="fa-regular fa-rectangle-list"></i>
                                                 </button>
                                             </div>
