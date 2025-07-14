@@ -1,11 +1,10 @@
-import { Component, Injectable, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { CookieService } from 'ngx-cookie-service';
 import { catchError, map } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { EstadoI, EstadoSeguimientoI, Tipo_ServicioI } from 'src/app/Modelos/response.interface';
+import { EstadoSeguimientoI } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 
@@ -87,7 +86,6 @@ export class EstadoseguimientoComponent implements OnInit {
 
     this.ListaEstadoS = [];
     this.loading = true;
-    let listadoObjeto:any[] = [];
     this.api
       .GetEstado_SeguimientoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
@@ -233,7 +231,7 @@ export class EstadoseguimientoComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
+  
   }
 
   CerrarAgregarEditarElemento() {
@@ -303,6 +301,7 @@ export class EstadoseguimientoComponent implements OnInit {
         .subscribe();
     }
   }
+
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: EstadoSeguimientoI) {
     elemento.ests_esactivo = (
@@ -310,6 +309,7 @@ export class EstadoseguimientoComponent implements OnInit {
     ).toString();
     this.api.PutEstado_Seguimiento(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: EstadoSeguimientoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -321,6 +321,7 @@ export class EstadoseguimientoComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.EstadoSegForms.patchValue({
       ests_id: datos.ests_id,
@@ -353,6 +354,7 @@ export class EstadoseguimientoComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -431,6 +433,7 @@ export class EstadoseguimientoComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

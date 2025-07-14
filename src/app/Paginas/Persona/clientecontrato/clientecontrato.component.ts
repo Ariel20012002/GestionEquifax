@@ -5,7 +5,8 @@ import { catchError, map, Observable } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
-import { ArchivoEliminar, Cliente_ContratoI, DetalleDocumentosI, EstadoSeguimientoI, GestorI, Tipo_TelefonoI, CabeceraDocumentos } from 'src/app/Modelos/response.interface';
+import { ArchivoEliminar, Cliente_ContratoI, DetalleDocumentosI, EstadoSeguimientoI, 
+GestorI, Tipo_TelefonoI, CabeceraDocumentos } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -281,8 +282,8 @@ export class ClientecontratoComponent implements OnInit {
       )
     .subscribe();
   }
-  ListaGestor: GestorI[] = [];
 
+  ListaGestor: GestorI[] = [];
   ListarGestores() {
     this.ListaGestor = [];
     this.api
@@ -1007,7 +1008,6 @@ export class ClientecontratoComponent implements OnInit {
             this.alerta.RegistroAgregado();
           }
           else {
-
             this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             this.ActDesControles(0);
             this.ActDesControles(2);
@@ -1030,7 +1030,6 @@ export class ClientecontratoComponent implements OnInit {
       this.pdfSrc = ruta;
       console.log(this.pdfSrc);
       this.AbrirModalPreview(this.pdfSrc);
-
     }
   }
 
