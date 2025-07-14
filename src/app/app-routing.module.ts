@@ -31,6 +31,8 @@ import { DireccionComponent } from './Paginas/Persona/direccion/direccion.compon
 import { GestionesComponent } from './Paginas/Persona/gestiones/gestiones.component';
 import { ClientecontratoComponent } from './Paginas/Persona/clientecontrato/clientecontrato.component';
 import { GestionesrealizadasComponent } from './Paginas/Persona/gestionesrealizadas/gestionesrealizadas.component';
+import { PlanservicioComponent } from './Paginas/Administracion/planservicio/planservicio.component';
+import { ProductoservicioComponent } from './Paginas/Administracion/productoservicio/productoservicio.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -73,6 +75,8 @@ const routes: Routes = [
   { path: 'clientecontrato', component: ClientecontratoComponent, canActivate: [TokenGuard] },
   { path: 'clientecontrato/:pnumerico', component: ClientecontratoComponent, canActivate: [TokenGuard] },
   { path: 'clientecontrato/:contid/:gesidg', component: ClientecontratoComponent, canActivate: [TokenGuard] },
+  { path: 'planservicio', component: PlanservicioComponent, canActivate: [TokenGuard] },
+  { path: 'productoservicio', component: ProductoservicioComponent, canActivate: [TokenGuard] },
 ];
 
 @NgModule({
@@ -112,5 +116,7 @@ export const routingComponent = [
   GestionesrealizadasComponent,
   ContratoComponent,
   GestionesComponent,
-  ClientecontratoComponent
+  ClientecontratoComponent,
+  PlanservicioComponent,
+  ProductoservicioComponent
 ];

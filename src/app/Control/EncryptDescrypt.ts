@@ -14,6 +14,8 @@ import {
     ExpCalificacionI,
     GestorI,
     GestionLlamadasI,
+    Producto_ServicioI,
+    Plan_ServicioI,
     MenuI,
     PaisI,
     ParroquiaI,
@@ -38,39 +40,41 @@ import {
 export class Encriptacion { 
     encriptarAES(
     objeto:
-      | EditUsuarioI
-      | LoginI
-      | CalificacionI
-      | CantonI
-      | DiasLaboralesI
-      | DireccionI
-      | EstadoI
-      | EstadoSeguimientoI
-      | ExpCalificacionI
-      | GestorI
-      | GestionLlamadasI
-      | MenuI
-      | PaisI
-      |ParroquiaI
-      |PersonaI
-      |Persona_Gestor_ServicioI
-      |ProvinciaI
-      |ServicioI
-      |RolI
-      |TelefonoI
-      |Tipo_CorreoI
-      |Tipo_DireccionI
-      |Tipo_LeadI
-      |Tipo_ServicioI
-      |Tipo_TelefonoI
-      |UsuariosI
-      |CorreoI
-      |TelefonoI
-      |DireccionI
-      |Cliente_ContratoI
-      |ContratoI
-      |ArchivoEliminar
-      |CabeceraDocumentos
+        | EditUsuarioI
+        | LoginI
+        | CalificacionI
+        | CantonI
+        | DiasLaboralesI
+        | DireccionI
+        | EstadoI
+        | EstadoSeguimientoI
+        | ExpCalificacionI
+        | GestorI
+        | GestionLlamadasI
+        | Plan_ServicioI
+        | Producto_ServicioI
+        | MenuI
+        | PaisI
+        | ParroquiaI
+        | PersonaI
+        | Persona_Gestor_ServicioI
+        | ProvinciaI
+        | ServicioI
+        | RolI
+        | TelefonoI
+        | Tipo_CorreoI
+        | Tipo_DireccionI
+        | Tipo_LeadI
+        | Tipo_ServicioI
+        | Tipo_TelefonoI
+        | UsuariosI
+        | CorreoI
+        | TelefonoI
+        | DireccionI
+        | Cliente_ContratoI
+        | ContratoI
+        | ArchivoEliminar
+        | CabeceraDocumentos
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);
