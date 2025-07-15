@@ -1128,9 +1128,10 @@ constructor(
   //********************* ESTADO_SEGUIMIENTO *********************** */
   GetEstado_SeguimientoFracionado(
     codigo: number,
-    rango: number
+    rango: number,
+    gestor:number
   ): Observable<ResponseI> {
-    let direccion = this.url + 'Estados_Seguimiento/Todos' + codigo + ',' + rango;
+  const direccion = `${this.url}Estados_Seguimiento/Todos/${codigo}/${rango}/${gestor}`;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

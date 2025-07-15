@@ -263,7 +263,7 @@ export class ClientecontratoComponent implements OnInit {
   ListarEstadoSeguimientos() {
     this.ListaEstadoS = [];
     this.api
-      .GetEstado_SeguimientoFracionado(this.FraccionDatos, this.RangoDatos)
+      .GetEstado_SeguimientoFracionado(this.FraccionDatos, this.RangoDatos,Number(this.Usuario.ges_id))
       .pipe(
         map((tracks) => {
           this.ListaEstadoS = tracks['data'];
