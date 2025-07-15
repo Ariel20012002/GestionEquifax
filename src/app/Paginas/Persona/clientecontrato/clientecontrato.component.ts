@@ -32,6 +32,7 @@ export class ClientecontratoComponent implements OnInit {
     
     if(pnumerico) {
       this.ListarCCS(pnumerico, 5);
+      this.getContrato(pnumerico);
     }
 
     if (contid && gesidg) {
@@ -191,6 +192,7 @@ export class ClientecontratoComponent implements OnInit {
             this.alerta.NoExistenDatos();
           } else {
             this.loading = false;
+
             this.ContadorDatosGeneral = this.ListaSegClienteContrato.length;
             this.FraccionarValores(
               this.ListaSegClienteContrato,
@@ -308,6 +310,8 @@ export class ClientecontratoComponent implements OnInit {
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
+  Persona: string = '';
+
   ClienteCForms = new FormGroup({
     cli_con_id: new FormControl(0, Validators.required),
     cont_id: new FormControl(0, Validators.required),
@@ -465,12 +469,26 @@ export class ClientecontratoComponent implements OnInit {
               this.getBuscarES(this.ClienteCForms.get('ests_id')?.value.toString(), 1)
                 .subscribe((res) => {
                   this.estadoSeguimiento = res['data'];
-                  if (this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR' || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS' || this.estadoSeguimiento.ests_descripcion === 'APRUEBA DOCUMENTOS' || this.estadoSeguimiento.ests_descripcion === 'NO APRUEBA EQUIFAX' || this.estadoSeguimiento.ests_descripcion === 'LLAMADA DE BIENVENIDA' || this.estadoSeguimiento.ests_descripcion === 'APRUEBA EQUIFAX') {
+                  if 
+                  (
+                    this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR' 
+                    || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCOMPLETOS' 
+                    || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS' 
+                    || this.estadoSeguimiento.ests_descripcion === 'APRUEBA DOCUMENTOS' 
+                    || this.estadoSeguimiento.ests_descripcion === 'NO APRUEBA EQUIFAX' 
+                    || this.estadoSeguimiento.ests_descripcion === 'APRUEBA EQUIFAX' 
+                    || this.estadoSeguimiento.ests_descripcion === 'LLAMADA DE BIENVENIDA') {
                     this.ocultarEs = 'si';
                     this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
                     this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(Number(this.Usuario.ges_id));
                   }
-                  if (this.estadoSeguimiento.ests_descripcion === 'GENERADO' || this.estadoSeguimiento.ests_descripcion === 'FIRMADO' || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS' || this.estadoSeguimiento.ests_descripcion === 'CAPACITACION') {
+                  if 
+                  (
+                    this.estadoSeguimiento.ests_descripcion === 'GENERADO' 
+                    || this.estadoSeguimiento.ests_descripcion === 'FIRMADO' 
+                    || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS' 
+                    || this.estadoSeguimiento.ests_descripcion === 'CAPACITACION'
+                  ) {
                     this.ocultarEs = 'no';
                   }
                   this.CabeceraForms.get('cli_con_id')?.patchValue(tracks['data']);
@@ -486,7 +504,6 @@ export class ClientecontratoComponent implements OnInit {
               // this.alerta.RegistroAgregado();
             }
             else {
-
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
@@ -835,29 +852,34 @@ export class ClientecontratoComponent implements OnInit {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
 
+    // primero remueve la clase si el modal existe
+    const modalPreview = document.getElementById('ModalPreview');
+
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
+    } 
+    else if (modalPreview) {
+      modalPreview.classList.remove('modal--show');
     } else {
-      this.valorPasar = 0;
-      this.ocultarEs = '';
-
-      // primero remueve la clase si el modal existe
-      const modalPreview = document.getElementById('ModalPreview');
-      if (modalPreview) {
-        modalPreview.classList.remove('modal--show');
-      }
-
-      // luego borra la ruta
-      this.pdfSrc = "";
-
-      const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
-      if (modalAgregarEditar) {
-        modalAgregarEditar.classList.remove('modal--show');
-      }
-
       this.CerrarAgregarEditarElemento();
       this.TextoFiltro.patchValue('');
     }
+    // else {
+    //   this.valorPasar = 0;
+    //   this.ocultarEs = '';
+    /*
+          if (modalPreview) {
+            modalPreview.classList.remove('modal--show');
+          }
+    */
+    //   // luego borra la ruta
+    //   this.pdfSrc = "";
+
+    //   const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
+    //   if (modalAgregarEditar) {
+    //     modalAgregarEditar.classList.remove('modal--show');
+    //   }
+    // }
   }
 
   TituloSuscripcion = '';
@@ -1071,6 +1093,7 @@ export class ClientecontratoComponent implements OnInit {
   }
 
 }
+
 interface ArchivoTabla {
   nombre: string;
   url: string;

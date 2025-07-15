@@ -89,7 +89,8 @@ export class GestionesComponent implements OnInit {
     if (id == 'O') {
       this.PaginaEstilo = id;
     } else {
-      if (per && serv && ges) {
+      if (per && serv && ges) 
+      {
         let varin = {
           identificacion: per,
           serv_id: Number(serv)

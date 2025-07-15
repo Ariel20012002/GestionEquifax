@@ -2,8 +2,12 @@
 <app-sidebar></app-sidebar>
 <div class="content-wrapper">
     <div class="container-fluid">
-        <h4 class="NombrePage">
-            SEGUIMIENTO DEL CONTRATO
+        <h4 class="NombrePage" *ngIf="contrato">
+            <!-- SEGUIMIENTO DEL CONTRATO -->
+            <!-- {{PaginaEstilo === '' ?
+            (TituloFormulario != '' ?
+            Persona:'Mis Clientes'):'Visualización'}} -->
+            {{contrato.per_nombrecompleto}}
         </h4>
         <section class="content">
             <div class="container-fluid">
@@ -87,7 +91,7 @@
                                 <button type="button" (click)="CerrarAgregarEditarElemento()"
                                     class="btn btn-close float-right"></button>
                                 <!-- <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2> -->
-                                <h2 class="Centrar">Estado del Contrato</h2>
+                                <h2 class="Centrar">Cambiar Estado del Seguimiento</h2>
                             </div>
                             <div class="card direct-chat direct-chat-primary">
                                 <div class="card-header card-info card-outline">
@@ -371,12 +375,12 @@
                                                     <a>Gestor</a>
                                                 </li>
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('U. Interactuar')">
-                                                    <a>U. Interactuar</a>
-                                                </li>
-                                                <li class="dropdown-item" style="cursor: pointer;"
                                                     (click)="FiltrarPor('Estado')">
                                                     <a>Estado</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('U. Interactuar')">
+                                                    <a>U. Interactuar</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -397,10 +401,11 @@
                                     <tr>
                                         <th style="width: 10px">#</th>
                                         <th id="ThGestor">Gestor</th>
+                                        <!-- <th>Cliente</th> -->
                                         <th id="ThFechaG">F. Generada</th>
                                         <th id="ThEstado">Estado</th>
-                                        <th id="ThEntregaD">D.Entregados</th>
-                                        <th id="ThCargaD">D.Carga</th>
+                                        <th id="ThEntregaD">D. Entregados</th>
+                                        <th id="ThCargaD">D. Carga</th>
                                         <th class="OcultarMax450px">Modificación</th>
                                         <th id="ThUltimoI">U. Interactuar</th>
                                     </tr>
@@ -409,8 +414,9 @@
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <td>{{InicioPaginacion + i + 1}}</td>
                                         <td>{{datos.NombreGestor}}</td>
+                                        <!-- <td>{{datos.per_nombrecompleto}}</td> -->
                                         <td class="OcultarMax450px">{{datos.clicon_fecha_in ==
-                                            null?'':Fechas.fechaCortaAbt(datos. clicon_fecha_in)}}</td>
+                                            null?'':Fechas.fechaCortaAbt(datos.clicon_fecha_in)}}</td>
                                         <td>{{datos.ests_descripcion}}</td>
                                         <td>
                                             <ng-container
@@ -441,7 +447,7 @@
                                             </span>
                                         </td>
                                         <td class="OcultarMax450px">{{datos.clicon_fecha_up ==
-                                            null?'':Fechas.fechaCortaAbt(datos. clicon_fecha_up)}}</td>
+                                            null?'':Fechas.fechaCortaAbt(datos.clicon_fecha_up)}}</td>
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
                                         </td>
@@ -481,16 +487,19 @@
                                                     (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
                                                     *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
                                                     class="BtnNextPrevious" aria-label=""
-                                                    style="display: inline-block;"><i
-                                                        class="bi bi-arrow-left-circle"></i>
-                                                    Anterior</button>
+                                                    style="display: inline-block;">
+                                                    <i class="bi bi-arrow-left-circle"></i>
+                                                    Anterior
+                                                </button>
 
                                                 <button
                                                     *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
                                                     (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
                                                     type="button" class="BtnNextPrevious ml-2 " aria-label=""
-                                                    style="display: inline-block;">Siguiente <i
-                                                        class="bi bi-arrow-right-circle"></i></button>
+                                                    style="display: inline-block;">
+                                                    Siguiente 
+                                                    <i class="bi bi-arrow-right-circle"></i>
+                                                </button>
                                             </small>
 
                                         </div>
@@ -614,8 +623,6 @@
 
                                                 </div>
 
-
-
                                             </div>
                                         </div>
                                     </div>
@@ -681,8 +688,6 @@
                                                     </div>
 
                                                 </div>
-
-
 
                                             </div>
                                         </div>
@@ -751,7 +756,7 @@
                         </div>
                     </div>
                     <!-- ****************************************** -->
-                    <div class="row Centrar  "><small>
+                    <div class="row Centrar"><small>
                             <button class="btnAceptar" id="btnAgregar" [disabled]="CabeceraForms.invalid"
                                 (click)="GuardarCabeceraDetalle(CabeceraForms.value)">Guardar</button>
                             <button class="btnCancelar ml-3" (click)="CerrarModales()">Cancelar</button>
