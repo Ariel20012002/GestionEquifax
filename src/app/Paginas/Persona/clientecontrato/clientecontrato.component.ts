@@ -6,7 +6,8 @@ import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
 import { ArchivoEliminar, Cliente_ContratoI, DetalleDocumentosI, EstadoSeguimientoI, 
-GestorI, Tipo_TelefonoI, CabeceraDocumentos } from 'src/app/Modelos/response.interface';
+GestorI, Tipo_TelefonoI, CabeceraDocumentos, 
+Cabercera_DocumentosI} from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
 @Component({
@@ -139,7 +140,8 @@ export class ClientecontratoComponent implements OnInit {
   ListaSegClienteContrato: any[] = [];
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
-
+  CabeceraDocInf!: Cabercera_DocumentosI | null;
+  
   ListarElementos(num: number) {
     this.GetBusquedaPor('');
     if (num === 1) {
@@ -176,7 +178,7 @@ export class ClientecontratoComponent implements OnInit {
       )
     .subscribe();
   }
-
+  
   ListarCCS(parametro: string, tipo: number) {
     this.ListaSegClienteContrato = [];
     this.loading = true;
@@ -355,6 +357,7 @@ export class ClientecontratoComponent implements OnInit {
       this.ClienteCForms.get('clicon_fecha_in')?.disable()
       this.ClienteCForms.get('clicon_fecha_mod')?.disable()
       this.ClienteCForms.get('clicon_esactivo')?.disable()
+      this.CabeceraInfoForms.get('observacion')?.disable();
     }
     if (num === 1) { //activos
       this.ClienteCForms.get('cli_con_id')?.enable()
@@ -536,6 +539,16 @@ export class ClientecontratoComponent implements OnInit {
     cab_doc_secarga: new FormControl(true)
   });
 
+  CabeceraInfoForms = new FormGroup({
+    observacion: new FormControl(''),
+  });
+
+  ResetCabeceraInfoForms() {
+    this.CabeceraInfoForms.reset({
+      observacion: ''
+    })
+  }
+
   /***************************************************************************************************** */
   fecha() {
     const fechaActual = new Date();
@@ -579,13 +592,14 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
+  /*
   ActualizaEstado(elemento: Tipo_TelefonoI) {
     elemento.tiptelf_esactivo = (
       elemento.tiptelf_esactivo == '1' ? 0 : 1
     ).toString();
     this.api.PutTipo_Telefono(elemento).subscribe((x) => this.ListarElementos(1));
   }
-
+  */
   EliminarElemento(elemento: string) {
     console.log(elemento);
     //const archivo:ArchivoEliminar={  url: 'E:\\bakendEquifax\\BackEndEquifax\\BackEndEquifax\\wwwroot\\Archivos\\' + elemento};
@@ -1047,17 +1061,27 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   pdfSrc: string | undefined;
-  abrirPDF(ruta: string | undefined) {
-    if (ruta) {
+  TituloFormularioAgregarCabecera = '';
+  abrirPDF(ruta: string | undefined, datos: any) {
+    if (ruta && datos) {
       this.pdfSrc = ruta;
+      this.CabeceraInfoForms.patchValue({
+        observacion: datos.observacion
+      });
       console.log(this.pdfSrc);
-      this.AbrirModalPreview(this.pdfSrc);
+      this.AbrirModalPreview(this.pdfSrc, 1);
     }
   }
 
   bTipo: string = "";
-  AbrirModalPreview(ruta: string) {
+  AbrirModalPreview(ruta: string, num: number) {
     this.bTipo = this.obtenerExtensionDeArchvio(ruta)
+    if (num == 0) {
+      this.TituloFormularioAgregarCabecera = 'Agregar';
+    } else {
+      this.TituloFormularioAgregarCabecera = 'Editar';
+    }
+    
     setTimeout(() => {
       const modal = document.getElementById('ModalPreview');
       if (modal) {
@@ -1065,6 +1089,12 @@ export class ClientecontratoComponent implements OnInit {
       }
     }, 0);
   }
+
+  CargarElementoCabecera(datos: any) {
+    this.CabeceraInfoForms.patchValue({
+      observacion: datos.observacion
+    });
+  }  
 
   obtenerNombresDeArchvio(url: string): string {
     const partes = url.split('/');

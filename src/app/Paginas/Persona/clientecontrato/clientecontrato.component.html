@@ -16,8 +16,9 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="CerrarListaElemento()"><i
-                                        class="fa-solid fa-house"></i></button>
+                                <button class="btnHome" (click)="CerrarListaElemento()">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
                             </div>
                             <div class="btn-group float-right" role="group">
 
@@ -136,7 +137,7 @@
                                                     <div class="col-sm-6">
                                                         <strong>Dirección:</strong><br />
                                                         <span class="text-muted">{{ contrato.cont_direccion }}</span>
-                                                    </div>
+                                                    </div>/
                                                 </div>
 
                                                 <div class="row mb-2">
@@ -163,7 +164,6 @@
                                     </div>
                                 </div>
                             </div>
-
 
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                                 <form [formGroup]="ClienteCForms">
@@ -401,11 +401,11 @@
                                     <tr>
                                         <th style="width: 10px">#</th>
                                         <th id="ThGestor">Gestor</th>
-                                        <!-- <th>Cliente</th> -->
                                         <th id="ThFechaG">F. Generada</th>
                                         <th id="ThEstado">Estado</th>
                                         <th id="ThEntregaD">D. Entregados</th>
                                         <th id="ThCargaD">D. Carga</th>
+                                        <!-- <th>Observacion</th> -->
                                         <th class="OcultarMax450px">Modificación</th>
                                         <th id="ThUltimoI">U. Interactuar</th>
                                     </tr>
@@ -423,7 +423,7 @@
                                                 *ngIf="datos.documnetosEntregados?.archivos && datos.documnetosEntregados.archivos.length > 0">
                                                 <button
                                                     *ngFor="let archivo of datos.documnetosEntregados.archivos; let i = index"
-                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo)">
+                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo, datos)">
                                                     <i class="fa-regular fa-file-lines"></i>
                                                 </button>
                                             </ng-container>
@@ -437,7 +437,7 @@
                                                 *ngIf="datos.documentosCargados?.archivos && datos.documentosCargados.archivos.length > 0">
                                                 <button
                                                     *ngFor="let archivo of datos.documentosCargados.archivos; let i = index"
-                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo)">
+                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo, datos)">
                                                     <i class="fa-regular fa-file-lines"></i>
                                                 </button>
                                             </ng-container>
@@ -446,6 +446,7 @@
                                                 Sin documentos
                                             </span>
                                         </td>
+                                        <!-- <td>{{datos.observacion}}</td> -->
                                         <td class="OcultarMax450px">{{datos.clicon_fecha_up ==
                                             null?'':Fechas.fechaCortaAbt(datos.clicon_fecha_up)}}</td>
                                         <td>
@@ -577,9 +578,10 @@
                                                             for="cab_doc_observacion">Observacion</label>
                                                         <Section>
                                                             <div class="error-message" *ngIf="ClienteCForms.get('cab_doc_observacion')?.hasError('required') 
-                                                    && ClienteCForms.get('cab_doc_observacion')?.touched">
-                                                                <span style="color: brown;">*Este campo es
-                                                                    obligatorio.</span>
+                                                            && ClienteCForms.get('cab_doc_observacion')?.touched">
+                                                                <span style="color: brown;">
+                                                                    *Este campo es obligatorio.
+                                                                </span>
                                                             </div>
                                                         </Section>
                                                     </div>
@@ -612,9 +614,10 @@
                                                                         formControlName="cab_doc_secarga" name="estado"
                                                                         id="cab_doc_secarga">
                                                                     <label class="custom-control-label"
-                                                                        for="cab_doc_secarga">{{
-                                                                        CabeceraForms.get('cab_doc_secarga')?.value ===
-                                                                        false ? 'Entrega' : 'Carga' }}</label>
+                                                                        for="cab_doc_secarga">
+                                                                        {{CabeceraForms.get('cab_doc_secarga')?.value ===
+                                                                        false ? 'Entrega' : 'Carga' }}
+                                                                    </label>
                                                                 </div>
                                                             </div>
 
@@ -765,8 +768,9 @@
                 </div>
             </div>
         </section>
-        <section class="modal" id="ModalPreview" *ngIf="pdfSrc != ''" style="max-width: 100vw; max-height: 100vh;">
-            <div class="modal__container" style="width: 100%; height: 100%; background-color: #f8f9fa;">
+
+        <!-- <section class="modal" id="ModalPreview" *ngIf="pdfSrc != ''" style="max-width: 100vw; max-height: 100vh;">
+            <div class="modal__container" style="width: 100%; height: 190%; background-color: #f8f9fa;">
                 <div class="col-sm alert alert-success" style="height: 100%;">
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center">
@@ -789,9 +793,59 @@
                             [showHandToolButton]="true" style="width: 100%; height: 100%;">
                         </ngx-extended-pdf-viewer>
                     </div>
+                    <div class="col-md-6">
+                        <form [formGroup]="CabeceraInfoForms">
+                            <h2 class="modal-title m-0">
+                                <div class="form-group">
+                                    <span>&nbsp;Observacion:&nbsp;</span>
+                                    <textarea type="text" class="form-control" id="observacion"
+                                    placeholder="" formControlName="observacion"></textarea>     
+                                </div>
+                            </h2>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+        <section class="modal" id="ModalPreview" *ngIf="pdfSrc != ''">
+            <div class="modal__container" style="width: 100%; height: 100%;">
+                <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+                    <div class="-flex align-items-center justify-content-between mb-2">
+                        <form [formGroup]="CabeceraInfoForms">
+                            <h2 class="modal-title m-0">
+                                <div class="form-group">
+                                    <span>&nbsp;Observacion:&nbsp;</span>
+                                    <button type="button" (click)="CerrarModales()" class="btn btn-close float-right"></button>
+                                    <textarea type="text" class="form-control" id="observacion"
+                                    placeholder="" formControlName="observacion"></textarea>     
+                                </div>
+                            </h2>
+                        </form>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center">
+                            <ng-container *ngIf="bTipo === 'pdf'; else imagenTipo">
+                                <i class="fa-solid fa-file-pdf text-danger me-2 fs-4"></i>
+                                <h2 class="modal-title m-0">Documento PDF</h2>
+                            </ng-container>
+                            <ng-template #imagenTipo>
+                                <i class="fa-solid fa-file-image text-primary me-2 fs-4"></i>
+                                <h2 class="modal-title m-0">Imagen</h2>
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center align-items-center"
+                        style="width: 100%; height: calc(100% - 50px);">
+                        <img *ngIf="bTipo === 'jpg' || bTipo === 'png' || bTipo === 'jpeg' || bTipo === 'svg'" [src]="pdfSrc"
+                            style="max-width: 100%; max-height: 100%; object-fit: contain;" />
+                        <ngx-extended-pdf-viewer *ngIf="bTipo === 'pdf'" [src]="pdfSrc" [handTool]="false"
+                            [showHandToolButton]="true" style="width: 100%; height: 100%;">
+                        </ngx-extended-pdf-viewer>
+                    </div>
                 </div>
             </div>
         </section>
+
         <router-outlet></router-outlet>
     </div>
 </div>
