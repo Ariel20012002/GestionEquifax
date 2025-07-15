@@ -1528,8 +1528,10 @@ export class GestionesComponent implements OnInit {
     telf_id: new FormControl(0, Validators.required),
     per_id: new FormControl(0, Validators.required),
     tiptelf_id: new FormControl('', Validators.required),
+    /*
     idoperadoratelefonica: new FormControl(''),
     telf_detalleplanoperadoratelefonica: new FormControl(''),
+    */
     telf_numero: new FormControl('', [Validators.required,this.validar.validarLongitudMinMax(7,13),this.validar.VFN_SoloNumeros()]),
     telf_predeterminado: new FormControl(true),
     telf_estado: new FormControl(''),
@@ -1544,8 +1546,10 @@ export class GestionesComponent implements OnInit {
       telf_id: 0,
       per_id: 0,
       tiptelf_id: '',
+      /*
       idoperadoratelefonica: '',
       telf_detalleplanoperadoratelefonica: '',
+      */
       telf_numero: '',
       telf_predeterminado: true,
       telf_estado: '',
@@ -1688,8 +1692,11 @@ export class GestionesComponent implements OnInit {
       telf_id: datos.telf_id,
       per_id: datos.per_id,
       tiptelf_id: datos.tiptelf_id,
+
+      /*
       idoperadoratelefonica: datos.idoperadoratelefonica,
       telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
+      */
       telf_numero: datos.telf_numero,
       telf_descripcion: datos.telf_descripcion,
       telf_predeterminado: datos.telf_predeterminado  === '1' ? true : false,

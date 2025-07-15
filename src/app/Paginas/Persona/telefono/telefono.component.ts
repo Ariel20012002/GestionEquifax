@@ -244,8 +244,8 @@ export class TelefonoComponent implements OnInit {
     telf_id: new FormControl(0, Validators.required),
     per_id: new FormControl('', Validators.required),
     tiptelf_id: new FormControl('', Validators.required),
-    idoperadoratelefonica: new FormControl(''),
-    telf_detalleplanoperadoratelefonica: new FormControl(''),
+    // idoperadoratelefonica: new FormControl(''),
+    // telf_detalleplanoperadoratelefonica: new FormControl(''),
     telf_numero: new FormControl('', [Validators.required,this.validar.validarLongitudMinMax(7,13),this.validar.VFN_SoloNumeros()]),
     telf_predeterminado: new FormControl(true),
     telf_estado: new FormControl(''),
@@ -263,8 +263,8 @@ export class TelefonoComponent implements OnInit {
       telf_id: 0,
       per_id: '',
       tiptelf_id: '',
-      idoperadoratelefonica: '',
-      telf_detalleplanoperadoratelefonica: '',
+      // idoperadoratelefonica: '',
+      // telf_detalleplanoperadoratelefonica: '',
       telf_numero: '',
       telf_predeterminado: true,
       telf_estado: '',
@@ -284,8 +284,8 @@ export class TelefonoComponent implements OnInit {
       this.TelefonosForms.get('telf_id')?.disable();
       this.TelefonosForms.get('per_id')?.disable();
       this.TelefonosForms.get('tiptelf_id')?.disable();
-      this.TelefonosForms.get('idoperadoratelefonica')?.disable();
-      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.disable();
+      // this.TelefonosForms.get('idoperadoratelefonica')?.disable();
+      // this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.disable();
       this.TelefonosForms.get('telf_numero')?.disable();
       this.TelefonosForms.get('telf_predeterminado')?.disable();
       this.TelefonosForms.get('telf_estado')?.disable();
@@ -302,8 +302,8 @@ export class TelefonoComponent implements OnInit {
       this.TelefonosForms.get('telf_id')?.enable();
       this.TelefonosForms.get('per_id')?.enable();
       this.TelefonosForms.get('tiptelf_id')?.enable();
-      this.TelefonosForms.get('idoperadoratelefonica')?.enable();
-      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.enable();
+      // this.TelefonosForms.get('idoperadoratelefonica')?.enable();
+      // this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.enable();
       this.TelefonosForms.get('telf_numero')?.enable();
       this.TelefonosForms.get('telf_predeterminado')?.enable();
       this.TelefonosForms.get('telf_estado')?.enable();
@@ -319,8 +319,8 @@ export class TelefonoComponent implements OnInit {
       //edicion
       this.TelefonosForms.get('per_id')?.enable();
       this.TelefonosForms.get('tiptelf_id')?.enable();
-      this.TelefonosForms.get('idoperadoratelefonica')?.enable();
-      this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.enable();
+      // this.TelefonosForms.get('idoperadoratelefonica')?.enable();
+      // this.TelefonosForms.get('telf_detalleplanoperadoratelefonica')?.enable();
       this.TelefonosForms.get('telf_numero')?.enable();
       this.TelefonosForms.get('telf_predeterminado')?.enable();
       this.TelefonosForms.get('telf_estado')?.enable();
@@ -438,8 +438,10 @@ export class TelefonoComponent implements OnInit {
       telf_id: datos.telf_id,
       per_id: datos.per_id,
       tiptelf_id: datos.tiptelf_id,
-      idoperadoratelefonica: datos.idoperadoratelefonica,
-      telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
+      
+      // idoperadoratelefonica: datos.idoperadoratelefonica,
+      // telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
+      
       telf_numero: datos.telf_numero,
       telf_descripcion: datos.telf_descripcion,
       telf_predeterminado: datos.telf_predeterminado  === '1' ? true : false,
