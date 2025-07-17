@@ -359,7 +359,7 @@
                     <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
                     <section class="expand-bottom" *ngIf="TituloFormulario == ''">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);"
-                            *ngIf="!loading ;else loadingOrError">
+                            *ngIf="!loading; else loadingOrError">
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
                                 *ngIf="ListaSegClienteContrato.length != 0">
                                 <div class="float-right clearfix">
@@ -405,7 +405,7 @@
                                         <th id="ThEstado">Estado</th>
                                         <th id="ThEntregaD">D. Entregados</th>
                                         <th id="ThCargaD">D. Carga</th>
-                                        <!-- <th>Observacion</th> -->
+                                        <!-- <th>Observacion</th>  -->
                                         <th class="OcultarMax450px">Modificación</th>
                                         <th id="ThUltimoI">U. Interactuar</th>
                                     </tr>
@@ -705,7 +705,7 @@
                                 <tr>
                                     <th>Url</th>
                                     <th>Nombre</th>
-                                    <th>Observación</th>
+                                    <th>Comentario</th>
                                     <th>Extensión</th>
                                     <th>Estado</th>
                                     <th>Acciones</th>
@@ -769,8 +769,8 @@
             </div>
         </section>
 
-        <section class="modal" id="ModalPreview" *ngIf="pdfSrc != ''">
-            <div class="modal__container" style="width: 100%; height: 100%;">
+        <section class="modal" id="ModalPreview" *ngIf="pdfSrc != ''" style="max-width: 100vw; max-height: 100vh;">
+            <div class="modal__container" style="width: 100%;">
                 <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
                     <div class="-flex align-items-center justify-content-between mb-2">
                         <form [formGroup]="CabeceraInfoForms">
@@ -779,7 +779,18 @@
                                     <span>&nbsp;Observacion:&nbsp;</span>
                                     <button type="button" (click)="CerrarModales()" class="btn btn-close float-right"></button>
                                     <textarea type="text" class="form-control" id="observacion"
-                                    placeholder="" formControlName="observacion"></textarea>     
+                                    placeholder="" formControlName="observacion"
+                                    style="pointer-events: none; background-color: #e9ecef;"
+                                    ></textarea>     
+                                </div>
+                            </h2>
+                            <h2 class="modal-title m-0">
+                                <div class="form-group">
+                                    <span>&nbsp;Comentario:&nbsp;</span>
+                                    <textarea type="text" class="form-control" id="comentario"
+                                    placeholder="" formControlName="comentario"
+                                    style="pointer-events: none; background-color: #e9ecef;"
+                                    ></textarea>     
                                 </div>
                             </h2>
                         </form>

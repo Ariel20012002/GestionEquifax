@@ -541,11 +541,13 @@ export class ClientecontratoComponent implements OnInit {
 
   CabeceraInfoForms = new FormGroup({
     observacion: new FormControl(''),
+    comentario: new FormControl('')
   });
 
   ResetCabeceraInfoForms() {
     this.CabeceraInfoForms.reset({
-      observacion: ''
+      observacion: '',
+      comentario: ''
     })
   }
 
@@ -1066,7 +1068,8 @@ export class ClientecontratoComponent implements OnInit {
     if (ruta && datos) {
       this.pdfSrc = ruta;
       this.CabeceraInfoForms.patchValue({
-        observacion: datos.observacion
+        observacion: datos.observacion,
+        comentario: datos.comentario
       });
       console.log(this.pdfSrc);
       this.AbrirModalPreview(this.pdfSrc, 1);
@@ -1081,7 +1084,7 @@ export class ClientecontratoComponent implements OnInit {
     } else {
       this.TituloFormularioAgregarCabecera = 'Editar';
     }
-    
+
     setTimeout(() => {
       const modal = document.getElementById('ModalPreview');
       if (modal) {
