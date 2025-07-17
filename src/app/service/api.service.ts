@@ -3041,6 +3041,29 @@ constructor(
       })
     );
   }
+  GetBusquedaExternaMod(
+    codigo: number,
+    rango: number,
+    gestor:number
+  ): Observable<ResponseI> {
+  const direccion = `${this.url}busqueda/consultaGestion/${codigo}/${rango}/${gestor}`;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
 
   //********************* GESTIONAR *********************** */
   GetGestionarFracionadoFiltro(filtro: GestionarPropio): Observable<ResponseI> {

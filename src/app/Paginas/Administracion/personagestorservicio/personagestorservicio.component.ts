@@ -60,6 +60,11 @@ export class PersonagestorservicioComponent implements OnInit {
   
   ServicioGestor: any[] = [];
   Servicio: ResultadoServicioI[] = this.permisos.servicio;
+  // ****************************************** OTROS ELEMENTOS *****************************************************************
+  tipoBusqueda: any[] = [
+    { id: 1, name: 'Cedula', value:'1'},
+    { id: 2, name: 'Ruc', value:'2'}
+  ];
 
   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   BuscarForms = new FormGroup({
@@ -68,7 +73,31 @@ export class PersonagestorservicioComponent implements OnInit {
     servicio: new FormControl('0', Validators.required),
     gestor: new FormControl('0', Validators.required)
   });
+  consultaForm = new FormGroup({
+    identificacion: new FormControl('', Validators.required),
+    servicio: new FormControl('0', Validators.required),
+    tipo: new FormControl('0', Validators.required)
+  });
 
+  realizarConsultaExterna(datos:any)
+  {
+    console.log(datos)
+     this.api
+      .GetBusquedaExternaMod(datos.identificacion,Number(datos.tipo),Number(datos.servicio))
+      .pipe(
+        map((tracks) => {
+          console.log(tracks['data']);
+          
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+
+  }
   ResetBuscarForms() {
     this.BuscarForms.reset({
       identificacion: '',
