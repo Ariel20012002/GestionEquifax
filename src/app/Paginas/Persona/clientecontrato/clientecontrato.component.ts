@@ -553,6 +553,11 @@ export class ClientecontratoComponent implements OnInit {
     })
   }
 
+
+  evitarCambioCheckBox(event: Event) {
+    event.preventDefault(); 
+  }
+
   /***************************************************************************************************** */
   fecha() {
     const fechaActual = new Date();
