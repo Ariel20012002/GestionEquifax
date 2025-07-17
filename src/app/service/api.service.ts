@@ -3301,7 +3301,7 @@ constructor(
     );
   }
 
-  PostClienteContrato(elemento:Cliente_ContratoI): Observable<any> {
+  PostClienteContrato(elemento: Cliente_ContratoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -3323,7 +3323,7 @@ constructor(
     );
   }
 
-  PutClienteContrato(elemento:Cliente_ContratoI): Observable<any> {
+  PutClienteContrato(elemento: Cliente_ContratoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };

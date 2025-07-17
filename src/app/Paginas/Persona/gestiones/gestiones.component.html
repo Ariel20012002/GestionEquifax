@@ -1202,7 +1202,7 @@
 
                             <select style="height: 35px;" class="form-select" formControlName="corr_tip_id"
                                 (click)="TipoCorreoList.length > 0?null:ListarTipoCorreos()">
-                                <option  value="" disabled selected>
+                                <option value="" disabled selected>
                                     Seleccione ...
                                 </option>
                                 <option *ngIf="TipoCorreoList.length == 0" disabled>
@@ -1240,7 +1240,8 @@
                                             <label class="custom-control-label"
                                                 for="cor_predeterminado">{{CorreosForms.get('cor_predeterminado')!.value
                                                 == false ?
-                                                'NO' : 'SI'}}</label>
+                                                'NO' : 'SI'}}
+                                            </label>
                                         </div>
                                     </div>
                                 </div>
@@ -1315,7 +1316,7 @@
                                 Dirección</span>
                             <select class="form-select" formControlName="dir_tip_id"
                                 (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
-                                <option  value="" disabled selected>
+                                <option value="" disabled selected>
                                     Seleccione ...
                                 </option>
                                 <option *ngIf="TipoDireccionList.length == 0" disabled>Cargando ...
@@ -1499,7 +1500,7 @@
 
                             <select style="height: 35px;" class="form-select" formControlName="tiptelf_id"
                                 (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
-                                <option  value="" disabled selected>
+                                <option value="" disabled selected>
                                     Seleccione ...
                                 </option>
                                 <option *ngIf="TipoTelefonoList.length == 0" disabled>Cargando ...
@@ -1542,10 +1543,9 @@
 
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
-                                <span>Número</span>
                                 <input type="email" class="form-control" id="telf_numero" placeholder=""
                                     formControlName="telf_numero">
-                                
+                                <label class="truncate-text" for="telf_numero">Número</label>
                                 <Section>
                                     <div class="error-message" *ngIf="TelefonosForms.get('telf_numero')?.hasError('required') 
                                         && TelefonosForms.get('telf_numero')?.touched">
@@ -1597,7 +1597,7 @@
                         <div class="col-md-6" *ngIf="TituloFormularioAgregarTelefonos != 'Agregar'">
                             <span>Estado Telf.</span>
                             <select class="form-select" style="height: 35px;" formControlName="telf_estado">
-                                <option value="" disabled selected>
+                                <option value="" disabled>
                                     Seleccione ...
                                 </option>
                                 <option *ngFor="let s of Estado" [value]="s.value">

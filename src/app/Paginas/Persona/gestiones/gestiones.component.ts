@@ -1700,7 +1700,7 @@ export class GestionesComponent implements OnInit {
       telf_numero: datos.telf_numero,
       telf_descripcion: datos.telf_descripcion,
       telf_predeterminado: datos.telf_predeterminado  === '1' ? true : false,
-      telf_estado: datos.telf_estado,
+      telf_estado: datos.telf_estado ?? '',
       telf_fecha_mod: this.fechas.fechaFormato(datos.telf_fecha_mod),
       telf_esactivo: datos.telf_esactivo === '1' ? true : false,
       telf_origendatos: datos.telf_origendatos
