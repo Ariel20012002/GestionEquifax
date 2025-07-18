@@ -401,6 +401,7 @@ export class ServicioComponent implements OnInit {
     elemento.serv_esactivo = (elemento.serv_esactivo == '1' ? 0 : 1).toString();
     this.api.PutServicio(elemento).subscribe((x) => this.ListarElementos(1));
   }
+  
   EliminarElemento(elemento: ServicioI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
