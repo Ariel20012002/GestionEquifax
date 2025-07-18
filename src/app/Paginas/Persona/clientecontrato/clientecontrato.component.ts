@@ -871,50 +871,6 @@ export class ClientecontratoComponent implements OnInit {
     );
   }
 
-  CerrarModales() {
-    let contid = this.route.snapshot.paramMap.get('contid');
-    let gesidg = this.route.snapshot.paramMap.get('gesidg');
-
-    // primero remueve la clase si el modal existe
-    const modalPreview = document.getElementById('ModalPreview');
-  
-    if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
-    } 
-    else if (modalPreview) {
-      modalPreview.classList.remove('modal--show');
-    } 
-    else {
-      this.CerrarAgregarEditarElemento();
-      this.TextoFiltro.patchValue('');
-    }
-
-    // else {
-    //   this.valorPasar = 0;
-    //   this.ocultarEs = '';
-    /*
-          if (modalPreview) {
-            modalPreview.classList.remove('modal--show');
-          }
-    */
-    //   // luego borra la ruta
-    //   this.pdfSrc = "";
-
-    //   const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
-    //   if (modalAgregarEditar) {
-    //     modalAgregarEditar.classList.remove('modal--show');
-    //   }
-    // }
-  }
-
-  CerrarModalesInfo() {
-    const modalPreviewObsInfo = document.getElementById('ModalPreviewObsInfo');
-
-    if (modalPreviewObsInfo) {
-      modalPreviewObsInfo.classList.remove('modal--show');
-    }
-  }
-
   TituloSuscripcion = '';
   DetallesSuscripcion: DetalleDocumentosI[] = [];
 
@@ -1133,6 +1089,62 @@ export class ClientecontratoComponent implements OnInit {
         modal.classList.add('modal--show');
       }
     }, 0);
+  }
+
+  VerContrato() {
+    (<HTMLElement>document.getElementById('ModalContrato')).classList.add(
+      'modal--show'
+    );
+  }
+
+  CerrarModalContrato() {
+    (<HTMLElement>document.getElementById('ModalContrato')).classList.remove(
+      'modal--show'
+    );
+  }
+
+  CerrarModales() {
+    let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+
+    // primero remueve la clase si el modal existe
+    const modalPreview = document.getElementById('ModalPreview');
+  
+    if (contid && gesidg) {
+      this.router.navigate(['/contrato']);
+    } 
+    else if (modalPreview) {
+      modalPreview.classList.remove('modal--show');
+    } 
+    else {
+      this.CerrarAgregarEditarElemento();
+      this.TextoFiltro.patchValue('');
+    }
+
+    // else {
+    //   this.valorPasar = 0;
+    //   this.ocultarEs = '';
+    /*
+          if (modalPreview) {
+            modalPreview.classList.remove('modal--show');
+          }
+    */
+    //   // luego borra la ruta
+    //   this.pdfSrc = "";
+
+    //   const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
+    //   if (modalAgregarEditar) {
+    //     modalAgregarEditar.classList.remove('modal--show');
+    //   }
+    // }
+  }
+
+  CerrarModalesInfo() {
+    const modalPreviewObsInfo = document.getElementById('ModalPreviewObsInfo');
+
+    if (modalPreviewObsInfo) {
+      modalPreviewObsInfo.classList.remove('modal--show');
+    }
   }
 
   obtenerNombresDeArchvio(url: string): string {

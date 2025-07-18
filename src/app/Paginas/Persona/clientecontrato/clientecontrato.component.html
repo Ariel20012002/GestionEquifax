@@ -21,8 +21,9 @@
                                 </button>
                             </div>
                             <div class="btn-group float-right" role="group">
-                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"><i
-                                    class="bi bi-info-circle"></i></button>
+                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown" (click)="VerContrato()">
+                                    <i class="bi bi-info-circle"></i>
+                                </button>
                             </div>
                         </div>
 
@@ -63,11 +64,16 @@
                                             <div class="col-md-9">
                                                 <div class="row mb-2">
                                                     <div class="col-sm-6">
-                                                        <strong>A. Comercial:</strong> {{
-                                                        contrato.cont_actividadcomercial }}
+                                                        <strong>A. Comercial:</strong> 
+                                                        <span class="text-muted">
+                                                            {{ contrato.cont_actividadcomercial }}
+                                                        </span>
                                                     </div>
                                                     <div class="col-sm-6">
-                                                        <strong>Contactos:</strong> {{ contrato.cont_contactos }}
+                                                        <strong>Contactos:</strong> 
+                                                        <span class="text-muted">
+                                                            {{ contrato.cont_contactos }}
+                                                        </span>
                                                     </div>
                                                 </div>
 
@@ -79,7 +85,7 @@
                                                     <div class="col-sm-6">
                                                         <strong>Dirección:</strong><br />
                                                         <span class="text-muted">{{ contrato.cont_direccion }}</span>
-                                                    </div>/
+                                                    </div>
                                                 </div>
 
                                                 <div class="row mb-2">
@@ -101,6 +107,7 @@
                                                             contrato.tplea_descripcion }}</span>
                                                     </div>
                                                 </div>
+                                                
                                             </div>
                                         </div>
                                     </div>
@@ -678,6 +685,93 @@
                                 </div>
                             </h2>
                         </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="modal" id="ModalContrato">
+            <div class="modal__container ">
+                <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+                    <button type="button" (click)="CerrarModalContrato()" class="btn btn-close float-right"></button>
+                    <h2 class="modal__title Centrar">Ver Contrato</h2>
+                    <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                        <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                            <div class="container" *ngIf="contrato">
+                                <div class="row mb-4">
+                                    <!-- Foto y nombre -->
+                                    <div class="col-md-3 text-center mb-3">
+                                        <br>
+                                        <img class="img-fluid rounded-circle mb-2"
+                                            style="width: 100px; height: 100px;"
+                                            src="./assets/Imagenes/user2-160x160.jpg" alt="Foto de perfil">
+                                        <h5 class="mb-0"><strong>{{ contrato.per_nombrecompleto }}</strong></h5>
+                                        <small class="text-muted"><strong>ID:</strong> {{
+                                            contrato.per_identificacion }}</small>
+                                    </div>
+
+                                    <!-- Datos generales -->
+                                    <div class="col-md-9">
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6">
+                                                <strong>A. Comercial:</strong> 
+                                                <span class="text-muted">
+                                                    {{ contrato.cont_actividadcomercial }}
+                                                </span>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <strong>Contactos:</strong> 
+                                                <span class="text-muted">
+                                                    {{ contrato.cont_contactos }}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6">
+                                                <strong>Correos:</strong><br />
+                                                <span class="text-muted">{{ contrato.cont_correos }}</span>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <strong>Dirección:</strong><br />
+                                                <span class="text-muted">{{ contrato.cont_direccion }}</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6">
+                                                <strong>Monto:</strong> <span class="text-muted"> {{
+                                                    contrato.cont_monto }}</span><br />
+                                                <strong>Razón Social:</strong> <span class="text-muted"> {{
+                                                    contrato.cont_razonsocial }}</span><br />
+                                                <strong>Referencia:</strong> <span class="text-muted"> {{
+                                                    contrato.cont_referencia }}</span><br />
+                                                <strong>RUC:</strong> <span class="text-muted"> {{
+                                                    contrato.cont_ruc }}</span>
+                                            </div>
+
+                                            <div class="col-sm-6">
+                                                <strong>Tipo Plan:</strong> <span class="text-muted"> {{
+                                                    contrato.cont_tipoplan }}</span><br />
+                                                <strong>Descripcion:</strong> <span class="text-muted"> {{
+                                                    contrato.tplea_descripcion }}</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6">
+                                                <strong>Tipo Lead:</strong> <span class="text-muted"> {{
+                                                    contrato.tplea_descripcion }}</span><br />
+                                                <strong>Forma de Pago:</strong> <span class="text-muted"> {{
+                                                    contrato.cont_formapago }}</span><br />
+                                                <strong>Gestor que genero el contrato:</strong> <span class="text-muted"> {{
+                                                    contrato.gestorquegenera }}</span><br />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
