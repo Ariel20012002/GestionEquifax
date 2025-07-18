@@ -1,4 +1,4 @@
-import { Component, Injectable, OnInit  } from '@angular/core';
+import { Component, Injectable, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CookieService } from 'ngx-cookie-service';
 import { catchError, map } from 'rxjs';
@@ -520,7 +520,6 @@ export class ProductoservicioComponent implements OnInit {
         ThServicio.style.color = '';
       }
     }
-
   }  
 
   VaciarFiltro() {
@@ -536,8 +535,13 @@ export class ProductoservicioComponent implements OnInit {
       'ThTipo'
     ) as HTMLInputElement;
 
+    const ThServicio = document.getElementById(
+      'ThServicio'
+    ) as HTMLInputElement;
+
     ThNombre.style.color = '';
     ThTipo.style.color = '';
+    ThServicio.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
