@@ -877,16 +877,18 @@ export class ClientecontratoComponent implements OnInit {
 
     // primero remueve la clase si el modal existe
     const modalPreview = document.getElementById('ModalPreview');
-
+  
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
     } 
     else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
-    } else {
+    } 
+    else {
       this.CerrarAgregarEditarElemento();
       this.TextoFiltro.patchValue('');
     }
+
     // else {
     //   this.valorPasar = 0;
     //   this.ocultarEs = '';
@@ -903,6 +905,14 @@ export class ClientecontratoComponent implements OnInit {
     //     modalAgregarEditar.classList.remove('modal--show');
     //   }
     // }
+  }
+
+  CerrarModalesInfo() {
+    const modalPreviewObsInfo = document.getElementById('ModalPreviewObsInfo');
+
+    if (modalPreviewObsInfo) {
+      modalPreviewObsInfo.classList.remove('modal--show');
+    }
   }
 
   TituloSuscripcion = '';
@@ -1094,6 +1104,31 @@ export class ClientecontratoComponent implements OnInit {
 
     setTimeout(() => {
       const modal = document.getElementById('ModalPreview');
+      if (modal) {
+        modal.classList.add('modal--show');
+      }
+    }, 0);
+  }
+
+  abrirObservacion(datos: any) {
+    if (datos) {
+      this.CabeceraInfoForms.patchValue({
+        observacion: datos.observacion || '',
+        //comentario: datos.detalle_documento.comentario || ''
+      });
+      this.AbrirModalObservacionPreview(1);
+    }
+  }
+
+  AbrirModalObservacionPreview(num: number) {
+    if (num == 0) {
+      this.TituloFormularioAgregarCabecera = 'Agregar';
+    } else {
+      this.TituloFormularioAgregarCabecera = 'Editar';
+    }
+
+    setTimeout(() => {
+      const modal = document.getElementById('ModalPreviewObsInfo');
       if (modal) {
         modal.classList.add('modal--show');
       }
