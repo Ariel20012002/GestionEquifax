@@ -491,7 +491,7 @@ export interface Detalle_DocumentosI
   det_doc_esactivo: string;
 }
 
-export interface DetalleDocumentosI{
+export interface DetalleDocumentosI {
   det_doc_nombre?: string;
   det_doc_extension?: string;
   det_doc_ruta?: string;
@@ -499,7 +499,7 @@ export interface DetalleDocumentosI{
   det_doc_esactivo?: string;
 }
 
-export interface CabeceraDocumentos{
+export interface CabeceraDocumentos {
   cli_con_id: number;
   cab_doc_gestorsubeid: number;
   cab_doc_aprobado: string;
@@ -507,8 +507,49 @@ export interface CabeceraDocumentos{
   cab_doc_tipo?: string;
   cab_doc_esactivo?: string;
   cab_doc_secarga?: string;
-  contid:number;
-  detalles:DetalleDocumentosI[];
+  contid: number;
+  detalles: DetalleDocumentosI[];
+}
+
+export interface InformacionSRII {
+  infosri_id: number;
+  per_id: number;
+  infosri_actividadeconomica: string;
+  infosri_nombrecomercial: string;
+  infosri_nombrereplegal: string;
+  infosri_estadoruc: string;
+  infosri_idtipoidentificacion: number;
+  infosri_identificacion: string;
+  infosri_tipocontribuyente: number;
+  infosri_regimen: number;
+  infosri_categoria: number;
+  infosri_fecha_act: Date;
+  infosri_fecha_desact: Date;
+  infosri_fecha_in: Date;
+  infosri_fecha_mod: Date;
+  infosri_esactivo: string;
+}
+
+export interface CalificadorI {
+  calif_id: number;
+  calif_calificacion: string;
+  calif_descripcion: string;
+  calif_fecha_act: Date;
+  calif_fecha_desact: Date;
+  calif_fecha_in: Date;
+  calif_fecha_up: Date;
+  calif_esactivo: string;
+}
+
+export interface ScoreI {
+  sco_id: number;
+  calif_id: number;
+  sco_score: number;
+  sco_fecha_act: Date;
+  sco_fecha_desact: Date;
+  sco_fecha_in: Date;
+  sco_fecha_up: Date;
+  sco_esactivo: string;
 }
 
 ////////////////////////////////////////////////  COMPLEMENTOS NECESARIOS ////////////////////////////////////////////////////////////
