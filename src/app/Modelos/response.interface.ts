@@ -190,6 +190,9 @@ export interface PersonaI {
   per_estado: string;
   per_id_ultima_gestion: number;
   per_fecha_ultima_gest: string;
+  per_esdesea?: string;
+  per_esvendido?: string;
+  per_ges_id_contrato?: number;
   per_fecha_in: Date;
   per_fecha_mod: Date;
   per_fecha_act: Date;

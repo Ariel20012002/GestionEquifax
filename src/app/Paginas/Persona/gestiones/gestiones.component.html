@@ -638,23 +638,23 @@
                                                                                         </h5>
                                                                                     </div>
                                                                                 </div>
-                                                                                <div class="col-sm-4">
-                                                                                    <div class="box-profile">
-                                                                                        <h5 class="text-center">
-                                                                                            Aprobacion:&nbsp;
-                                                                                            <strong class="small">
-                                                                                                {{AsignacionInf?.pgs_esaprobacion
-                                                                                                == "1" ? "Si" : "No"}}
-                                                                                            </strong>
-                                                                                        </h5>
-                                                                                    </div>
-                                                                                </div>
+                                                                                <!-- // <div class="col-sm-4">
+                                                                                //     <div class="box-profile">
+                                                                                //         <h5 class="text-center">
+                                                                                //             Aprobacion:&nbsp;
+                                                                                //             <strong class="small">
+                                                                                //                 {{AsignacionInf?.pgs_esaprobacion
+                                                                                //                 == "1" ? "Si" : "No"}}
+                                                                                //             </strong>
+                                                                                //         </h5>
+                                                                                //     </div>
+                                                                                // </div> -->
                                                                                 <div class="col-sm-4">
                                                                                     <div class="box-profile">
                                                                                         <h5 class="text-center">Desea el
                                                                                             Servicio:&nbsp;
                                                                                             <strong class="small">
-                                                                                                {{AsignacionInf?.pgs_esnodesea
+                                                                                                {{PersonaInf?.per_esdesea
                                                                                                 == "1" ? "No" : "Si"}}
                                                                                             </strong>
                                                                                         </h5>
@@ -1117,9 +1117,12 @@
                                                         </div>
                                                     </div>
 
+                                                    <!-- <div class="card-footer"
+                                                        style="background-color: var(--color-formulario-terciario);"
+                                                        *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' && asg.pgs_esnodesea != '1'"> -->
                                                     <div class="card-footer"
                                                         style="background-color: var(--color-formulario-terciario);"
-                                                        *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' && asg.pgs_esnodesea != '1'">
+                                                        *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_esdesea != '0'">
                                                         <div class="row Centrar">
                                                             <small>
                                                                 <button class="btnAceptar ml-2"
