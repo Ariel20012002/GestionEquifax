@@ -619,9 +619,11 @@ export class GestionesComponent implements OnInit {
 
   UltimaGestion() {
     let filtro: FiltroGestion = {
-      tipo: 12,
+      // tipo: 12,
+      tipo: 11,
       identificacion: this.GestionLlamadaForms.get('per_id')?.value.toString()!,
-      nombres_persona: this.GestionLlamadaForms.get('pgs_id')?.value.toString()!,
+      // nombres_persona: this.GestionLlamadaForms.get('pgs_id')?.value.toString()!,
+      nombres_persona: this.GestionLlamadaForms.get('serv_id')?.value.toString()!,
       servicio: [0],
       gestor: Number(this.Usuario.ges_id),
       estado: 0,
@@ -1143,31 +1145,31 @@ export class GestionesComponent implements OnInit {
       telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(), 6),
       correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(), 7),
     })
-      .pipe(
-        catchError(error => {
-          this.alerta.ErrorAlRecuperarElementos();
-          return of({ telefonos: [], correos: [], gestiones: [] });
-        })
-      )
-      .subscribe(({ telefonos, correos }) => {
-        this.ListaTelefonosObj = telefonos['data'];
-        this.ListaCorreosObj = correos['data'];
-        this.telefonosFormArray.clear();
-        this.ListaTelefonosObj.forEach(() =>
-          this.telefonosFormArray.push(
-            new FormGroup({ seleccionado: new FormControl(false) })
-          )
-        );
-        this.correosFormArray.clear();
-        this.ListaCorreosObj.forEach(() =>
-          this.correosFormArray.push(
-            new FormGroup({ seleccionado: new FormControl(false) })
-          )
-        );
+    .pipe(
+      catchError(error => {
+        this.alerta.ErrorAlRecuperarElementos();
+        return of({ telefonos: [], correos: [], gestiones: [] });
+      })
+    )
+    .subscribe(({ telefonos, correos }) => {
+      this.ListaTelefonosObj = telefonos['data'];
+      this.ListaCorreosObj = correos['data'];
+      this.telefonosFormArray.clear();
+      this.ListaTelefonosObj.forEach(() =>
+        this.telefonosFormArray.push(
+          new FormGroup({ seleccionado: new FormControl(false) })
+        )
+      );
+      this.correosFormArray.clear();
+      this.ListaCorreosObj.forEach(() =>
+        this.correosFormArray.push(
+          new FormGroup({ seleccionado: new FormControl(false) })
+        )
+      );
 
-        this.loading = false;
+      this.loading = false;
 
-      });
+    });
   }
 
   // ****************************************** LLAMADA A METODOS PARA LA GESTION *****************************************************************
