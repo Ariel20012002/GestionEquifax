@@ -43,7 +43,7 @@ import {
 })
 
 export class GestionesComponent implements OnInit {
-
+Object = Object;  
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -52,6 +52,14 @@ export class GestionesComponent implements OnInit {
     public validar: TipoDeTexto,
     private router: Router
   ) { }
+identificacionBusqueda = '';
+  buscarPersona() {
+    if (!this.identificacionBusqueda.trim()) { return; }
+    console.log(this.identificacionBusqueda)
+    // this.api.getPersona(this.identificacionBusqueda).subscribe(per => {
+    //   this.PersonaInf = per ?? null;
+    // });
+  }
 
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
@@ -62,7 +70,9 @@ export class GestionesComponent implements OnInit {
     const currentUrl = this.router.url;
 
     if (currentUrl.includes('nuevaGestion')) {
+      console.log(this.PersonaInf)
       this.TituloFormulario = 'Agregar';
+
       this.AgregarEditarElemento(1); // modo Agregar
     }else{
       
@@ -950,7 +960,7 @@ export class GestionesComponent implements OnInit {
   }
 
   // ****************************************** INFORMACION DEL CLIENTE (PERSONA)  *****************************************************************
-  PersonaInf!: PersonaI | null;
+  PersonaInf: PersonaI | null = null;
   ServicioInf!: ServicioI | null;
   TipoVistaInfPersona: number = 0;
   AsignacionInf!: Persona_Gestor_ServicioI | null;
