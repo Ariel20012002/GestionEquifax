@@ -34,7 +34,10 @@ import {
     ContratoI,
     Cliente_ContratoI,
     ArchivoEliminar,
-    CabeceraDocumentos
+    CabeceraDocumentos,
+    InformacionSRII,
+    CalificadorI,
+    ScoreI
 } from '../Modelos/response.interface';
 
 export class Encriptacion { 
@@ -75,6 +78,9 @@ export class Encriptacion {
         | ContratoI
         | ArchivoEliminar
         | CabeceraDocumentos
+        | InformacionSRII
+        | CalificadorI
+        | ScoreI
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);
@@ -133,11 +139,11 @@ export class Encriptacion {
         return decryptedText;
     }
 
-    private  base64URLEncode(input: string): string {
+    private base64URLEncode(input: string): string {
         return btoa(input).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
     }
 
-    private  base64URLDecode(input: string): string {
+    private base64URLDecode(input: string): string {
         const pad = (4 - (input.length % 4)) % 4;
         const base64 = (input + "===".slice(0, pad)).replace(/-/g, '+').replace(/_/g, '/');
         return atob(base64);
