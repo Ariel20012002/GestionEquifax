@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import { 
+import {
   ResultadoGestorI,
   ResultadoMenuI,
-  ResultadoPermisosI 
+  ResultadoPermisosI
 } from '../../Modelos/login.interface';
 import { ApiService } from '../../service/api.service';
 @Component({
@@ -12,18 +12,18 @@ import { ApiService } from '../../service/api.service';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
-export class SidebarComponent implements OnInit{
+export class SidebarComponent implements OnInit {
 
   ImgPerfil: string = '';
   constructor(
     private router: Router,
     private api: ApiService,
     private cookeService: CookieService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-      this.ImgPerfil = this.cookeService.get('img').trim();
-      this.SubMenus();
+    this.ImgPerfil = this.cookeService.get('img').trim();
+    this.SubMenus();
   }
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
 
@@ -56,7 +56,7 @@ export class SidebarComponent implements OnInit{
         elemento.men_url === 'tiposervicio' ||
         elemento.men_url === 'tipotelefono' ||
         elemento.men_url === 'servicio' ||
-        elemento.men_url === 'usuarios' 
+        elemento.men_url === 'usuarios'
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
@@ -66,7 +66,7 @@ export class SidebarComponent implements OnInit{
         elemento.men_url === 'direccion' ||
         elemento.men_url === 'gestionllamada' ||
         elemento.men_url === 'persona' ||
-        elemento.men_url === 'telefono'||
+        elemento.men_url === 'telefono' ||
         elemento.men_url === 'contrato'
         /*
         ||
@@ -74,19 +74,47 @@ export class SidebarComponent implements OnInit{
         */
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+    this.Menus1 = this.Menus.reduce((acc: any[], elemento: any) => {
+      const url = elemento.men_url?.toLowerCase();
+      const descripcion = elemento.men_descripcion?.toUpperCase().trim();
 
-    this.Menus1 = this.Menus.filter((elemento: any, index: any) => {
-      return (
-        //elemento.men_url === 'contratogenerado' ||
-        elemento.men_url === 'contrato' ||
-        elemento.men_url === 'descargarcertificado'||
-        elemento.men_url === 'cargar' ||
-        elemento.men_url === 'configuracion' ||
-        elemento.men_url === 'gestionesrealizadas' ||
-        elemento.men_url === 'gestiones' ||
-        elemento.men_url === 'reportes'
-      );
-    }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+      if (
+        url === 'contrato' ||
+        url === 'descargarcertificado' ||
+        url === 'cargar' ||
+        url === 'configuracion' ||
+        url === 'gestionesrealizadas' ||
+        url === 'reportes'
+      ) {
+        acc.push(elemento);
+      } else if (descripcion === 'GESTIONAR') {
+        acc.push({
+          men_descripcion: 'GESTIONAR',
+          men_icono: elemento.men_icono || 'fas fa-handshake',
+          submenus: [
+            { men_descripcion: 'Por Gestionar', men_url: 'gestionar/gestiones' },
+            { men_descripcion: 'Nueva Gestion', men_url: 'gestionar/nuevaGestion' }
+          ]
+        });
+      }
+
+      return acc;
+    }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
+
+    console.log('Menus1 final:', this.Menus1);
+
+
+
+
+    // this.Menus1.unshift({
+    //   men_descripcion: 'GESTIONAR',
+    //   men_icono: 'fas fa-handshake',
+    //   submenus: [
+    //     { men_descripcion: 'Registrar gestión', men_url: 'gestionar/registrar' },
+    //     { men_descripcion: 'Historial', men_url: 'gestionar/historial' }
+    //   ]
+    // });
+
 
     /*
     this.MenuGestion = this.Menus.filter((elemento: any, index: any) => {
@@ -108,7 +136,11 @@ export class SidebarComponent implements OnInit{
     this.MenuClienteCount = MenuCliente.length;
     //this.MenuGestionarExiste = MenuGestionar.length > 0 ? true : false;
   }
+  getIdFromDescripcion(texto: string): string {
+    return 'sub' + texto.replace(/\s+/g, '');
+  }
+
 
   Menus1: any[] = [];
-  MenuGestion: any[] = [];   
+  MenuGestion: any[] = [];
 }
