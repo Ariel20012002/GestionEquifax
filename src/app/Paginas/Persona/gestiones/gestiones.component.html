@@ -1250,18 +1250,16 @@
                                                     ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
-                                                <button
-                                                    *ngIf="LecturaEscritura != 0 
-                                                && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO'].includes(datos.estado_pgs)"
-                                                    class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
-                                                    (click)="GenerarContrato(datos)">
+                                                <button *ngIf="LecturaEscritura != 0 
+                                                && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO'].includes(datos.estado_per)" 
+                                                class="ml-2 btnContrato" ngbTooltip="Generar Contrato" (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>
                                                 </button>
                                             </div>
                                         </td>
                                         <td>{{datos.identificacion}}</td>
                                         <td>{{datos.nombres_per}}</td>
-                                        <td>{{datos.estado_pgs}}</td>
+                                        <td>{{datos.estado_per}}</td>
                                         <td>{{datos.gestor}}</td>
                                         <td>{{datos.servicio}}</td>
                                         <td>{{datos.ultima_gestion == null || datos.ultima_gestion ==
