@@ -70,7 +70,6 @@ identificacionBusqueda = '';
     const currentUrl = this.router.url;
 
     if (currentUrl.includes('nuevaGestion')) {
-      console.log(this.PersonaInf)
       this.TituloFormulario = 'Agregar';
 
       this.AgregarEditarElemento(1); // modo Agregar
@@ -216,13 +215,22 @@ identificacionBusqueda = '';
     servicio: new FormControl(0, Validators.required),
     gestor: new FormControl(0, Validators.required),
   });
-
+  busquedaForms = new FormGroup({
+    identificacion: new FormControl('', Validators.required),
+    servicio: new FormControl(0, Validators.required)
+  });
   ResetBuscarForms() {
     this.BuscarForms.reset({
       identificacion: '',
       nombres_persona: '',
       servicio: 0,
       gestor: 0
+    });
+  }
+  ResetbusquedaForms() {
+    this.busquedaForms.reset({
+      identificacion: '',
+      servicio: 0
     });
   }
 
@@ -984,6 +992,7 @@ identificacionBusqueda = '';
   }
 
   BuscarInfPersona(dato: any, tipo: number) {
+    console.log(dato)
     const CargandoLoad = document.getElementById(
       'Cargando'
     ) as HTMLInputElement;
@@ -996,6 +1005,7 @@ identificacionBusqueda = '';
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
       servicio: dato.serv_id,
     };
+    console.log(filtro);
 
     this.api
       .GetGestionarFracionadoFiltro(filtro)
@@ -1150,6 +1160,7 @@ identificacionBusqueda = '';
   }
 
   CargarDatosPersona(per_id: number) {
+    console.log(per_id)
     this.loading = true;
     forkJoin({
       telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(), 6),
