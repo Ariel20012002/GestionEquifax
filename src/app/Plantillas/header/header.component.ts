@@ -17,6 +17,7 @@ import { interval, Subscription, take } from 'rxjs';
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
+
 export class HeaderComponent implements OnInit {
   constructor(
     private router: Router,
@@ -38,44 +39,44 @@ export class HeaderComponent implements OnInit {
   MenuAdminitCount!: number;
   MenuClienteCount!: number;
   
- async SubMenus() {
-  this.SubMenu = this.Menus.filter((elemento: any, index: any) => {
-    return (
-    elemento.men_url === 'inicio' ||
-    elemento.men_url === 'usuarios' ||
-    elemento.men_url === 'gestion'
-    );
-  }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
-  let MenuAdministracion = this.Menus.filter((elemento: any, index: any) => {
-    return (
-      elemento.men_url === 'cantones' ||
-      elemento.men_url === 'estado' ||
-      elemento.men_url === 'estadoseguimiento' ||
-      elemento.men_url === 'gestores' ||
-      elemento.men_url === 'menus' ||
-      elemento.men_url === 'paises' ||
-      elemento.men_url === 'parroquias' ||
-      elemento.men_url === 'planservicio' ||
-      elemento.men_url === 'productoservicio' ||
-      elemento.men_url === 'personagestorservicio' ||
-      elemento.men_url === 'provincias' ||
-      elemento.men_url === 'roles' ||
-      elemento.men_url === 'tipocorreo' ||
-      elemento.men_url === 'tipodireccion' ||
-      elemento.men_url === 'tipolead' ||
-      elemento.men_url === 'tiposervicio' ||
-      elemento.men_url === 'tipotelefono' ||
-      elemento.men_url === 'servicio' ||
-      elemento.men_url === 'usuarios'
-    );
-  }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+  async SubMenus() {
+    this.SubMenu = this.Menus.filter((elemento: any, index: any) => {
+      return (
+      elemento.men_url === 'inicio' ||
+      elemento.men_url === 'usuarios' ||
+      elemento.men_url === 'gestion'
+      );
+    }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+    let MenuAdministracion = this.Menus.filter((elemento: any, index: any) => {
+      return (
+        elemento.men_url === 'cantones' ||
+        elemento.men_url === 'estado' ||
+        elemento.men_url === 'estadoseguimiento' ||
+        elemento.men_url === 'gestores' ||
+        elemento.men_url === 'menus' ||
+        elemento.men_url === 'paises' ||
+        elemento.men_url === 'parroquias' ||
+        elemento.men_url === 'planservicio' ||
+        elemento.men_url === 'productoservicio' ||
+        elemento.men_url === 'personagestorservicio' ||
+        elemento.men_url === 'provincias' ||
+        elemento.men_url === 'roles' ||
+        elemento.men_url === 'tipocorreo' ||
+        elemento.men_url === 'tipodireccion' ||
+        elemento.men_url === 'tipolead' ||
+        elemento.men_url === 'tiposervicio' ||
+        elemento.men_url === 'tipotelefono' ||
+        elemento.men_url === 'servicio' ||
+        elemento.men_url === 'usuarios'
+      );
+    }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
-  let MenuCliente = this.Menus.filter((elemento: any, index: any) => {
-    return elemento.men_url === 'gestionllamada';
-  }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
-  this.MenuAdminitCount = MenuAdministracion.length;
-  this.MenuClienteCount = MenuCliente.length;
- }
+    let MenuCliente = this.Menus.filter((elemento: any, index: any) => {
+      return elemento.men_url === 'gestionllamada';
+    }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+    this.MenuAdminitCount = MenuAdministracion.length;
+    this.MenuClienteCount = MenuCliente.length;
+  }
 
   ngOnInit(): void {
     this.SubMenus();
@@ -105,14 +106,12 @@ export class HeaderComponent implements OnInit {
       });
   }
 
-
   ngOnDestroy(): void {
     // Cancelar la suscripción si el componente se destruye
     if (this.countdownSubscription) {
       this.countdownSubscription.unsubscribe();
     }
   }
-
 
   SeleccionServicio(servicioId: Number, nombre: string) {
     this.cookeService.delete('serv_id');
@@ -122,7 +121,6 @@ export class HeaderComponent implements OnInit {
     this.cookeService.set('servicio_desc', nombre);
     location.reload();
   }
-
 
   CerrarSesion() {
     Swal.fire({
@@ -152,6 +150,7 @@ export class HeaderComponent implements OnInit {
       }
     });
   }
+
   modalSesionCerrada(mensaje: string) {
     Swal.fire({
       position: 'top-end',
@@ -162,7 +161,7 @@ export class HeaderComponent implements OnInit {
     });
   }
 
-  InicioServicio(servicio:any){
+  InicioServicio(servicio:any) {
     console.log(servicio)
     let id = this.route.snapshot.paramMap.get('id');
     let val = this.route.snapshot.paramMap.get('val');

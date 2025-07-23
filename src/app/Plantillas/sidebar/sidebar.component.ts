@@ -25,6 +25,7 @@ export class SidebarComponent implements OnInit {
     this.ImgPerfil = this.cookeService.get('img').trim();
     this.SubMenus();
   }
+  
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
 
   Menus: ResultadoMenuI[] = this.permisos.menu;
@@ -74,10 +75,11 @@ export class SidebarComponent implements OnInit {
         */
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+
     this.Menus1 = this.Menus.reduce((acc: any[], elemento: any) => {
       const url = elemento.men_url?.toLowerCase();
       const descripcion = elemento.men_descripcion?.toUpperCase().trim();
-
+  
       if (
         url === 'contrato' ||
         url === 'descargarcertificado' ||
@@ -92,8 +94,60 @@ export class SidebarComponent implements OnInit {
           men_descripcion: 'GESTIONAR',
           men_icono: elemento.men_icono || 'fas fa-handshake',
           submenus: [
-            { men_descripcion: 'Por Gestionar', men_url: 'gestionar/gestiones' },
-            { men_descripcion: 'Nueva Gestion', men_url: 'gestionar/nuevaGestion' }
+            {men_icono:'fa-solid fa-bars-progress', men_descripcion: 'POR GESTIONAR', men_url: 'gestionar/gestiones' },
+            {men_icono:'fa-solid fa-plus', men_descripcion: 'NUEVA GESTION', men_url: 'gestionar/nuevaGestion' }
+          ]
+        });
+      }
+
+      return acc;
+    }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
+
+    this.Menus2 = this.Menus.filter((elemento: any, index: any) => {
+      return (
+        //elemento.men_url === 'contratogenerado' ||
+        elemento.men_url === 'gestionesrealizadas' 
+      );
+    }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
+    
+    this.Menus3 = this.Menus.reduce((acc: any[], elemento2: any) => {
+      const descripcionmenu2 = elemento2.men_descripcion?.toUpperCase().trim();
+      const url = elemento2.men_url?.toLowerCase();
+      if (descripcionmenu2 === 'CONTRATO') {
+        acc.push({
+          men_descripcion: 'CONTRATO',
+          men_icono: elemento2.men_icono || 'fa-solid fa-file-contract',
+          submenus2: [
+            { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONTRATOS GENERADOS', men_url: 'ontrato/contratosgenerados' },
+            { men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONTRATO POR GENERAR', men_url: 'contrato/nuevocontrato' }
+          ]
+        });
+      }
+
+      return acc;
+    }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
+    /*
+    this.Menus1 = this.Menus.reduce((acc: any[], elemento: any) => {
+      const url = elemento.men_url?.toLowerCase();
+      const descripcion = elemento.men_descripcion?.toUpperCase().trim();
+
+      
+      if (
+        url === 'contrato' ||
+        url === 'descargarcertificado' ||
+        url === 'cargar' ||
+        url === 'configuracion' ||
+        url === 'gestionesrealizadas' ||
+        url === 'reportes'
+      ) {
+        acc.push(elemento);
+      } else if (descripcion === 'GESTIONAR') {
+        acc.push({
+          men_descripcion: 'GESTIONAR',
+          men_icono: elemento.men_icono || 'fas fa-handshake',
+          submenus: [
+            { men_descripcion: 'POR GESTIONAR', men_url: 'gestionar/gestiones' },
+            { men_descripcion: 'NUEVA GESTION', men_url: 'gestionar/nuevaGestion' }
           ]
         });
       }
@@ -102,7 +156,7 @@ export class SidebarComponent implements OnInit {
     }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
 
     console.log('Menus1 final:', this.Menus1);
-
+    */
 
 
 
@@ -140,7 +194,13 @@ export class SidebarComponent implements OnInit {
     return 'sub' + texto.replace(/\s+/g, '');
   }
 
+  getIdFromDescripcionMenu2(texto: string): string {
+    return 'sub2' + texto.replace(/\s+/g, '');
+  }
 
-  Menus1: any[] = [];
+  Menus1: any [] = [];
+  Menus2: any[] = [];
+  Menus3: any[] = [];
+  Menus4: any[] = [];
   MenuGestion: any[] = [];
 }

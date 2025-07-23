@@ -91,39 +91,68 @@
                         </li> -->
 
                         <li class="nav-item" *ngFor="let menu of Menus1">
-                            <ng-container *ngIf="menu.submenus; else enlaceSimple">
+                            <ng-container *ngIf="menu.submenus">
                                 <!-- Menú con submenús -->
                                 <a class="nav-link" href="#" data-bs-toggle="collapse"
                                     [attr.data-bs-target]="'#' + getIdFromDescripcion(menu.men_descripcion)">
                                     <i class="{{menu.men_icono}}"></i>
-                                    <p class="d-flex justify-content-between align-items-center w-100">
-                                        <span>{{ menu.men_descripcion }}</span>
-                                        <i class="fas fa-chevron-down ms-2"></i>
-                                          <span class="badge badge-info ms-2" *ngIf="menu.submenus?.length > 0">
-                                            {{ menu.submenus.length }}
-                                        </span>
+                                    <p>
+                                        &nbsp;&nbsp;{{ menu.men_descripcion }}
+                                        <i class="right fas fa-chevron-down ms-2"></i>
                                     </p>
                                 </a>
-                                <ul class="nav collapse" [attr.id]="getIdFromDescripcion(menu.men_descripcion)">
+                                <ul class="nav collapse" 
+                                [attr.id]="getIdFromDescripcion(menu.men_descripcion)">
                                     <li class="nav-item" *ngFor="let sub of menu.submenus">
                                         <a class="nav-link" [href]="'#/' + sub.men_url">
-                                            <i class="fas fa-angle-right"></i>
-                                            <p>{{ sub.men_descripcion }}</p>
+                                            <p>
+                                                &nbsp;&nbsp;
+                                                <i class="{{sub.men_icono}}"></i>
+                                                &nbsp;&nbsp;
+                                                {{ sub.men_descripcion }}
+                                            </p>
                                         </a>
                                     </li>
                                 </ul>
                             </ng-container>
-
-                            <ng-template #enlaceSimple>
-                                <!-- Menú normal -->
-                                <a class="nav-link" [href]="'#/' + menu.men_url">
-                                    <i class="{{menu.men_icono}}"></i>
-                                    <p>{{ menu.men_descripcion }}</p>
-                                </a>
-                            </ng-template>
                         </li>
 
+                         <li class="nav-item" *ngFor="let menu of Menus2">
+                            <a href="#/{{menu.men_url}}" class="nav-link">
+                                <i class="{{menu.men_icono}}"></i>
+                                <p>
+                                    &nbsp;&nbsp;{{menu.men_descripcion}}
+                                    <!-- <span class="right badge badge-info">{{menu.count}}</span> -->
+                                </p>
+                            </a>
+                        </li>
 
+                        <li class="nav-item" *ngFor="let menu of Menus3">
+                            <ng-container *ngIf="menu.submenus2">
+                                <!-- Menú con submenús -->
+                                <a class="nav-link" href="#" data-bs-toggle="collapse"
+                                    [attr.data-bs-target]="'#' + getIdFromDescripcionMenu2(menu.men_descripcion)">
+                                    <i class="{{menu.men_icono}}"></i>
+                                    <p>
+                                        &nbsp;&nbsp;{{ menu.men_descripcion }}
+                                        <i class="right fas fa-chevron-down ms-2"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav collapse" 
+                                [attr.id]="getIdFromDescripcionMenu2(menu.men_descripcion)">
+                                    <li class="nav-item" *ngFor="let sub2 of menu.submenus2">
+                                        <a class="nav-link" [href]="'#/' + sub2.men_url">
+                                            <p>
+                                                &nbsp;&nbsp;
+                                                <i class="{{sub2.men_icono}}"></i>
+                                                &nbsp;&nbsp;
+                                                {{ sub2.men_descripcion }}
+                                            </p>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </ng-container>
+                        </li>
 
                         <!-- <li class="nav-item">
                             <a href="" class="nav-link">
