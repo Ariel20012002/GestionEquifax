@@ -193,13 +193,14 @@ export interface PersonaI {
   per_esdesea?: string;
   per_esvendido?: string;
   per_ges_id_contrato?: number;
+  per_escontgenerado?: string;
   per_fecha_in: Date;
   per_fecha_mod: Date;
   per_fecha_act: Date;
   per_fecha_desact: Date;
   per_esactivo: string;
   per_fallecido: string;
-  per_fecha_creacion:string;
+  per_fecha_creacion: string;
 }
 
 export interface Persona_Gestor_ServicioI {
@@ -440,6 +441,7 @@ export interface ContratoI
   cont_direccion: string
   cont_referencia: string;
   cont_monto: string;
+  cont_dardebaja: string;
   cont_gestor_in: string;
   cont_gestor_mod: string;
   cont_gestor_rem: string;
