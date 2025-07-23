@@ -80,16 +80,7 @@ export class SidebarComponent implements OnInit {
       const url = elemento.men_url?.toLowerCase();
       const descripcion = elemento.men_descripcion?.toUpperCase().trim();
   
-      if (
-        url === 'contrato' ||
-        url === 'descargarcertificado' ||
-        url === 'cargar' ||
-        url === 'configuracion' ||
-        url === 'gestionesrealizadas' ||
-        url === 'reportes'
-      ) {
-        acc.push(elemento);
-      } else if (descripcion === 'GESTIONAR') {
+      if (descripcion === 'GESTIONAR') {
         acc.push({
           men_descripcion: 'GESTIONAR',
           men_icono: elemento.men_icono || 'fas fa-handshake',
@@ -110,22 +101,23 @@ export class SidebarComponent implements OnInit {
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
     
-    this.Menus3 = this.Menus.reduce((acc: any[], elemento2: any) => {
-      const descripcionmenu2 = elemento2.men_descripcion?.toUpperCase().trim();
-      const url = elemento2.men_url?.toLowerCase();
-      if (descripcionmenu2 === 'CONTRATO') {
+    this.Menus3 = this.Menus.reduce((acc: any[], elemento: any) => {
+      const descripcionmenu = elemento.men_descripcion?.toUpperCase().trim();
+      const url = elemento.men_url?.toLowerCase();
+      if (descripcionmenu === 'CONTRATOS') {
         acc.push({
-          men_descripcion: 'CONTRATO',
-          men_icono: elemento2.men_icono || 'fa-solid fa-file-contract',
-          submenus2: [
-            { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONTRATOS GENERADOS', men_url: 'ontrato/contratosgenerados' },
-            { men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONTRATO POR GENERAR', men_url: 'contrato/nuevocontrato' }
+          men_descripcion: 'CONTRATOS',
+          men_icono: elemento.men_icono || 'fa-solid fa-file-contract',
+          submenus: [
+            { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONT. GENERADOS', men_url: 'contratos/contratosgenerados' },
+            { men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONT. POR GENERAR', men_url: 'contratos/nuevocontrato' }
           ]
         });
       }
 
       return acc;
     }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
+
     /*
     this.Menus1 = this.Menus.reduce((acc: any[], elemento: any) => {
       const url = elemento.men_url?.toLowerCase();
@@ -192,10 +184,6 @@ export class SidebarComponent implements OnInit {
   }
   getIdFromDescripcion(texto: string): string {
     return 'sub' + texto.replace(/\s+/g, '');
-  }
-
-  getIdFromDescripcionMenu2(texto: string): string {
-    return 'sub2' + texto.replace(/\s+/g, '');
   }
 
   Menus1: any [] = [];

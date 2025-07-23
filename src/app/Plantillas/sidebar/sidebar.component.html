@@ -128,10 +128,10 @@
                         </li>
 
                         <li class="nav-item" *ngFor="let menu of Menus3">
-                            <ng-container *ngIf="menu.submenus2">
+                            <ng-container *ngIf="menu.submenus">
                                 <!-- Menú con submenús -->
                                 <a class="nav-link" href="#" data-bs-toggle="collapse"
-                                    [attr.data-bs-target]="'#' + getIdFromDescripcionMenu2(menu.men_descripcion)">
+                                    [attr.data-bs-target]="'#' + getIdFromDescripcion(menu.men_descripcion)">
                                     <i class="{{menu.men_icono}}"></i>
                                     <p>
                                         &nbsp;&nbsp;{{ menu.men_descripcion }}
@@ -139,14 +139,14 @@
                                     </p>
                                 </a>
                                 <ul class="nav collapse" 
-                                [attr.id]="getIdFromDescripcionMenu2(menu.men_descripcion)">
-                                    <li class="nav-item" *ngFor="let sub2 of menu.submenus2">
-                                        <a class="nav-link" [href]="'#/' + sub2.men_url">
+                                [attr.id]="getIdFromDescripcion(menu.men_descripcion)">
+                                    <li class="nav-item" *ngFor="let sub of menu.submenus">
+                                        <a class="nav-link" [href]="'#/' + sub.men_url">
                                             <p>
                                                 &nbsp;&nbsp;
-                                                <i class="{{sub2.men_icono}}"></i>
+                                                <i class="{{sub.men_icono}}"></i>
                                                 &nbsp;&nbsp;
-                                                {{ sub2.men_descripcion }}
+                                                {{ sub.men_descripcion }}
                                             </p>
                                         </a>
                                     </li>
