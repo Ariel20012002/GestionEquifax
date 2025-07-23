@@ -24,7 +24,15 @@ export class PersonaComponent implements OnInit {
 
   ngOnInit(): void {
     this.ListarElementos(1);
-  }
+
+    // Detecta cambios en el checkbox
+    this.PersonaForms.get('per_esempresa')?.valueChanges.subscribe(valor => {
+      this.esEmpresaSeleccionada = valor;
+    });
+
+    // Cargar valor inicial (por si ya viene del patchValue)
+    this.esEmpresaSeleccionada = this.PersonaForms.get('per_esempresa')?.value;
+  } 
 
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;  
@@ -39,6 +47,7 @@ export class PersonaComponent implements OnInit {
 
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
+  esEmpresaSeleccionada: boolean = true;
 
    // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
@@ -84,7 +93,7 @@ export class PersonaComponent implements OnInit {
   Genero: any[] = [
     { id: 1, name: 'Hombre', value:'M' },
     { id: 2, name: 'Mujer', value:'F' },
-    { id: 3, name: 'No responder', value:'0' },
+    { id: 3, name: 'No responder', value:'3' },
   ];
   EstadoCivil: any[] = [
     { id: 1, name: 'Soltero/a', value:'1' },
@@ -190,7 +199,7 @@ export class PersonaComponent implements OnInit {
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   PersonaForms = new FormGroup({
-    per_id: new FormControl( 0, Validators.required),
+    per_id: new FormControl(0, Validators.required),
     per_identificacion: new FormControl('', Validators.required),
     per_nombrecompleto: new FormControl('', Validators.required),
     per_fechanacimiento: new FormControl(this.Fechas.fecha()),
@@ -205,6 +214,7 @@ export class PersonaComponent implements OnInit {
     per_fecha_mod: new FormControl(this.Fechas.fecha()),
     per_estado: new FormControl(''),
     per_id_ultima_gestion: new FormControl(0),
+    per_fecha_creacion: new FormControl(this.Fechas.fecha()),
     per_esactivo: new FormControl(true),
     per_fallecido: new FormControl(true),
   }
@@ -216,8 +226,7 @@ export class PersonaComponent implements OnInit {
         'per_idtipodeidentificacion'
       ),
     ],
-  }
-  );
+  });
 
   ResetPersonaForms() {
     this.PersonaForms.reset({
@@ -236,6 +245,7 @@ export class PersonaComponent implements OnInit {
       per_fecha_mod: this.Fechas.fecha(),
       per_estado: '',
       per_id_ultima_gestion: 0,
+      per_fecha_creacion:'',
       per_esactivo: true,
       per_fallecido: true,
     });
@@ -258,6 +268,7 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_fecha_mod')?.disable()
       this.PersonaForms.get('per_estado')?.disable();
       this.PersonaForms.get('per_id_ultima_gestion')?.disable();
+      this.PersonaForms.get('per_fecha_creacion')?.disable();
       this.PersonaForms.get('per_esactivo')?.disable()
       this.PersonaForms.get('per_fallecido')?.disable()
     }
@@ -277,6 +288,7 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_fecha_mod')?.enable()
       this.PersonaForms.get('per_estado')?.enable();
       this.PersonaForms.get('per_id_ultima_gestion')?.enable();
+      this.PersonaForms.get('per_fecha_creacion')?.enable();
       this.PersonaForms.get('per_esactivo')?.enable()
       this.PersonaForms.get('per_fallecido')?.enable()
     }
@@ -289,9 +301,9 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_idestadocivil')?.enable()
       this.PersonaForms.get('per_esempresa')?.enable()
       this.PersonaForms.get('per_descripcion')?.enable()
+      this.PersonaForms.get('per_fecha_creacion')?.enable()
       this.PersonaForms.get('per_esactivo')?.enable()
       this.PersonaForms.get('per_fallecido')?.enable()
-  
     }
   }
 
@@ -320,10 +332,26 @@ export class PersonaComponent implements OnInit {
   GuardarObjeto(datos:any) {
     console.log(datos)
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+    if (this.esEmpresaSeleccionada) {
+      datos.per_genero = '3';           // No responder
+      datos.per_idestadocivil = '6';    // No especificado
+      datos.per_fallecido = '2';        // Código especial
+    } else {
+      datos.per_genero = datos.per_genero[0];              
+      datos.per_idestadocivil = datos.per_idestadocivil[0]; 
+      datos.per_fallecido = datos.per_fallecido.toString() === 'true' ? '1' : '0';
+    }
+
     datos.per_fechanacimiento = datos.per_fechanacimiento == '' ? minDate : datos.per_fechanacimiento;
-    datos.per_genero=datos.per_genero[0];
-    datos.per_idestadocivil=datos.per_idestadocivil[0];
-    datos.per_idtipodeidentificacion=Number(datos.per_idtipodeidentificacion);
+    datos.per_idtipodeidentificacion = Number(datos.per_idtipodeidentificacion);
+    datos.per_fecha_creacion = datos.per_fecha_creacion == '' ? minDate : datos.per_fecha_creacion;
+    datos.per_esactivo = datos.per_esactivo.toString() === 'true' ? '1' : '0';
+    datos.per_esempresa = datos.per_esempresa.toString() === 'true' ? '1' : '0';
+    /*
+    datos.per_fechanacimiento = datos.per_fechanacimiento == '' ? minDate : datos.per_fechanacimiento;
+    datos.per_genero = datos.per_genero[0];
+    datos.per_idestadocivil = datos.per_idestadocivil[0];
+    datos.per_idtipodeidentificacion = Number(datos.per_idtipodeidentificacion);
 
     datos.per_esactivo =
     datos.per_esactivo.toString() === 'true' ? '1' : '0';
@@ -335,6 +363,8 @@ export class PersonaComponent implements OnInit {
     datos.per_fallecido =
     datos.per_fallecido.toString() === 'true' ? '1' : '0';
 
+    datos.per_fecha_creacion = datos.per_fecha_creacion == '' ? minDate : datos.per_fecha_creacion;
+    */
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutPersona(datos)
@@ -376,8 +406,7 @@ export class PersonaComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
-              
+            else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
@@ -436,9 +465,10 @@ export class PersonaComponent implements OnInit {
       per_fecha_mod: this.Fechas.fechaFormato(datos.per_fecha_mod),
       per_estado: datos.per_estado,
       per_id_ultima_gestion: datos.per_id_ultima_gestion,
+      per_fecha_creacion:  this.Fechas.fechaActualCortaEnvio(datos.per_fecha_creacion),
       per_esactivo: datos.per_esactivo === '1' ? true : false,
     });
-
+    this.esEmpresaSeleccionada = this.PersonaForms.get('per_esempresa')?.value;
     this.AgregarEditarElemento(num);
   }
 

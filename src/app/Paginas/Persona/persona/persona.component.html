@@ -161,56 +161,44 @@
                                                 </Section>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
                                             <div class="form-floating mb-3">
                                                 <input type="date" class="form-control" id="per_fechanacimiento"
                                                     placeholder="" formControlName="per_fechanacimiento">
                                                 <label class="truncate-text" for="per_fechanacimiento">Fecha de Nacimiento</label>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Genero</span>
-                                                <select style="height: 35px;" class="form-select" 
-                                                formControlName="per_genero">
-                                                <option  value="" disabled selected>
-                                                    Seleccione ...
-                                                </option>
-                                                    <option *ngFor="let s of Genero"
-                                                        [value]="s.id">
-                                                        {{s.name}}
-                                                    </option>
-                                                </select>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="PersonaForms.get('per_genero')?.hasError('required') 
-                                                    && PersonaForms.get('per_genero')?.touched">
-                                                        <span style="color: brown;">*Campo obligatorio.</span>
-                                                    </div>
-                                                </Section>
+                                                    <span>Genero</span>
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="per_genero">
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option *ngFor="let s of Genero"
+                                                            [value]="s.id">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span><small>*</small>Estado Civil</span>
+                                                    <span>Estado Civil</span>
                                                     <select style="height: 35px;" class="form-select" 
                                                     formControlName="per_idestadocivil">
-                                                    <option  value="" disabled selected>
-                                                        Seleccione ...
-                                                    </option>
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
                                                         <option *ngFor="let s of EstadoCivil"
                                                             [value]="s.id">
                                                             {{s.name}}
                                                         </option>
                                                     </select>
-                                                    <Section>
-                                                        <div class="error-message" *ngIf="PersonaForms.get('per_idestadocivil')?.hasError('required') 
-                                                        && PersonaForms.get('per_idestadocivil')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
-                                                        </div>
-                                                    </Section>
                                                 </div>
                                             </div>
                                         </div>
@@ -235,7 +223,7 @@
                                             </div>
 
                                         </div>
-                                        <div class="col-lg-4 col-12">
+                                        <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
                                             <div class="Centrar">
                                                 <div class="btn-group">
                                                     <div class="form-group">
@@ -251,10 +239,15 @@
                                                                 'VIVO' : 'MUERTO'}}</label>
                                                         </div>
                                                     </div>
-
                                                 </div>
                                             </div>
-
+                                        </div>
+                                        <div class="col-lg-4 col-12" *ngIf="esEmpresaSeleccionada">
+                                            <div class="form-floating mb-3">
+                                                <input type="date" class="form-control" id="per_fecha_creacion"
+                                                    placeholder="" formControlName="per_fecha_creacion">
+                                                <label class="truncate-text" for="per_fecha_creacion">Fecha de Creacion (Empresa)</label>
+                                            </div>
                                         </div>
                                         <div id="descripcion"
                                             class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
@@ -325,7 +318,7 @@
 
                                         </div>
 
-                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="per_estado"
                                                     placeholder="" formControlName="per_estado">
