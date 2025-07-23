@@ -68,11 +68,8 @@ export class SidebarComponent implements OnInit {
         elemento.men_url === 'gestionllamada' ||
         elemento.men_url === 'persona' ||
         elemento.men_url === 'telefono' ||
-        elemento.men_url === 'contrato'
-        /*
-        ||
-        elemento.men_url === 'clientecontrato'
-        */
+        elemento.men_url === 'contrato' ||
+        elemento.men_url === 'informacionsri' 
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
@@ -117,40 +114,6 @@ export class SidebarComponent implements OnInit {
 
       return acc;
     }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
-
-    /*
-    this.Menus1 = this.Menus.reduce((acc: any[], elemento: any) => {
-      const url = elemento.men_url?.toLowerCase();
-      const descripcion = elemento.men_descripcion?.toUpperCase().trim();
-
-      
-      if (
-        url === 'contrato' ||
-        url === 'descargarcertificado' ||
-        url === 'cargar' ||
-        url === 'configuracion' ||
-        url === 'gestionesrealizadas' ||
-        url === 'reportes'
-      ) {
-        acc.push(elemento);
-      } else if (descripcion === 'GESTIONAR') {
-        acc.push({
-          men_descripcion: 'GESTIONAR',
-          men_icono: elemento.men_icono || 'fas fa-handshake',
-          submenus: [
-            { men_descripcion: 'POR GESTIONAR', men_url: 'gestionar/gestiones' },
-            { men_descripcion: 'NUEVA GESTION', men_url: 'gestionar/nuevaGestion' }
-          ]
-        });
-      }
-
-      return acc;
-    }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
-
-    console.log('Menus1 final:', this.Menus1);
-    */
-
-
 
     // this.Menus1.unshift({
     //   men_descripcion: 'GESTIONAR',
