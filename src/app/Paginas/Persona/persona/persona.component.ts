@@ -251,8 +251,8 @@ export class PersonaComponent implements OnInit {
     });
   }
 
-  ActDesControles(num:number){
-    if(num === 0){ //inactivos
+  ActDesControles(num:number) {
+    if(num === 0) { //inactivos
       this.PersonaForms.get('per_id')?.disable()
       this.PersonaForms.get('per_idtipodeidentificacion')?.disable()
       this.PersonaForms.get('per_identificacion')?.disable()
@@ -272,7 +272,7 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_esactivo')?.disable()
       this.PersonaForms.get('per_fallecido')?.disable()
     }
-    if(num === 1){ //activos
+    if(num === 1) { //activos
       this.PersonaForms.get('per_id')?.enable()
       this.PersonaForms.get('per_idtipodeidentificacion')?.enable()
       this.PersonaForms.get('per_identificacion')?.enable()
@@ -292,7 +292,7 @@ export class PersonaComponent implements OnInit {
       this.PersonaForms.get('per_esactivo')?.enable()
       this.PersonaForms.get('per_fallecido')?.enable()
     }
-    if(num === 2){ //edicion
+    if(num === 2) { //edicion
       this.PersonaForms.get('per_idtipodeidentificacion')?.enable()
       this.PersonaForms.get('per_identificacion')?.enable()
       this.PersonaForms.get('per_nombrecompleto')?.enable()
