@@ -2078,7 +2078,8 @@ tipoBusqueda: any[] = [
       this.ConstanteFraccion
     );
   }
-   TodasServicioList: ServicioI[] = [];
+  
+  TodasServicioList: ServicioI[] = [];
   ListarServicioT() {
     this.api
       .GetServicioFracionado(0, 0)

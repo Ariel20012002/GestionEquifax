@@ -400,7 +400,7 @@ export class DireccionComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -721,17 +721,17 @@ export class DireccionComponent implements OnInit {
   }
   
   VerPersona() {
-      this.PersonaForms.get('per_id')?.disable()
-      this.PersonaForms.get('per_idtipodeidentificacion')?.disable()
-      this.PersonaForms.get('per_identificacion')?.disable()
-      this.PersonaForms.get('per_nombrecompleto')?.disable()
-      this.PersonaForms.get('per_fechanacimiento')?.disable()
-      this.PersonaForms.get('per_genero')?.disable()
-      this.PersonaForms.get('per_idestadocivil')?.disable()
-      this.PersonaForms.get('per_esempresa')?.disable()
-      this.PersonaForms.get('per_descripcion')?.disable()
-      this.PersonaForms.get('per_esactivo')?.disable()
-      this.PersonaForms.get('per_fallecido')?.disable()
+    this.PersonaForms.get('per_id')?.disable()
+    this.PersonaForms.get('per_idtipodeidentificacion')?.disable()
+    this.PersonaForms.get('per_identificacion')?.disable()
+    this.PersonaForms.get('per_nombrecompleto')?.disable()
+    this.PersonaForms.get('per_fechanacimiento')?.disable()
+    this.PersonaForms.get('per_genero')?.disable()
+    this.PersonaForms.get('per_idestadocivil')?.disable()
+    this.PersonaForms.get('per_esempresa')?.disable()
+    this.PersonaForms.get('per_descripcion')?.disable()
+    this.PersonaForms.get('per_esactivo')?.disable()
+    this.PersonaForms.get('per_fallecido')?.disable()
     this.ModoVistaPersona = true;
     (<HTMLElement>document.getElementById('ModalPersona')).classList.add(
       'modal--show'
@@ -812,7 +812,7 @@ export class DireccionComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   //////////////////////////////////////////  TIPO DIRECION   /////////////////////////////////////////////////////

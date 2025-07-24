@@ -326,7 +326,7 @@ export class PersonaComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
