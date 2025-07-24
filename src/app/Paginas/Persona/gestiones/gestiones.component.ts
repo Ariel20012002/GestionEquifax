@@ -53,14 +53,38 @@ Object = Object;
     private router: Router
   ) { }
 identificacionBusqueda = '';
-  buscarPersona() {
-    if (!this.identificacionBusqueda.trim()) { return; }
-    console.log(this.identificacionBusqueda)
+  buscarPersona(datos:any) {
+    console.log(datos);
+    this.api
+      .GetBusquedaExternaMod(datos.identificacion,Number(datos.tipo),Number(datos.servicio))
+      .pipe(
+        map((tracks) => {
+          
+          console.log(tracks['data']);
+          
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+
+
+
+
+
+    // if (!this.identificacionBusqueda.trim()) { return; }
+    // console.log(this.identificacionBusqueda)
     // this.api.getPersona(this.identificacionBusqueda).subscribe(per => {
     //   this.PersonaInf = per ?? null;
     // });
   }
-
+tipoBusqueda: any[] = [
+    { id: 1, name: 'Cedula', value:'1'},
+    { id: 2, name: 'Ruc', value:'2'}
+  ];
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
@@ -70,6 +94,7 @@ identificacionBusqueda = '';
     const currentUrl = this.router.url;
 
     if (currentUrl.includes('nuevaGestion')) {
+      this.ListarServicioT();
       this.TituloFormulario = 'Agregar';
 
       this.AgregarEditarElemento(1); // modo Agregar
@@ -217,7 +242,8 @@ identificacionBusqueda = '';
   });
   busquedaForms = new FormGroup({
     identificacion: new FormControl('', Validators.required),
-    servicio: new FormControl(0, Validators.required)
+    servicio: new FormControl(0, Validators.required),
+    tipo:new FormControl(0, Validators.required)
   });
   ResetBuscarForms() {
     this.BuscarForms.reset({
@@ -230,7 +256,8 @@ identificacionBusqueda = '';
   ResetbusquedaForms() {
     this.busquedaForms.reset({
       identificacion: '',
-      servicio: 0
+      servicio: 0,
+      tipo:0
     });
   }
 
@@ -2050,5 +2077,17 @@ identificacionBusqueda = '';
       this.DatosTemporalesBusqueda,
       this.ConstanteFraccion
     );
+  }
+   TodasServicioList: ServicioI[] = [];
+  ListarServicioT() {
+    this.api
+      .GetServicioFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.TodasServicioList = datos;
+        })
+      )
+      .subscribe();
   }
 }

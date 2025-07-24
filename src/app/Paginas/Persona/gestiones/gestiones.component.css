@@ -47,5 +47,4 @@
 .input[type=text]:focus {
   border: 3px solid #555;
 }
-.input-group-text{ min-width:130px; } /* Mantiene el ancho del label */
 

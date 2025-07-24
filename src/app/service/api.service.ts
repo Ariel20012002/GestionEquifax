@@ -3045,11 +3045,11 @@ constructor(
     );
   }
   GetBusquedaExternaMod(
-    codigo: number,
-    rango: number,
-    gestor:number
+    identificacion: string,
+    tipo: number,
+    servicio:number
   ): Observable<ResponseI> {
-  const direccion = `${this.url}busqueda/consultaGestion/${codigo}/${rango}/${gestor}`;
+  const direccion = `${this.url}busqueda/consultaGestion/${identificacion}/${tipo}/${servicio}`;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

@@ -199,6 +199,7 @@ export interface PersonaI {
   per_fecha_desact: Date;
   per_esactivo: string;
   per_fallecido: string;
+  per_fecha_creacion:string;
 }
 
 export interface Persona_Gestor_ServicioI {

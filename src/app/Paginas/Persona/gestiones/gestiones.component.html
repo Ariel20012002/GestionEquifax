@@ -255,9 +255,8 @@
                                                 <ng-template #sinPersona>
                                                     <form [formGroup]="busquedaForms">
                                                         <div class="row g-2 align-items-end">
-
-                                                            <!-- Columna 1 : Identificación -->
-                                                            <div class="col-12 col-md-6">
+                                                            <!-- Columna 1: Identificación -->
+                                                            <div class="col-12 col-md-5">
                                                                 <div class="input-group input-group-sm">
                                                                     <span class="input-group-text fw-semibold">
                                                                         <i class="fas fa-id-card me-1"></i>
@@ -269,32 +268,50 @@
                                                                         placeholder="Ingrese ID" />
                                                                 </div>
                                                             </div>
-                                                            <div class="col-12 col-md-6">
+
+                                                            <!-- Columna 2: Servicio + Gestor + Botón -->
+                                                            <div class="col-12 col-md-7">
                                                                 <div
-                                                                    class="input-group input-group-sm busqueda-servicio">
+                                                                    class="input-group input-group-sm busqueda-servicio flex-wrap">
+
+                                                                    <!-- Servicio -->
                                                                     <span
-                                                                        class="input-group-text ig-label p-0 px-1">
-                                                                        Servicio
-                                                                    </span>
+                                                                        class="input-group-text ig-label py-0 px-1">Servicio</span>
                                                                     <select id="selServ" class="form-select flex-grow-1"
-                                                                        formControlName="pro_id"
-                                                                        (change)="SeleccionarProvincia()"
-                                                                        (click)="ProvinciaList.length === 0 && ListarProvincia(BuscarForms.get('pais_id')?.value)">
-                                                                        <option value="" disabled>Seleccione …</option>
-                                                                        <option *ngIf="ProvinciaList.length === 0"
-                                                                            disabled>Cargando …</option>
-                                                                        <option *ngFor="let s of ProvinciaList"
-                                                                            [value]="s.pro_id">
-                                                                            {{ s.pro_nombre }} - {{ s.pro_codigo }}
+                                                                        formControlName="servicio"
+                                                                        (click)="TodasServicioList.length === 0 && ListarServicioT()">
+                                                                        <option [value]="0">Todas</option>
+                                                                        <option *ngIf="TodasServicioList.length === 0"
+                                                                            disabled>Cargando…</option>
+                                                                        <option *ngFor="let s of TodasServicioList"
+                                                                            [value]="s.serv_id">
+                                                                            {{ s.serv_nombre }} - {{ s.serv_descripcion
+                                                                            }}
                                                                         </option>
                                                                     </select>
-                                                                    <button class="btn btn-primary"
-                                                                        type="submit">Buscar</button>
+
+                                                                    <!-- Gestor (nuevo) -->
+                                                                    <span
+                                                                        class="input-group-text ig-label py-0 px-1 ms-2">Tipo</span>
+                                                                    <select id="seltipo" class="form-select flex-grow-1"
+                                                            formControlName="tipo">
+                                                            <option value="" disabled selected>Seleccione ...
+                                                            </option>
+                                                            <option *ngIf="TodasServicioList.length == 0" disabled>
+                                                                Cargando ...</option>
+                                                            <option *ngFor="let s of tipoBusqueda" [value]="s.id">
+                                                                {{s.name}}
+                                                            </option>
+                                                                    </select>
+
+                                                                    <button class="btn btn-primary ms-2" type="button"
+                                                                        (click)="buscarPersona(busquedaForms.value)">
+                                                                        Buscar
+                                                                    </button>
                                                                 </div>
                                                             </div>
-
-
                                                         </div>
+
                                                     </form>
                                                 </ng-template>
                                             </div>
@@ -397,7 +414,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -1157,7 +1176,7 @@
                                     </section>
 
                                     <!-- Botones de acceso -->
-                                    <section class="col-lg-3 connectedSortable ui-sortable">
+                                    <section class="col-lg-3 connectedSortable ui-sortable" *ngIf="PersonaInf">
                                         <!-- Botones de acceso -->
                                         <div class="row">
                                             <div class="col-lg-12">
