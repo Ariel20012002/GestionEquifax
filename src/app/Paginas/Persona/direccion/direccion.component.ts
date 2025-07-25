@@ -620,7 +620,7 @@ export class DireccionComponent implements OnInit {
   }
 
   CantonList: any[] = [];
- ListarCanton(pro_id: string) {
+  ListarCanton(pro_id: string) {
   return this.api
     .GetCantonFracionadoFiltro(pro_id, 9)
     .pipe(map((tracks) => {

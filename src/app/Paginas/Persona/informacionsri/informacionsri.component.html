@@ -1,1 +1,773 @@
-<p>informacionsri works!</p>
+<app-header></app-header>
+<app-sidebar></app-sidebar>
+<div class="content-wrapper">
+    <div class="container-fluid">
+        <h4 class="NombrePage">{{PaginaNombre}}</h4>
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card card-default">
+                    <!-- BARRA PRINCIPAL -->
+                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
+                        <div class="card-header" style="background-color: var(--color-formulario-primario);">
+                            <div class="btn-group" role="group">
+                                <button class="btnHome" (click)="ListarElementos(1)">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
+                            </div>
+                            <div class="btn-group float-right" role="group">
+
+                                <label type="text-info" class="formControl CenterItemColorSecundario center ml-1"
+                                    style="width: 50%;" *ngIf="itemBusqueda.value !== ''">{{itemBusqueda.value}}</label>
+
+                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"><i
+                                        class="bi bi-funnel"></i></button>
+
+                                <div class="OcultarMax450px" style="width: 50%;">
+                                    <input *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value != 'Estado')"
+                                        id="txtValorBusqueda" [formControl]="txtBusqueda"
+                                        (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
+                                        class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
+                                </div>
+                                <div class="ml-2  OcultarMax450px">
+                                    <select class="form-select"
+                                        *ngIf="itemBusqueda.value !== '' && itemBusqueda.value === 'Estado'"
+                                        [formControl]="txtBusqueda" [spellcheck]="false" style="width: 150px;">
+                                        <option *ngFor="let estado of ParametrosEstado" [value]="estado.value">
+                                            {{estado.name}}
+                                        </option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <button type="button" class="btnBuscar ml-2 OcultarMax450px"
+                                        *ngIf="txtBusqueda.value !== ''" (click)="FiltrarElemento()"><i
+                                            class="bi bi-search"></i></button>
+                                </div>
+
+
+                                <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
+                                    (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
+
+                                <div class="dropdown-menu" role="menu">
+                                    <a class="dropdown-item" (click)="GetBusquedaPor(item)"
+                                        *ngFor="let item of ParametrosDeBusqueda">{{item}}</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-header OcultarMin450px"
+                            style="background-color: var(--color-formulario-primario);">
+
+                            <div class="btn-group float-right" role="group">
+                                <input
+                                    *ngIf="itemBusqueda.value !== '' 
+                                    && (itemBusqueda.value === 'Identificación' 
+                                    || itemBusqueda.value === 'Rep. Legal Completo'
+                                    || itemBusqueda.value === 'Rep. Legal Incompleto'
+                                    || itemBusqueda.value === 'Nom. Comercial Completo'
+                                    || itemBusqueda.value === 'Nom. Comercial Incompleto'
+                                    || itemBusqueda.value === 'Razon Social Completo'
+                                    || itemBusqueda.value === 'Razon Social Incompleto')"
+                                    id="txtValorBusqueda" style="width: 80%;" [formControl]="txtBusqueda"
+                                    (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
+                                    class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
+
+                                <select class="form-select"
+                                    *ngIf="itemBusqueda.value !== '' && itemBusqueda.value === 'Estado'"
+                                    [formControl]="txtBusqueda" [spellcheck]="false" style="width: 150px;">
+                                    <option *ngFor="let estado of ParametrosEstado" [value]="estado.value">
+                                        {{estado.name}}
+                                    </option>
+                                </select>
+
+                                <button type="button" class="btnBuscar ml-2" *ngIf="txtBusqueda.value !== ''"
+                                    (click)="FiltrarElemento()"><i class="bi bi-search"></i></button>
+
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
+                    <section class="vertical-center" *ngIf="TituloFormulario != ''">
+                        <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                            <div class="card-header" style="background-color: var(--color-formulario-primario);">
+                                <button type="button" (click)="CerrarAgregarEditarElemento()"
+                                    class="btn btn-close float-right"></button>
+                                <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
+                            </div>
+
+                            <!-- BUSQUEDA DE CEDULA -->
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);" *ngIf="TituloFormulario != 'Visualizar'">
+                                <form [formGroup]="BusquedaCedulaForms">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row mb-3">
+                                                <div class="col-lg-8 col-12">
+                                                    <div class="form-floating">
+                                                        <input type="text" class="form-control" id="per_identificacion" 
+                                                        placeholder="" formControlName="per_identificacion"
+                                                        (ngModelChange)="BuscarCliente()">
+                                                        <label
+                                                            for="per_identificacion"><small>*</small>Cedula/Ruc/Pasaporte</label>
+                                                        <Section>
+                                                            <div class="error-message" *ngIf="BusquedaCedulaForms.get('per_identificacion')?.hasError('required') 
+                                                            && BusquedaCedulaForms.get('per_identificacion')?.touched">
+                                                                <span style="color: brown;">*Este campo es
+                                                                    obligatorio.</span>
+                                                            </div>
+                                                        </Section>
+                                                    </div>
+                                                </div>
+                                                <!-- <div class="col-lg-4 col-6 Centrar">
+                                                    <small>
+                                                        <button *ngIf="LecturaEscritura != 0" type="button"
+                                                            class="btnAgregar" (click)="AbrirModalPersona()">
+                                                            <i class="bi bi-plus-circle-dotted"></i>
+                                                        </button>
+                                                    </small>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row mb-3">
+                                                <div class="col-lg-10 col-9">
+                                                    <div class="form-floating">
+                                                        <input type="text" class="form-control" id="clinombres" placeholder=""
+                                                            [formControl]="ClienteInf">
+                                                        <label for="clinombres">Nombres</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2 col-2">
+                                                    <small>
+                                                        <button *ngIf="LecturaEscritura != 0" type="button"
+                                                            class="btnVer" [disabled]="Persona.value == 0"
+                                                            (click)="VerPersona()">
+                                                            <i class="fa-solid fa-eye"></i>
+                                                        </button>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- MOSTRAR CEDULA Y NOMBRE -->
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+                            *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
+                                <form [formGroup]="PersonaConsultaForms">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_identificacion"
+                                                    placeholder="" formControlName="per_identificacion">
+                                                <label class="truncate-text" for="per_identificacion">Identificacion</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_nombrecompleto"
+                                                    placeholder="" formControlName="per_nombrecompleto">
+                                                <label class="truncate-text" for="per_nombrecompleto">Nombre Completo</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- SECCION PARA AÑADIR Y EDITAR ELEMENTOS -->
+                            <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                                <form [formGroup]="InformacionSRIForms" *ngIf="InformacionSRIForms">
+                                    <div class="row">
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'" hidden>
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_id" placeholder=""
+                                                    formControlName="infosri_id">
+                                                <label for="infosri_id">Id Informacion SRI</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12" hidden>
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="per_id"
+                                                    placeholder="" formControlName="per_id">
+                                                <label class="truncate-text" for="per_id">Id Persona</label>
+                                                <section>
+                                                    <div class="error-message" *ngIf="InformacionSRIForms.get('per_id')?.hasError('required') 
+                                                    && InformacionSRIForms.get('per_id')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_actividadeconomica"
+                                                    placeholder="" formControlName="infosri_actividadeconomica">
+                                                <label for="infosri_actividadeconomica"><small>*</small>Actividad Completa</label>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="InformacionSRIForms.get('infosri_actividadeconomica')?.hasError('required') 
+                                                        && InformacionSRIForms.get('infosri_actividadeconomica')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_nombrecomercial"
+                                                    placeholder="" formControlName="infosri_nombrecomercial">
+                                                <label for="infosri_nombrecomercial"><small>*</small>Nombre Comercial</label>
+                                                <Section>
+                                                    <div class="error-message" *ngIf="InformacionSRIForms.get('infosri_nombrecomercial')?.hasError('required') 
+                                                        && InformacionSRIForms.get('infosri_nombrecomercial')?.touched">
+                                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                                    </div>
+                                                </Section>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span>Estado RUC</span>
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="infosri_estadoruc">
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option
+                                                            *ngFor="let s of EstadoRUC"
+                                                            [value]="s.value">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                    <Section>
+                                                        <div class="error-message" *ngIf="InformacionSRIForms.get('infosri_estadoruc')?.hasError('required') 
+                                                        && InformacionSRIForms.get('infosri_estadoruc')?.touched">
+                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                        </div>
+                                                    </Section>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span>Tipo de Identificacion (Representante Legal)</span>
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="infosri_idtipoidentificacion">
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option *ngFor="let s of TipoIdentificacion"
+                                                            [value]="s.id">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_identificacion" placeholder=""
+                                                    formControlName="infosri_identificacion">
+                                                <label for="infosri_identificacion">Identificacion del Representante Legal</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_nombrereplegal" placeholder=""
+                                                    formControlName="infosri_nombrereplegal">
+                                                <label for="infosri_nombrereplegal">Representante Legal</label>
+                                            </div>
+                                        </div>
+										
+										<div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span>Tipo de Contribuyente</span>
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="infosri_tipocontribuyente">
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option *ngFor="let s of TipoContribuyente"
+                                                            [value]="s.id">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span>Regimen</span>
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="infosri_regimen">
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option *ngFor="let s of Regimen"
+                                                            [value]="s.id">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span>Categoria</span>
+                                                    <select style="height: 35px;" class="form-select" 
+                                                    formControlName="infosri_categoria">
+                                                        <option  value="" disabled selected>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option *ngFor="let s of Categoria"
+                                                            [value]="s.id">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_fecha_act"
+                                                    placeholder="" formControlName="infosri_fecha_act">
+                                                <label for="infosri_fecha_act">Fecha de Activación</label>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_fecha_desact"
+                                                    placeholder="" formControlName="infosri_fecha_desact">
+                                                <label for="infosri_fecha_desact">Fecha de Desactivación</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_fecha_in" placeholder=""
+                                                    formControlName="infosri_fecha_in">
+                                                <label for="infosri_fecha_in">Fecha de Ingreso</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_fecha_mod" placeholder=""
+                                                    formControlName="infosri_fecha_mod">
+                                                <label for="infosri_fecha_mod">Fecha de Actualización</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-12">
+                                            <div class="Centrar">
+                                                <div class="btn-group">
+                                                    <div class="form-group">
+                                                        <label for="dir_esactivo">Estado</label>&nbsp;
+                                                        <div class="custom-control custom-switch Centrar"
+                                                            title="Estado">
+                                                            <input type="checkbox" class="custom-control-input"
+                                                                formControlName="infosri_esactivo" name="estado"
+                                                                id="infosri_esactivo">
+                                                            <label class="custom-control-label"
+                                                                for="infosri_esactivo">{{InformacionSRIForms.get('infosri_esactivo')!.value
+                                                                == false ?
+                                                                'Inactivo' : 'Activo'}}
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                                <div class="row Centrar ">
+                                    <small>
+                                        <button class="btnAceptar"
+                                            [disabled]="InformacionSRIForms.invalid || Persona.value == 0"
+                                            *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Editar'" id="btnAgregar"
+                                            (click)="ActDesControles(1);GuardarObjeto(InformacionSRIForms.value);ActDesControles(0)">Guardar</button>
+                                        <button class="btnEditar"
+                                            [disabled]="InformacionSRIForms.invalid"
+                                            *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Agregar'" id="btnAgregar"
+                                            (click)="ActDesControles(1);GuardarObjeto(InformacionSRIForms.value);ActDesControles(0)">Editar</button>
+                                        <button class="btnCancelar ml-3"
+                                            (click)="CerrarAgregarEditarElemento()">Cancelar</button>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
+                    <section class="expand-bottom" *ngIf="TituloFormulario == ''">
+                        <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+                            *ngIf="!loading ;else loadingOrError">
+                            <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+                                *ngIf="ListaInformacionSRI.length != 0">
+                                <div class="float-right clearfix">
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <button type="button" class="btn btnOk btn-sm dropdown-toggle"
+                                                data-toggle="dropdown" aria-expanded="false">
+                                                <label id="lblFiltro0"></label>
+                                            </button>
+                                            <ul class="dropdown-menu" x-placement="top-start">
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Identificacion', 0)">
+                                                    <a>Identificación</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Razon Social', 0)">
+                                                    <a>Razon Social</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Nombre Comercial', 0)">
+                                                    <a>Nombre Comercial</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Representante Legal', 0)">
+                                                    <a>Representante Legal</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <input type="text" id="TxtFiltro0" (keyup)="FiltrarLista(0,0)"
+                                            class="form-control form-control-sm">
+
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro(0)">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <table class="table table-bordered table-responsive-md" *ngIf="ListaInformacionSRI.length != 0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th id="ThIdentificacion0">Identificacion</th>
+                                        <th id="ThRazonSocial0">Razon Social</th>
+                                        <th id="ThNombreComercial0">Nombre Comercial</th>
+                                        <th id="TThRepresentanteLegal0">Representante Legal</th>
+                                        <!-- <th class="OcultarMax450px">Actualización</th> -->
+                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                                        <th>{{InicioPaginacion + i + 1}}</th>
+                                        <th>{{datos.per_identificacion}}</th>
+                                        <th>{{datos.per_nombrecompleto}}</th>
+                                        <th>{{datos.infosri_nombrecomercial}}</th>
+                                        <th>{{datos.infosri_nombrereplegal}}</th>
+                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                            <div class="custom-switch">
+                                                <input type="checkbox" class="custom-control-input"
+                                                    id="idEstado_{{datos.infosri_id}}"
+                                                    [checked]="datos.infosri_esactivo==='1'?true:false" name="estado"
+                                                    (change)="ActualizaEstado(datos)">
+                                                <label class="custom-control-label"
+                                                    for="idEstado_{{datos.infosri_id}}"></label>
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div class="btn-group" role="group">
+                                                <button class="btnVer" (click)="CargarElemento(datos,3)">
+                                                    <i class="fa-regular fa-eye"></i></button>
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
+                                                    (click)="CargarElemento(datos,2)">
+                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
+                                                    (click)="EliminarElemento(datos)">
+                                                    <i class="bi bi-trash"></i></button>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+                            *ngIf="ListaInformacionSRI.length != 0 ">
+                            <div class="row">
+                                <div class="col-lg-2 col-6">
+                                    <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <div *ngIf="ContadorDatosGeneral != ContadorDatos">
+                                        <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <div>
+                                        <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                                                + RangoPaginacion}}</strong></p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
+
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-group">
+                                        <div class="float-right">
+                                            <small>
+                                                <button (click)="InicioPaginacion == 0?BtnPrevious(0,1):BtnPrevious(0)"
+                                                    *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
+                                                    class="BtnNextPrevious" aria-label=""
+                                                    style="display: inline-block;"><i
+                                                        class="bi bi-arrow-left-circle"></i>
+                                                    Anterior</button>
+
+                                                <button
+                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                                                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNext(0,1):BtnNext(0)"
+                                                    type="button" class="BtnNextPrevious ml-2 " aria-label=""
+                                                    style="display: inline-block;">Siguiente <i
+                                                        class="bi bi-arrow-right-circle"></i></button>
+                                            </small>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <router-outlet></router-outlet>
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+<section class="modal" id="ModalPersona">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalPersona()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{ModoVistaPersona == true?'Ver':'Agregar'}} Persona</h2>
+            <section class="vertical-center" *ngIf="TituloFormulario != ''">
+                <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                    <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+                        <form [formGroup]="PersonaForms">
+                            <div class="row">
+                                <div class="col-lg-4 col-12">
+                                    <div class="row container-fluid mb-3">
+                                        <div class="col-sm">
+                                            <span>Tipo de identificacion por</span>
+                                            <select style="height: 35px;" class="form-select" 
+                                            formControlName="per_idtipodeidentificacion">
+                                            <option  value="" disabled selected>
+                                                Seleccione ...
+                                            </option>
+                                                <option *ngFor="let s of TipoIdentificacion"
+                                                    [value]="s.id">
+                                                    {{s.name}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="per_identificacion"
+                                            placeholder="" formControlName="per_identificacion">
+                                        <label for="per_identificacion"><small>*</small>Identificacion</label>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_identificacion')?.hasError('required') 
+                                            && PersonaForms.get('per_identificacion')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                            <div class="error-message"
+                                                *ngIf="PersonaForms.get('per_identificacion')?.value != ''
+                                                ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_tipo_identificacion')?.value!)  === false:null ">
+                                                <span style="color: brown;">*Digitos incorrectos</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="per_nombrecompleto" placeholder=""
+                                            formControlName="per_nombrecompleto">
+                                        <label for="per_nombrecompleto"><small>*</small>Nombres</label>
+                                        <Section>
+                                            <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
+                                            && PersonaForms.get('per_nombrecompleto')?.touched">
+                                                <span style="color: brown;">*Campo obligatorio.</span>
+                                            </div>
+                                        </Section>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
+                                    <div class="form-floating mb-3">
+                                        <input type="date" class="form-control" id="per_fechanacimiento"
+                                            placeholder="" formControlName="per_fechanacimiento">
+                                        <label for="per_fechanacimiento"><small>*</small>Fecha de Nacimiento</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12"  *ngIf="esEmpresaSeleccionada">
+                                    <div class="form-floating mb-3">
+                                        <input type="date" class="form-control" id="per_fecha_creacion"
+                                            placeholder="" formControlName="per_fecha_creacion">
+                                        <label class="truncate-text" for="per_fecha_creacion">Fecha de Creacion (Empresa)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12" *ngIf="!esEmpresaSeleccionada">
+                                    <div class="form-group">
+                                        <span>Genero</span>
+                                        <select style="height: 35px;" class="form-select" 
+                                        formControlName="per_genero">
+                                            <option *ngFor="let s of Genero"
+                                                [value]="s.value">
+                                                {{s.name}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12" *ngIf="!esEmpresaSeleccionada">
+                                    <div class="form-group">
+                                        <span><small>*</small>Estado Civil</span>
+                                        <select style="height: 35px;" class="form-select" 
+                                        formControlName="per_idestadocivil">
+                                            <option *ngFor="let s of EstadoCivil"
+                                                [value]="s.value">
+                                                {{s.name}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="per_esempresa">Es Empresa</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="per_esempresa">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="per_esempresa" name="per_esempresa"
+                                                        id="per_esempresa">
+                                                    <label class="custom-control-label"
+                                                        for="per_esempresa">{{PersonaForms.get('per_esempresa')!.value
+                                                        == false ?
+                                                        'PERSONA' : 'EMPRESA'}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="per_fallecido">Fallecido</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="per_fallecido">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="per_fallecido" name="per_fallecido"
+                                                        id="per_fallecido">
+                                                    <label class="custom-control-label"
+                                                        for="per_fallecido">{{PersonaForms.get('per_fallecido')!.value
+                                                        == false ?
+                                                        'VIVO' : 'MUERTO'}}</label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="per_descripcion" placeholder=""
+                                            formControlName="per_descripcion">
+                                        <label for="per_descripcion">Descripcion</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="Centrar">
+                                        <div class="btn-group">
+                                            <div class="form-group">
+                                                <label class="truncate-text" for="per_esactivo">Estado</label>&nbsp;
+                                                <div class="custom-control custom-switch Centrar"
+                                                    title="Estado">
+                                                    <input type="checkbox" class="custom-control-input"
+                                                        formControlName="per_esactivo" name="estado"
+                                                        id="per_esactivo">
+                                                    <label class="custom-control-label"
+                                                        for="per_esactivo">{{PersonaForms.get('per_esactivo')!.value
+                                                        == false ?
+                                                        'Inactivo' : 'Activo'}}</label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                        <div class="row Centrar ">
+                            <small>
+                                <button class="btnAceptar" [disabled]="PersonaForms.invalid" *ngIf="!ModoVistaPersona"
+                                    id="btnAgregar" (click)="GuardarObjetoPersona(PersonaForms.value)">Guardar</button>
+                                <button class="btnCancelar ml-3" (click)="CerrarModalPersona()">Cancelar</button>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<ng-template #loadingOrError>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loader"></div>
+        </div>
+    </section>
+</ng-template>
+
+<ng-template #loadingOrError1>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loader1"></div>
+        </div>
+    </section>
+</ng-template>
+
+<section class="modal" id="Cargando">
+    <section>
+        <div class="CentroSobrepuesto">
+            <div class="loaderLogin"></div>
+        </div>
+    </section>
+</section>
