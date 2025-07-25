@@ -682,6 +682,12 @@ export interface GestionGC {
   rango: number;  
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
+
+export interface ContratoPropio {
+  tipo: number;
+  identificacion: string;
+  [key: string]: string | number | boolean | string[] | number[] | boolean[];
+}
 export interface ArchivoEliminar
 {
   url:string

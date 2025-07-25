@@ -57,6 +57,7 @@ import {
   InformacionSRII,
   CalificadorI,
   ScoreI,
+  ContratoPropio,
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2524,6 +2525,26 @@ constructor(
       })
     );
   }  
+
+  GetContratoContactoFracionadoFiltro(filtro: ContratoPropio): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato/Contactos';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
   
   //********************* PARROQUIA *********************** */
   GetParroquiaFracionado(codigo: number, rango: number): Observable<ResponseI> {
