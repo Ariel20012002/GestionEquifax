@@ -33,7 +33,7 @@ import {
   FiltroAsignacionesGestoresGestion,
   FiltroGestion,
   CalificacionI,
-  ServicioI,DataRoot
+  ServicioI, DataRoot
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -43,7 +43,7 @@ import {
 })
 
 export class GestionesComponent implements OnInit {
-Object = Object;  
+  Object = Object;
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -52,29 +52,38 @@ Object = Object;
     public validar: TipoDeTexto,
     private router: Router
   ) { }
-identificacionBusqueda = '';
-  buscarPersona(datos:any) {
-    console.log(datos);
+  identificacionBusqueda = '';
+  buscarPersona(datos: any) {
     this.api
-      .GetBusquedaExternaMod(datos.identificacion,Number(datos.tipo),Number(datos.servicio))
+      .GetBusquedaExternaMod(datos.identificacion, Number(datos.tipo), Number(datos.servicio))
       .pipe(
         map((tracks) => {
-          const v:DataRoot=tracks.data.data;
+          const v: DataRoot = tracks.data.data;
           console.log(v.informacionInterna)
           console.log(v.informacionExterna.correos)
           console.log(v.informacionSriInterno)
           console.log(v.informacionpsg);
-          this.PersonaInf=v.informacionInterna;
-          this.AsignacionInf=v.informacionpsg;
+          this.PersonaInf = v.informacionInterna;
+          this.AsignacionInf = v.informacionpsg;
           this.Persona = this.PersonaInf!.per_nombrecompleto;
+          this.consultarServicioR(this.AsignacionInf.serv_id.toString(), (dato) => {
+            this.InformacionForms.patchValue({
+              tipo_servicio: dato.tippserv_nombre,
+              servicio: dato.serv_nombre,
+              descripcion: dato.serv_descripcion,
+            });
+            console.log('✅ Servicio recuperado:', dato);
+            // Ahora puedes mostrarlo en HTML sin problema
+          });
+
 
           // console.log(tracks.data.data.informacionInterna);
           // console.log(tracks.data.data.informacionExterna);
           // console.log(tracks.data.data.informacionSriInterno);
-          
-          
-          
-          
+
+
+
+
         }),
         catchError((error) => {
           this.loading = false;
@@ -94,9 +103,9 @@ identificacionBusqueda = '';
     //   this.PersonaInf = per ?? null;
     // });
   }
-tipoBusqueda: any[] = [
-    { id: 1, name: 'Cedula', value:'1'},
-    { id: 2, name: 'Ruc', value:'2'}
+  tipoBusqueda: any[] = [
+    { id: 1, name: 'Cedula', value: '1' },
+    { id: 2, name: 'Ruc', value: '2' }
   ];
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
@@ -111,87 +120,87 @@ tipoBusqueda: any[] = [
       this.TituloFormulario = 'Agregar';
 
       this.AgregarEditarElemento(1); // modo Agregar
-    }else{
-      
-    this.GestionLlamadaForms.get('per_id')?.valueChanges.subscribe((per_id) => {
-      if (per_id) {
-        this.CargarDatosPersona(per_id);  // llama al método con el id de la persona
-      }
-    });
-
-    this.DireccionesForms.get('pais_id')?.valueChanges.subscribe(pais_id => {
-      this.ProvinciaList = [];
-      this.CantonList = [];
-      this.ParroquiaList = [];
-      this.DireccionesForms.patchValue({ pro_id: '', cant_id: '', parr_id: '' });
-      if (pais_id) this.ListarProvincia(pais_id);
-    });
-
-    this.DireccionesForms.get('pro_id')?.valueChanges.subscribe(pro_id => {
-      this.CantonList = [];
-      this.ParroquiaList = [];
-      this.DireccionesForms.patchValue({ cant_id: '', parr_id: '' });
-      if (pro_id) this.ListarCanton(pro_id);
-    });
-
-    this.DireccionesForms.get('cant_id')?.valueChanges.subscribe(cant_id => {
-      this.ParroquiaList = [];
-      this.DireccionesForms.patchValue({ parr_id: '' });
-      if (cant_id) this.ListarParroquia(cant_id);
-    });
-
-    if (id == 'O') {
-      this.PaginaEstilo = id;
     } else {
-      if (per && serv && ges) {
-        let varin = {
-          identificacion: per,
-          serv_id: Number(serv)
-        };
-        this.BuscarInfPersona(varin, 0);
-        if (ges != '0') {
-          let filtro: FiltroGestion = {
-            tipo: 10,
-            identificacion: '0',
-            nombres_persona: '0',
-            servicio: [0],
-            gestor: Number(ges),
-            estado: 0,
-            fecha_inicial: this.fechas.fecha(),
-            fecha_final: this.fechas.fecha(),
-            ultima_gestion: '1'
-          };
-          this.api
-            .GetGestionFracionadoFiltro(filtro)
-            .pipe(
-              map((tracks) => {
-                let datos = tracks['data'];
-                this.CargarElemento(datos, 0);
-              }),
-              catchError((error) => {
-                this.loading = false;
-                this.alerta.ErrorAlRecuperarElementos();
-                throw new Error(error);
-              })
-            )
-            .subscribe();
 
+      this.GestionLlamadaForms.get('per_id')?.valueChanges.subscribe((per_id) => {
+        if (per_id) {
+          this.CargarDatosPersona(per_id);  // llama al método con el id de la persona
         }
+      });
+
+      this.DireccionesForms.get('pais_id')?.valueChanges.subscribe(pais_id => {
+        this.ProvinciaList = [];
+        this.CantonList = [];
+        this.ParroquiaList = [];
+        this.DireccionesForms.patchValue({ pro_id: '', cant_id: '', parr_id: '' });
+        if (pais_id) this.ListarProvincia(pais_id);
+      });
+
+      this.DireccionesForms.get('pro_id')?.valueChanges.subscribe(pro_id => {
+        this.CantonList = [];
+        this.ParroquiaList = [];
+        this.DireccionesForms.patchValue({ cant_id: '', parr_id: '' });
+        if (pro_id) this.ListarCanton(pro_id);
+      });
+
+      this.DireccionesForms.get('cant_id')?.valueChanges.subscribe(cant_id => {
+        this.ParroquiaList = [];
+        this.DireccionesForms.patchValue({ parr_id: '' });
+        if (cant_id) this.ListarParroquia(cant_id);
+      });
+
+      if (id == 'O') {
+        this.PaginaEstilo = id;
       } else {
-        this.ServiciosGestor();
+        if (per && serv && ges) {
+          let varin = {
+            identificacion: per,
+            serv_id: Number(serv)
+          };
+          this.BuscarInfPersona(varin, 0);
+          if (ges != '0') {
+            let filtro: FiltroGestion = {
+              tipo: 10,
+              identificacion: '0',
+              nombres_persona: '0',
+              servicio: [0],
+              gestor: Number(ges),
+              estado: 0,
+              fecha_inicial: this.fechas.fecha(),
+              fecha_final: this.fechas.fecha(),
+              ultima_gestion: '1'
+            };
+            this.api
+              .GetGestionFracionadoFiltro(filtro)
+              .pipe(
+                map((tracks) => {
+                  let datos = tracks['data'];
+                  this.CargarElemento(datos, 0);
+                }),
+                catchError((error) => {
+                  this.loading = false;
+                  this.alerta.ErrorAlRecuperarElementos();
+                  throw new Error(error);
+                })
+              )
+              .subscribe();
 
-        if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR' || this.Rol == 'AUXILIAR COORDINADOR') {
-
-          this.BuscarForms.patchValue({
-            servicio: this.TodasServicios[this.TodasServicios.length - 1],
-          });
-
+          }
         } else {
-          this.ListarElementos(1);
-        }
+          this.ServiciosGestor();
 
+          if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR' || this.Rol == 'AUXILIAR COORDINADOR') {
+
+            this.BuscarForms.patchValue({
+              servicio: this.TodasServicios[this.TodasServicios.length - 1],
+            });
+
+          } else {
+            this.ListarElementos(1);
+          }
+
+        }
       }
-    }
 
     }
 
@@ -256,7 +265,7 @@ tipoBusqueda: any[] = [
   busquedaForms = new FormGroup({
     identificacion: new FormControl('', Validators.required),
     servicio: new FormControl(0, Validators.required),
-    tipo:new FormControl(0, Validators.required)
+    tipo: new FormControl(0, Validators.required)
   });
   ResetBuscarForms() {
     this.BuscarForms.reset({
@@ -270,7 +279,7 @@ tipoBusqueda: any[] = [
     this.busquedaForms.reset({
       identificacion: '',
       servicio: 0,
-      tipo:0
+      tipo: 0
     });
   }
 
@@ -1206,31 +1215,31 @@ tipoBusqueda: any[] = [
       telefonos: this.api.GetTelefonoFracionadoFiltro(per_id.toString(), 6),
       correos: this.api.GetCorreoFracionadoFiltro(per_id.toString(), 7),
     })
-    .pipe(
-      catchError(error => {
-        this.alerta.ErrorAlRecuperarElementos();
-        return of({ telefonos: [], correos: [], gestiones: [] });
-      })
-    )
-    .subscribe(({ telefonos, correos }) => {
-      this.ListaTelefonosObj = telefonos['data'];
-      this.ListaCorreosObj = correos['data'];
-      this.telefonosFormArray.clear();
-      this.ListaTelefonosObj.forEach(() =>
-        this.telefonosFormArray.push(
-          new FormGroup({ seleccionado: new FormControl(false) })
-        )
-      );
-      this.correosFormArray.clear();
-      this.ListaCorreosObj.forEach(() =>
-        this.correosFormArray.push(
-          new FormGroup({ seleccionado: new FormControl(false) })
-        )
-      );
+      .pipe(
+        catchError(error => {
+          this.alerta.ErrorAlRecuperarElementos();
+          return of({ telefonos: [], correos: [], gestiones: [] });
+        })
+      )
+      .subscribe(({ telefonos, correos }) => {
+        this.ListaTelefonosObj = telefonos['data'];
+        this.ListaCorreosObj = correos['data'];
+        this.telefonosFormArray.clear();
+        this.ListaTelefonosObj.forEach(() =>
+          this.telefonosFormArray.push(
+            new FormGroup({ seleccionado: new FormControl(false) })
+          )
+        );
+        this.correosFormArray.clear();
+        this.ListaCorreosObj.forEach(() =>
+          this.correosFormArray.push(
+            new FormGroup({ seleccionado: new FormControl(false) })
+          )
+        );
 
-      this.loading = false;
+        this.loading = false;
 
-    });
+      });
   }
 
   // ****************************************** LLAMADA A METODOS PARA LA GESTION *****************************************************************
@@ -2091,7 +2100,7 @@ tipoBusqueda: any[] = [
       this.ConstanteFraccion
     );
   }
-  
+
   TodasServicioList: ServicioI[] = [];
   ListarServicioT() {
     this.api
@@ -2103,5 +2112,15 @@ tipoBusqueda: any[] = [
         })
       )
       .subscribe();
+  }
+  servicioRecuperado: any;
+  consultarServicioR(servicio: string, callback: (dato: any) => void) {
+    this.api
+      .GetServicioFracionadoFiltro(servicio, 5)
+      .pipe(map((tracks) => tracks['data'][0]))
+      .subscribe((dato) => {
+        this.servicioRecuperado = dato;
+        callback(dato);
+      });
   }
 }
