@@ -380,9 +380,9 @@ export class InformacionsriComponent implements OnInit {
   GuardarObjeto(datos: any) {
     datos.per_id = Number(datos.per_id);
     datos.infosri_idtipoidentificacion = Number(datos.infosri_idtipoidentificacion);
-    datos.infosri_tipocontribuyente = datos.infosri_tipocontribuyente[0]; 
-    datos.infosri_regimen = datos.infosri_regimen[0]; 
-    datos.infosri_categoria = datos.infosri_categoria[0]; 
+    datos.infosri_tipocontribuyente = Number(datos.infosri_tipocontribuyente); 
+    datos.infosri_regimen = Number(datos.infosri_regimen); 
+    datos.infosri_categoria = Number(datos.infosri_categoria); 
     datos.infosri_esactivo = datos.infosri_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
@@ -473,12 +473,12 @@ export class InformacionsriComponent implements OnInit {
       infosri_actividadeconomica: datos.infosri_actividadeconomica,
       infosri_nombrecomercial: datos.infosri_nombrecomercial,
       infosri_nombrereplegal: datos.infosri_nombrereplegal,
-      infosri_estadoruc: datos.infosri_estadoruc,
-      infosri_idtipoidentificacion: datos.infosri_idtipoidentificacion,
+      infosri_estadoruc: datos.infosri_estadoruc ? datos.infosri_estadoruc : '',
+      infosri_idtipoidentificacion: datos.infosri_idtipoidentificacion ? datos.infosri_idtipoidentificacion : '',
       infosri_identificacion: datos.infosri_identificacion,
-      infosri_tipocontribuyente: datos.infosri_tipocontribuyente,
-      infosri_regimen: datos.infosri_regimen,
-      infosri_categoria: datos.infosri_categoria,
+      infosri_tipocontribuyente: datos.infosri_tipocontribuyente ? datos.infosri_tipocontribuyente : '',
+      infosri_regimen: datos.infosri_regimen ? datos.infosri_regimen : '',
+      infosri_categoria: datos.infosri_categoria ? datos.infosri_categoria : '',
       infosri_fecha_act: this.Fechas.fechaFormato(datos.infosri_fecha_act),
       infosri_fecha_desact: this.Fechas.fechaFormato(datos.infosri_fecha_desact),
       infosri_fecha_in: this.Fechas.fechaFormato(datos.infosri_fecha_in),

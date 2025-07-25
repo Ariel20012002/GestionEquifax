@@ -131,7 +131,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="per_identificacion"
                                                     placeholder="" formControlName="per_identificacion">
-                                                <label class="truncate-text" for="per_identificacion">N. Cedula / RUC / Pasaporte</label>
+                                                <label class="truncate-text" for="per_identificacion"><small>*</small>N. Cedula / RUC / Pasaporte</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="PersonaForms.get('per_identificacion')?.hasError('required') 
                                                     && PersonaForms.get('per_identificacion')?.touched">
@@ -151,7 +151,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="per_nombrecompleto"
                                                     placeholder="" formControlName="per_nombrecompleto">
-                                                <label class="truncate-text" for="per_nombrecompleto">Nombre</label>
+                                                <label class="truncate-text" for="per_nombrecompleto"><small>*</small>Nombre</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
                                                     && PersonaForms.get('per_nombrecompleto')?.touched">
