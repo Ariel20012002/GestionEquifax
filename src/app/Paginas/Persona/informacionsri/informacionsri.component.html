@@ -219,20 +219,14 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="infosri_nombrecomercial"
                                                     placeholder="" formControlName="infosri_nombrecomercial">
-                                                <label for="infosri_nombrecomercial"><small>*</small>Nombre Comercial</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="InformacionSRIForms.get('infosri_nombrecomercial')?.hasError('required') 
-                                                        && InformacionSRIForms.get('infosri_nombrecomercial')?.touched">
-                                                        <span style="color: brown;">*Campo obligatorio.</span>
-                                                    </div>
-                                                </Section>
+                                                <label for="infosri_nombrecomercial">Nombre Comercial</label>
                                             </div>
                                         </div>
                                         
                                         <div class="col-lg-4 col-12">
                                             <div class="row container-fluid mb-3">
                                                 <div class="col-sm">
-                                                    <span>Estado RUC</span>
+                                                    <span><small>*</small>Estado RUC</span>
                                                     <select style="height: 35px;" class="form-select" 
                                                     formControlName="infosri_estadoruc">
                                                         <option  value="" disabled selected>
