@@ -23,7 +23,6 @@ import { PersonaI, InformacionSRII } from 'src/app/Modelos/response.interface';
 export class InformacionsriComponent implements OnInit {
 
   constructor(
-    private router: Router,
     private api: ApiService,
     private alerta: Alertas,
     public Fechas: Fechas,
@@ -33,6 +32,14 @@ export class InformacionsriComponent implements OnInit {
 
   ngOnInit(): void {
     this.ListarElementos(1);
+    
+    // Detecta cambios en el checkbox
+    this.PersonaForms.get('per_esempresa')?.valueChanges.subscribe(valor => {
+      this.esEmpresaSeleccionada = valor;
+    });
+
+    // Cargar valor inicial (por si ya viene del patchValue)
+    this.esEmpresaSeleccionada = this.PersonaForms.get('per_esempresa')?.value;
   }
 
   ListaPersonas: PersonaI[] = [];
@@ -53,40 +60,19 @@ export class InformacionsriComponent implements OnInit {
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Identificación',
-    'Representante Legal Completo',
-    'Representante Legal Incompleto',
-    'Nombre Comercial Completo',
-    'Nombre Comercial Incompleto',
-    'Estado',
-    'Estado RUC',
+    'Rep. Legal Completo',
+    'Rep. Legal Incompleto',
+    'Nom. Comercial Completo',
+    'Nom. Comercial Incompleto',
+    'Razon Social Completo',
+    'Razon Social Incompleto',
+    'Estado'
   ];
 
   ParametrosEstado: any[] = [
     { name: 'Activo', value: 1 },
     { name: 'Inactivo', value: 0 },
     // { name: 'Eliminados', value: 3 },
-  ];
-
-  EstadoRUC: any[] = [
-    { name: 'ACTIVO', value: 'ACTIVO' },
-    { name: 'SUSPENDIDO', value: 'SUSPENDIDO' },
-    { name: 'PASIVO', value: 'PASIVO' }
-  ];
-
-  TipoContribuyente: any[] = [
-    { id: 1, name: 'SOCIEDAD', value: '1'},
-    { id: 2, name: 'PERSONA NATURAL', value: '2'},
-    { id: 3, name: 'OTROS', value: '3'},
-  ];
-
-  Regimen: any[] = [
-    { id: 1, name: 'GENERAL', value: '1'},
-    { id: 2, name: 'RIMPE', value: '2'},
-  ];
-
-  Categoria: any[] = [
-    { id: 1, name: 'NEGOCIO POPULAR', value: '1'},
-    { id: 2, name: 'EMPRENDEDOR', value: '2'},
   ];
 
   itemBusqueda = new FormControl('', [Validators.required]);
@@ -107,6 +93,29 @@ export class InformacionsriComponent implements OnInit {
   ConvertirMayusculas() {
     this.txtBusqueda.patchValue(this.txtBusqueda.value!.toUpperCase());
   }
+
+  // ****************************************** OTROS ELEMENTOS *****************************************************************
+  EstadoRUC: any[] = [
+    { id: 1, name: 'ACTIVO', value: 'ACTIVO' },
+    { id: 2, name: 'SUSPENDIDO', value: 'SUSPENDIDO' },
+    { id: 3, name: 'PASIVO', value: 'PASIVO' }
+  ];
+
+  TipoContribuyente: any[] = [
+    { id: 1, name: 'SOCIEDAD', value: '1'},
+    { id: 2, name: 'PERSONA NATURAL', value: '2'},
+    { id: 3, name: 'OTROS', value: '3'},
+  ];
+
+  Regimen: any[] = [
+    { id: 1, name: 'GENERAL', value: '1'},
+    { id: 2, name: 'RIMPE', value: '2'},
+  ];
+
+  Categoria: any[] = [
+    { id: 1, name: 'NEGOCIO POPULAR', value: '1'},
+    { id: 2, name: 'EMPRENDEDOR', value: '2'},
+  ];
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaInformacionSRI: any[] = [];
@@ -156,28 +165,32 @@ export class InformacionsriComponent implements OnInit {
       tipo = 0;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Estado RUC') {
+    if (this.itemBusqueda.value === 'Identificación') {
       tipo = 1;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Identificación') {
+    if (this.itemBusqueda.value === 'Rep. Legal Completo') {
       tipo = 2;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Representante Legal Completo') {
+    if (this.itemBusqueda.value === 'Rep. Legal Incompleto') {
       tipo = 3;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Representante Legal Incompleto') {
+    if (this.itemBusqueda.value === 'Nom. Comercial Completo') {
       tipo = 4;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Nombre Comercial Completo') {
+    if (this.itemBusqueda.value === 'Nom. Comercial Incompleto') {
       tipo = 5;
       this.GetFiltrarElemento(valor, tipo);
     }
-    if (this.itemBusqueda.value === 'Nombre Comercial Incompleto') {
+    if (this.itemBusqueda.value === 'Razon Social Completo') {
       tipo = 6;
+      this.GetFiltrarElemento(valor, tipo);
+    }
+    if (this.itemBusqueda.value === 'Razon Social Incompleto') {
+      tipo = 7;
       this.GetFiltrarElemento(valor, tipo);
     }
   }
@@ -366,6 +379,10 @@ export class InformacionsriComponent implements OnInit {
 
   GuardarObjeto(datos: any) {
     datos.per_id = Number(datos.per_id);
+    datos.infosri_idtipoidentificacion = Number(datos.infosri_idtipoidentificacion);
+    datos.infosri_tipocontribuyente = datos.infosri_tipocontribuyente[0]; 
+    datos.infosri_regimen = datos.infosri_regimen[0]; 
+    datos.infosri_categoria = datos.infosri_categoria[0]; 
     datos.infosri_esactivo = datos.infosri_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
@@ -834,6 +851,9 @@ export class InformacionsriComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion' + etiqueta
     ) as HTMLInputElement;
+    const ThRazonSocial = document.getElementById(
+      'ThRazonSocial' + etiqueta
+    ) as HTMLInputElement;
     const ThNombreComercial = document.getElementById(
       'ThNombreComercial' + etiqueta
     ) as HTMLInputElement;
@@ -846,6 +866,7 @@ export class InformacionsriComponent implements OnInit {
     ) as HTMLInputElement;
     lblFiltro.textContent = filtro;
     ThIdentificacion.style.color = '';
+    ThRazonSocial.style.color = '';
     ThNombreComercial.style.color = '';
     ThRepresentanteLegal.style.color = '';
     TxtFiltro.value = '';
@@ -868,6 +889,9 @@ export class InformacionsriComponent implements OnInit {
     const ThIdentificacion = document.getElementById(
       'ThIdentificacion' + etiqueta
     ) as HTMLInputElement;
+    const ThRazonSocial = document.getElementById(
+      'ThRazonSocial' + etiqueta
+    ) as HTMLInputElement;
     const ThNombreComercial = document.getElementById(
       'ThNombreComercial' + etiqueta
     ) as HTMLInputElement;
@@ -888,6 +912,22 @@ export class InformacionsriComponent implements OnInit {
         ThIdentificacion.style.color = 'red';
       } else {
         ThIdentificacion.style.color = '';
+      }
+    }
+
+    if (lblFiltro.textContent === 'Razon Social') {
+      let nombre = TxtFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaInformacionSRI.filter((elemento) => {
+          return elemento.per_nombrecompleto.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(0, resultado, this.ConstanteFraccion);
+      }
+
+      if (contador != 0) {
+        ThRazonSocial.style.color = 'red';
+      } else {
+        ThRazonSocial.style.color = '';
       }
     }
 
@@ -921,6 +961,42 @@ export class InformacionsriComponent implements OnInit {
       } else {
         ThRepresentanteLegal.style.color = '';
       }
+    }
+  }
+
+  VaciarFiltro(etiqueta: number) {
+    const TxtFiltro = document.getElementById(
+      'TxtFiltro' + etiqueta
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion' + etiqueta
+    ) as HTMLInputElement;
+    const ThRazonSocial = document.getElementById(
+      'ThRazonSocial' + etiqueta
+    ) as HTMLInputElement;
+    const ThNombreComercial = document.getElementById(
+      'ThNombreComercial' + etiqueta
+    ) as HTMLInputElement;
+    const ThRepresentanteLegal = document.getElementById(
+      'ThRepresentanteLegal' + etiqueta
+    ) as HTMLInputElement;
+    const lblFiltro = document.getElementById(
+      'lblFiltro' + etiqueta
+    ) as HTMLInputElement;
+    lblFiltro.textContent = '';
+    ThIdentificacion.style.color = '';
+    ThRazonSocial.style.color = '';
+    ThNombreComercial.style.color = '';
+    ThRepresentanteLegal.style.color = '';
+    TxtFiltro.disabled = true;
+    TxtFiltro.value = '';
+    this.FirltroPor = '';
+    if (etiqueta === 0) {
+      this.FraccionarValores(
+        0,
+        this.DatosTemporalesBusqueda,
+        this.ConstanteFraccion
+      );
     }
   }
 }
