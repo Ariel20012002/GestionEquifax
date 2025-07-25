@@ -468,6 +468,7 @@ export interface ContratoI
   cont_referencia: string;
   cont_monto: string;
   cont_dardebaja: string;
+  cont_referido: string;
   cont_gestor_in: string;
   cont_gestor_mod: string;
   cont_gestor_rem: string;
