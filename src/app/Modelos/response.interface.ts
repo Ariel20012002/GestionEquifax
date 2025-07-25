@@ -463,7 +463,7 @@ export interface ContratoI
   cont_contactos: string;
   cont_correos: string;
   cont_tipoplan: string;
-  cont_formapago: string;
+  cont_formapago: number;
   cont_direccion: string
   cont_referencia: string;
   cont_monto: string;
