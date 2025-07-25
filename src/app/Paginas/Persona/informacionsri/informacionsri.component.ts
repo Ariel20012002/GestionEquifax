@@ -256,7 +256,7 @@ export class InformacionsriComponent implements OnInit {
     infosri_id: new FormControl(0, Validators.required),
     per_id: new FormControl('', Validators.required),
     infosri_actividadeconomica: new FormControl('', Validators.required),
-    infosri_nombrecomercial: new FormControl('', Validators.required),
+    infosri_nombrecomercial: new FormControl(''),
     infosri_nombrereplegal: new FormControl(''),
     infosri_estadoruc: new FormControl('', Validators.required),
     infosri_idtipoidentificacion: new FormControl(''),
