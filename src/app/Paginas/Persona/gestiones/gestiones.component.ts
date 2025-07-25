@@ -33,7 +33,7 @@ import {
   FiltroAsignacionesGestoresGestion,
   FiltroGestion,
   CalificacionI,
-  ServicioI
+  ServicioI,DataRoot
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -59,8 +59,21 @@ identificacionBusqueda = '';
       .GetBusquedaExternaMod(datos.identificacion,Number(datos.tipo),Number(datos.servicio))
       .pipe(
         map((tracks) => {
+          const v:DataRoot=tracks.data.data;
+          console.log(v.informacionInterna)
+          console.log(v.informacionExterna.correos)
+          console.log(v.informacionSriInterno)
+          console.log(v.informacionpsg);
+          this.PersonaInf=v.informacionInterna;
+          this.AsignacionInf=v.informacionpsg;
+          this.Persona = this.PersonaInf!.per_nombrecompleto;
+
+          // console.log(tracks.data.data.informacionInterna);
+          // console.log(tracks.data.data.informacionExterna);
+          // console.log(tracks.data.data.informacionSriInterno);
           
-          console.log(tracks['data']);
+          
+          
           
         }),
         catchError((error) => {

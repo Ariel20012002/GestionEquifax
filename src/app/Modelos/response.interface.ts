@@ -202,6 +202,32 @@ export interface PersonaI {
   per_fallecido: string;
   per_fecha_creacion: string;
 }
+export interface InformacionExterna {
+  informacion: any;
+  telefonos: TelefonoI[];   // tipa si sabes el esquema
+  correos:   CorreoI[];
+  direcciones: DireccionI[];
+}
+
+export interface DataRoot {
+  informacionExterna: InformacionExterna;
+  informacionInterna: PersonaI;
+  informacionSriInterno: InformacionSRII;
+  informacionpsg:Persona_Gestor_ServicioI;
+}
+
+
+
+
+export interface BuscarPersonaResponse {
+  exito: number;
+  mensaje: string;
+  data: {
+    informacionExterna: any;
+    informacionInterna: PersonaI;
+    informacionSriInterno: InformacionSRII;
+  };
+}
 
 export interface Persona_Gestor_ServicioI {
   pgs_id: number;
