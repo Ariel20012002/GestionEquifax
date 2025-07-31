@@ -202,6 +202,39 @@ export interface PersonaI {
   per_fallecido: string;
   per_fecha_creacion: string;
 }
+export interface PersonAuxI {
+  per_id: number;
+  per_idtipodeidentificacion: number;
+  per_identificacion: string;
+  per_nombrecompleto: string;
+  per_fechanacimiento: string;
+  per_genero: string;
+  per_idestadocivil: string;
+  per_esempresa: string;
+  per_descripcion: string;
+  per_estado: string;
+  per_id_ultima_gestion: number;
+  per_fecha_ultima_gest: string;
+  per_esdesea?: string;
+  per_esvendido?: string;
+  per_ges_id_contrato?: number;
+  per_escontgenerado?: string;
+  per_fecha_in: Date;
+  per_fecha_mod: Date;
+  per_fecha_act: Date;
+  per_fecha_desact: Date;
+  per_esactivo: string;
+  per_fallecido: string;
+  per_fecha_creacion: string;
+  infosri_nombrecomercial:string;
+  infosri_actividadeconomica:string;
+  infosri_cedulareplegal:string;
+  infosri_nombrereplegal:string;
+  infosri_estadoruc:string;
+  infosri_tipocontribuyente:string;
+  servicio:Number;
+  gestor:Number;
+}
 export interface InformacionExterna {
   informacion: any;
   telefonos: TelefonoI[];   // tipa si sabes el esquema
@@ -215,9 +248,6 @@ export interface DataRoot {
   informacionSriInterno: InformacionSRII;
   informacionpsg:Persona_Gestor_ServicioI;
 }
-
-
-
 
 export interface BuscarPersonaResponse {
   exito: number;
@@ -584,6 +614,364 @@ export interface ScoreI {
   sco_fecha_up: Date;
   sco_esactivo: string;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ////////////////////////////////////////////////  COMPLEMENTOS NECESARIOS ////////////////////////////////////////////////////////////
 export interface AsignacionFiltroI {
