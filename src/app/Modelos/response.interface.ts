@@ -486,7 +486,7 @@ export interface ContratoI
   cont_gestorquegenera: number;
   tplea_id: number;
   cont_idgestion: number;
-  cont_expertenecalificacion: number;
+  sco_id: number;
   cont_ruc: string;
   cont_razonsocial: string;
   cont_actividadcomercial: string
@@ -1046,7 +1046,6 @@ export interface FiltroAsignacionesGestoresContratos {
   tipo: number;
   identificacion: string;
   nombres_persona: string;
-  actividad_comercial: string;
   gestor: number;
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
@@ -1074,6 +1073,7 @@ export interface GestionGC {
 export interface ContratoPropio {
   tipo: number;
   identificacion: string;
+  //servicio: number;
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
 export interface ArchivoEliminar

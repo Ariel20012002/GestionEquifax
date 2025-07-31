@@ -195,12 +195,11 @@
                                     *ngIf="TituloFormulario != 'Agregar'">
                                     <h2 class="Centrar">Nuevo Registro</h2>
                                 </div>
-                                <div>
+                                <!-- <div>
                                     <section>
                                         <form [formGroup]="consultaForm">
                                             <div class="row">
 
-                                                <!-- Cedula/Ruc/Pasaporte -->
                                                 <div class="col-md-3 col-12">
                                                     <div class="form-group">
                                                         <label for="identificacion"><small>*</small>
@@ -208,14 +207,13 @@
                                                         <input type="text" class="form-control" id="identificacion"
                                                             formControlName="identificacion" />
                                                         <div class="error-message" *ngIf="BusquedaCedulaForms.get('identificacion')?.hasError('required') 
-                 && consultaForm.get('identificacion')?.touched">
+                                                            && consultaForm.get('identificacion')?.touched">
                                                             <span style="color: brown;">*Este campo es
                                                                 obligatorio.</span>
                                                         </div>
                                                     </div>
                                                 </div>
 
-                                                <!-- Servicio 1 -->
                                                 <div class="col-md-3 col-12">
                                                     <div class="form-group">
                                                         <label><small>*</small> Servicio</label>
@@ -233,13 +231,12 @@
                                                             </option>
                                                         </select>
                                                         <div class="error-message" *ngIf="PersonaGestorServicioForms.get('serv_id')?.hasError('required') 
-                 && PersonaGestorServicioForms.get('serv_id')?.touched">
+                                                        && PersonaGestorServicioForms.get('serv_id')?.touched">
                                                             <span style="color: brown;">*Campo obligatorio.</span>
                                                         </div>
                                                     </div>
                                                 </div>
 
-                                                <!-- Servicio 2 -->
                                                 <div class="col-md-3 col-12">
                                                     <div class="form-group">
                                                         <label><small>*</small>Tipo de Busqueda</label>
@@ -256,14 +253,14 @@
                                                             </option>
                                                         </select>
                                                         <div class="error-message" *ngIf="PersonaGestorServicioForms.get('serv_id')?.hasError('required') 
-                 && PersonaGestorServicioForms.get('serv_id')?.touched">
+                                                            && PersonaGestorServicioForms.get('serv_id')?.touched">
                                                             <span style="color: brown;">*Campo obligatorio.</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-3 col-12 d-flex align-items-end">
                                                     <div class="form-group w-100">
-                                                       <button class="btnAceptar"
+                                                    <button class="btnAceptar"
                                                     [disabled]="consultaForm.invalid"
                                                             style="height: 38px;" (click)="realizarConsultaExterna(consultaForm.value)">Buscar</button>
                                                     </div>
@@ -272,10 +269,7 @@
                                             </div>
                                         </form>
                                     </section>
-                                </div>
-
-
-
+                                </div> -->
 
                                 <!-- BUSQUEDA DE CEDULA -->
                                 <div class="card-body" style="background-color: var(--color-formulario-secundario);">

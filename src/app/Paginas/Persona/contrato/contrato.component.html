@@ -61,14 +61,6 @@
                                                         for="nombres_persona">Nombres</label>
                                                 </div>
                                             </div>
-                                            <div class="col-lg-3 col-md-2 col-sm-3 col-6">
-                                                <div class="form-floating">
-                                                    <input type="text" class="form-control" id="actividad_comercial"
-                                                        placeholder="" formControlName="actividad_comercial">
-                                                    <label class="truncate-text"
-                                                        for="actividad_comercial">Actividad Comercial</label>
-                                                </div>
-                                            </div>
                                             <div class="col-lg-3 col-md-4 col-sm-6 col-6">
                                                 <div class="form-group">
                                                     <span title="Cantidad de meses sin gestión">Gestor</span>
@@ -100,437 +92,652 @@
         <section class="content">
             <div class="container-fluid">
                 <div class="card card-default">
-                    <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
-                    <section class="vertical-center" *ngIf="TituloFormulario != ''">
+                    <!-- FORMULARIO PARA AGREGAR Y EDITAR ELEMENTOS -->
+                    <section *ngIf="TituloFormulario != ''">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                             <div class="card-header" style="background-color: var(--color-formulario-primario);">
                                 <button type="button" (click)="CerrarAgregarEditarElemento()"
                                     class="btn btn-close float-right"></button>
                                 <h2 class="Centrar">{{TituloFormulario}} {{PaginaNombre.toLocaleLowerCase()}}</h2>
                             </div>
-                            <div class="card-body" style="background-color: var(--color-formulario-secundario);">
-                                <form [formGroup]="ContratoForms">
-                                    <div class="row">
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_id" placeholder=""
-                                                    formControlName="cont_id">
-                                                <label class="truncate-text" for="cont_id">Id Contrato</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="row container-fluid mb-3">
-                                                <div class="col-sm">
-                                                    <span><small>*</small>Cliente</span>
-                                                    <select style="height: 35px; pointer-events: none; background-color: #e9ecef;" class="form-select"
-                                                        formControlName="per_id">
-                                                        <option value="0" disabled selected>
-                                                            Seleccione ...
-                                                        </option>
-                                                        <option *ngFor="let s of ListaPersonas" [value]="s.per_id">
-                                                            {{s.per_nombrecompleto}}
-                                                        </option>
-                                                    </select>
-                                                    <Section>
-                                                        <div class="error-message" *ngIf="ContratoForms.get('per_id')?.hasError('required') 
-                                                    && ContratoForms.get('per_id')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
+
+                            <!-- Formulario de Agregar / Editar Contrato -->
+                            <section class="content mt-2">
+                                <div class="container-fluid">
+                                    <section class="row">
+                                        <section class=" {{TituloFormulario == 'Visualizar'?'col-lg-12':'col-lg-4'}} col-lg-7 connectedSortable ui-sortable">
+                                            <div class="card direct-chat direct-chat-primary">
+                                                <div class="card-header card-info card-outline">
+                                                    <h3 class="card-title">Formulario</h3>
+                                                    <div class="card-tools">
+                                                        <button type="button" class="btn btn-tool"
+                                                            data-card-widget="collapse">
+                                                            <i class="fas fa-minus"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="card-body">
+                                                    <form [formGroup]="ContratoForms">
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-3" *ngIf="TituloFormulario != 'Generar'">
+                                                                <div class="form-group">
+                                                                    <span title="Id Contrato">
+                                                                        Id Contrato
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_id" placeholder="" formControlName="cont_id">
+                                                                </div>
+                                                            </div>  
                                                         </div>
-                                                    </Section>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="row container-fluid mb-3">
-                                                <div class="col-sm">
-                                                    <span><small>*</small>Tipo Lead</span>
-                                                    <select style="height: 35px;" class="form-select"
-                                                        formControlName="tplea_id" (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
-                                                        <option value="0" disabled selected>
-                                                            Seleccione ...
-                                                        </option>
-                                                        <option *ngFor="let s of ListaTiposLead" [value]="s.tplea_id">
-                                                            {{s.tplea_descripcion}}
-                                                        </option>
-                                                    </select>
-                                                    <Section>
-                                                        <div class="error-message" *ngIf="ContratoForms.get('tplea_id')?.hasError('required') 
-                                                    && ContratoForms.get('tplea_id')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <span title="Tipo Lead">
+                                                                        Tipo Lead:
+                                                                    </span>
+                                                                    <select style="height: 35px;" class="form-select"
+                                                                    formControlName="tplea_id" 
+                                                                    (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
+                                                                        <option value="0" disabled selected>
+                                                                            Seleccione ...
+                                                                        </option>                                                         	
+                                                                        <option *ngFor="let s of ListaTiposLead" [value]="s.tplea_id">
+                                                                            {{s.tplea_descripcion}}
+                                                                        </option>
+                                                                    </select>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('tplea_id')?.hasError('required') 
+                                                                        && ContratoForms.get('tplea_id')?.touched">
+                                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-5" *ngIf="!OcultarReferido">
+                                                                <div class="form-group">
+                                                                    <span title="Referido">
+                                                                        Referido
+                                                                    </span>
+                                                                    <input type="text"
+                                                                        class="form-control"
+                                                                        id="cont_referido"
+                                                                        placeholder=""
+                                                                        formControlName="cont_referido">
+                                                                </div>
+                                                            </div>
+                                                            <!-- <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <span title="Score">
+                                                                        Score:
+                                                                    </span>
+                                                                    <select style="height: 35px;" class="form-select"
+                                                                    formControlName="sco_id" 
+                                                                    (click)="ListaScore.length != 0?null:ListarScore()">
+                                                                        <option value="0" disabled selected>
+                                                                            Seleccione ...
+                                                                        </option>                                                         	
+                                                                        <option *ngFor="let s of ListaScore" [value]="s.sco_id">
+                                                                            {{s.sco_score}}
+                                                                        </option>
+                                                                    </select>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('sco_id')?.hasError('required') 
+                                                                        && ContratoForms.get('sco_id')?.touched">
+                                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div> -->
                                                         </div>
-                                                    </Section>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="row container-fluid mb-3">
-                                                <div class="col-sm">
-                                                    <span><small>*</small>Experto en calificacion</span>
-                                                    <select style="height: 35px;" class="form-select"
-                                                        formControlName="cont_expertenecalificacion">
-                                                        <option value="0" disabled selected>
-                                                            Seleccione ...
-                                                        </option>
-                                                        <option *ngFor="let s of ExpertosCalificacion" [value]="s.id">
-                                                            {{s.name}}
-                                                        </option>
-                                                    </select>
-                                                    <Section>
-                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_expertenecalificacion')?.hasError('required') 
-                                                    && ContratoForms.get('cont_expertenecalificacion')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                        <div class="row">
+                                                            <br>
+                                                            <div id="contactos"
+                                                                class="{{TituloFormulario == 'Generar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
+                                                                <div class="form-floating mb-3">
+                                                                    <input type="text" class="form-control" id="cont_contactos"
+                                                                        placeholder="" formControlName="cont_contactos">
+                                                                    <label class="truncate-text" for="cont_contactos">Telefonos</label>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_contactos')?.hasError('required') 
+                                                                        && ContratoForms.get('cont_contactos')?.touched">
+                                                                            <span style="color: brown;">*Este campo es
+                                                                                obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                            <div id="cont_correos"
+                                                                class="{{TituloFormulario == 'Generar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
+                                                                <div class="form-floating mb-3">
+                                                                    <input type="text" class="form-control" id="cont_correos" placeholder=""
+                                                                        formControlName="cont_correos">
+                                                                    <label class="truncate-text" for="cont_correos">Correos</label>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_correos')?.hasError('required') 
+                                                                        && ContratoForms.get('cont_correos')?.touched">
+                                                                            <span style="color: brown;">*Este campo es
+                                                                                obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-11">
+                                                                <div class="form-group">
+                                                                    <span title="Direccion">
+                                                                        Direccion
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_direccion" placeholder="" formControlName="cont_direccion">
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                    </Section>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div id="contactos"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_contactos"
-                                                    placeholder="" formControlName="cont_contactos">
-                                                <label class="truncate-text" for="cont_contactos">Telefonos</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_contactos')?.hasError('required') 
-                                                    && ContratoForms.get('cont_contactos')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_correos"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_correos" placeholder=""
-                                                    formControlName="cont_correos">
-                                                <label class="truncate-text" for="cont_correos">Correos</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_correos')?.hasError('required') 
-                                                    && ContratoForms.get('cont_correos')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="direccion"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_direccion"
-                                                    placeholder="" formControlName="cont_direccion">
-                                                <label class="truncate-text" for="cont_direccion">Direccion</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_direccion')?.hasError('required') 
-                                                    && ContratoForms.get('cont_contactos')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                    <Section>
-                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_direccion')?.hasError('required') 
-                                                    && ContratoForms.get('cont_direccion')?.touched">
-                                                            <span style="color: brown;">*Este campo es
-                                                                obligatorio.</span>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <span title="Cedula / RUC">
+                                                                        Cedula / RUC
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_ruc" placeholder="" formControlName="cont_ruc">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3" hidden>
+                                                                <div class="form-group">
+                                                                    <span title="Id Gestion">
+                                                                        Id Gestion
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_idgestion" placeholder="" formControlName="cont_idgestion">
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_idgestion')?.hasError('required') 
+                                                                        && ContratoForms.get('cont_idgestion')?.touched">
+                                                                            <span style="color: brown;">*Este campo es
+                                                                                obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-7">
+                                                                <div class="form-group">
+                                                                    <span title="Nombre / Razon Social">
+                                                                        Nombre / Razon Social
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_razonsocial" placeholder="" formControlName="cont_razonsocial">
+                                                                </div>
+                                                            </div>                                              
                                                         </div>
-                                                    </Section>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_formapago"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_formapago"
-                                                    placeholder="" formControlName="cont_formapago">
-                                                <label class="truncate-text" for="cont_formapago">Forma de Pago</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_formapago')?.hasError('required') 
-                                                    && ContratoForms.get('cont_formapago')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-8 col-lg-4 col-12">
-                                            <div class="row container-fluid mb-3">
-                                                <div class="col-sm">
-                                                    <span><small>*</small>Seleccionar el Gestor</span>
-                                                    <select style="height: 40px; pointer-events: none; background-color: #e9ecef;" class="form-select"
-                                                        formControlName="cont_gestorquegenera">
-                                                        <option value="" disabled selected>
-                                                            Seleccione ...
-                                                        </option>
-                                                        <option *ngFor="let s of ListaGestor" [value]="s.ges_id">
-                                                            {{s.ges_nombres+' '+s.ges_apellidos}}
-                                                        </option>
-                                                    </select>
-                                                    <Section>
-                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_gestorquegenera')?.hasError('required') 
-                                                    && ContratoForms.get('cont_gestorquegenera')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-4">
+                                                                <div class="form-group">
+                                                                    <span title="Gestor que Genera el Contrato">
+                                                                        Gestor que Genera el Contrato
+                                                                    </span>
+                                                                    <select style="height: 40px; pointer-events: none; background-color: #e9ecef;" class="form-select"
+                                                                        formControlName="cont_gestorquegenera">
+                                                                        <option value="" disabled selected>
+                                                                            Seleccione ...
+                                                                        </option>
+                                                                        <option *ngFor="let s of ListaGestor" [value]="s.ges_id">
+                                                                            {{s.ges_nombres+' '+s.ges_apellidos}}
+                                                                        </option>
+                                                                    </select>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_gestorquegenera')?.hasError('required') 
+                                                                            && ContratoForms.get('cont_gestorquegenera')?.touched">
+                                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <div class="form-group">
+                                                                    <span title="Forma de Pago">
+                                                                        Forma de Pago
+                                                                    </span>
+                                                                    <select style="height: 40px;" class="form-select"
+                                                                        formControlName="cont_formapago">
+                                                                        <option value="" disabled
+                                                                            selected>
+                                                                            Seleccione ...
+                                                                        </option>
+                                                                        <option
+                                                                            *ngFor="let s of FormaPago"
+                                                                            [value]="s.value">
+                                                                            {{s.name}}
+                                                                        </option>
+                                                                    </select>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_formapago')?.hasError('required') 
+                                                                            && ContratoForms.get('cont_formapago')?.touched">
+                                                                            <span style="color: brown;">*Campo obligatorio.</span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>
+                                                        
                                                         </div>
-                                                    </Section>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-11">
+                                                                <div class="form-group">
+                                                                    <span title="Actividad Economica">
+                                                                        Actividad Economica
+                                                                    </span>
+                                                                    <textarea type="text"
+                                                                        class="form-control"
+                                                                        id="cont_actividadcomercial"
+                                                                        placeholder=""
+                                                                        formControlName="cont_actividadcomercial"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-9">
+                                                                <div class="form-group">
+                                                                    <span title="Tipo de Plan">
+                                                                    Tipo de Plan
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_tipoplan" placeholder="" formControlName="cont_tipoplan">
+                                                                </div>
+                                                            </div>   
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-3" hidden>
+                                                                <div class="form-group">
+                                                                    <span title="Estado">
+                                                                        Estado
+                                                                    </span>
+                                                                    <div class="custom-control custom-switch"
+                                                                        title="Estado">
+                                                                        <input type="checkbox" class="custom-control-input"
+                                                                            formControlName="cont_esactivo" name="cont_esactivo"
+                                                                            id="cor_esactivo">
+                                                                        <label class="custom-control-label"
+                                                                            for="cor_esactivo">{{ContratoForms.get('cont_esactivo')!.value
+                                                                            == false ?
+                                                                            'Inactivo' : 'Activo'}}
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <span title="¿Dar de Baja?">
+                                                                        ¿Dar de Baja?
+                                                                    </span>
+                                                                    <div class="custom-control custom-switch"
+                                                                        title="Estado">
+                                                                        <input type="checkbox" class="custom-control-input"
+                                                                            formControlName="cont_dardebaja" name="cont_dardebaja"
+                                                                            id="cont_dardebaja">
+                                                                        <label class="custom-control-label"
+                                                                            for="cont_dardebaja">{{ContratoForms.get('cont_dardebaja')!.value
+                                                                            == false ?
+                                                                            'No' : 'Si'}}
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-5" *ngIf="TituloFormulario != 'Generar'">
+                                                                <div class="form-group">
+                                                                    <span title="Fecha de Activacion">
+                                                                        Fecha de Activacion
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_fecha_act" placeholder="" formControlName="cont_fecha_act">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-5" *ngIf="TituloFormulario != 'Generar'">
+                                                                <div class="form-group">
+                                                                    <span title="Fecha de Desactivacion">
+                                                                        Fecha de Desactivacion
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_fecha_desact" placeholder="" formControlName="cont_fecha_desact">
+                                                                </div>
+                                                            </div>      
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-5" *ngIf="TituloFormulario != 'Generar'">
+                                                                <div class="form-group">
+                                                                    <span title="Fecha de Ingreso">
+                                                                        Fecha de Ingreso
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_fecha_in" placeholder="" formControlName="cont_fecha_in">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-5" *ngIf="TituloFormulario != 'Generar'">
+                                                                <div class="form-group">
+                                                                    <span title="Fecha de Actualizacion">
+                                                                        Fecha de Actualizacion
+                                                                    </span>
+                                                                    <input type="text" class="form-control" id="cont_fecha_mod" placeholder="" formControlName="cont_fecha_mod">
+                                                                </div>
+                                                            </div>      
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                                <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                                                    <div class="row Centrar ">
+                                                        <small>
+                                                            <button class="btnAceptar" [disabled]="ContratoForms.invalid"
+                                                                *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Editar'" id="btnAgregar"
+                                                                (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Generar</button>
+                                                            <button class="btnEditar"
+                                                                [disabled]="ContratoForms.invalid"
+                                                                *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Generar'" id="btnEditar"
+                                                                (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Editar</button>
+                                                            <button class="btnCancelar ml-3"
+                                                                (click)="CerrarAgregarEditarElemento()">Cancelar</button>
+                                                        </small>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div id="cont_monto"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_monto" placeholder=""
-                                                    formControlName="cont_monto">
-                                                <label class="truncate-text" for="cont_monto">Monto</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_monto')?.hasError('required') 
-                                                    && ContratoForms.get('cont_monto')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
+                                        </section>
+
+                                        <!-- Informacion del Contactos -->
+                                        <section class="col-lg-5 connectedSortable ui-sortable" *ngIf="TituloFormulario != 'Visualizar'">
+                                            <div class="card direct-chat direct-chat-primary">
+                                                <div class="card-header card-info card-outline">
+                                                    <div class="card-tools">
+                                                        <button type="button" class="btn btn-tool"
+                                                            data-card-widget="collapse">
+                                                            <i class="fas fa-minus"></i>
+                                                        </button>
                                                     </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_referencia"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_referencia"
-                                                    placeholder="" formControlName="cont_referencia">
-                                                <label class="truncate-text" for="cont_referencia">Referencia</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_referencia')?.hasError('required') 
-                                                    && ContratoForms.get('cont_referencia')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_razonsocial"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_razonsocial"
-                                                    placeholder="" formControlName="cont_razonsocial">
-                                                <label class="truncate-text" for="cont_razonsocial">Razon Social</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_razonsocial')?.hasError('required') 
-                                                    && ContratoForms.get('cont_razonsocial')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_actividadcomercial"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_actividadcomercial"
-                                                    placeholder="" formControlName="cont_actividadcomercial">
-                                                <label class="truncate-text" for="cont_actividadcomercial">Actividad Comercial</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_actividadcomercial')?.hasError('required') 
-                                                    && ContratoForms.get('cont_actividadcomercial')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_ruc"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_ruc" placeholder=""
-                                                    formControlName="cont_ruc">
-                                                <label class="truncate-text" for="cont_ruc">Ruc</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_ruc')?.hasError('required') 
-                                                    && ContratoForms.get('cont_ruc')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_tipoplan"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_tipoplan"
-                                                    placeholder="" formControlName="cont_tipoplan">
-                                                <label class="truncate-text" for="cont_tipoplan">Tipo Plan</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_tipoplan')?.hasError('required') 
-                                                    && ContratoForms.get('cont_tipoplan')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div id="cont_idgestion"
-                                            class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_idgestion"
-                                                    placeholder="" formControlName="cont_idgestion">
-                                                <label class="truncate-text" for="cont_idgestion">Id Gestion</label>
-                                                <Section>
-                                                    <div class="error-message" *ngIf="ContratoForms.get('cont_idgestion')?.hasError('required') 
-                                                    && ContratoForms.get('cont_idgestion')?.touched">
-                                                        <span style="color: brown;">*Este campo es
-                                                            obligatorio.</span>
-                                                    </div>
-                                                </Section>
-                                            </div>
-                                        </div>
-                                        <div class="pestanas-contenedor" *ngIf="TituloFormulario != 'Visualizar'">
-                                            <ul class="nav nav-tabs">
-                                                <li class="nav-item">
-                                                    <a class="nav-link" [class.active]="pestanaActiva === 'telefonos'"
-                                                        (click)="pestanaActiva = 'telefonos'" href="javascript:void(0)">
-                                                        Teléfonos
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item">
-                                                    <a class="nav-link" [class.active]="pestanaActiva === 'correos'"
-                                                        (click)="pestanaActiva = 'correos'" href="javascript:void(0)">
-                                                        Correos
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                            <div class="tab-content p-3 border border-top-0">
-                                                <div *ngIf="pestanaActiva === 'telefonos'">
-                                                    <table class="table table-striped table-bordered">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>Número</th>
-                                                                <th>Seleccionar</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody formArrayName="telefonos">
-                                                            <tr *ngFor="let control of telefonos.controls; let i = index"
-                                                                [formGroupName]="i">
-                                                                <td>{{ ListaTelefonos[i]?.telf_numero }}</td>
-                                                                <td>
-                                                                    <input type="checkbox" 
-                                                                    formControlName="seleccionado"
-                                                                    (change)="obtenerSeleccionadosC()" />
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+                                                    <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
+                                                        <li class="nav-item" *ngIf="ListaCorreosModal!.length > 0">
+                                                            <a class="nav-link" id="custom-tabs-three-correos-tab"
+                                                                data-toggle="pill" href="#custom-tabs-three-correos"
+                                                                role="tab" aria-controls="custom-tabs-three-correos"
+                                                                aria-selected="false" ngbTooltip="Correos"
+                                                                tooltipClass="tooltip-colorido"
+                                                                (click)="ListaCorreosModal!.length > 0?null: BuscarInfAdicional(2)">
+                                                                <i class="fa-solid fa-envelopes-bulk"></i>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item" *ngIf="ListaDireccionesModal!.length > 0">
+                                                            <a class="nav-link" id="custom-tabs-three-direcciones-tab"
+                                                                data-toggle="pill" href="#custom-tabs-three-direcciones"
+                                                                role="tab" aria-controls="custom-tabs-three-direcciones"
+                                                                aria-selected="false" ngbTooltip="Direcciones"
+                                                                tooltipClass="tooltip-colorido"
+                                                                (click)="ListaDireccionesModal!.length > 0?null: BuscarInfAdicional(3)">
+                                                                <i class="fa-solid fa-map-location-dot"></i>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item" *ngIf="ListaTelefonosModal!.length > 0">
+                                                            <a class="nav-link active" id="custom-tabs-three-telefonos-tab"
+                                                                data-toggle="pill" href="#custom-tabs-three-telefonos"
+                                                                role="tab" aria-controls="custom-tabs-three-telefonos"
+                                                                aria-selected="true" ngbTooltip="Teléfonos"
+                                                                tooltipClass="tooltip-colorido"
+                                                                (click)="ListaTelefonosModal!.length > 0?null: BuscarInfAdicional(4)">
+                                                                <i class="fa-solid fa-phone-volume"></i>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
                                                 </div>
-                                                <div *ngIf="pestanaActiva === 'correos'">
-                                                    <table class="table table-striped table-bordered">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>Correo</th>
-                                                                <th>Seleccionar</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody formArrayName="correos">
-                                                            <tr *ngFor="let control of correos.controls; let i = index"
-                                                                [formGroupName]="i">
-                                                                <td>{{ListaCorreos[i]?.cor_mail}}</td>
-                                                                <td><input type="checkbox"
-                                                                    formControlName="seleccionado"
-                                                                    (change)="obtenerSeleccionadosC()" />
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+
+                                                <div class="card-body">
+                                                    <div *ngIf="ListaCorreosModal.length == 0 && ListaDireccionesModal.length == 0 && ListaTelefonosModal.length == 0"
+                                                        class="alert alert-warning text-center">
+                                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                                        &nbsp; No hay contactos disponibles.
+                                                    </div>
+                                                    <div class="tab-content" id="custom-tabs-three-tabContent">       
+                                                        <div class="tab-pane fade" id="custom-tabs-three-correos"
+                                                            role="tabpanel" aria-labelledby="custom-tabs-three-correos-tab">
+                                                            <div class="table table-sm table-responsive table-hover"
+                                                                style="max-height: 160px">
+                                                                <div *ngIf="ListaCorreosModal.length > 0">
+                                                                    <table class="table-auto small">
+                                                                        <small>
+                                                                            <thead>
+                                                                                <tr style="color: black;">
+                                                                                    <th style="width: 10px">#</th>
+                                                                                    <th style="width: 10px">Acciones</th>
+                                                                                    <th>Contesta</th>
+                                                                                    <th>Email</th>
+                                                                                    <th>Tipo</th>
+                                                                                    <th>Descripcion</th>
+                                                                                    <th>Predeterminado</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <tr
+                                                                                    *ngFor="let datos of ListaCorreosModal; let i = index">
+                                                                                    <td>{{ InicioPaginacion + i + 1 }}</td>
+                                                                                    <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                        <small>
+                                                                                            <button class="btnEditar small"
+                                                                                                (click)="CargarElementoAgregarCorreos(datos)">
+                                                                                                <i
+                                                                                                    class="bi bi-pencil-fill"></i>
+                                                                                            </button>
+                                                                                        </small>
+                                                                                        <small>
+                                                                                            <button
+                                                                                                class="btnEliminar small"
+                                                                                                (click)="EliminarElementoCorreos(datos)">
+                                                                                                <i class="bi bi-trash"></i>
+                                                                                            </button>
+                                                                                        </small>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input type="checkbox" [(ngModel)]="datos.selected" (change)="ActualizarCorreosSeleccionados()" />
+                                                                                    </td>
+                                                                                    <td><small>{{datos.cor_mail}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.cor_tipo_correo}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.cor_descripcion}}</small>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <small>
+                                                                                            {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        </small>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </small>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="tab-pane fade" id="custom-tabs-three-direcciones"
+                                                            role="tabpanel"
+                                                            aria-labelledby="custom-tabs-three-direcciones-tab">
+                                                            <div class="table table-sm table-responsive table-hover"
+                                                                style="max-height: 160px">
+                                                                <div *ngIf="ListaDireccionesModal.length > 0">
+                                                                    <table class="table-auto small">
+                                                                        <small>
+                                                                            <thead>
+                                                                                <tr style="color: black;">
+                                                                                    <th style="width: 10px">#
+                                                                                    </th>
+                                                                                    <th *ngIf="TipoVistaInfPersona == 0">
+                                                                                        Acción</th>
+                                                                                    <th>Seleccionado</th>
+                                                                                    <th>Dirección</th>
+                                                                                    <th>Provincia</th>
+                                                                                    <th>Canton</th>
+                                                                                    <th>Parroquia</th>
+                                                                                    <th>Tipo</th>
+                                                                                    <th>Referencia</th>
+                                                                                    <th>Observacion</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <tr
+                                                                                    *ngFor="let datos of ListaDireccionesModal; let i = index">
+                                                                                    <td>{{ InicioPaginacion + i + 1 }}</td>
+                                                                                    <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                        <small>
+                                                                                            <button class="btnEditar small"
+                                                                                                (click)="CargarElementoAgregarDirecciones(datos, 1)">
+                                                                                                <i
+                                                                                                    class="bi bi-pencil-fill"></i>
+                                                                                            </button>
+                                                                                        </small>
+                                                                                        <small>
+                                                                                            <button
+                                                                                                class="btnEliminar small"
+                                                                                                (click)="EliminarElementoDirecciones(datos)">
+                                                                                                <i class="bi bi-trash"></i>
+                                                                                            </button>
+                                                                                        </small>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input type="checkbox" [(ngModel)]="datos.selected" (change)="ActualizarDireccionesSeleccionados()" />
+                                                                                    </td>
+                                                                                    <td><small>{{datos.dir_completa}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.pro_nombre}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.cant_nombre}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.parr_nombre}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.dir_tipo_direccion}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.dir_referencia}}</small>
+                                                                                    </td>
+                                                                                    <td><small>{{datos.dir_observacion}}</small>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </small>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="tab-pane fade active show"
+                                                            id="custom-tabs-three-telefonos" role="tabpanel"
+                                                            aria-labelledby="custom-tabs-three-telefonos-tab">
+                                                            <div class="table table-sm table-responsive table-hover"
+                                                                style="max-height: 160px" *ngIf="ListaTelefonosModal.length > 0">
+                                                                <table class="table-auto small">
+                                                                    <small>
+                                                                        <thead>
+                                                                            <tr style="color: black;">
+                                                                                <th style="width: 10px">#
+                                                                                </th>
+                                                                                
+                                                                                <th *ngIf="TipoVistaInfPersona == 0">
+                                                                                    Acciones</th>
+                                                                                <th>Contestado</th>
+                                                                                <th>Tipo</th>
+                                                                                <th>Numero</th>
+                                                                                <th>Descripcion</th>
+                                                                                <th>Predeterminado</th>
+                                                                                <th>Estado</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr 
+                                                                                *ngFor="let datos of ListaTelefonosModal; let i = index">
+                                                                                <td>{{InicioPaginacion + i + 1}}</td>
+                                                                                <td *ngIf="TipoVistaInfPersona == 0">
+                                                                                    <small>
+                                                                                        <button class="btnEditar small"
+                                                                                            (click)="CargarElementoAgregarTelefonos(datos)">
+                                                                                            <i class="bi bi-pencil-fill"></i>
+                                                                                        </button>
+                                                                                    </small>
+                                                                                    <small>
+                                                                                        <button class="btnEliminar small"
+                                                                                            (click)="EliminarElementoTelefonos(datos)">
+                                                                                            <i class="bi bi-trash"></i>
+                                                                                        </button>
+                                                                                    </small>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="checkbox" [(ngModel)]="datos.selected" (change)="ActualizarTelefonosSeleccionados()" />
+                                                                                </td>
+                                                                                <td><small>{{datos.telf_tipo_telefono}}</small>
+                                                                                </td>
+                                                                                <td><small>{{datos.telf_numero}}</small>
+                                                                                </td>
+                                                                                <td><small>{{datos.telf_descripcion}}</small>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <small>
+                                                                                        {{datos.telf_predeterminado == 1 ?
+                                                                                        'Preterminado' : 'No Preterminado'}}
+                                                                                    </small>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <small>{{datos.telf_estado}}</small>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </small>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
                                                 </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_fecha_act"
-                                                    placeholder="" formControlName="cont_fecha_act">
-                                                <label class="truncate-text" for="cont_fecha_act">Fecha de
-                                                    Activacion
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_fecha_desact"
-                                                    placeholder="" formControlName="cont_fecha_desact">
-                                                <label class="truncate-text" for="cont_fecha_desact">Fecha de
-                                                    Desactivacion
-                                                </label>
+
+                                                <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                                                    <div class="row">
+                                                        <small>
+                                                            <div class="form-group">
+                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                    (click)="AbrirModalAgregarCorreos(0)"
+                                                                    ngbTooltip="Agregar Correos">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    <span>&nbsp;Correo&nbsp;</span>
+                                                                    <i class="fa-solid fa-envelopes-bulk"></i>
+                                                                </a>
+                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                    (click)="AbrirModalAgregarDirecciones(0)"
+                                                                    ngbTooltip="Agregar Dirección">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    <span>&nbsp;Dirección&nbsp;</span>
+                                                                    <i class="fa-solid fa-map-location-dot"></i>
+                                                                </a>
+                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                    (click)="AbrirModalAgregarTelefono(0)"
+                                                                    ngbTooltip="Agregar Teléfono">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    <span>&nbsp;Teléfono&nbsp;</span>
+                                                                    <i class="fa-solid fa-phone-volume"></i>
+                                                                </a>
+                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                    ngbTooltip="Informacion Cli.">
+                                                                    <i class="fa-solid fa-circle-info"></i>
+                                                                    <span>&nbsp;Informacion Cli.&nbsp;</span>
+                                                                </a>
+                                                            </div>
+                                                        </small>
+                                                    </div>
+                                                </div>
                                             </div>
 
-                                        </div>
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_fecha_in"
-                                                    placeholder="" formControlName="cont_fecha_in">
-                                                <label class="truncate-text" for="cont_fecha_in">Fecha de
-                                                    Ingreso
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_fecha_mod"
-                                                    placeholder="" formControlName="cont_fecha_mod">
-                                                <label class="truncate-text" for="cont_fecha_mod">Fecha de
-                                                    Actualización
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-12">
-                                            <div class="Centrar">
-                                                <div class="btn-group">
-                                                    <div class="form-group">
-                                                        <label class="truncate-text"
-                                                            for="cont_esactivo">Estado</label>&nbsp;
-                                                        <div class="custom-control custom-switch Centrar"
-                                                            title="Estado">
-                                                            <input type="checkbox" class="custom-control-input"
-                                                                formControlName="cont_esactivo" name="cont_esactivo"
-                                                                id="cont_esactivo">
-                                                            <label class="custom-control-label"
-                                                                for="cont_esactivo">{{ContratoForms.get('cont_esactivo')!.value
-                                                                == false ?
-                                                                'Inactivo' : 'Activo'}}</label>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                </form>
-                                <form [formGroup]="ContratoFormsObj">
-                                    <div class="row" *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
-                                        <div id="contactos"
-                                            class="col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_contactos"
-                                                    placeholder="" formControlName="cont_contactos">
-                                                <label class="truncate-text" for="cont_contactos">Telefonos</label>
-                                            </div>
-                                        </div>
-                                        <div id="cont_correos"
-                                            class="col-12">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="cont_correos" placeholder=""
-                                                    formControlName="cont_correos">
-                                                <label class="truncate-text" for="cont_correos">Correos</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
-                                <div class="row Centrar ">
-                                    <small>
-                                        <button class="btnAceptar" [disabled]="ContratoForms.invalid"
-                                            *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
-                                            (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Guardar</button>
-                                        <button class="btnCancelar ml-3"
-                                            (click)="CerrarAgregarEditarElemento()">Cancelar</button>
-                                    </small>
+                                        </section>
+                                    </section>
                                 </div>
-                            </div>
+                            </section>
+
+                            
                         </div>
                     </section>
 
@@ -553,8 +760,12 @@
                                                     <a>Identificacion</a>
                                                 </li>
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Nombre')">
-                                                    <a>Nombre</a>
+                                                    (click)="FiltrarPor('Nombre / Razon Social')">
+                                                    <a>Nombre / Razon Social</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Gestor Cont. Generado')">
+                                                    <a>Gestor Cont. Generado</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -577,12 +788,11 @@
                                         <th style="width: 10px">#</th>
                                         <th>Generar</th>
                                         <th id="ThIdentificacion">Identificacion</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th id="ThAComercial">A. Comercial</th>
-                                        <th>Razon Social</th>
+                                        <th id="ThNombreRazonSocial">Nombre / Razon Social</th>
+                                        <th id="ThGCGenerado">Gestor Cont. Generado</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <!-- <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th> -->
                                         <th *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
                                 </thead>
@@ -601,13 +811,12 @@
                                         </th>
                                         <th>{{datos.identificacion}}</th>
                                         <th>{{datos.nombres_per}}</th>
-                                        <th>{{datos.actividad_comercial}}</th>
-                                        <th>{{datos.razon_social}}</th>
+                                        <th>{{datos.gestor}}</th>
                                         <th class="OcultarMax450px">{{datos.fecha_ingreso ==
                                             null?'':Fechas.fechaCortaAbt(datos.fecha_ingreso)}}</th>
                                         <th class="OcultarMax450px">{{datos.fecha_actualizacion ==
                                             null?'':Fechas.fechaCortaAbt(datos.fecha_actualizacion)}}</th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <!-- <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.cont_id}}"
@@ -616,14 +825,14 @@
                                                 <label class="custom-control-label"
                                                     for="idEstado_{{datos.cont_id}}"></label>
                                             </div>
-                                        </th>
+                                        </th> -->
                                         <th>
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)">
                                                     <i class="fa-regular fa-eye"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
-                                                    (click)="CargarElemento(datos,2)">
+                                                    (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,2)">
                                                     <i class="bi bi-pencil-fill"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
@@ -699,6 +908,450 @@
 
 
 <app-footer></app-footer>
+
+<section class="modal" id="ModalAgregarCorreos">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalAgregarCorreos()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{TituloFormularioAgregarCorreos}} Correo</h2>
+            <form [formGroup]="CorreosForms">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;Cedula:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <span>&nbsp;Nombres:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="vertical-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span title="Tipo de Correo">Tipo de
+                                correo</span>
+
+                            <select style="height: 35px;" class="form-select" formControlName="corr_tip_id"
+                                (click)="TipoCorreoList.length > 0?null:ListarTipoCorreos()">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="TipoCorreoList.length == 0" disabled>
+                                    Cargando ...
+                                </option>
+                                <option *ngFor="let s of TipoCorreoList" [value]="s.corr_tip_id">
+                                    {{s.corr_tip_descripcion}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="cor_mail" placeholder=""
+                                    formControlName="cor_mail">
+                                <label class="truncate-text" for="cor_mail">Correo</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="cor_descripcion" placeholder=""
+                                    formControlName="cor_descripcion">
+                                <label class="truncate-text" for="cor_descripcion">Descripción</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text"
+                                            for="cor_predeterminado">Predeterminado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="cor_predeterminado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="cor_predeterminado" name="cor_predeterminado"
+                                                id="cor_predeterminado">
+                                            <label class="custom-control-label"
+                                                for="cor_predeterminado">{{CorreosForms.get('cor_predeterminado')!.value
+                                                == false ?
+                                                'NO' : 'SI'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="cor_esactivo">Estado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="Estado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="cor_esactivo" name="estado" id="cor_esactivo">
+                                            <label class="custom-control-label"
+                                                for="cor_esactivo">{{CorreosForms.get('cor_esactivo')!.value
+                                                == false ?
+                                                'Inactivo' : 'Activo'}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="CorreosForms.invalid"
+                                *ngIf="TituloFormularioAgregarCorreos != ''" id="btnAgregar"
+                                (click)="GuardarObjetoCorreo(CorreosForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalAgregarCorreos()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="modal" id="ModalAgregarDireccion">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalAgregarDirecciones()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{TituloFormularioAgregarDirecciones}} Dirección</h2>
+            <form [formGroup]="DireccionesForms">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;Cedula:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <span>&nbsp;Nombres:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="vertical-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span title="Tipo de Direccion">Tipo de
+                                Dirección</span>
+                            <select class="form-select" formControlName="dir_tip_id"
+                                (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="TipoDireccionList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of TipoDireccionList" [value]="s.dir_tip_id">
+                                    {{s.dir_tip_descripcion}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dir_completa" placeholder=""
+                                    formControlName="dir_completa">
+                                <label class="truncate-text" for="dir_completa">Dirección completa</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dir_calle_principal" placeholder=""
+                                    formControlName="dir_calle_principal">
+                                <label class="truncate-text" for="dir_calle_principal">Calle principal</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dir_calle_secundaria" placeholder=""
+                                    formControlName="dir_calle_secundaria">
+                                <label class="truncate-text" for="dir_calle_secundaria">Calle secundaria</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="dir_referencia" placeholder=""
+                                    formControlName="dir_referencia">
+                                <label class="truncate-text" for="dir_referencia">Referencia</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="dir_observacion" placeholder=""
+                                    formControlName="dir_observacion">
+                                <label class="truncate-text" for="dir_observacion">Observacion</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Pais">Pais</span>
+
+                            <select style="height: 35px;" class="form-select"
+                                (ngModelChange)="DireccionesForms.get('pais_id')?.value == ''?null: SeleccionarPais()"
+                                (click)="PaisList.length != 0?null:ListarPais()" formControlName="pais_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="PaisList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of PaisList" [value]="s.pais_id">
+                                    {{s.pais_nombre + ' - ' + s.pais_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Provincia">Provincia</span>
+
+                            <select style="height: 35px;" class="form-select"
+                                (ngModelChange)="DireccionesForms.get('pro_id')?.value == ''?null: SeleccionarProvincia()"
+                                (click)="ProvinciaList.length != 0?null:ListarProvincia('pais_id')"
+                                formControlName="pro_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="ProvinciaList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of ProvinciaList" [value]="s.pro_id">
+                                    {{s.pro_nombre + ' - ' + s.pro_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Canton">Canton</span>
+
+                            <select style="height: 35px;" class="form-select"
+                                (ngModelChange)="DireccionesForms.get('cant_id')?.value == ''?null: SeleccionarCanton()"
+                                (click)="CantonList.length != 0?null:ListarCanton('pro_id')" formControlName="cant_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="CantonList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of CantonList" [value]="s.cant_id">
+                                    {{s.cant_nombre + ' - ' + s.cant_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <span title="Parroquia">Parroquia</span>
+
+                            <select style="height: 35px;" class="form-select" formControlName="parr_id">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="ParroquiaList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of ParroquiaList" [value]="s.parr_id">
+                                    {{s.parr_nombre + ' - ' + s.parr_codigo}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="dir_esactivo">Estado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="Estado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="dir_esactivo" name="estado" id="dir_esactivo">
+                                            <label class="custom-control-label"
+                                                for="dir_esactivo">{{DireccionesForms.get('dir_esactivo')!.value
+                                                == false ?
+                                                'Inactivo' : 'Activo'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="DireccionesForms.invalid"
+                                *ngIf="TituloFormularioAgregarDirecciones != ''" id="btnAgregar"
+                                (click)="GuardarObjetoDirecciones(DireccionesForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalAgregarDirecciones()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="modal frente" id="ModalAgregarTelefono">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalAgregarTelefonos()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">{{TituloFormularioAgregarTelefonos}} Teléfono</h2>
+            <form [formGroup]="TelefonosForms">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;Cedula:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group">
+                                        <span>&nbsp;Nombres:&nbsp;</span>
+                                        <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <section class="vertical-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span title="Tipo de Telefono">Tipo de Teléfono</span>
+
+                            <select style="height: 35px;" class="form-select" formControlName="tiptelf_id"
+                                (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
+                                <option value="" disabled selected>
+                                    Seleccione ...
+                                </option>
+                                <option *ngIf="TipoTelefonoList.length == 0" disabled>Cargando ...
+                                </option>
+                                <option *ngFor="let s of TipoTelefonoList" [value]="s.tiptelf_id">
+                                    {{s.tiptelf_descripcion}}
+                                </option>
+                            </select>
+                            <Section>
+                                <div class="error-message" *ngIf="TelefonosForms.get('tiptelf_id')?.hasError('required') 
+                                && TelefonosForms.get('tiptelf_id')?.touched">
+                                    <span style="color: brown;">*Campo obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="telf_numero" placeholder=""
+                                    formControlName="telf_numero">
+                                <label class="truncate-text" for="telf_numero">Número</label>
+                                <Section>
+                                    <div class="error-message" *ngIf="TelefonosForms.get('telf_numero')?.hasError('required') 
+                                        && TelefonosForms.get('telf_numero')?.touched">
+                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                    </div>
+                                    <div class="error-message"
+                                        *ngIf="TelefonosForms.get('telf_numero')?.value != ''
+                                        ? validar.V_LongitudMinMax(TelefonosForms.get('telf_numero')?.value!,7,13)  === false:null ">
+                                        <span style="color: brown;">*Caracteres requeridos 10</span>
+                                    </div>
+                                    <div class="error-message"
+                                        *ngIf="TelefonosForms.get('telf_numero')?.value != ''
+                                        ? validar.V_SoloNumeros(TelefonosForms.get('telf_numero')?.value!)  === false:null ">
+                                        <span style="color: brown;">*Caracteres no permitidos</span>
+                                    </div>
+                                </Section>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="telf_descripcion" placeholder=""
+                                    formControlName="telf_descripcion">
+                                <label class="truncate-text" for="telf_descripcion">Descripcion</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text"
+                                            for="telf_predeterminado">Predeterminado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="telf_predeterminado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="telf_predeterminado" name="telf_predeterminado"
+                                                id="telf_predeterminado">
+                                            <label class="custom-control-label"
+                                                for="telf_predeterminado">{{TelefonosForms.get('telf_predeterminado')!.value
+                                                == false ?
+                                                'NO' : 'SI'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" *ngIf="TituloFormularioAgregarTelefonos != 'Agregar'">
+                            <span>Estado Telf.</span>
+                            <select class="form-select" style="height: 35px;" formControlName="telf_estado">
+                                <option value="" disabled>
+                                    Seleccione ...
+                                </option>
+                                <option *ngFor="let s of Estado" [value]="s.value">
+                                    {{s.name}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="Centrar">
+                                <div class="btn-group">
+                                    <div class="form-group">
+                                        <label class="truncate-text" for="telf_esactivo">Estado</label>&nbsp;
+                                        <div class="custom-control custom-switch Centrar" title="Estado">
+                                            <input type="checkbox" class="custom-control-input"
+                                                formControlName="telf_esactivo" name="estado" id="telf_esactivo">
+                                            <label class="custom-control-label"
+                                                for="telf_esactivo">{{TelefonosForms.get('telf_esactivo')!.value
+                                                == false ?
+                                                'Inactivo' : 'Activo'}}
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="TelefonosForms.invalid"
+                                *ngIf="TituloFormularioAgregarTelefonos != ''" id="btnAgregar"
+                                (click)="GuardarObjetoTelefonos(TelefonosForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalAgregarTelefonos()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
 
 <ng-template #loadingOrError>
     <section>

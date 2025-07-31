@@ -29,8 +29,8 @@ export class CorreoComponent implements OnInit {
   }
 
   ListaCorreo: CorreoI[] = [];
-  ListaPersonas:PersonaI[]=[];
-  ListaTipos:Tipo_CorreoI[]=[];
+  ListaPersonas: PersonaI[] = [];
+  ListaTipos: Tipo_CorreoI[] = [];
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;  
   MenuAcceso: ResultadoMenuI[] = this.permisos.menu;  
@@ -82,7 +82,6 @@ export class CorreoComponent implements OnInit {
   }
   
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
-  
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
 
@@ -155,9 +154,9 @@ export class CorreoComponent implements OnInit {
 
   ListarPersonas()
   {
-    this. ListaPersonas = [];
-        this.api
-        .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
+    this.ListaPersonas = [];
+    this.api
+      .GetPersonaFracionado(this.FraccionDatos, this.RangoDatos)
         .pipe(
         map((tracks) => {
           this. ListaPersonas = tracks['data'];
@@ -180,8 +179,7 @@ export class CorreoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
-
+    .subscribe();
   }
 
   FiltrarElemento() {
