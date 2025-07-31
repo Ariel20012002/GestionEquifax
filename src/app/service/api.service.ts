@@ -58,6 +58,7 @@ import {
   CalificadorI,
   ScoreI,
   ContratoPropio,
+  PersonAuxI,
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -1902,6 +1903,27 @@ constructor(
       valor: this.objeto.encriptarAES(elemento),
     };
     let direccion = this.url + 'Persona';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  PostPersonaAuxiliar(elemento: PersonAuxI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Persona/registrar';
     return this.http.post<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

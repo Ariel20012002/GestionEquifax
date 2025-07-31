@@ -132,7 +132,10 @@
                                         *ngIf="PersonaInf==null ||PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title">Datos Personales</h3>
+                                                <h3 class="card-title">{{PersonaInf===null?'Datos
+                                                    Busqueda':PersonaInf.per_esempresa==='0'?'Datos
+                                                    Personales':PersonaInf.per_esempresa==='1'?'Datos de la
+                                                    Empresa':''}}</h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -144,7 +147,8 @@
                                                 <div class="row" *ngIf="PersonaInf as per; else sinPersona">
                                                     <div class="col-md-3">
                                                         <div class="">
-                                                            <div class="box-profile">
+                                                            <div class="box-profile"
+                                                                *ngIf="PersonaInf.per_esempresa==='0'">
                                                                 <div class="text-center">
                                                                     <img class="profile-user-img img-fluid img-circle"
                                                                         src="./assets/Imagenes/user2-160x160.jpg"
@@ -158,10 +162,26 @@
                                                                     <strong>Edad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fechanacimiento)}}&nbsp;años
                                                                 </p>
                                                             </div>
+                                                            <div class="box-profile"
+                                                                *ngIf="PersonaInf.per_esempresa==='1'">
+                                                                <div class="text-center">
+                                                                    <img class="profile-user-img img-fluid img-circle"
+                                                                        src="./assets/Imagenes/empresa.png"
+                                                                        alt="User profile picture">
+                                                                </div>
+                                                                <h5 class="text-center">
+                                                                    <strong
+                                                                        class="small">{{per.per_nombrecompleto}}</strong>
+                                                                </h5>
+                                                                <p class="text-center">
+                                                                    <strong>Antigüedad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fecha_creacion)}}&nbsp;años
+                                                                </p>
+                                                            </div>
+
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-md-9">
+                                                    <div class="col-md-9" *ngIf="PersonaInf.per_esempresa==='0'">
                                                         <div class="row">
                                                             <div class="col-6">
                                                                 <h6>Id: {{per.per_identificacion}}
@@ -251,6 +271,77 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-9" *ngIf="PersonaInf.per_esempresa==='1'">
+                                                        <div class="row">
+                                                            <div class="col-6">
+                                                                <h6>Id: {{per.per_identificacion}}
+                                                                </h6>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <h6>
+                                                                    <small class=""><strong>F.Creacion</strong>:
+                                                                        {{fechas.fechaCortaAbt(per.per_fecha_creacion)}}
+                                                                    </small>
+                                                                </h6>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row invoice-info">
+                                                            <div class="col-sm-4 invoice-col">
+                                                                <div *ngIf="per.per_idtipodeidentificacion">
+                                                                    <strong> Tipo de Identificacion</strong><br>
+                                                                    <div class="text-muted">
+                                                                        {{ per.per_idtipodeidentificacion ==
+                                                                        1 ? 'Cedula' : per.per_idtipodeidentificacion ==
+                                                                        2 ? 'Ruc' : 'Pasaporte'
+                                                                        }}
+                                                                    </div>
+                                                                </div>
+                                                                <div *ngIf="per.per_descripcion">
+                                                                    <strong>Descripcion</strong><br>
+                                                                    <div class="text-muted">{{per.per_descripcion}}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-4 invoice-col">
+                                                                <div *ngIf="per.per_esempresa">
+                                                                    <strong>Es Empresa</strong><br>
+                                                                    <div class="text-muted">
+                                                                        {{ per.per_esempresa === '1' ? 'Si' : 'No' }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-4 invoice-col">
+                                                                <div *ngIf="per.per_fecha_ultima_gest">
+                                                                    <strong>Ultima gestión</strong><br>
+                                                                    <div class="text-muted">
+                                                                        {{fechas.fechaCortaAbt(per.per_fecha_ultima_gest)}}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <hr>
+                                                            <div class="col-8">
+                                                                <h6>Estado: {{AsignacionInf?.pgs_estado_contacta}}</h6>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-footer bg-white d-flex justify-content-between">
+                                                        <a class="btn btn-sm btn-info mb-2"
+                                                            (click)="AbrirModalActividadEconomica(GestionLlamadaForms.get('gest_actividadeconomica')?.value)">
+                                                            <i class="fa-solid fa-question"></i>
+                                                            Actividad Economica
+                                                        </a>
+
+                                                        <a class="btn btn-sm btn-info mb-2"
+                                                            (click)="AbrirModalGestionesAnteriores()">
+                                                            <i class="fa-solid fa-clock-rotate-left"></i>
+                                                            Gestiones Realizadas
+                                                        </a>
+                                                    </div>
+
                                                 </div>
                                                 <ng-template #sinPersona>
                                                     <form [formGroup]="busquedaForms">
@@ -294,14 +385,17 @@
                                                                     <span
                                                                         class="input-group-text ig-label py-0 px-1 ms-2">Tipo</span>
                                                                     <select id="seltipo" class="form-select flex-grow-1"
-                                                            formControlName="tipo">
-                                                            <option value="" disabled selected>Seleccione ...
-                                                            </option>
-                                                            <option *ngIf="TodasServicioList.length == 0" disabled>
-                                                                Cargando ...</option>
-                                                            <option *ngFor="let s of tipoBusqueda" [value]="s.id">
-                                                                {{s.name}}
-                                                            </option>
+                                                                        formControlName="tipo">
+                                                                        <option value="" disabled selected>Seleccione
+                                                                            ...
+                                                                        </option>
+                                                                        <option *ngIf="TodasServicioList.length == 0"
+                                                                            disabled>
+                                                                            Cargando ...</option>
+                                                                        <option *ngFor="let s of tipoBusqueda"
+                                                                            [value]="s.id">
+                                                                            {{s.name}}
+                                                                        </option>
                                                                     </select>
 
                                                                     <button class="btn btn-primary ms-2" type="button"
@@ -317,7 +411,6 @@
                                             </div>
                                         </div>
                                     </section>
-
                                     <!-- Informacion del Contactos -->
                                     <section class="col-lg-5 connectedSortable ui-sortable"
                                         *ngIf="ListaCorreos!.length > 0 || ListaDirecciones!.length > 0 || ListaTelefonos!.length > 0">
@@ -414,7 +507,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -550,15 +645,34 @@
                                                             </table>
                                                         </div>
                                                     </div>
+                                                    <div class="card-footer bg-white">
+                                                        <div class="d-flex flex-wrap gap-2 py-2">
+                                                            <a class="btn btn-sm btn-info  mb-2"
+                                                                (click)="AbrirModalAgregarCorreos(0)">
+                                                                <i class="fa-solid fa-plus"></i> Correo <i
+                                                                    class="fa-solid fa-envelopes-bulk"></i>
+                                                            </a>
 
+                                                            <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                (click)="AbrirModalAgregarDirecciones(0)">
+                                                                <i class="fa-solid fa-plus"></i> Dirección <i
+                                                                    class="fa-solid fa-map-location-dot"></i>
+                                                            </a>
+
+                                                            <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                (click)="AbrirModalAgregarTelefono(0)">
+                                                                <i class="fa-solid fa-plus"></i> Teléfono <i
+                                                                    class="fa-solid fa-phone-volume"></i>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                         </div>
                                     </section>
-
                                 </section>
-
                             </div>
                         </section>
 
@@ -567,7 +681,7 @@
 
                             <div class="container-fluid">
                                 <section class="row">
-                                    <section class="col-lg-9 connectedSortable ui-sortable">
+                                    <section class="col-lg-12 connectedSortable ui-sortable">
                                         <div *ngIf="AsignacionInf as asg">
                                             <section>
                                                 <div class="card direct-chat">
@@ -601,82 +715,47 @@
                                                                         </div>
                                                                         <div class="card-body small">
                                                                             <div class="row">
-                                                                                <br>
-                                                                                <div class="col-md-4">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Tipo de Servicio">
-                                                                                            Tipo de Servicio
-                                                                                        </span>
-                                                                                        <input type="text"
-                                                                                            class="form-control"
-                                                                                            id="tipo_servicio"
-                                                                                            placeholder=""
-                                                                                            formControlName="tipo_servicio">
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="col-md-4">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Servicio">
-                                                                                            Servicio
-                                                                                        </span>
-                                                                                        <input type="text"
-                                                                                            class="form-control"
-                                                                                            id="servicio" placeholder=""
-                                                                                            formControlName="servicio">
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="row">
-                                                                                <br>
-                                                                                <div class="col-md-4">
-                                                                                    <div class="form-group">
-                                                                                        <span
-                                                                                            title="Descripcion del Servicio">
-                                                                                            Descripcion del Servicio
-                                                                                        </span>
-                                                                                        <input type="text"
-                                                                                            class="form-control"
-                                                                                            id="descripcion"
-                                                                                            placeholder=""
-                                                                                            formControlName="descripcion">
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-
-                                                                            <div class="row">
-                                                                                <div class="col-sm-4">
-                                                                                    <div class="box-profile">
-                                                                                        <h5 class="text-center">
-                                                                                            Gestor:&nbsp;
-                                                                                            <strong
-                                                                                                class="small">{{Usuario.ges_nombres+'
-                                                                                                '+Usuario.ges_apellidos}}</strong>
-                                                                                        </h5>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <!-- // <div class="col-sm-4">
-                                                                                //     <div class="box-profile">
-                                                                                //         <h5 class="text-center">
-                                                                                //             Aprobacion:&nbsp;
-                                                                                //             <strong class="small">
-                                                                                //                 {{AsignacionInf?.pgs_esaprobacion
-                                                                                //                 == "1" ? "Si" : "No"}}
-                                                                                //             </strong>
-                                                                                //         </h5>
-                                                                                //     </div>
-                                                                                // </div> -->
-                                                                                <div class="col-sm-4">
-                                                                                    <div class="box-profile">
-                                                                                        <h5 class="text-center">Desea el
-                                                                                            Servicio:&nbsp;
-                                                                                            <strong class="small">
+                                                                                <section class="mb-3">
+                                                                                    <div class="d-flex flex-wrap gap-3">
+                                                                                        <div style="font-size: 1.1rem;">
+                                                                                            <span
+                                                                                                title="Tipo de Servicio">
+                                                                                                <strong>Tipo de
+                                                                                                    Servicio:</strong>
+                                                                                                {{
+                                                                                                InformacionForms.get('tipo_servicio')?.value
+                                                                                                }}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                        <div style="font-size: 1.1rem;">
+                                                                                            <span title="Servicio">
+                                                                                                <strong>Servicio:</strong>
+                                                                                                {{
+                                                                                                InformacionForms.get('servicio')?.value
+                                                                                                }}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                        <div style="font-size: 1.1rem;">
+                                                                                            <span title="Gestor">
+                                                                                                <strong>Gestor:</strong>
+                                                                                                {{
+                                                                                                Usuario.ges_nombres+'
+                                                                                                '+Usuario.ges_apellidos
+                                                                                                }}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                        <div style="font-size: 1.1rem;">
+                                                                                            <span title="Desea">
+                                                                                                <strong>Desea el
+                                                                                                    Servicio:</strong>
                                                                                                 {{PersonaInf?.per_esdesea
                                                                                                 == "1" ? "No" : "Si"}}
-                                                                                            </strong>
-                                                                                        </h5>
+                                                                                            </span>
+                                                                                        </div>
+
                                                                                     </div>
-                                                                                </div>
+                                                                                </section>
+                                                                                <br>
                                                                             </div>
                                                                         </div>
                                                                         <div class="card-footer"
@@ -711,46 +790,6 @@
                                                                         <div class="card-body small">
                                                                             <div class="row">
                                                                                 <br>
-                                                                                <div class="col-md-3">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Calificación">
-                                                                                            Calificación:
-                                                                                        </span>
-                                                                                        <select style="height: 35px;"
-                                                                                            class="form-select"
-                                                                                            (click)="ListaCalificacion.length != 0?null:ListarCalificacion()"
-                                                                                            formControlName="calf_id">
-                                                                                            <option value="" disabled
-                                                                                                selected>
-                                                                                                Seleccione ...
-                                                                                            </option>
-                                                                                            <option
-                                                                                                *ngIf="ListaCalificacion.length == 0"
-                                                                                                disabled>Cargando ...
-                                                                                            </option>
-                                                                                            <option
-                                                                                                *ngFor="let s of ListaCalificacion"
-                                                                                                [value]="s.calf_id">
-                                                                                                {{s.calf_nombre}}
-                                                                                            </option>
-                                                                                        </select>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="col-md-2">
-                                                                                    <div class="form-group">
-                                                                                        <span title="Puntaje">
-                                                                                            Puntaje:
-                                                                                        </span>
-                                                                                        <input type="text"
-                                                                                            class="form-control"
-                                                                                            id="gest_score"
-                                                                                            placeholder=""
-                                                                                            formControlName="gest_score">
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="row">
-                                                                                <br>
                                                                                 <div class="col-sm-3">
                                                                                     <div class="form-group">
                                                                                         <span title="Contesta">
@@ -782,8 +821,67 @@
                                                                                 </div>
                                                                                 <div class="col-md-3">
                                                                                     <div class="form-group">
+                                                                                        <span title="C.Servicio">
+                                                                                            Cuenta con el servicio:
+                                                                                        </span>
+                                                                                        <select style="height: 35px;"
+                                                                                            class="form-select"
+                                                                                            formControlName="gest_cuentaservicio">
+                                                                                            <option value="" disabled
+                                                                                                selected>
+                                                                                                Seleccione ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let s of CuentaServicioOpc"
+                                                                                                [value]="s.id">
+                                                                                                {{s.name}}
+                                                                                            </option>
+                                                                                        </select>
+                                                                                        <Section>
+                                                                                            <div class="error-message"
+                                                                                                *ngIf="GestionLlamadaForms.get('gest_cuentaservicio')?.hasError('required') 
+                                                                                            && GestionLlamadaForms.get('gest_cuentaservicio')?.touched">
+                                                                                                <span
+                                                                                                    style="color: brown;">*Campo
+                                                                                                    obligatorio.</span>
+                                                                                            </div>
+                                                                                        </Section>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-sm-3">
+                                                                                    <div class="form-group">
+                                                                                        <span title="QueServicio">
+                                                                                            <small>*</small>Que
+                                                                                            Servicio:
+                                                                                        </span>
+                                                                                        <select style="height: 35px;"
+                                                                                            class="form-select"
+                                                                                            formControlName="gest_contesta">
+                                                                                            <option value="" disabled
+                                                                                                selected>
+                                                                                                Seleccione ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let s of ContestaOpc"
+                                                                                                [value]="s.id">
+                                                                                                {{s.name}}
+                                                                                            </option>
+                                                                                        </select>
+                                                                                        <Section>
+                                                                                            <div class="error-message"
+                                                                                                *ngIf="GestionLlamadaForms.get('gest_contesta')?.hasError('required') 
+                                                                                            && GestionLlamadaForms.get('gest_contesta')?.touched">
+                                                                                                <span
+                                                                                                    style="color: brown;">*Campo
+                                                                                                    obligatorio.</span>
+                                                                                            </div>
+                                                                                        </Section>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-sm-3">
+                                                                                    <div class="form-group">
                                                                                         <span title="Califica">
-                                                                                            Califica:
+                                                                                            <small>*</small>Califica:
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
@@ -807,6 +905,60 @@
                                                                                                     obligatorio.</span>
                                                                                             </div>
                                                                                         </Section>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+                                                                            <div class="row">
+                                                                                <br>
+                                                                                <div class="col-md-3">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Calificador">
+                                                                                            Calificador:
+                                                                                        </span>
+                                                                                        <select style="height: 35px;"
+                                                                                            class="form-select"
+                                                                                            (click)="ListaCalificador.length != 0?null:ListarCalificador()"
+                                                                                            formControlName="calif_id">
+                                                                                            <option value="" disabled
+                                                                                                selected>
+                                                                                                Seleccione ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngIf="ListaCalificador.length == 0"
+                                                                                                disabled>Cargando ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let c of ListaCalificador"
+                                                                                                [value]="c.calif_id">
+                                                                                                {{c.calif_calificacion}}
+                                                                                            </option>
+                                                                                        </select>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-3">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Score">
+                                                                                            Score:
+                                                                                        </span>
+                                                                                        <select style="height: 35px;"
+                                                                                            class="form-select"
+                                                                                            (click)="ListaScore.length != 0?null:ListarScore()"
+                                                                                            formControlName="sco_id">
+                                                                                            <option value="" disabled
+                                                                                                selected>
+                                                                                                Seleccione ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngIf="ListaScore.length == 0"
+                                                                                                disabled>Cargando ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let s of ListaScore"
+                                                                                                [value]="s.sco_id">
+                                                                                                {{s.sco_score}}
+                                                                                            </option>
+                                                                                        </select>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-md-3">
@@ -834,36 +986,97 @@
                                                                                         </select>
                                                                                     </div>
                                                                                 </div>
-                                                                            </div>
-
-                                                                            <div class="row">
-                                                                                <br>
-                                                                                <div class="col-md-2 col-sm-6">
+                                                                                <div class="col-md-3">
                                                                                     <div class="form-group">
-                                                                                        <div class="btn-group ml-2"
-                                                                                            role="group"
-                                                                                            aria-label="Basic example">
-                                                                                            <div
-                                                                                                class="custom-control custom-checkbox">
-                                                                                                <input
-                                                                                                    class="custom-control-input"
-                                                                                                    (ngModelChange)="VolverLlamarCheck()"
-                                                                                                    type="checkbox"
-                                                                                                    formControlName="gest_volverallamar"
-                                                                                                    id="chkVolverLlamar"
-                                                                                                    value="0">
-                                                                                                <label
-                                                                                                    class="truncate-text"
-                                                                                                    for="chkVolverLlamar"
-                                                                                                    class="custom-control-label">Volver
-                                                                                                    a
-                                                                                                    llamar
-                                                                                                </label>
-                                                                                            </div>
+                                                                                        <label for="chkVolverLlamar"
+                                                                                            class="form-label d-block">
+                                                                                            &nbsp;<!-- para mantener altura igual que las otras etiquetas -->
+                                                                                        </label>
+                                                                                        <div
+                                                                                            class="custom-control custom-checkbox">
+                                                                                            <input
+                                                                                                class="custom-control-input"
+                                                                                                (ngModelChange)="VolverLlamarCheck()"
+                                                                                                type="checkbox"
+                                                                                                formControlName="gest_volverallamar"
+                                                                                                id="chkVolverLlamar"
+                                                                                                value="0">
+                                                                                            <label class="truncate-text"
+                                                                                                for="chkVolverLlamar"
+                                                                                                class="custom-control-label">Volver
+                                                                                                a
+                                                                                                llamar
+                                                                                            </label>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
-
+                                                                            </div>
+                                                                            <div class="row">
+                                                                                <br>
+                                                                                <div class="col-md-3"
+                                                                                    *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
+                                                                                    <div class="form-group">
+                                                                                        <span
+                                                                                            title="Fec. Volver a Llamar">
+                                                                                            Fec. Volver a Llamar
+                                                                                        </span>
+                                                                                        <input type="date"
+                                                                                            class="form-control"
+                                                                                            formControlName="gest_llam_fecha_volverallamar"
+                                                                                            id="gest_llam_fecha_volverallamar"
+                                                                                            placeholder="">
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-3">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Producto">
+                                                                                            Producto Servicio:
+                                                                                        </span>
+                                                                                        <select style="height: 35px;"
+                                                                                            class="form-select"
+                                                                                            (click)="ListaProducto.length != 0?null:ListarProductoServicio()"
+                                                                                            formControlName="prodserv_id">
+                                                                                            <option value="" disabled
+                                                                                                selected>
+                                                                                                Seleccione ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngIf="ListaProducto.length == 0"
+                                                                                                disabled>Cargando ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let c of ListaProducto"
+                                                                                                [value]="c.prodserv_id">
+                                                                                                {{c.prodserv_nombre}}
+                                                                                            </option>
+                                                                                        </select>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-3">
+                                                                                    <div class="form-group">
+                                                                                        <span title="Plan">
+                                                                                            Plan Servicio:
+                                                                                        </span>
+                                                                                        <select style="height: 35px;"
+                                                                                            class="form-select"
+                                                                                            (click)="ListaPlan.length != 0?null:ListarPlanServicio()"
+                                                                                            formControlName="planserv_id">
+                                                                                            <option value="" disabled
+                                                                                                selected>
+                                                                                                Seleccione ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngIf="ListaPlan.length == 0"
+                                                                                                disabled>Cargando ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let c of ListaPlan"
+                                                                                                [value]="c.planserv_id">
+                                                                                                {{c.planserv_descripcion}}
+                                                                                            </option>
+                                                                                        </select>
+                                                                                    </div>
+                                                                                </div>
                                                                             </div>
                                                                             <div class="row">
                                                                                 <br>
@@ -1082,7 +1295,7 @@
                                                                                     </div>
                                                                                 </div>
 
-                                                                                <div class="col-md-4">
+                                                                                <div class="col-md-3">
                                                                                     <div class="form-group">
                                                                                         <span title="Nombre Comercial">
                                                                                             Nombre Comercial:
@@ -1095,11 +1308,24 @@
                                                                                     </div>
                                                                                 </div>
 
-                                                                                <div class="col-md-4">
+                                                                                <div class="col-md-3">
                                                                                     <div class="form-group">
                                                                                         <span
                                                                                             title="Representante Legal">
                                                                                             Representante Legal:
+                                                                                        </span>
+                                                                                        <input type="text"
+                                                                                            class="form-control"
+                                                                                            id="gest_nombrereplegal"
+                                                                                            placeholder=""
+                                                                                            formControlName="gest_nombrereplegal">
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-3">
+                                                                                    <div class="form-group">
+                                                                                        <span
+                                                                                            title="Cedula Representante Legal">
+                                                                                            Cedula Representante Legal:
                                                                                         </span>
                                                                                         <input type="text"
                                                                                             class="form-control"
@@ -1173,64 +1399,7 @@
                                         </div>
                                     </section>
 
-                                    <!-- Botones de acceso -->
-                                    <section class="col-lg-3 connectedSortable ui-sortable" *ngIf="PersonaInf">
-                                        <!-- Botones de acceso -->
-                                        <div class="row">
-                                            <div class="col-lg-12">
-                                                <div class="card direct-chat">
-                                                    <div class="card-header card-info card-outline">
-                                                        <div class="card-tools">
-                                                            <button type="button" class="btn btn-tool"
-                                                                data-card-widget="collapse">
-                                                                <i class="fas fa-minus"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <div class="card-body">
-                                                        <div class="row mt-2">
-                                                            <div class="form-group">
-                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                    (click)="AbrirModalAgregarCorreos(0)"
-                                                                    ngbTooltip="Agregar Correos">
-                                                                    <i class="fa-solid fa-plus"></i>
-                                                                    <span>&nbsp;Correo&nbsp;</span>
-                                                                    <i class="fa-solid fa-envelopes-bulk"></i>
-                                                                </a>
-                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                    (click)="AbrirModalAgregarDirecciones(0)"
-                                                                    ngbTooltip="Agregar Dirección">
-                                                                    <i class="fa-solid fa-plus"></i>
-                                                                    <span>&nbsp;Dirección&nbsp;</span>
-                                                                    <i class="fa-solid fa-map-location-dot"></i>
-                                                                </a>
-                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                    (click)="AbrirModalAgregarTelefono(0)"
-                                                                    ngbTooltip="Agregar Teléfono">
-                                                                    <i class="fa-solid fa-plus"></i>
-                                                                    <span>&nbsp;Teléfono&nbsp;</span>
-                                                                    <i class="fa-solid fa-phone-volume"></i>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row mt-2">
-                                                            <div class="form-group">
-                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
-                                                                    ngbTooltip="Gestiones Realizadas"
-                                                                    (click)="AbrirModalGestionesAnteriores()">
-                                                                    <i class="fa-solid fa-clock-rotate-left"></i>
-                                                                    <span>&nbsp;Gestiones
-                                                                        Realizadas&nbsp;
-                                                                    </span>
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                    </section>
                                 </section>
                             </div>
                         </section>
@@ -1493,6 +1662,403 @@
         </div>
     </div>
 </section>
+<section class="modal" id="ModalActividadEconomica">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalActividadEconomica()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">Visualizar Actividad </h2>
+            <form [formGroup]="actividadEconomicaFormsModal">
+                <div class="card-header">
+                    <section class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <span>&nbsp;<strong>Actividad Economica:</strong>&nbsp;</span>
+                                        <span>&nbsp;{{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}&nbsp;</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+
+                <div class="card-footer">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalActividadEconomica()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="modal" id="ModalInsertPeople">
+    <div class="modal__container ">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalInsertPeople()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">Informacion Persona </h2>
+            <form [formGroup]="PersonaForms">
+                <div class="row">
+                    <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_id" placeholder="" formControlName="per_id">
+                            <label class="truncate-text" for="per_id">Id Persona</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-12">
+                        <div class="row container-fluid mb-3">
+                            <div class="col-sm">
+                                <span><small>*</small>Tipo de identificacion por</span>
+                                <select style="height: 35px;" class="form-select"
+                                    formControlName="per_idtipodeidentificacion">
+                                    <option value="" disabled selected>
+                                        Seleccione ...
+                                    </option>
+                                    <option *ngFor="let s of tipoBusqueda" [value]="s.id">
+                                        {{s.name}}
+                                    </option>
+                                </select>
+                                <Section>
+                                    <div class="error-message" *ngIf="PersonaForms.get('per_idtipodeidentificacion')?.hasError('required') 
+                                                    && PersonaForms.get('per_idtipodeidentificacion')?.touched">
+                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                    </div>
+                                </Section>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cedula" class="{{TituloFormulario == 'Agregar'?'col-lg-5':'col-lg-4'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_identificacion" placeholder=""
+                                formControlName="per_identificacion">
+                            <label class="truncate-text" for="per_identificacion"><small>*</small>N. Cedula / RUC /
+                                Pasaporte</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('per_identificacion')?.hasError('required') 
+                                                    && PersonaForms.get('per_identificacion')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                                <div class="error-message"
+                                    *ngIf="PersonaForms.get('per_identificacion')?.value != ''
+                                                        ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_idtipodeidentificacion')?.value.toString())  === false:null ">
+                                    <span style="color: brown;">*Digitos incorrectos</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div id="nombre" class="{{TituloFormulario == 'Agregar'?'col-lg-4':'col-lg-4'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_nombrecompleto" placeholder=""
+                                formControlName="per_nombrecompleto">
+                            <label class="truncate-text" for="per_nombrecompleto"><small>*</small>Nombre</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
+                                                    && PersonaForms.get('per_nombrecompleto')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
+                        <div class="form-floating mb-3">
+                            <input type="date" class="form-control" id="per_fechanacimiento" placeholder=""
+                                formControlName="per_fechanacimiento">
+                            <label class="truncate-text" for="per_fechanacimiento">Fecha de Nacimiento</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
+                        <div class="row container-fluid mb-3">
+                            <div class="col-sm">
+                                <span>Genero</span>
+                                <select style="height: 35px;" class="form-select" formControlName="per_genero">
+                                    <option value="" disabled selected>
+                                        Seleccione ...
+                                    </option>
+                                    <option *ngFor="let s of Genero" [value]="s.id">
+                                        {{s.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
+                        <div class="row container-fluid mb-3">
+                            <div class="col-sm">
+                                <span>Estado Civil</span>
+                                <select style="height: 35px;" class="form-select" formControlName="per_idestadocivil">
+                                    <option value="" disabled selected>
+                                        Seleccione ...
+                                    </option>
+                                    <option *ngFor="let s of EstadoCivil" [value]="s.id">
+                                        {{s.name}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12">
+                        <div class="Centrar">
+                            <div class="btn-group">
+                                <div class="form-group">
+                                    <label class="truncate-text" for="per_esempresa">Es Empresa</label>&nbsp;
+                                    <div class="custom-control custom-switch Centrar" title="per_esempresa">
+                                        <input type="checkbox" class="custom-control-input"
+                                            formControlName="per_esempresa" name="per_esempresa" id="per_esempresa">
+                                        <label class="custom-control-label"
+                                            for="per_esempresa">{{PersonaForms.get('per_esempresa')!.value
+                                            == false ?
+                                            'PERSONA' : 'EMPRESA'}}</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="!esEmpresaSeleccionada">
+                        <div class="Centrar">
+                            <div class="btn-group">
+                                <div class="form-group">
+                                    <label class="truncate-text" for="per_fallecido">Fallecido</label>&nbsp;
+                                    <div class="custom-control custom-switch Centrar" title="per_fallecido">
+                                        <input type="checkbox" class="custom-control-input"
+                                            formControlName="per_fallecido" name="per_fallecido" id="per_fallecido">
+                                        <label class="custom-control-label"
+                                            for="per_fallecido">{{PersonaForms.get('per_fallecido')!.value
+                                            == false ?
+                                            'VIVO' : 'MUERTO'}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="esEmpresaSeleccionada">
+                        <div class="form-floating mb-3">
+                            <input type="date" class="form-control" id="per_fecha_creacion" placeholder=""
+                                formControlName="per_fecha_creacion">
+                            <label class="truncate-text" for="per_fecha_creacion">Fecha de Creacion (Empresa)</label>
+                        </div>
+                    </div>
+                    <div id="descripcion" class="{{TituloFormulario == 'Agregar'?'col-lg-8':'col-lg-4'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_descripcion" placeholder=""
+                                formControlName="per_descripcion">
+                            <label class="truncate-text" for="per_descripcion">Descripcion</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('per_descripcion')?.hasError('required') 
+                                                    && PersonaForms.get('per_descripcion')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_fecha_act" placeholder=""
+                                formControlName="per_fecha_act">
+                            <label class="truncate-text" for="per_fecha_act">Fecha de Activacion</label>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_fecha_desact" placeholder=""
+                                formControlName="per_fecha_desact">
+                            <label class="truncate-text" for="per_fecha_desact">Fecha de Desactivacion</label>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_fecha_in" placeholder=""
+                                formControlName="per_fecha_in">
+                            <label class="truncate-text" for="per_fecha_in">Fecha de Ingreso</label>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="per_fecha_mod" placeholder=""
+                                formControlName="per_fecha_mod">
+                            <label class="truncate-text" for="per_fecha_mod">Fecha de Actualización</label>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-12">
+                        <div class="Centrar">
+                            <div class="btn-group">
+                                <div class="form-group">
+                                    <label class="truncate-text" for="per_esactivo">Estado</label>&nbsp;
+                                    <div class="custom-control custom-switch Centrar" title="Estado">
+                                        <input type="checkbox" class="custom-control-input"
+                                            formControlName="per_esactivo" name="estado" id="per_esactivo">
+                                        <label class="custom-control-label"
+                                            for="per_esactivo">{{PersonaForms.get('per_esactivo')!.value
+                                            == false ?
+                                            'Inactivo' : 'Activo'}}</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <h2 class="modal__title Centrar">Informacion SRI</h2>
+                    <div id="infosri_nombrecomercial"
+                        class="{{TituloFormulario == 'Agregar'?'col-lg-3':'col-lg-'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="infosri_nombrecomercial" placeholder=""
+                                formControlName="infosri_nombrecomercial">
+                            <label class="truncate-text" for="infosri_nombrecomercial"><small>*</small>Nombre
+                                Comercial</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('infosri_nombrecomercial')?.hasError('required') 
+                                                    && PersonaForms.get('infosri_nombrecomercial')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div id="infosri_nombrereplegal"
+                        class="{{TituloFormulario == 'Agregar'?'col-lg-3':'col-lg-'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="infosri_nombrereplegal" placeholder=""
+                                formControlName="infosri_nombrereplegal">
+                            <label class="truncate-text" for="infosri_nombrereplegal"><small>*</small>Representante
+                                legal
+                                Nombre</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('infosri_nombrereplegal')?.hasError('required') 
+                                                    && PersonaForms.get('infosri_nombrereplegal')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div id="infosri_cedulareplegal"
+                        class="{{TituloFormulario == 'Agregar'?'col-lg-3':'col-lg-'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="infosri_cedulareplegal" placeholder=""
+                                formControlName="infosri_cedulareplegal">
+                            <label class="truncate-text" for="infosri_cedulareplegal"><small>*</small>Representante
+                                legal
+                                Cedula</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('infosri_cedulareplegal')?.hasError('required') 
+                                                    && PersonaForms.get('infosri_cedulareplegal')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-12">
+                        <div class="row container-fluid mb-3">
+                            <div class="col-sm">
+                                <span><small>*</small>Estado Contribuyente</span>
+                                <select style="height: 35px;" class="form-select"
+                                    formControlName="infosri_tipocontribuyente">
+                                    <option value="" disabled selected>
+                                        Seleccione ...
+                                    </option>
+                                    <option *ngFor="let s of tipoContribuyente" [value]="s.id">
+                                        {{s.name}}
+                                    </option>
+                                </select>
+                                <Section>
+                                    <div class="error-message" *ngIf="PersonaForms.get('infosri_tipocontribuyente')?.hasError('required') 
+                                                    && PersonaForms.get('infosri_tipocontribuyente')?.touched">
+                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                    </div>
+                                </Section>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="infosri_actividadeconomica"
+                        class="{{TituloFormulario == 'Agregar'?'col-lg-6':'col-lg-4'}} col-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="infosri_actividadeconomica" placeholder=""
+                                formControlName="infosri_actividadeconomica">
+                            <label class="truncate-text" for="infosri_actividadeconomica">A.Economica</label>
+                            <Section>
+                                <div class="error-message" *ngIf="PersonaForms.get('infosri_actividadeconomica')?.hasError('required') 
+                                                    && PersonaForms.get('infosri_actividadeconomica')?.touched">
+                                    <span style="color: brown;">*Este campo es
+                                        obligatorio.</span>
+                                </div>
+                            </Section>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-12">
+                        <div class="row container-fluid mb-3">
+                            <div class="col-sm">
+                                <span><small>*</small>Estado Ruc</span>
+                                <select style="height: 35px;" class="form-select" formControlName="infosri_estadoruc">
+                                    <option value="" disabled selected>
+                                        Seleccione ...
+                                    </option>
+                                    <option *ngFor="let s of EstadoRUC" [value]="s.name">
+                                        {{s.name}}
+                                    </option>
+                                </select>
+                                <Section>
+                                    <div class="error-message" *ngIf="PersonaForms.get('infosri_estadoruc')?.hasError('required') 
+                                                    && PersonaForms.get('infosri_estadoruc')?.touched">
+                                        <span style="color: brown;">*Campo obligatorio.</span>
+                                    </div>
+                                </Section>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="servicio" formControlName="servicio"
+                                [readOnly]="true">
+                            <label for="servicio"><strong>Servicio</strong> </label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="gestor" formControlName="gestor"
+                                [readOnly]="true">
+                            <label for="gestor"><strong>Gestor</strong></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
+                    <div class="row Centrar ">
+                        <small>
+                            <button class="btnAceptar" [disabled]="PersonaForms.invalid"
+                                *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
+                                (click)="GuardarObjetoPersona(PersonaForms.value)">Guardar</button>
+                            <button class="btnCancelar ml-3" (click)="CerrarModalInsertPeople()">Cancelar</button>
+                        </small>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
 
 <section class="modal" id="ModalAgregarDireccion">
     <div class="modal__container ">

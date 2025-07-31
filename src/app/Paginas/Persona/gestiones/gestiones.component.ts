@@ -33,7 +33,11 @@ import {
   FiltroAsignacionesGestoresGestion,
   FiltroGestion,
   CalificacionI,
-  ServicioI, DataRoot
+  ServicioI, DataRoot,
+  CalificadorI,
+  ScoreI,
+  Producto_ServicioI,
+  Plan_ServicioI
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -58,32 +62,48 @@ export class GestionesComponent implements OnInit {
       .GetBusquedaExternaMod(datos.identificacion, Number(datos.tipo), Number(datos.servicio))
       .pipe(
         map((tracks) => {
-          const v: DataRoot = tracks.data.data;
-          console.log(v.informacionInterna)
-          console.log(v.informacionExterna.correos)
-          console.log(v.informacionSriInterno)
-          console.log(v.informacionpsg);
-          this.PersonaInf = v.informacionInterna;
-          this.AsignacionInf = v.informacionpsg;
-          this.Persona = this.PersonaInf!.per_nombrecompleto;
-          this.consultarServicioR(this.AsignacionInf.serv_id.toString(), (dato) => {
-            this.InformacionForms.patchValue({
-              tipo_servicio: dato.tippserv_nombre,
-              servicio: dato.serv_nombre,
-              descripcion: dato.serv_descripcion,
+          console.log(tracks.data);
+          if (Number(tracks.data.exito)===404) {
+            this.AbrirModalInsertPeople(datos.identificacion,Number(datos.servicio),Number(datos.tipo));
+          } else {
+            const v: DataRoot = tracks.data.data;
+            console.log(v);
+            this.ListaTelefonos = v.informacionExterna.telefonos;
+            this.ListaTelefonosObj = v.informacionExterna.telefonos;
+            this.ListaCorreos = v.informacionExterna.correos;
+            this.ListaCorreosObj = v.informacionExterna.correos;
+            console.log(v.informacionExterna.correos)
+            this.telefonosFormArray.clear();
+            this.ListaTelefonosObj.forEach(() =>
+              this.telefonosFormArray.push(
+                new FormGroup({ seleccionado: new FormControl(false) })
+              )
+            );
+            this.correosFormArray.clear();
+            this.ListaCorreosObj.forEach(() =>
+              this.correosFormArray.push(
+                new FormGroup({ seleccionado: new FormControl(false) })
+              )
+            );
+            this.PersonaInf = v.informacionInterna;
+            this.AsignacionInf = v.informacionpsg;
+            this.Persona = this.PersonaInf!.per_nombrecompleto;
+            this.consultarServicioR(this.AsignacionInf.serv_id.toString(), (dato) => {
+              this.InformacionForms.patchValue({
+                tipo_servicio: dato.tippserv_nombre,
+                servicio: dato.serv_nombre,
+                descripcion: dato.serv_descripcion,
+              });
             });
-            console.log('✅ Servicio recuperado:', dato);
-            // Ahora puedes mostrarlo en HTML sin problema
-          });
+            this.GestionLlamadaForms.patchValue({
+                gest_estadoruc:v.informacionSriInterno.infosri_estadoruc,
+                gest_nombrecomercial:v.informacionSriInterno.infosri_nombrecomercial,
+                gest_nombrereplegal:v.informacionSriInterno.infosri_nombrereplegal,
+                gest_actividadeconomica:v.informacionSriInterno.infosri_actividadeconomica
+              });
 
 
-          // console.log(tracks.data.data.informacionInterna);
-          // console.log(tracks.data.data.informacionExterna);
-          // console.log(tracks.data.data.informacionSriInterno);
-
-
-
-
+          }
         }),
         catchError((error) => {
           this.loading = false;
@@ -92,21 +112,14 @@ export class GestionesComponent implements OnInit {
         })
       )
       .subscribe();
-
-
-
-
-
-    // if (!this.identificacionBusqueda.trim()) { return; }
-    // console.log(this.identificacionBusqueda)
-    // this.api.getPersona(this.identificacionBusqueda).subscribe(per => {
-    //   this.PersonaInf = per ?? null;
-    // });
   }
   tipoBusqueda: any[] = [
     { id: 1, name: 'Cedula', value: '1' },
-    { id: 2, name: 'Ruc', value: '2' }
+    { id: 2, name: 'Ruc', value: '2' },
+    { id: 3, name: 'Pasaporte', value: '3' },
+
   ];
+  esEmpresaSeleccionada: boolean = true;
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
@@ -203,6 +216,13 @@ export class GestionesComponent implements OnInit {
       }
 
     }
+    // Detecta cambios en el checkbox
+    this.PersonaForms.get('per_esempresa')?.valueChanges.subscribe(valor => {
+      this.esEmpresaSeleccionada = valor;
+    });
+
+    // Cargar valor inicial (por si ya viene del patchValue)
+    this.esEmpresaSeleccionada = this.PersonaForms.get('per_esempresa')?.value;
 
   }
 
@@ -300,6 +320,74 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
   }
+  ListaCalificador: CalificadorI[] = [];
+  ListarCalificador() {
+    this.ListaCalificador = [];
+    this.api
+      .GetCalificadorFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaCalificador = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListaScore: ScoreI[] = [];
+  ListarScore() {
+    this.ListaScore = [];
+    this.api
+      .GetScoreFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaScore = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListaProducto: Producto_ServicioI[] = [];
+  ListarProductoServicio() {
+    this.ListaProducto = [];
+    this.api
+      .GetProductoServicioFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaProducto = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListaPlan: Plan_ServicioI[] = [];
+  ListarPlanServicio() {
+    this.ListaPlan = [];
+    this.api
+      .GetProductoServicioFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaPlan = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
 
   ListaCalificacion: CalificacionI[] = [];
   ListarCalificacion() {
@@ -381,7 +469,7 @@ export class GestionesComponent implements OnInit {
   GenerarContrato(datos: any) {
     this.router.navigate([
       '/contrato',
-      datos.per_id,
+      datos.identificacion,
       datos.ges_id,
       datos.per_id_ultima_gestion
     ]);
@@ -462,6 +550,10 @@ export class GestionesComponent implements OnInit {
     { id: 0, name: 'NO', value: '0' },
     { id: 1, name: 'SI', value: '1' }
   ];
+  CuentaServicioOpc: any[] = [
+    { id: 0, name: 'NO', value: '0' },
+    { id: 1, name: 'SI', value: '1' }
+  ];
 
   CalificaOpc: any[] = [
     { id: 0, name: 'NO', value: '0' },
@@ -485,6 +577,10 @@ export class GestionesComponent implements OnInit {
       serv_id: new FormControl(0, Validators.required),
       per_id: new FormControl(0, Validators.required),
       pgs_id: new FormControl(0),
+      calif_id: new FormControl(0, Validators.required),
+      sco_id: new FormControl(0, Validators.required),
+      prodserv_id: new FormControl(0, Validators.required),
+      planserv_id: new FormControl(0, Validators.required),
       gest_id_gestor_asign: new FormControl(0, Validators.required),
       gest_estadoruc: new FormControl('', Validators.required),
       gest_nombrecomercial: new FormControl(''),
@@ -493,6 +589,7 @@ export class GestionesComponent implements OnInit {
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
       gest_contesta: new FormControl('', Validators.required),
+      gest_cuentaservicio: new FormControl('', Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
@@ -548,6 +645,140 @@ export class GestionesComponent implements OnInit {
       editable: new FormControl(0),
     }
   );
+  /***************************************MODAL DE ACTIVIDAD ECONOMICA********************************************** */
+   actividadEconomicaFormsModal = new FormGroup(
+    {
+      actEconomica: new FormControl(''),
+    }
+  );
+  ResetactividadEconomicaForms() {
+    this.actividadEconomicaFormsModal.reset({
+      actEconomica: ''
+    });
+  }
+  AbrirModalActividadEconomica(valor:any) {
+    this.actividadEconomicaFormsModal.patchValue({
+      actEconomica:valor.toString()
+    });
+
+    (<HTMLElement>document.getElementById('ModalActividadEconomica')).classList.add(
+      'modal--show'
+    );
+  }
+  CerrarModalActividadEconomica() {
+    (<HTMLElement>(
+      document.getElementById('ModalActividadEconomica')
+    )).classList.remove('modal--show');
+    this.ResetactividadEconomicaForms();
+  }
+  /************************************************************************************** */
+
+  /***********************************MODAL PERSONA********************************************************/
+  tipoContribuyente: any[] = [
+    { id: 1, name: 'SOCIEDADES', value:1 },
+    { id: 2, name: 'PERSONAS NATURALES', value:2 },
+    { id: 3, name: 'N', value:3},
+  ];
+
+  Genero: any[] = [
+    { id: 1, name: 'Hombre', value:'M' },
+    { id: 2, name: 'Mujer', value:'F' },
+    { id: 3, name: 'No responder', value:'3' },
+  ];
+  EstadoCivil: any[] = [
+    { id: 1, name: 'Soltero/a', value:'1' },
+    { id: 2, name: 'Casado/a', value:'2' },
+    { id: 3, name: 'Divorciado/a', value:'3' },
+    { id: 4, name: 'Viudo/a', value:'4' },
+    { id: 5, name: 'Union-Libre', value:'5' },
+    { id: 6, name: 'No especificado', value:'6' },
+  ];
+  PersonaForms = new FormGroup({
+    per_id: new FormControl(0, Validators.required),
+    per_identificacion: new FormControl('', Validators.required),
+    per_nombrecompleto: new FormControl('', Validators.required),
+    per_fechanacimiento: new FormControl(this.fechas.fecha()),
+    per_genero: new FormControl(''),
+    per_idtipodeidentificacion: new FormControl(''),
+    per_idestadocivil: new FormControl(''),
+    per_esempresa: new FormControl(true),
+    per_descripcion: new FormControl(''),
+    per_fecha_act: new FormControl(this.fechas.fecha()),
+    per_fecha_desact: new FormControl(this.fechas.fecha()),
+    per_fecha_in: new FormControl(this.fechas.fecha()),
+    per_fecha_mod: new FormControl(this.fechas.fecha()),
+    per_estado: new FormControl(''),
+    per_id_ultima_gestion: new FormControl(0),
+    per_fecha_creacion: new FormControl(this.fechas.fecha()),
+    per_esactivo: new FormControl(true),
+    per_fallecido: new FormControl(true),
+    infosri_nombrecomercial:new FormControl(''),
+    infosri_actividadeconomica:new FormControl(''),
+    infosri_cedulareplegal:new FormControl(''),
+    infosri_nombrereplegal:new FormControl(''),
+    infosri_estadoruc:new FormControl(''),
+    infosri_tipocontribuyente:new FormControl(0),
+    servicio:new FormControl(0),
+    gestor:new FormControl(0)
+
+  }
+  ,
+  {
+    validators: [
+      this.validar.ValidatorTipo_Identificacion(
+        'per_identificacion',
+        'per_idtipodeidentificacion'
+      ),
+    ],
+  });
+  ResetPersonaForms() {
+    this.PersonaForms.reset({
+      per_id: 0,
+      per_identificacion: '',
+      per_nombrecompleto: '',
+      per_fechanacimiento:'',
+      per_idtipodeidentificacion: '',
+      per_genero: '',
+      per_idestadocivil: '',
+      per_descripcion: '',
+      per_esempresa: true,
+      per_fecha_act: this.fechas.fecha(),
+      per_fecha_desact: this.fechas.fecha(),
+      per_fecha_in: this.fechas.fecha(),
+      per_fecha_mod: this.fechas.fecha(),
+      per_estado: '',
+      per_id_ultima_gestion: 0,
+      per_fecha_creacion:'',
+      per_esactivo: true,
+      per_fallecido: true,
+      infosri_nombrecomercial:'',
+      infosri_actividadeconomica:'',
+      infosri_cedulareplegal:'',
+      infosri_nombrereplegal:'',
+      infosri_estadoruc:'',
+      infosri_tipocontribuyente:0,
+      servicio:0,
+      gestor:0
+    });
+  }
+  AbrirModalInsertPeople(identificacion:string,servicio:number,tipo:number) {
+    this.PersonaForms.get('per_identificacion').patchValue(identificacion);
+    this.PersonaForms.get('servicio').patchValue(servicio);
+    this.PersonaForms.get('gestor').patchValue(Number(this.Usuario.ges_id));
+    this.PersonaForms.get('per_idtipodeidentificacion').patchValue(tipo.toString());
+
+    (<HTMLElement>document.getElementById('ModalInsertPeople')).classList.add(
+      'modal--show'
+    );
+  }
+  CerrarModalInsertPeople() {
+    (<HTMLElement>(
+      document.getElementById('ModalInsertPeople')
+    )).classList.remove('modal--show');
+    this.ResetPersonaForms();
+  }
+
+  /********************************************************************************************************/
 
   ResetGestionLlamadaForms() {
     this.GestionLlamadaForms.reset({
@@ -576,7 +807,12 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: '',
       gest_esactivo: true,
       correos: [],
-      telefonos: []
+      telefonos: [],
+      calif_id: 0,
+      sco_id: 0,
+      prodserv_id: 0,
+      planserv_id: 0,
+      gest_cuentaservicio: ''
     });
     this.CamposVisuales.patchValue(0);
   }
@@ -931,6 +1167,52 @@ export class GestionesComponent implements OnInit {
         .subscribe();
     }
   }
+  GuardarObjetoPersona(datos:any) {
+    console.log(datos)
+    const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+    if (this.esEmpresaSeleccionada) {
+      datos.per_genero = '3';           // No responder
+      datos.per_idestadocivil = '6';    // No especificado
+      datos.per_fallecido = '2';        // Código especial
+    } else {
+      datos.per_genero = datos.per_genero[0];              
+      datos.per_idestadocivil = datos.per_idestadocivil[0]; 
+      datos.per_fallecido = datos.per_fallecido.toString() === 'true' ? '1' : '0';
+    }
+
+    datos.per_fechanacimiento = datos.per_fechanacimiento == '' ? minDate : datos.per_fechanacimiento;
+    datos.per_idtipodeidentificacion = Number(datos.per_idtipodeidentificacion);
+    datos.per_fecha_creacion = datos.per_fecha_creacion == '' ? minDate : datos.per_fecha_creacion;
+    datos.per_esactivo = datos.per_esactivo.toString() === 'true' ? '1' : '0';
+    datos.per_esempresa = datos.per_esempresa.toString() === 'true' ? '1' : '0';
+    console.log(datos)
+    
+      this.api
+        .PostPersonaAuxiliar(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if(exito == 1){
+             this.CerrarModalInsertPeople();
+              this.alerta.RegistroAgregado();
+            }
+            else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+              //this.ActDesControles(0);
+              //this.ActDesControles(2);
+            }
+            
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            //this.ActDesControles(0);
+            //this.ActDesControles(2);
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+  }
+
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   CargarElemento(datos: any, num: number) {
@@ -1222,6 +1504,8 @@ export class GestionesComponent implements OnInit {
         })
       )
       .subscribe(({ telefonos, correos }) => {
+        console.log(telefonos);
+        console.log(correos);
         this.ListaTelefonosObj = telefonos['data'];
         this.ListaCorreosObj = correos['data'];
         this.telefonosFormArray.clear();
