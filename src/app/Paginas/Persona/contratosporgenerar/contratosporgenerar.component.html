@@ -1,0 +1,130 @@
+<app-header></app-header>
+<app-sidebar></app-sidebar>
+<div class="content-wrapper">
+    <div class="container-fluid">
+        <h4 class="NombrePage">{{PaginaNombre}}</h4>
+    </div>
+    <!-- BARRA CON FILTRO PARA MIS CLIENTES -->
+    <section class="content">
+        <div class="container-fluid">
+            <form [formGroup]="BuscarForms">
+                <div class="row mb-2">
+                        <div class="accordion" id="AcordionParametrosBus">
+                            <div class="accordion-item">
+                                <div class="card-header">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="identificacion"
+                                                    placeholder="" formControlName="identificacion">
+                                                <label class="truncate-text" for="identificacion">Cédula</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-5 col-sm-6 col-12 mt-2">
+                                            <button type="button" class="btnBuscar  ml-2"
+                                                (click)="ListarElementos(1)"><i
+                                                    class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
+
+                                            <button type="button" class="btnLimpiar ml-2"
+                                                (click)="ResetBuscarForms()"><i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </div>
+                                        <div class="col">
+                                            <div class="row  justify-content-end">
+                                                <div class="col">
+                                                    <div class="float-right clearfix">
+                                                        <button class="accordion-button collapsed" type="button"
+                                                            data-bs-toggle="collapse"
+                                                            data-bs-target="#MasParametrosBusqueda"
+                                                            aria-expanded="false" aria-controls="MasParametrosBusqueda">
+                                                            Más opciones &nbsp;
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="MasParametrosBusqueda" class="accordion-collapse collapse"
+                                    data-bs-parent="#AcordionParametrosBus">
+                                    <div class="accordion-body">
+                                        <div class="row">
+                                            <div class="col-lg-3 col-md-2 col-sm-3 col-6">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="nombres_persona"
+                                                        placeholder="" formControlName="nombres_persona">
+                                                    <label class="truncate-text" for="nombres_persona">Nombres</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                                                <div class="form-group">
+                                                    <span title="Cantidad de meses sin gestión">Servicio</span>
+
+                                                    <select style="height: 35px;" class="form-select"
+                                                        formControlName="servicio">
+                                                        <option *ngIf="ServicioGestor.length == 0" disabled>
+                                                            Cargando
+                                                            ...
+                                                        </option>
+                                                        <option [value]="0">Todas</option>
+                                                        <option *ngFor="let s of ServicioGestor" [value]="s.serv_id">
+                                                            {{s.serv_descripcion + ' - ' + s.serv_nombre + ' - ' +
+                                                            s.tippserv_nombre}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                                                <div class="form-group">
+                                                    <span title="Cantidad de meses sin gestión">Gestor</span>
+
+                                                    <select style="height: 35px;" class="form-select"
+                                                        (click)="ListaGestores.length == 0?ListarGestores():null"
+                                                        formControlName="gestor">
+                                                        <option *ngIf="ListaGestores.length == 0" disabled>
+                                                            Cargando...
+                                                        </option>
+                                                        <option [value]="0">Todos</option>
+                                                        <option *ngFor="let s of ListaGestores" [value]="s.ges_id">
+                                                            {{s.ges_nombres + ' ' + s.ges_apellidos}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<app-footer></app-footer>
+
+<ng-template #loadingOrError>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loader"></div>
+        </div>
+    </section>
+</ng-template>
+
+<ng-template #loadingOrError1>
+    <section>
+        <div class="ContenidoCentrado">
+            <div class="loaderSecundario"></div>
+        </div>
+    </section>
+</ng-template>
+
+<section class="modal" id="Cargando">
+    <section>
+        <div class="CentroSobrepuesto">
+            <div class="loaderLogin"></div>
+        </div>
+    </section>
+</section>

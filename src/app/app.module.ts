@@ -43,6 +43,7 @@ import { ContratogeneradoComponent } from './Paginas/Persona/contratogenerado/co
 import { ProductoservicioComponent } from './Paginas/Administracion/productoservicio/productoservicio.component';
 import { PlanservicioComponent } from './Paginas/Administracion/planservicio/planservicio.component';
 import { InformacionsriComponent } from './Paginas/Persona/informacionsri/informacionsri.component';
+import { ContratosporgenerarComponent } from './Paginas/Persona/contratosporgenerar/contratosporgenerar.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -80,7 +81,8 @@ registerLocaleData(localeEs);
     ContratogeneradoComponent,
     ProductoservicioComponent,
     PlanservicioComponent,
-    InformacionsriComponent
+    InformacionsriComponent,
+    ContratosporgenerarComponent
   ],
   imports: [
     BrowserModule,

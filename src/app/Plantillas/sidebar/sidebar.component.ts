@@ -107,7 +107,8 @@ export class SidebarComponent implements OnInit {
           men_icono: elemento.men_icono || 'fa-solid fa-file-contract',
           submenus: [
             { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONT. GENERADOS', men_url: 'contratos/contratosgenerados' },
-            { men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONT. POR GENERAR', men_url: 'contratos/nuevocontrato' }
+            { men_icono: 'fa-solid fa-file-circle-plus', men_descripcion: 'CONT. POR GENERAR', men_url: 'contratos/contratosporgenerar'},
+            //{ men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONT. POR GENERAR', men_url: 'contratos/contratosporgenerar' }
           ]
         });
       }

@@ -35,6 +35,8 @@ import { PlanservicioComponent } from './Paginas/Administracion/planservicio/pla
 import { ProductoservicioComponent } from './Paginas/Administracion/productoservicio/productoservicio.component';
 import { CabeceradocumnetosComponent } from './Paginas/Persona/cabeceradocumnetos/cabeceradocumnetos.component';
 import { InformacionsriComponent } from './Paginas/Persona/informacionsri/informacionsri.component';
+import { ContratogeneradoComponent } from './Paginas/Persona/contratogenerado/contratogenerado.component';
+import { ContratosporgenerarComponent } from './Paginas/Persona/contratosporgenerar/contratosporgenerar.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -82,7 +84,7 @@ const routes: Routes = [
   { path: 'gestionar/gestiones', component: GestionesComponent, canActivate: [TokenGuard] },
   { path: 'gestionar/nuevaGestion', component: GestionesComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratosgenerados', component: ContratoComponent, canActivate: [TokenGuard] },
-  { path: 'contratos/nuevocontrato', component: ContratoComponent, canActivate: [TokenGuard] },
+  { path: 'contratos/contratosporgenerar', component: ContratosporgenerarComponent, canActivate: [TokenGuard] },
   { path: 'informacionsri', component: InformacionsriComponent, canActivate: [TokenGuard] },
 ];
 
