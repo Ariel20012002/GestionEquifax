@@ -279,6 +279,7 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
+  /*
   ListarTipoLead() {
     this.ListaTiposLead = [];
     this.api
@@ -295,6 +296,34 @@ export class ContratoComponent implements OnInit {
       )
     .subscribe();
   }
+  */
+
+  ListarTipoLead(tplea_idSeleccionado?: number) {
+  this.ListaTiposLead = [];
+  this.api
+    .GetTipo_LeadFracionado(0, 0)
+    .pipe(
+      map((tracks) => {
+        this.ListaTiposLead = tracks['data'];
+
+        if (tplea_idSeleccionado !== undefined) {
+          const tipoSeleccionado = this.ListaTiposLead.find(t => t.tplea_id == tplea_idSeleccionado);
+
+          // Mostrar referido solo si es EQUIFAX y en modo Visualizar o Editar
+          const esEquifax = tipoSeleccionado?.tplea_descripcion?.toUpperCase() === 'EQUIFAX';
+          const esVisualizarOEditar = this.TituloFormulario === 'Visualizar' || this.TituloFormulario === 'Editar';
+
+          this.OcultarReferido = !(esEquifax && esVisualizarOEditar);
+        }
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
+}
 
   ListarScore() {
     this.ListaScore = [];
@@ -413,6 +442,7 @@ export class ContratoComponent implements OnInit {
     cont_referencia: new FormControl(''),
     cont_ruc: new FormControl('', Validators.required),
     cont_tipoplan: new FormControl(''),
+    cont_referido: new FormControl(''),
     cont_idgestion: new FormControl(0, Validators.required),
     cont_fecha_act: new FormControl(this.Fechas.fecha()),
     cont_fecha_desact: new FormControl(this.Fechas.fecha()),
@@ -441,6 +471,7 @@ export class ContratoComponent implements OnInit {
       cont_referencia: '',
       cont_ruc: '',
       cont_tipoplan: '',
+      cont_referido: '',
       cont_idgestion: 0,
       cont_fecha_act: this.Fechas.fecha(),
       cont_fecha_desact: this.Fechas.fecha(),
@@ -486,6 +517,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_referencia')?.disable();
       this.ContratoForms.get('cont_ruc')?.disable();
       this.ContratoForms.get('cont_monto')?.disable();
+      this.ContratoForms.get('cont_referido')?.disable();
       this.ContratoForms.get('cont_tipoplan')?.disable();
       this.ContratoForms.get('cont_idgestion')?.disable();
       this.ContratoForms.get('cont_fecha_act')?.disable();
@@ -513,6 +545,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_gestorquegenera')?.enable();
       this.ContratoForms.get('cont_monto')?.enable();
       this.ContratoForms.get('cont_razonsocial')?.enable();
+      this.ContratoForms.get('cont_referido')?.enable();
       this.ContratoForms.get('cont_referencia')?.enable();
       this.ContratoForms.get('cont_ruc')?.enable();
       this.ContratoForms.get('cont_monto')?.enable();
@@ -532,6 +565,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_contactos')?.enable();
       this.ContratoForms.get('cont_correos')?.enable();
       this.ContratoForms.get('cont_direccion')?.enable();
+      this.ContratoForms.get('cont_referido')?.enable();
       this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
@@ -676,6 +710,7 @@ export class ContratoComponent implements OnInit {
       cont_formapago: datos.cont_formapago,
       cont_gestorquegenera: datos.cont_gestorquegenera,
       cont_monto: datos.cont_monto,
+      cont_referido: datos.cont_referido,
       cont_razonsocial: datos.cont_razonsocial,
       cont_actividadcomercial: datos.cont_actividadcomercial,
       cont_referencia: datos.cont_referencia,
@@ -697,7 +732,7 @@ export class ContratoComponent implements OnInit {
       cont_direccion: datos.cont_direccion
     });
 
-    this.ListarTipoLead();
+    this.ListarTipoLead(datos.tplea_id);
     this.AgregarEditarElemento(num);
   }
 
