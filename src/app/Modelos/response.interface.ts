@@ -658,7 +658,6 @@ export interface FiltroAsignacionesGestoresContratos {
   tipo: number;
   identificacion: string;
   nombres_persona: string;
-  actividad_comercial: string;
   gestor: number;
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
