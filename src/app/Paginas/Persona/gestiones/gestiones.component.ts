@@ -62,17 +62,14 @@ export class GestionesComponent implements OnInit {
       .GetBusquedaExternaMod(datos.identificacion, Number(datos.tipo), Number(datos.servicio))
       .pipe(
         map((tracks) => {
-          console.log(tracks.data);
-          if (Number(tracks.data.exito)===404) {
-            this.AbrirModalInsertPeople(datos.identificacion,Number(datos.servicio),Number(datos.tipo));
+          if (Number(tracks.data.exito) === 404) {
+            this.AbrirModalInsertPeople(datos.identificacion, Number(datos.servicio), Number(datos.tipo));
           } else {
             const v: DataRoot = tracks.data.data;
-            console.log(v);
             this.ListaTelefonos = v.informacionExterna.telefonos;
             this.ListaTelefonosObj = v.informacionExterna.telefonos;
             this.ListaCorreos = v.informacionExterna.correos;
             this.ListaCorreosObj = v.informacionExterna.correos;
-            console.log(v.informacionExterna.correos)
             this.telefonosFormArray.clear();
             this.ListaTelefonosObj.forEach(() =>
               this.telefonosFormArray.push(
@@ -96,11 +93,12 @@ export class GestionesComponent implements OnInit {
               });
             });
             this.GestionLlamadaForms.patchValue({
-                gest_estadoruc:v.informacionSriInterno.infosri_estadoruc,
-                gest_nombrecomercial:v.informacionSriInterno.infosri_nombrecomercial,
-                gest_nombrereplegal:v.informacionSriInterno.infosri_nombrereplegal,
-                gest_actividadeconomica:v.informacionSriInterno.infosri_actividadeconomica
-              });
+              gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
+              gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
+              gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
+              gest_cedulareplegal:v.informacionSriInterno.infosri_cedulareplegal,
+              gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica
+            });
 
 
           }
@@ -585,6 +583,7 @@ export class GestionesComponent implements OnInit {
       gest_estadoruc: new FormControl('', Validators.required),
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
+      gest_cedulareplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
@@ -624,6 +623,7 @@ export class GestionesComponent implements OnInit {
       gest_estadoruc: new FormControl(''),
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
+      gest_cedulareplegal:new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
@@ -643,10 +643,11 @@ export class GestionesComponent implements OnInit {
       correos: new FormArray([]),
       telefonos: new FormArray([]),
       editable: new FormControl(0),
+
     }
   );
   /***************************************MODAL DE ACTIVIDAD ECONOMICA********************************************** */
-   actividadEconomicaFormsModal = new FormGroup(
+  actividadEconomicaFormsModal = new FormGroup(
     {
       actEconomica: new FormControl(''),
     }
@@ -656,9 +657,9 @@ export class GestionesComponent implements OnInit {
       actEconomica: ''
     });
   }
-  AbrirModalActividadEconomica(valor:any) {
+  AbrirModalActividadEconomica(valor: any) {
     this.actividadEconomicaFormsModal.patchValue({
-      actEconomica:valor.toString()
+      actEconomica: valor.toString()
     });
 
     (<HTMLElement>document.getElementById('ModalActividadEconomica')).classList.add(
@@ -675,23 +676,23 @@ export class GestionesComponent implements OnInit {
 
   /***********************************MODAL PERSONA********************************************************/
   tipoContribuyente: any[] = [
-    { id: 1, name: 'SOCIEDADES', value:1 },
-    { id: 2, name: 'PERSONAS NATURALES', value:2 },
-    { id: 3, name: 'N', value:3},
+    { id: 1, name: 'SOCIEDADES', value: 1 },
+    { id: 2, name: 'PERSONAS NATURALES', value: 2 },
+    { id: 3, name: 'N', value: 3 },
   ];
 
   Genero: any[] = [
-    { id: 1, name: 'Hombre', value:'M' },
-    { id: 2, name: 'Mujer', value:'F' },
-    { id: 3, name: 'No responder', value:'3' },
+    { id: 1, name: 'Hombre', value: 'M' },
+    { id: 2, name: 'Mujer', value: 'F' },
+    { id: 3, name: 'No responder', value: '3' },
   ];
   EstadoCivil: any[] = [
-    { id: 1, name: 'Soltero/a', value:'1' },
-    { id: 2, name: 'Casado/a', value:'2' },
-    { id: 3, name: 'Divorciado/a', value:'3' },
-    { id: 4, name: 'Viudo/a', value:'4' },
-    { id: 5, name: 'Union-Libre', value:'5' },
-    { id: 6, name: 'No especificado', value:'6' },
+    { id: 1, name: 'Soltero/a', value: '1' },
+    { id: 2, name: 'Casado/a', value: '2' },
+    { id: 3, name: 'Divorciado/a', value: '3' },
+    { id: 4, name: 'Viudo/a', value: '4' },
+    { id: 5, name: 'Union-Libre', value: '5' },
+    { id: 6, name: 'No especificado', value: '6' },
   ];
   PersonaForms = new FormGroup({
     per_id: new FormControl(0, Validators.required),
@@ -712,31 +713,30 @@ export class GestionesComponent implements OnInit {
     per_fecha_creacion: new FormControl(this.fechas.fecha()),
     per_esactivo: new FormControl(true),
     per_fallecido: new FormControl(true),
-    infosri_nombrecomercial:new FormControl(''),
-    infosri_actividadeconomica:new FormControl(''),
-    infosri_cedulareplegal:new FormControl(''),
-    infosri_nombrereplegal:new FormControl(''),
-    infosri_estadoruc:new FormControl(''),
-    infosri_tipocontribuyente:new FormControl(0),
-    servicio:new FormControl(0),
-    gestor:new FormControl(0)
-
+    infosri_nombrecomercial: new FormControl(''),
+    infosri_actividadeconomica: new FormControl(''),
+    infosri_nombrereplegal: new FormControl(''),
+    infosri_cedulareplegal: new FormControl(''),
+    infosri_estadoruc: new FormControl(''),
+    infosri_tipocontribuyente: new FormControl(0),
+    servicio: new FormControl(0),
+    gestor: new FormControl(0)
   }
-  ,
-  {
-    validators: [
-      this.validar.ValidatorTipo_Identificacion(
-        'per_identificacion',
-        'per_idtipodeidentificacion'
-      ),
-    ],
-  });
+    ,
+    {
+      validators: [
+        this.validar.ValidatorTipo_Identificacion(
+          'per_identificacion',
+          'per_idtipodeidentificacion'
+        ),
+      ],
+    });
   ResetPersonaForms() {
     this.PersonaForms.reset({
       per_id: 0,
       per_identificacion: '',
       per_nombrecompleto: '',
-      per_fechanacimiento:'',
+      per_fechanacimiento: '',
       per_idtipodeidentificacion: '',
       per_genero: '',
       per_idestadocivil: '',
@@ -748,20 +748,20 @@ export class GestionesComponent implements OnInit {
       per_fecha_mod: this.fechas.fecha(),
       per_estado: '',
       per_id_ultima_gestion: 0,
-      per_fecha_creacion:'',
+      per_fecha_creacion: '',
       per_esactivo: true,
       per_fallecido: true,
-      infosri_nombrecomercial:'',
-      infosri_actividadeconomica:'',
+      infosri_nombrecomercial: '',
+      infosri_actividadeconomica: '',
+      infosri_nombrereplegal: '',
       infosri_cedulareplegal:'',
-      infosri_nombrereplegal:'',
-      infosri_estadoruc:'',
-      infosri_tipocontribuyente:0,
-      servicio:0,
-      gestor:0
+      infosri_estadoruc: '',
+      infosri_tipocontribuyente: 0,
+      servicio: 0,
+      gestor: 0
     });
   }
-  AbrirModalInsertPeople(identificacion:string,servicio:number,tipo:number) {
+  AbrirModalInsertPeople(identificacion: string, servicio: number, tipo: number) {
     this.PersonaForms.get('per_identificacion').patchValue(identificacion);
     this.PersonaForms.get('servicio').patchValue(servicio);
     this.PersonaForms.get('gestor').patchValue(Number(this.Usuario.ges_id));
@@ -1167,16 +1167,15 @@ export class GestionesComponent implements OnInit {
         .subscribe();
     }
   }
-  GuardarObjetoPersona(datos:any) {
-    console.log(datos)
+  GuardarObjetoPersona(datos: any) {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
     if (this.esEmpresaSeleccionada) {
       datos.per_genero = '3';           // No responder
       datos.per_idestadocivil = '6';    // No especificado
       datos.per_fallecido = '2';        // Código especial
     } else {
-      datos.per_genero = datos.per_genero[0];              
-      datos.per_idestadocivil = datos.per_idestadocivil[0]; 
+      datos.per_genero = datos.per_genero[0];
+      datos.per_idestadocivil = datos.per_idestadocivil[0];
       datos.per_fallecido = datos.per_fallecido.toString() === 'true' ? '1' : '0';
     }
 
@@ -1186,32 +1185,66 @@ export class GestionesComponent implements OnInit {
     datos.per_esactivo = datos.per_esactivo.toString() === 'true' ? '1' : '0';
     datos.per_esempresa = datos.per_esempresa.toString() === 'true' ? '1' : '0';
     console.log(datos)
-    
-      this.api
-        .PostPersonaAuxiliar(datos)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if(exito == 1){
-             this.CerrarModalInsertPeople();
-              this.alerta.RegistroAgregado();
-            }
-            else {
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              //this.ActDesControles(0);
-              //this.ActDesControles(2);
-            }
-            
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
-            //this.ActDesControles(0);
-            //this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
+
+    this.api
+      .PostPersonaAuxiliar(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            this.ResetbusquedaForms();
+            this.CerrarModalInsertPeople();
+            this.alerta.RegistroAgregado();
+            this.cargarInformacionRecient(tracks.data);
+          }
+          else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
   }
+  cargarInformacionRecient(datos: any) {
+    const v: DataRoot = datos;
+    this.ListaTelefonos = v.informacionExterna.telefonos;
+    this.ListaTelefonosObj = v.informacionExterna.telefonos;
+    this.ListaCorreos = v.informacionExterna.correos;
+    this.ListaCorreosObj = v.informacionExterna.correos;
+    this.telefonosFormArray.clear();
+    this.ListaTelefonosObj.forEach(() =>
+      this.telefonosFormArray.push(
+        new FormGroup({ seleccionado: new FormControl(false) })
+      )
+    );
+    this.correosFormArray.clear();
+    this.ListaCorreosObj.forEach(() =>
+      this.correosFormArray.push(
+        new FormGroup({ seleccionado: new FormControl(false) })
+      )
+    );
+    this.PersonaInf = v.informacionInterna;
+    this.AsignacionInf = v.informacionpsg;
+    this.Persona = this.PersonaInf!.per_nombrecompleto;
+    this.consultarServicioR(this.AsignacionInf.serv_id.toString(), (dato) => {
+      this.InformacionForms.patchValue({
+        tipo_servicio: dato.tippserv_nombre,
+        servicio: dato.serv_nombre,
+        descripcion: dato.serv_descripcion,
+      });
+    });
+    this.GestionLlamadaForms.patchValue({
+      gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
+      gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
+      gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
+      gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica
+    });
+
+  }
+
 
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */

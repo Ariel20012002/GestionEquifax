@@ -236,12 +236,11 @@ export interface PersonAuxI {
   gestor:Number;
 }
 export interface InformacionExterna {
-  informacion: any;
+  informacion: any|PersonaI;
   telefonos: TelefonoI[];   // tipa si sabes el esquema
   correos:   CorreoI[];
   direcciones: DireccionI[];
 }
-
 export interface DataRoot {
   informacionExterna: InformacionExterna;
   informacionInterna: PersonaI;
@@ -580,6 +579,7 @@ export interface InformacionSRII {
   infosri_actividadeconomica: string;
   infosri_nombrecomercial: string;
   infosri_nombrereplegal: string;
+  infosri_cedulareplegal: string;
   infosri_estadoruc: string;
   infosri_idtipoidentificacion: number;
   infosri_identificacion: string;
