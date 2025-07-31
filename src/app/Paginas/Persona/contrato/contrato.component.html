@@ -192,37 +192,6 @@
                                                         </div>
                                                         <div class="row">
                                                             <br>
-                                                            <div id="contactos"
-                                                                class="{{TituloFormulario == 'Generar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
-                                                                <div class="form-floating mb-3">
-                                                                    <input type="text" class="form-control" id="cont_contactos"
-                                                                        placeholder="" formControlName="cont_contactos">
-                                                                    <label class="truncate-text" for="cont_contactos">Telefonos</label>
-                                                                    <Section>
-                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_contactos')?.hasError('required') 
-                                                                        && ContratoForms.get('cont_contactos')?.touched">
-                                                                            <span style="color: brown;">*Este campo es
-                                                                                obligatorio.</span>
-                                                                        </div>
-                                                                    </Section>
-                                                                    
-                                                                </div>
-                                                            </div>
-                                                            <div id="cont_correos"
-                                                                class="{{TituloFormulario == 'Generar'?'col-lg-8':'col-lg-4'}} col-12" hidden>
-                                                                <div class="form-floating mb-3">
-                                                                    <input type="text" class="form-control" id="cont_correos" placeholder=""
-                                                                        formControlName="cont_correos">
-                                                                    <label class="truncate-text" for="cont_correos">Correos</label>
-                                                                    <Section>
-                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_correos')?.hasError('required') 
-                                                                        && ContratoForms.get('cont_correos')?.touched">
-                                                                            <span style="color: brown;">*Este campo es
-                                                                                obligatorio.</span>
-                                                                        </div>
-                                                                    </Section>
-                                                                </div>
-                                                            </div>
                                                             <div class="col-md-11">
                                                                 <div class="form-group">
                                                                     <span title="Direccion">
@@ -231,6 +200,54 @@
                                                                     <input type="text" class="form-control" id="cont_direccion" placeholder="" formControlName="cont_direccion">
                                                                 </div>
                                                             </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <br>
+                                                            <div class="col-md-5" div id="contactos" [hidden]="TituloFormulario === 'Generar' || TituloFormulario === 'Editar'">
+                                                                <div class="form-group">
+                                                                    <span title="Telefonos Contestados">
+                                                                        Telefonos Contestados
+                                                                    </span>
+                                                                    <textarea type="text"
+                                                                        class="form-control"
+                                                                        id="cont_contactos"
+                                                                        placeholder=""
+                                                                        formControlName="cont_contactos">
+                                                                    </textarea>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_contactos')?.hasError('required') 
+                                                                            && ContratoForms.get('cont_contactos')?.touched">
+                                                                            <span style="color: brown;">
+                                                                                *Este campo es
+                                                                                obligatorio.
+                                                                            </span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6" id="cont_correos" [hidden]="TituloFormulario === 'Generar' || TituloFormulario === 'Editar'">
+                                                                <div class="form-group">
+                                                                    <span title="Correos Contestados">
+                                                                        Correos Contestados
+                                                                    </span>
+                                                                    <textarea type="text"
+                                                                        class="form-control"
+                                                                        id="cont_correos"
+                                                                        placeholder=""
+                                                                        formControlName="cont_correos">
+                                                                    </textarea>
+                                                                    <Section>
+                                                                        <div class="error-message" *ngIf="ContratoForms.get('cont_correos')?.hasError('required') 
+                                                                            && ContratoForms.get('cont_correos')?.touched">
+                                                                            <span style="color: brown;">
+                                                                                *Este campo es
+                                                                                obligatorio.
+                                                                            </span>
+                                                                        </div>
+                                                                    </Section>
+                                                                </div>
+                                                            </div>     
                                                         </div>
 
                                                         <div class="row">
