@@ -184,6 +184,24 @@ export class Alertas {
       title: 'Registro Eliminado',
     });
   }
+  ContratoEliminado() {
+    const alerta = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 1500,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      },
+    });
+
+    alerta.fire({
+      icon: 'error',
+      title: 'Contrato Eliminado',
+    });
+  }
   PeticionModificada() {
     Swal.fire(
       'Oops....!',
