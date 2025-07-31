@@ -82,7 +82,7 @@ const routes: Routes = [
   { path: 'gestionar/gestiones', component: GestionesComponent, canActivate: [TokenGuard] },
   { path: 'gestionar/nuevaGestion', component: GestionesComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratosgenerados', component: ContratoComponent, canActivate: [TokenGuard] },
-  { path: 'contratos/nuevocontrato', component: ContratoComponent, canActivate: [TokenGuard] },
+  { path: 'contratos/contratosporgenerar', component: ContratoComponent, canActivate: [TokenGuard] },
   { path: 'informacionsri', component: InformacionsriComponent, canActivate: [TokenGuard] },
 ];
 
