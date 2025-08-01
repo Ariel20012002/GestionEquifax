@@ -132,10 +132,7 @@
                                         *ngIf="PersonaInf==null ||PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title">{{PersonaInf===null?'Datos
-                                                    Busqueda':PersonaInf.per_esempresa==='0'?'Datos
-                                                    Personales':PersonaInf.per_esempresa==='1'?'Datos de la
-                                                    Empresa':''}}</h3>
+                                                <h3 class="card-title">{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -520,9 +517,7 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado ==
-                                                                                        '1' ? 'Predeterminado' : 'No
-                                                                                        Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -1492,7 +1487,8 @@
                                                 </button>
                                                 <button
                                                     *ngIf="LecturaEscritura != 0 
-                                                && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO'].includes(datos.estado_per)"
+                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO'].includes(datos.estado_per)
+                                                    && !['1'].includes(datos.per_escontgenerado)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>
