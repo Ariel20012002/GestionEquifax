@@ -132,7 +132,10 @@
                                         *ngIf="PersonaInf==null ||PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title">{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</h3>
+                                                <h3 class="card-title">{{PersonaInf===null?'Datos
+                                                    Busqueda':PersonaInf.per_esempresa==='0'?'Datos
+                                                    Personales':PersonaInf.per_esempresa==='1'?'Datos de la
+                                                    Empresa':''}}</h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -155,9 +158,15 @@
                                                                     <strong
                                                                         class="small">{{per.per_nombrecompleto}}</strong>
                                                                 </h5>
-                                                                <p class="text-center">
+                                                                <p class="text-center"
+                                                                    *ngIf="fechas.calcularEdad(per.per_fechanacimiento) > 0; else sinEdad">
                                                                     <strong>Edad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fechanacimiento)}}&nbsp;años
                                                                 </p>
+                                                                <ng-template #sinEdad>
+                                                                    <p class="text-center">
+                                                                        <strong>Edad:&nbsp;</strong>No disponible
+                                                                    </p>
+                                                                </ng-template>
                                                             </div>
                                                             <div class="box-profile"
                                                                 *ngIf="PersonaInf.per_esempresa==='1'">
@@ -170,9 +179,16 @@
                                                                     <strong
                                                                         class="small">{{per.per_nombrecompleto}}</strong>
                                                                 </h5>
-                                                                <p class="text-center">
+                                                                <p class="text-center"
+                                                                    *ngIf="fechas.calcularEdad(per.per_fecha_creacion) > 0; else sinAntiguedad">
                                                                     <strong>Antigüedad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fecha_creacion)}}&nbsp;años
                                                                 </p>
+                                                                <ng-template #sinAntiguedad>
+                                                                    <p class="text-center">
+                                                                        <strong>Edad:&nbsp;</strong>No disponible</p>
+                                                                </ng-template>
+
+
                                                             </div>
 
                                                         </div>
@@ -187,7 +203,7 @@
                                                             <div class="col-6">
                                                                 <h6>
                                                                     <small class=""><strong>F. Nacimiento</strong>:
-                                                                        {{fechas.fechaCortaAbt(per.per_fechanacimiento)}}
+                                                                        {{fechas.fechaCortaAbt(per.per_fechanacimiento)==='31-Dic-1969'?'':fechas.fechaCortaAbt(per.per_fechanacimiento)}}
                                                                     </small>
                                                                 </h6>
                                                             </div>
@@ -277,7 +293,7 @@
                                                             <div class="col-6">
                                                                 <h6>
                                                                     <small class=""><strong>F.Creacion</strong>:
-                                                                        {{fechas.fechaCortaAbt(per.per_fecha_creacion)}}
+                                                                        {{fechas.fechaCortaAbt(per.per_fecha_creacion)==='31-Dic-1969'?'':fechas.fechaCortaAbt(per.per_fecha_creacion)}}
                                                                     </small>
                                                                 </h6>
                                                             </div>
@@ -504,7 +520,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -743,8 +761,19 @@
                                                                                             <span title="Desea">
                                                                                                 <strong>Desea el
                                                                                                     Servicio:</strong>
-                                                                                                {{PersonaInf?.per_esdesea
-                                                                                                == "1" ? "No" : "Si"}}
+                                                                                                {{(PersonaInf?.per_esdesea
+                                                                                                ==
+                                                                                                "0"||PersonaInf?.per_esdesea
+                                                                                                ==null )? "No" : "Si"}}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                        <div style="font-size: 1.1rem;">
+                                                                                            <span title="Vendido">
+                                                                                                <strong>Vendido:</strong>
+                                                                                                {{(PersonaInf?.per_esvendido
+                                                                                                ==
+                                                                                                "0"||PersonaInf?.per_esvendido
+                                                                                                ==null) ? "No" : "Si"}}
                                                                                             </span>
                                                                                         </div>
 
@@ -1326,7 +1355,7 @@
                                                                                             class="form-control"
                                                                                             id="gest_nombrereplegal"
                                                                                             placeholder=""
-                                                                                            formControlName="gest_nombrereplegal">
+                                                                                            formControlName="gest_cedulareplegal">
                                                                                     </div>
                                                                                 </div>
                                                                             </div>

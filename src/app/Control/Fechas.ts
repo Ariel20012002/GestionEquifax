@@ -3,11 +3,16 @@ import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2';
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class Fechas {
     // constructor(private datePipe: DatePipe){}
     calcularEdad(fechaNacimiento: string): number {
+        const fechasInvalidas = ['1969-12-31', '0001-01-01', '1900-01-01', '', null];
+
+        if (!fechaNacimiento || fechasInvalidas.includes(fechaNacimiento)) {
+            return 0;
+        }
         const fechaNac = new Date(fechaNacimiento);
         const hoy = new Date();
 
@@ -16,10 +21,10 @@ export class Fechas {
         const diaActual = hoy.getDate();
 
         if (
-        mesActual < fechaNac.getMonth() + 1 ||
-        (mesActual === fechaNac.getMonth() + 1 && diaActual < fechaNac.getDate())
+            mesActual < fechaNac.getMonth() + 1 ||
+            (mesActual === fechaNac.getMonth() + 1 && diaActual < fechaNac.getDate())
         ) {
-        edad--;
+            edad--;
         }
 
         return edad;
@@ -100,33 +105,33 @@ export class Fechas {
         return `${dia}-${mes}-${anio}`;
     }
     fechaCortaFormato(dato: string) {
-        if(dato!){      
-        const fechaActual = new Date(dato);
-        const dia = fechaActual.getDate().toString().padStart(2, '0');
-        const mes = (fechaActual.getMonth() + 1).toString().padStart(2, '0'); // Los meses son base 0, así que sumamos 1
-        const anio = fechaActual.getFullYear().toString();
+        if (dato!) {
+            const fechaActual = new Date(dato);
+            const dia = fechaActual.getDate().toString().padStart(2, '0');
+            const mes = (fechaActual.getMonth() + 1).toString().padStart(2, '0'); // Los meses son base 0, así que sumamos 1
+            const anio = fechaActual.getFullYear().toString();
 
-        // Formatea la fecha en "dd/MM/yyyy"
-        return `${anio}-${mes}-${dia}`;
-        }else{
-        return null;
+            // Formatea la fecha en "dd/MM/yyyy"
+            return `${anio}-${mes}-${dia}`;
+        } else {
+            return null;
         }
     }
 
     fechaCortaAbt(dato: string) {
         const meses = [
-        'Ene',
-        'Feb',
-        'Mar',
-        'Abr',
-        'May',
-        'Jun',
-        'Jul',
-        'Ago',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dic',
+            'Ene',
+            'Feb',
+            'Mar',
+            'Abr',
+            'May',
+            'Jun',
+            'Jul',
+            'Ago',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dic',
         ];
 
         const fechaActual = new Date(dato);
@@ -138,18 +143,18 @@ export class Fechas {
     }
     fechaCortaAbtF1(dato: string) {
         const meses = [
-        'Ene',
-        'Feb',
-        'Mar',
-        'Abr',
-        'May',
-        'Jun',
-        'Jul',
-        'Ago',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dic',
+            'Ene',
+            'Feb',
+            'Mar',
+            'Abr',
+            'May',
+            'Jun',
+            'Jul',
+            'Ago',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dic',
         ];
 
         const fechaActual = new Date(dato);
@@ -167,18 +172,18 @@ export class Fechas {
 
     fechaCortaAbtF2(dato: string) {
         const meses = [
-        'Ene',
-        'Feb',
-        'Mar',
-        'Abr',
-        'May',
-        'Jun',
-        'Jul',
-        'Ago',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dic',
+            'Ene',
+            'Feb',
+            'Mar',
+            'Abr',
+            'May',
+            'Jun',
+            'Jul',
+            'Ago',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dic',
         ];
 
         const partes = dato.split(' ');
@@ -199,18 +204,18 @@ export class Fechas {
     }
     fechaCortaAbtF3(dato: string) {
         const meses = [
-        'Ene',
-        'Feb',
-        'Mar',
-        'Abr',
-        'May',
-        'Jun',
-        'Jul',
-        'Ago',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dic',
+            'Ene',
+            'Feb',
+            'Mar',
+            'Abr',
+            'May',
+            'Jun',
+            'Jul',
+            'Ago',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dic',
         ];
 
         const partes = dato.split(' ');
@@ -231,19 +236,19 @@ export class Fechas {
     }
 
     getFechaEnLetras(dato: string) {
-        if(dato!){      
-        const fechaActual = new Date(dato);
-        const meses = [
-            'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-            'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
-        ];
-        const dia = fechaActual.getDate();
-        const mes = meses[fechaActual.getMonth()];
-        const anio = fechaActual.getFullYear();
+        if (dato!) {
+            const fechaActual = new Date(dato);
+            const meses = [
+                'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+            ];
+            const dia = fechaActual.getDate();
+            const mes = meses[fechaActual.getMonth()];
+            const anio = fechaActual.getFullYear();
 
-        return `${dia} de ${mes} de ${anio}`;
-        }else{
-        return null;
+            return `${dia} de ${mes} de ${anio}`;
+        } else {
+            return null;
         }
     }
 
@@ -264,7 +269,7 @@ export class Fechas {
     //     'Noviembre',
     //     'Diciembre',
     //   ];
-    
+
     //   const mesIndex = dato.getMonth(); // Obtener el índice del mes (0-11)
     //   const nombreMes = meses[mesIndex]; // Obtener el nombre del mes usando el índice
     //   return nombreMes;
@@ -272,25 +277,25 @@ export class Fechas {
 
     ExtraerMes(fecha: any): string {
         if (!(fecha instanceof Date)) {
-        fecha = new Date(fecha);
+            fecha = new Date(fecha);
         }
         if (isNaN(fecha.getTime())) {
-        return 'Fecha inválida';
+            return 'Fecha inválida';
         }
 
         const meses = [
-        'Enero',
-        'Febrero',
-        'Marzo',
-        'Abril',
-        'Mayo',
-        'Junio',
-        'Julio',
-        'Agosto',
-        'Septiembre',
-        'Octubre',
-        'Noviembre',
-        'Diciembre'
+            'Enero',
+            'Febrero',
+            'Marzo',
+            'Abril',
+            'Mayo',
+            'Junio',
+            'Julio',
+            'Agosto',
+            'Septiembre',
+            'Octubre',
+            'Noviembre',
+            'Diciembre'
         ];
 
         return meses[fecha.getMonth()];
@@ -308,7 +313,7 @@ export class Fechas {
         return `${hora}:${minutos}:${segundos}`;
     }
     HoraCorta(dato: string) {
-        let hora = dato.substring(0,8)
+        let hora = dato.substring(0, 8)
         return `${hora}`;
     }
     formatearHora(dato: string): string {
@@ -317,7 +322,7 @@ export class Fechas {
 
         // Dividir la hora en componentes
         const [hora, minuto, segundo] = horaCompleta.split(':');
-        
+
         // Construir la hora en el formato "HH:mm:ss"
         return `${hora}:${minuto}:${segundo}`;
     }

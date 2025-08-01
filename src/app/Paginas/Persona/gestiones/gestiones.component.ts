@@ -99,6 +99,7 @@ export class GestionesComponent implements OnInit {
               gest_cedulareplegal:v.informacionSriInterno.infosri_cedulareplegal,
               gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica
             });
+            this.ActDesControles(1);
 
 
           }
@@ -107,6 +108,7 @@ export class GestionesComponent implements OnInit {
           this.loading = false;
           this.alerta.ErrorAlRecuperarElementos();
           throw new Error(error);
+          console.log(error)
         })
       )
       .subscribe();
@@ -130,7 +132,6 @@ export class GestionesComponent implements OnInit {
       this.ListarServicioT();
       this.TituloFormulario = 'Agregar';
 
-      this.AgregarEditarElemento(1); // modo Agregar
     } else {
 
       this.GestionLlamadaForms.get('per_id')?.valueChanges.subscribe((per_id) => {
@@ -791,6 +792,7 @@ export class GestionesComponent implements OnInit {
       gest_estadoruc: '',
       gest_nombrecomercial: '',
       gest_nombrereplegal: '',
+      gest_cedulareplegal:'',
       gest_actividadeconomica: '',
       calf_id: '',
       gest_score: '',
@@ -830,6 +832,7 @@ export class GestionesComponent implements OnInit {
       gest_estadoruc: '',
       gest_nombrecomercial: '',
       gest_nombrereplegal: '',
+      gest_cedulareplegal:'',
       gest_actividadeconomica: '',
       calf_id: '',
       gest_score: '',
@@ -966,6 +969,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_estadoruc').disable();
       this.GestionLlamadaForms.get('gest_nombrecomercial').disable();
       this.GestionLlamadaForms.get('gest_nombrereplegal').disable();
+      this.GestionLlamadaForms.get('gest_cedulareplegal').disable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').disable();
       this.GestionLlamadaForms.get('calf_id').disable();
       this.GestionLlamadaForms.get('gest_score').disable();
@@ -995,6 +999,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_estadoruc').enable();
       this.GestionLlamadaForms.get('gest_nombrecomercial').enable();
       this.GestionLlamadaForms.get('gest_nombrereplegal').enable();
+      this.GestionLlamadaForms.get('gest_cedulareplegal').enable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').enable();
       this.GestionLlamadaForms.get('calf_id').enable();
       this.GestionLlamadaForms.get('gest_score').enable();
@@ -1242,6 +1247,7 @@ export class GestionesComponent implements OnInit {
       gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
       gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica
     });
+    this.ActDesControles(1);
 
   }
 
