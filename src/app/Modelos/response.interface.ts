@@ -482,7 +482,10 @@ export interface ContratoI
 {
   cont_id: number;
   per_id: number;
+  serv_id: number;
   cont_gestorquegenera: number;
+  prodserv_id: number;
+  planserv_id: number;
   tplea_id: number;
   cont_idgestion: number;
   sco_id: number;
@@ -491,7 +494,6 @@ export interface ContratoI
   cont_actividadcomercial: string
   cont_contactos: string;
   cont_correos: string;
-  cont_tipoplan: string;
   cont_formapago: number;
   cont_direccion: string
   cont_referencia: string;

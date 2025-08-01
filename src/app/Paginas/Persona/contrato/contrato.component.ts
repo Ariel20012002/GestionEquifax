@@ -441,7 +441,6 @@ export class ContratoComponent implements OnInit {
     cont_razonsocial: new FormControl('', Validators.required),
     cont_referencia: new FormControl(''),
     cont_ruc: new FormControl('', Validators.required),
-    cont_tipoplan: new FormControl(''),
     cont_referido: new FormControl(''),
     cont_idgestion: new FormControl(0, Validators.required),
     cont_fecha_act: new FormControl(this.Fechas.fecha()),
@@ -470,7 +469,6 @@ export class ContratoComponent implements OnInit {
       cont_razonsocial: '',
       cont_referencia: '',
       cont_ruc: '',
-      cont_tipoplan: '',
       cont_referido: '',
       cont_idgestion: 0,
       cont_fecha_act: this.Fechas.fecha(),
@@ -518,7 +516,6 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_ruc')?.disable();
       this.ContratoForms.get('cont_monto')?.disable();
       this.ContratoForms.get('cont_referido')?.disable();
-      this.ContratoForms.get('cont_tipoplan')?.disable();
       this.ContratoForms.get('cont_idgestion')?.disable();
       this.ContratoForms.get('cont_fecha_act')?.disable();
       this.ContratoForms.get('cont_fecha_desact')?.disable();
@@ -549,7 +546,6 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_referencia')?.enable();
       this.ContratoForms.get('cont_ruc')?.enable();
       this.ContratoForms.get('cont_monto')?.enable();
-      this.ContratoForms.get('cont_tipoplan')?.enable();
       this.ContratoForms.get('cont_idgestion')?.enable();
       this.ContratoForms.get('cont_fecha_act')?.enable();
       this.ContratoForms.get('cont_fecha_desact')?.enable();
@@ -575,7 +571,6 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_referencia')?.enable();
       this.ContratoForms.get('cont_ruc')?.enable();
       this.ContratoForms.get('cont_monto')?.enable();
-      this.ContratoForms.get('cont_tipoplan')?.enable();
       this.ContratoForms.get('cont_esactivo')?.enable();
       this.ContratoForms.get('cont_dardebaja')?.enable();
     }
@@ -715,7 +710,6 @@ export class ContratoComponent implements OnInit {
       cont_actividadcomercial: datos.cont_actividadcomercial,
       cont_referencia: datos.cont_referencia,
       cont_ruc: datos.cont_ruc,
-      cont_tipoplan: datos.cont_tipoplan,
       cont_idgestion: datos.cont_idgestion,
       cont_fecha_act: this.Fechas.fechaFormato(datos.cont_fecha_act),
       cont_fecha_desact: this.Fechas.fechaFormato(datos.cont_fecha_desact),
