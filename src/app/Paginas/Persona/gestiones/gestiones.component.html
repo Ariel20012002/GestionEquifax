@@ -1487,7 +1487,7 @@
                                                 </button>
                                                 <button
                                                     *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO'].includes(datos.estado_per)
+                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'NO CALIFICA'].includes(datos.estado_per)
                                                     && !['1'].includes(datos.per_escontgenerado)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
