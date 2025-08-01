@@ -257,6 +257,7 @@ export class InformacionsriComponent implements OnInit {
     per_id: new FormControl('', Validators.required),
     infosri_actividadeconomica: new FormControl('', Validators.required),
     infosri_nombrecomercial: new FormControl(''),
+    infosri_cedulareplegal: new FormControl(''),
     infosri_nombrereplegal: new FormControl(''),
     infosri_estadoruc: new FormControl('', Validators.required),
     infosri_idtipoidentificacion: new FormControl(''),
@@ -270,14 +271,15 @@ export class InformacionsriComponent implements OnInit {
     infosri_fecha_mod: new FormControl(this.Fechas.fecha()),
     infosri_esactivo: new FormControl(true),
   },
-  {
-    validators: [
-      this.validar.ValidatorTipo_Identificacion(
-        'infosri_identificacion',
-        'infosri_idtipoidentificacion'
-      ),
-    ],
-  });  
+  // {
+  //   validators: [
+  //     this.validar.ValidatorTipo_Identificacion(
+  //       'infosri_identificacion',
+  //       'infosri_idtipoidentificacion'
+  //     ),
+  //   ],
+  // }
+  );  
 
   ResetInformacionSRIForms() {
     this.InformacionSRIForms.reset({
@@ -285,6 +287,7 @@ export class InformacionsriComponent implements OnInit {
       per_id: '',
       infosri_actividadeconomica: '',
       infosri_nombrecomercial: '',
+      infosri_cedulareplegal: '',
       infosri_nombrereplegal: '',
       infosri_estadoruc: '',
       infosri_idtipoidentificacion: '',
@@ -306,6 +309,7 @@ export class InformacionsriComponent implements OnInit {
       this.InformacionSRIForms.get('per_id')?.disable()
       this.InformacionSRIForms.get('infosri_actividadeconomica')?.disable()
       this.InformacionSRIForms.get('infosri_nombrecomercial')?.disable()
+      this.InformacionSRIForms.get('infosri_cedulareplegal')?.disable()
       this.InformacionSRIForms.get('infosri_nombrereplegal')?.disable()
       this.InformacionSRIForms.get('infosri_estadoruc')?.disable()
       this.InformacionSRIForms.get('infosri_idtipoidentificacion')?.disable()
@@ -326,6 +330,7 @@ export class InformacionsriComponent implements OnInit {
       this.InformacionSRIForms.get('per_id')?.enable()
       this.InformacionSRIForms.get('infosri_actividadeconomica')?.enable()
       this.InformacionSRIForms.get('infosri_nombrecomercial')?.enable()
+      this.InformacionSRIForms.get('infosri_cedulareplegal')?.enable()
       this.InformacionSRIForms.get('infosri_nombrereplegal')?.enable()
       this.InformacionSRIForms.get('infosri_estadoruc')?.enable()
       this.InformacionSRIForms.get('infosri_idtipoidentificacion')?.enable()
@@ -344,6 +349,7 @@ export class InformacionsriComponent implements OnInit {
       this.InformacionSRIForms.get('per_id')?.enable()
       this.InformacionSRIForms.get('infosri_actividadeconomica')?.enable()
       this.InformacionSRIForms.get('infosri_nombrecomercial')?.enable()
+      this.InformacionSRIForms.get('infosri_cedulareplegal')?.enable()
       this.InformacionSRIForms.get('infosri_nombrereplegal')?.enable()
       this.InformacionSRIForms.get('infosri_estadoruc')?.enable()
       this.InformacionSRIForms.get('infosri_idtipoidentificacion')?.enable()
@@ -472,6 +478,7 @@ export class InformacionsriComponent implements OnInit {
       per_id: datos.per_id,
       infosri_actividadeconomica: datos.infosri_actividadeconomica,
       infosri_nombrecomercial: datos.infosri_nombrecomercial,
+      infosri_cedulareplegal: datos.infosri_cedulareplegal,
       infosri_nombrereplegal: datos.infosri_nombrereplegal,
       infosri_estadoruc: datos.infosri_estadoruc ? datos.infosri_estadoruc : '',
       infosri_idtipoidentificacion: datos.infosri_idtipoidentificacion ? datos.infosri_idtipoidentificacion : '',
@@ -526,7 +533,10 @@ export class InformacionsriComponent implements OnInit {
               this.ClienteInf.patchValue(datos.per_nombrecompleto);
               this.Persona.patchValue(datos.per_id);
               this.InformacionSRIForms.get('per_id')?.patchValue(datos.per_id);
+              this.InformacionSRIForms.get('infosri_identificacion')?.patchValue(datos.per_identificacion);
+              this.InformacionSRIForms.get('infosri_idtipoidentificacion')?.patchValue(datos.per_idtipodeidentificacion);
             }
+            
           }),
           catchError((error) => {
             this.alerta.ErrorAlRecuperarElementos();
