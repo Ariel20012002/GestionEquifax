@@ -336,23 +336,29 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
   }
-  ListaScore: ScoreI[] = [];
-  ListarScore() {
+
+SeleccionarCalificador() {
+    let calif_id = this.GestionLlamadaForms.get('calif_id')?.value;
     this.ListaScore = [];
-    this.api
-      .GetScoreFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.ListaScore = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+  
+    this.GestionLlamadaForms.patchValue({
+      sco_id: 0
+    });
+
+    if (calif_id) {
+      this.ListarScores(calif_id);
+    }
   }
+ListaScore: any[] = [];
+ ListarScores(calif_id:number) {
+  return this.api
+    .GetScoreFracionadoFiltro(calif_id.toString(), 9)
+    .pipe(map((tracks) => {
+      this.ListaScore = tracks['data'];
+    }))
+    .subscribe();
+  }
+
   ListaProducto: Producto_ServicioI[] = [];
   ListarProductoServicio() {
     this.ListaProducto = [];
@@ -370,24 +376,28 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
   }
-  ListaPlan: Plan_ServicioI[] = [];
-  ListarPlanServicio() {
+  SeleccionarProducto() {
+    let prodserv_id = this.GestionLlamadaForms.get('prodserv_id')?.value;
     this.ListaPlan = [];
-    this.api
-      .GetProductoServicioFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.ListaPlan = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+  
+    this.GestionLlamadaForms.patchValue({
+      planserv_id: 0
+    });
+
+    if (prodserv_id) {
+      this.ListarProvincia(prodserv_id.toString());
+    }
   }
 
+  ListaPlan: any[] = [];
+   ListarPlan(prodserv_id: number) {
+  return this.api
+    .GetPlanServicioFracionadoFiltro(prodserv_id.toString(), 9)
+    .pipe(map((tracks) => {
+      this.ListaPlan = tracks['data'];
+    }))
+    .subscribe();
+  }
   ListaCalificacion: CalificacionI[] = [];
   ListarCalificacion() {
     this.ListaCalificacion = [];
@@ -2424,7 +2434,7 @@ export class GestionesComponent implements OnInit {
     );
   }
 
-  TodasServicioList: ServicioI[] = [];
+  TodasServicioList: any[] = [];
   ListarServicioT() {
     this.api
       .GetServicioFracionado(0, 0)
@@ -2432,6 +2442,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           let datos = tracks['data'];
           this.TodasServicioList = datos;
+          console.log(tracks['data'])
         })
       )
       .subscribe();

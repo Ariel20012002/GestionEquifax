@@ -132,7 +132,10 @@
                                         *ngIf="PersonaInf==null ||PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title">{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</h3>
+                                                <h3 class="card-title">{{PersonaInf===null?'Datos
+                                                    Busqueda':PersonaInf.per_esempresa==='0'?'Datos
+                                                    Personales':PersonaInf.per_esempresa==='1'?'Datos de la
+                                                    Empresa':''}}</h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -182,7 +185,8 @@
                                                                 </p>
                                                                 <ng-template #sinAntiguedad>
                                                                     <p class="text-center">
-                                                                        <strong>Edad:&nbsp;</strong>No disponible</p>
+                                                                        <strong>Edad:&nbsp;</strong>No disponible
+                                                                    </p>
                                                                 </ng-template>
 
 
@@ -517,7 +521,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -875,21 +881,26 @@
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
-                                                                                            formControlName="gest_contesta">
+                                                                                             (focus)="TodasServicioList.length != 0 ? null : ListarServicioT()"
+                                                                                            formControlName="serv_id">
                                                                                             <option value="" disabled
                                                                                                 selected>
                                                                                                 Seleccione ...
                                                                                             </option>
                                                                                             <option
-                                                                                                *ngFor="let s of ContestaOpc"
-                                                                                                [value]="s.id">
-                                                                                                {{s.name}}
+                                                                                                *ngIf="TodasServicioList.length == 0"
+                                                                                                disabled>Cargando ...
+                                                                                            </option>
+                                                                                            <option
+                                                                                                *ngFor="let s of TodasServicioList"
+                                                                                                [value]="s.serv_id">
+                                                                                                {{s.serv_nombre}}
                                                                                             </option>
                                                                                         </select>
                                                                                         <Section>
                                                                                             <div class="error-message"
-                                                                                                *ngIf="GestionLlamadaForms.get('gest_contesta')?.hasError('required') 
-                                                                                            && GestionLlamadaForms.get('gest_contesta')?.touched">
+                                                                                                *ngIf="GestionLlamadaForms.get('serv_id')?.hasError('required') 
+                                                                                            && GestionLlamadaForms.get('serv_id')?.touched">
                                                                                                 <span
                                                                                                     style="color: brown;">*Campo
                                                                                                     obligatorio.</span>
@@ -937,6 +948,7 @@
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
+                                                                                            (ngModelChange)="GestionLlamadaForms.get('calif_id')?.value == 0?null: SeleccionarCalificador()"
                                                                                             (click)="ListaCalificador.length != 0?null:ListarCalificador()"
                                                                                             formControlName="calif_id">
                                                                                             <option value="" disabled
@@ -953,6 +965,14 @@
                                                                                                 {{c.calif_calificacion}}
                                                                                             </option>
                                                                                         </select>
+                                                                                        <section>
+                                                                                            <div class="error-message"
+                                                                                                *ngIf="GestionLlamadaForms.get('calif_id')?.hasError('required') && GestionLlamadaForms.get('calif_id')?.touched">
+                                                                                                <span
+                                                                                                    style="color: brown;">*Campo
+                                                                                                    obligatorio.</span>
+                                                                                            </div>
+                                                                                        </section>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-md-3">
@@ -962,7 +982,7 @@
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
-                                                                                            (click)="ListaScore.length != 0?null:ListarScore()"
+                                                                                            (click)="ListaScore.length !== 0 ? null : ListarScores(GestionLlamadaForms.get('calif_id')?.value)"
                                                                                             formControlName="sco_id">
                                                                                             <option value="" disabled
                                                                                                 selected>
@@ -978,6 +998,14 @@
                                                                                                 {{s.sco_score}}
                                                                                             </option>
                                                                                         </select>
+                                                                                        <section>
+                                                                                            <div class="error-message"
+                                                                                                *ngIf="GestionLlamadaForms.get('sco_id')?.hasError('required') && GestionLlamadaForms.get('sco_id')?.touched">
+                                                                                                <span
+                                                                                                    style="color: brown;">*Campo
+                                                                                                    obligatorio.</span>
+                                                                                            </div>
+                                                                                        </section>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-md-3">
@@ -1053,6 +1081,7 @@
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
+                                                                                            (ngModelChange)="GestionLlamadaForms.get('prodserv_id')?.value == 0?null: SeleccionarProducto()"
                                                                                             (click)="ListaProducto.length != 0?null:ListarProductoServicio()"
                                                                                             formControlName="prodserv_id">
                                                                                             <option value="" disabled
@@ -1069,6 +1098,14 @@
                                                                                                 {{c.prodserv_nombre}}
                                                                                             </option>
                                                                                         </select>
+                                                                                        <section>
+                                                                                            <div class="error-message"
+                                                                                                *ngIf="GestionLlamadaForms.get('prodserv_id')?.hasError('required') && GestionLlamadaForms.get('prodserv_id')?.touched">
+                                                                                                <span
+                                                                                                    style="color: brown;">*Campo
+                                                                                                    obligatorio.</span>
+                                                                                            </div>
+                                                                                        </section>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="col-md-3">
@@ -1078,7 +1115,7 @@
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
-                                                                                            (click)="ListaPlan.length != 0?null:ListarPlanServicio()"
+                                                                                            (click)="ListaPlan.length !== 0 ? null : ListarPlan(GestionLlamadaForms.get('prodserv_id')?.value)"
                                                                                             formControlName="planserv_id">
                                                                                             <option value="" disabled
                                                                                                 selected>
@@ -1094,6 +1131,14 @@
                                                                                                 {{c.planserv_descripcion}}
                                                                                             </option>
                                                                                         </select>
+                                                                                        <section>
+                                                                                            <div class="error-message"
+                                                                                                *ngIf="GestionLlamadaForms.get('planserv_id')?.hasError('required') && GestionLlamadaForms.get('planserv_id')?.touched">
+                                                                                                <span
+                                                                                                    style="color: brown;">*Campo
+                                                                                                    obligatorio.</span>
+                                                                                            </div>
+                                                                                        </section>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -1485,8 +1530,7 @@
                                                     ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
-                                                <button
-                                                    *ngIf="LecturaEscritura != 0 
+                                                <button *ngIf="LecturaEscritura != 0 
                                                     && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'NO CALIFICA'].includes(datos.estado_per)
                                                     && !['1'].includes(datos.per_escontgenerado)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
