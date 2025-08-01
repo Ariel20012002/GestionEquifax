@@ -132,10 +132,7 @@
                                         *ngIf="PersonaInf==null ||PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title">{{PersonaInf===null?'Datos
-                                                    Busqueda':PersonaInf.per_esempresa==='0'?'Datos
-                                                    Personales':PersonaInf.per_esempresa==='1'?'Datos de la
-                                                    Empresa':''}}</h3>
+                                                <h3 class="card-title">{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -521,9 +518,7 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado ==
-                                                                                        '1' ? 'Predeterminado' : 'No
-                                                                                        Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -881,7 +876,7 @@
                                                                                         </span>
                                                                                         <select style="height: 35px;"
                                                                                             class="form-select"
-                                                                                             (focus)="TodasServicioList.length != 0 ? null : ListarServicioT()"
+                                                                                            (focus)="TodasServicioList.length != 0 ? null : ListarServicioT()"
                                                                                             formControlName="serv_id">
                                                                                             <option value="" disabled
                                                                                                 selected>
@@ -2113,16 +2108,6 @@
         </div>
     </div>
 </section>
-
-
-
-
-
-
-
-
-
-
 
 <section class="modal" id="ModalAgregarDireccion">
     <div class="modal__container ">
