@@ -3,12 +3,11 @@
 <div class="content-wrapper">
     <div class="container-fluid">
         <h4 class="NombrePage">{{PaginaNombre}}</h4>
-    </div>
-    <!-- BARRA CON FILTRO PARA MIS CLIENTES -->
-    <section class="content">
-        <div class="container-fluid">
-            <form [formGroup]="BuscarForms">
-                <div class="row mb-2">
+        <!-- BARRA CON FILTRO PARA MIS CLIENTES EN CONTRATO GENERADO -->
+        <section class="content">
+            <div class="container-fluid">
+                <form [formGroup]="BuscarForms">
+                    <div class="row mb-2">
                         <div class="accordion" id="AcordionParametrosBus">
                             <div class="accordion-item">
                                 <div class="card-header">
@@ -98,9 +97,146 @@
                             </div>
                         </div>
                     </div>
-            </form>
-        </div>
-    </section>
+                </form>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card card-default">
+                    <!-- FORMULARIO PARA LISTAR ELEMENTOS -->
+                    <section class="expand-bottom">
+                        <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+                            *ngIf="!loading ;else loadingOrError">
+                            <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+                                *ngIf="ListaCGenerar.length != 0">
+                                <div class="float-right clearfix">
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <button type="button" class="btn btnOk btn-sm dropdown-toggle"
+                                                data-toggle="dropdown" aria-expanded="false">
+                                                {{ FirltroPor }}
+                                            </button>
+                                            <ul class="dropdown-menu" x-placement="top-start">
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Identificacion')">
+                                                    <a>Identificacion</a>
+                                                </li>
+                                                <li class="dropdown-item" style="cursor: pointer;"
+                                                    (click)="FiltrarPor('Nombre')">
+                                                    <a>Nombre</a>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+
+                                        <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)"
+                                            [formControl]="TextoFiltro" class="form-control form-control-sm">
+
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="table table-bordered table-responsive-md" *ngIf="ListaCGenerar.length != 0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th>Acciones</th>
+                                        <th id="ThIdentificacion">Identificacion</th>
+                                        <th id="ThNombre">Nombres y Apellidos</th>
+                                        <th>Estado</th>
+                                        <th>Gestor</th>
+                                        <th>Servicio</th>
+                                        <th>Ultima Gestion</th>
+                                        <th>Rango Edad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                                        <td>{{InicioPaginacion + i + 1}}</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <button
+                                                    *ngIf="LecturaEscritura != 0 
+                                                && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'CAPACITACION', 'NO CALIFICA'].includes(datos.estado_per)"
+                                                    class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
+                                                    (click)="GenerarContrato(datos)">
+                                                    <i class="fa-solid fa-file-contract"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td>{{datos.identificacion}}</td>
+                                        <td>{{datos.nombres_per}}</td>
+                                        <td>{{datos.estado_per}}</td>
+                                        <td>{{datos.gestor}}</td>
+                                        <td>{{datos.servicio}}</td>
+                                        <td>{{datos.ultima_gestion == null || datos.ultima_gestion ==
+                                            ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
+                                        </td>
+                                        <td>{{datos.edad_per}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+                            *ngIf="ListaCGenerar.length != 0 ">
+                            <div class="row">
+                                <div class="col-lg-2 col-6">
+                                    <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <div *ngIf="ContadorDatosGeneral != ContadorDatos">
+                                        <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <div>
+                                        <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                                                + RangoPaginacion}}</strong></p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
+
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <div class="form-group">
+                                        <div class="float-right">
+                                            <small>
+                                                <button
+                                                    (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
+                                                    *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
+                                                    class="BtnNextPrevious" aria-label=""
+                                                    style="display: inline-block;"><i
+                                                        class="bi bi-arrow-left-circle"></i>
+                                                    Anterior</button>
+
+                                                <button
+                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                                                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
+                                                    type="button" class="BtnNextPrevious ml-2 " aria-label=""
+                                                    style="display: inline-block;">Siguiente <i
+                                                        class="bi bi-arrow-right-circle"></i>
+                                                </button>
+                                            </small>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <router-outlet></router-outlet>
+    </div>
 </div>
 
 <app-footer></app-footer>
