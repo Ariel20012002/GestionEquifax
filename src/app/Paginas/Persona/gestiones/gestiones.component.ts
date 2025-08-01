@@ -96,12 +96,11 @@ export class GestionesComponent implements OnInit {
               gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
               gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
               gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
-              gest_cedulareplegal:v.informacionSriInterno.infosri_cedulareplegal,
+              gest_cedulareplegal: v.informacionSriInterno.infosri_cedulareplegal,
               gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica
             });
             this.ActDesControles(1);
-
-
+            this.GestionLlamadaForms.get('serv_id').patchValue(this.AsignacionInf.serv_id);
           }
         }),
         catchError((error) => {
@@ -337,10 +336,10 @@ export class GestionesComponent implements OnInit {
       .subscribe();
   }
 
-SeleccionarCalificador() {
+  SeleccionarCalificador() {
     let calif_id = this.GestionLlamadaForms.get('calif_id')?.value;
     this.ListaScore = [];
-  
+
     this.GestionLlamadaForms.patchValue({
       sco_id: 0
     });
@@ -349,14 +348,14 @@ SeleccionarCalificador() {
       this.ListarScores(calif_id);
     }
   }
-ListaScore: any[] = [];
- ListarScores(calif_id:number) {
-  return this.api
-    .GetScoreFracionadoFiltro(calif_id.toString(), 9)
-    .pipe(map((tracks) => {
-      this.ListaScore = tracks['data'];
-    }))
-    .subscribe();
+  ListaScore: any[] = [];
+  ListarScores(calif_id: number) {
+    return this.api
+      .GetScoreFracionadoFiltro(calif_id.toString(), 9)
+      .pipe(map((tracks) => {
+        this.ListaScore = tracks['data'];
+      }))
+      .subscribe();
   }
 
   ListaProducto: Producto_ServicioI[] = [];
@@ -367,6 +366,10 @@ ListaScore: any[] = [];
       .pipe(
         map((tracks) => {
           this.ListaProducto = tracks['data'];
+          this.ListaProducto = this.ListaProducto.filter(
+            x => x.serv_id == this.AsignacionInf.serv_id
+          );
+          console.log(this.ListaProducto);
         }),
         catchError((error) => {
           this.loading = false;
@@ -379,7 +382,7 @@ ListaScore: any[] = [];
   SeleccionarProducto() {
     let prodserv_id = this.GestionLlamadaForms.get('prodserv_id')?.value;
     this.ListaPlan = [];
-  
+
     this.GestionLlamadaForms.patchValue({
       planserv_id: 0
     });
@@ -390,13 +393,13 @@ ListaScore: any[] = [];
   }
 
   ListaPlan: any[] = [];
-   ListarPlan(prodserv_id: number) {
-  return this.api
-    .GetPlanServicioFracionadoFiltro(prodserv_id.toString(), 9)
-    .pipe(map((tracks) => {
-      this.ListaPlan = tracks['data'];
-    }))
-    .subscribe();
+  ListarPlan(prodserv_id: number) {
+    return this.api
+      .GetPlanServicioFracionadoFiltro(prodserv_id.toString(), 9)
+      .pipe(map((tracks) => {
+        this.ListaPlan = tracks['data'];
+      }))
+      .subscribe();
   }
   ListaCalificacion: CalificacionI[] = [];
   ListarCalificacion() {
@@ -634,7 +637,7 @@ ListaScore: any[] = [];
       gest_estadoruc: new FormControl(''),
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
-      gest_cedulareplegal:new FormControl(''),
+      gest_cedulareplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
       calf_id: new FormControl(''),
       gest_score: new FormControl(''),
@@ -765,7 +768,7 @@ ListaScore: any[] = [];
       infosri_nombrecomercial: '',
       infosri_actividadeconomica: '',
       infosri_nombrereplegal: '',
-      infosri_cedulareplegal:'',
+      infosri_cedulareplegal: '',
       infosri_estadoruc: '',
       infosri_tipocontribuyente: 0,
       servicio: 0,
@@ -802,7 +805,7 @@ ListaScore: any[] = [];
       gest_estadoruc: '',
       gest_nombrecomercial: '',
       gest_nombrereplegal: '',
-      gest_cedulareplegal:'',
+      gest_cedulareplegal: '',
       gest_actividadeconomica: '',
       calf_id: '',
       gest_score: '',
@@ -842,7 +845,7 @@ ListaScore: any[] = [];
       gest_estadoruc: '',
       gest_nombrecomercial: '',
       gest_nombrereplegal: '',
-      gest_cedulareplegal:'',
+      gest_cedulareplegal: '',
       gest_actividadeconomica: '',
       calf_id: '',
       gest_score: '',
