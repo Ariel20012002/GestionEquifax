@@ -134,7 +134,7 @@
                                                     <div class="form-floating">
                                                         <input type="text" class="form-control" id="clinombres" placeholder=""
                                                             [formControl]="ClienteInf">
-                                                        <label for="clinombres">Nombres</label>
+                                                        <label for="clinombres">Nombres Completo</label>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-2 col-2">
@@ -179,6 +179,25 @@
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                                 <form [formGroup]="InformacionSRIForms" *ngIf="InformacionSRIForms">
                                     <div class="row">
+
+                                        <div class="col-lg-4 col-12">
+                                            <div class="row container-fluid mb-3">
+                                                <div class="col-sm">
+                                                    <span>Tipo de Identificacion del Cliente</span>
+                                                    <select style="height: 35px; pointer-events: none; background-color: #e9ecef;" class="form-select" 
+                                                    formControlName="infosri_idtipoidentificacion">
+                                                        <option  value="" disabled>
+                                                            Seleccione ...
+                                                        </option>
+                                                        <option *ngFor="let s of TipoIdentificacion"
+                                                            [value]="s.value">
+                                                            {{s.name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'" hidden>
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="infosri_id" placeholder=""
@@ -248,29 +267,19 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-4 col-12">
-                                            <div class="row container-fluid mb-3">
-                                                <div class="col-sm">
-                                                    <span>Tipo de Identificacion (Representante Legal)</span>
-                                                    <select style="height: 35px;" class="form-select" 
-                                                    formControlName="infosri_idtipoidentificacion">
-                                                        <option  value="" disabled selected>
-                                                            Seleccione ...
-                                                        </option>
-                                                        <option *ngFor="let s of TipoIdentificacion"
-                                                            [value]="s.id">
-                                                            {{s.name}}
-                                                        </option>
-                                                    </select>
-                                                </div>
+                                        <div class="col-lg-4 col-12" hidden>
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="infosri_identificacion" placeholder=""
+                                                    formControlName="infosri_identificacion">
+                                                <label for="infosri_identificacion">Identificacion</label>
                                             </div>
                                         </div>
 
                                         <div class="col-lg-4 col-12">
                                             <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="infosri_identificacion" placeholder=""
-                                                    formControlName="infosri_identificacion">
-                                                <label for="infosri_identificacion">Identificacion del Representante Legal</label>
+                                                <input type="text" class="form-control" id="infosri_cedulareplegal" placeholder=""
+                                                    formControlName="infosri_cedulareplegal">
+                                                <label for="infosri_cedulareplegal">Identificacion del Representante Legal</label>
                                             </div>
                                         </div>
 
