@@ -114,7 +114,7 @@
                                         </div>
                                         <div class="col-md-4 col-12">
                                             <div class="form-group">
-                                                <span><small>*</small>Servicio</span>
+                                                <span><small>*</small>Tipo. Serv - Servicio</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="ServicioList.length != 0?null:ListarServicio()"
                                                 formControlName="serv_id">
@@ -125,7 +125,7 @@
                                                     </option>
                                                     <option *ngFor="let s of ServicioList"
                                                         [value]="s.serv_id">
-                                                        {{s.serv_nombre}}
+                                                        {{s.tippserv_nombre + ' - ' + s.serv_nombre}}
                                                     </option>
                                                 </select>
                                                 <Section>

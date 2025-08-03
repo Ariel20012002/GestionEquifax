@@ -104,7 +104,7 @@
                                         </div>
                                         <div class="col-md-4 col-12">
                                             <div class="form-group">
-                                                <span><small>*</small>Provincia</span>
+                                                <span><small>*</small>Cod. Pais - Pais - Cod. Prov - Provincia</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="ProvinciaList.length != 0?null:ListarProvincia()"
                                                 formControlName="pro_id">
@@ -115,7 +115,8 @@
                                                     </option>
                                                     <option *ngFor="let s of ProvinciaList"
                                                         [value]="s.pro_id">
-                                                        {{s.pro_nombre}}
+                                                        {{s.pais_codigo + ' - ' + s.pais_nombre + ' - ' 
+                                                        + s.pro_codigo + ' - ' + s.pro_nombre}}
                                                     </option>
                                                 </select>
                                                 <Section>

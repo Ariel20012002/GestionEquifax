@@ -103,7 +103,7 @@
                                         </div>
                                         <div class="col-md-4 col-12">
                                             <div class="form-group">
-                                                <span><small>*</small>Pais</span>
+                                                <span><small>*</small>Cod. Pais - Pais</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="PaisList.length != 0?null:ListarPais()"
                                                 formControlName="pais_id">
@@ -114,7 +114,7 @@
                                                 </option>
                                                     <option *ngFor="let s of PaisList"
                                                         [value]="s.pais_id">
-                                                        {{s.pais_nombre}}
+                                                        {{s.pais_codigo + ' - ' + s.pais_nombre}}
                                                     </option>
                                                 </select>
                                                 <Section>

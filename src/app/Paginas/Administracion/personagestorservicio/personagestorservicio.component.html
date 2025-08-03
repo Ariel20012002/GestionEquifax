@@ -195,81 +195,6 @@
                                     *ngIf="TituloFormulario != 'Agregar'">
                                     <h2 class="Centrar">Nuevo Registro</h2>
                                 </div>
-                                <!-- <div>
-                                    <section>
-                                        <form [formGroup]="consultaForm">
-                                            <div class="row">
-
-                                                <div class="col-md-3 col-12">
-                                                    <div class="form-group">
-                                                        <label for="identificacion"><small>*</small>
-                                                            Identificación</label>
-                                                        <input type="text" class="form-control" id="identificacion"
-                                                            formControlName="identificacion" />
-                                                        <div class="error-message" *ngIf="BusquedaCedulaForms.get('identificacion')?.hasError('required') 
-                                                            && consultaForm.get('identificacion')?.touched">
-                                                            <span style="color: brown;">*Este campo es
-                                                                obligatorio.</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-3 col-12">
-                                                    <div class="form-group">
-                                                        <label><small>*</small> Servicio</label>
-                                                        <select style="height: 35px;" class="form-select"
-                                                            (ngModelChange)="PersonaGestorServicioForms.get('serv_id')?.value == '' ? null : SeleccionarServicio()"
-                                                            (click)="ServicioList.length != 0 ? null : ListarServicio()"
-                                                            formControlName="servicio">
-                                                            <option value="" disabled selected>Seleccione ...
-                                                            </option>
-                                                            <option *ngIf="ServicioList.length == 0" disabled>
-                                                                Cargando ...</option>
-                                                            <option *ngFor="let s of ServicioList" [value]="s.serv_id">
-                                                                {{ s.tippserv_nombre + ' - ' + s.serv_nombre + ' - '
-                                                                + s.serv_descripcion }}
-                                                            </option>
-                                                        </select>
-                                                        <div class="error-message" *ngIf="PersonaGestorServicioForms.get('serv_id')?.hasError('required') 
-                                                        && PersonaGestorServicioForms.get('serv_id')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-3 col-12">
-                                                    <div class="form-group">
-                                                        <label><small>*</small>Tipo de Busqueda</label>
-                                                        <select style="height: 35px;" class="form-select"
-                                                            (ngModelChange)="PersonaGestorServicioForms.get('serv_id')?.value == '' ? null : SeleccionarServicio()"
-                                                            (click)="ServicioList.length != 0 ? null : ListarServicio()"
-                                                            formControlName="tipo">
-                                                            <option value="" disabled selected>Seleccione ...
-                                                            </option>
-                                                            <option *ngIf="ServicioList.length == 0" disabled>
-                                                                Cargando ...</option>
-                                                            <option *ngFor="let s of tipoBusqueda" [value]="s.id">
-                                                                {{s.name}}
-                                                            </option>
-                                                        </select>
-                                                        <div class="error-message" *ngIf="PersonaGestorServicioForms.get('serv_id')?.hasError('required') 
-                                                            && PersonaGestorServicioForms.get('serv_id')?.touched">
-                                                            <span style="color: brown;">*Campo obligatorio.</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-3 col-12 d-flex align-items-end">
-                                                    <div class="form-group w-100">
-                                                    <button class="btnAceptar"
-                                                    [disabled]="consultaForm.invalid"
-                                                            style="height: 38px;" (click)="realizarConsultaExterna(consultaForm.value)">Buscar</button>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </form>
-                                    </section>
-                                </div> -->
 
                                 <!-- BUSQUEDA DE CEDULA -->
                                 <div class="card-body" style="background-color: var(--color-formulario-secundario);">
@@ -316,7 +241,7 @@
                                             </div>
                                             <div class="col-md-4 col-12">
                                                 <div class="form-group">
-                                                    <span><small>*</small>Servicio</span>
+                                                    <span><small>*</small>Tipo Serv. - Servicio</span>
                                                     <select style="height: 35px;" class="form-select"
                                                         (ngModelChange)="PersonaGestorServicioForms.get('serv_id')?.value == ''?null: SeleccionarServicio()"
                                                         (click)="ServicioList.length != 0?null:ListarServicio()"
@@ -327,8 +252,7 @@
                                                         <option *ngIf="ServicioList.length == 0" disabled>Cargando ...
                                                         </option>
                                                         <option *ngFor="let s of ServicioList" [value]="s.serv_id">
-                                                            {{s.tippserv_nombre + ' - ' + s.serv_nombre + ' - ' +
-                                                            s.serv_descripcion}}
+                                                            {{s.tippserv_nombre + ' - ' + s.serv_nombre}}
                                                         </option>
                                                     </select>
                                                     <section>

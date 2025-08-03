@@ -173,7 +173,7 @@ export class ParroquiasComponent implements OnInit {
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
-  CantonList: CantonI[] = [];
+  CantonList: any[] = [];
   ModoCanton: Number = 0;
   ListarCanton() {
     this.api

@@ -173,7 +173,7 @@ export class CantonesComponent implements OnInit {
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
-  ProvinciaList: ProvinciaI[] = [];
+  ProvinciaList: any[] = [];
   ModoProvincia: Number = 0;
   ListarProvincia() {
     this.api

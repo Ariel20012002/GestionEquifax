@@ -162,7 +162,7 @@ export class ProductoservicioComponent implements OnInit {
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
-  ServicioList: ServicioI[] = [];
+  ServicioList: any[] = [];
   ModoServicio: Number = 0;
   ListarServicio() {
     this.api
