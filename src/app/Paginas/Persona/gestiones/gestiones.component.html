@@ -72,8 +72,7 @@
                                                         </option>
                                                         <option [value]="0">Todas</option>
                                                         <option *ngFor="let s of ServicioGestor" [value]="s.serv_id">
-                                                            {{s.serv_descripcion + ' - ' + s.serv_nombre + ' - ' +
-                                                            s.tippserv_nombre}}
+                                                            {{s.serv_nombre + ' - ' + s.tippserv_nombre}}
                                                         </option>
                                                     </select>
                                                 </div>
@@ -387,8 +386,7 @@
                                                                             disabled>Cargando…</option>
                                                                         <option *ngFor="let s of TodasServicioList"
                                                                             [value]="s.serv_id">
-                                                                            {{ s.serv_nombre }} - {{ s.serv_descripcion
-                                                                            }}
+                                                                            {{ s.serv_nombre + ' - ' + s.tippserv_nombre }}
                                                                         </option>
                                                                     </select>
 
@@ -424,7 +422,7 @@
                                     </section>
                                     <!-- Informacion del Contactos -->
                                     <section class="col-lg-5 connectedSortable ui-sortable"
-                                        *ngIf="ListaCorreos!.length > 0 || ListaDirecciones!.length > 0 || ListaTelefonos!.length > 0||PersonaInf">
+                                        *ngIf="ListaCorreos!.length > 0 || ListaDirecciones!.length > 0 || ListaTelefonos!.length > 0 ||PersonaInf">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
                                                 <div class="card-tools">
