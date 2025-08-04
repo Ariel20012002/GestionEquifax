@@ -322,7 +322,7 @@ export class ContratoComponent implements OnInit {
         throw new Error(error);
       })
     )
-    .subscribe();
+  .subscribe();
 }
 
   ListarScore() {
@@ -1216,7 +1216,7 @@ export class ContratoComponent implements OnInit {
           this.TipoCorreoList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GuardarObjetoCorreo(datos: any) {
@@ -1250,7 +1250,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       datos.cor_origendatos =
         'Gestion_Equifax IN/' +
@@ -1275,7 +1275,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1386,7 +1386,7 @@ export class ContratoComponent implements OnInit {
           this.TipoDireccionList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   AbrirModalAgregarDirecciones(num: number) {
@@ -1452,7 +1452,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       datos.dir_origendatos =
         'Gestion_Equifax IN/' +
@@ -1477,7 +1477,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1562,7 +1562,7 @@ export class ContratoComponent implements OnInit {
           this.TipoTelefonoList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   Operadora: any[] = [
@@ -1621,7 +1621,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       datos.telf_origendatos =
         'Gestion_Equifax IN/' +
@@ -1646,7 +1646,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1855,7 +1855,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarPais() {
@@ -1875,7 +1875,7 @@ export class ContratoComponent implements OnInit {
           this.ProvinciaList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarProvincia() {
@@ -1895,7 +1895,7 @@ export class ContratoComponent implements OnInit {
           this.CantonList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarCanton() {
@@ -1915,6 +1915,6 @@ export class ContratoComponent implements OnInit {
           this.ParroquiaList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 }
