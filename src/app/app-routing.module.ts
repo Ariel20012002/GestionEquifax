@@ -37,6 +37,8 @@ import { CabeceradocumnetosComponent } from './Paginas/Persona/cabeceradocumneto
 import { InformacionsriComponent } from './Paginas/Persona/informacionsri/informacionsri.component';
 import { ContratogeneradoComponent } from './Paginas/Persona/contratogenerado/contratogenerado.component';
 import { ContratosporgenerarComponent } from './Paginas/Persona/contratosporgenerar/contratosporgenerar.component';
+import { CalificadorComponent } from './Paginas/Administracion/calificador/calificador.component';
+import { ScoreComponent } from './Paginas/Administracion/score/score.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -86,6 +88,8 @@ const routes: Routes = [
   { path: 'contratos/contratosgenerados', component: ContratoComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratosporgenerar', component: ContratosporgenerarComponent, canActivate: [TokenGuard] },
   { path: 'informacionsri', component: InformacionsriComponent, canActivate: [TokenGuard] },
+  { path: 'calificador', component: CalificadorComponent, canActivate: [TokenGuard] },
+  { path: 'score', component: ScoreComponent, canActivate: [TokenGuard] },
 ];
 
 @NgModule({

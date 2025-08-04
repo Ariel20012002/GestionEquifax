@@ -38,7 +38,7 @@ export class TipocorreoComponent implements OnInit {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
-   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Descripción',
@@ -72,6 +72,7 @@ export class TipocorreoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+  
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaTipoCorreo: Tipo_CorreoI[] = [];
   FraccionDatos: number = 0;
@@ -161,6 +162,7 @@ export class TipocorreoComponent implements OnInit {
       )
       .subscribe();
   }
+  
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   TipoCorreoForms = new FormGroup({
@@ -227,11 +229,11 @@ export class TipocorreoComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
+  
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
@@ -256,7 +258,7 @@ export class TipocorreoComponent implements OnInit {
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-           
+          
           }),
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
@@ -265,7 +267,7 @@ export class TipocorreoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {      
       this.api
         .PostTipo_Correo(datos)
@@ -294,11 +296,9 @@ export class TipocorreoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_CorreoI) {
@@ -349,6 +349,7 @@ export class TipocorreoComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];

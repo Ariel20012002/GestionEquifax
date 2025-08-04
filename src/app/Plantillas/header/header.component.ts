@@ -50,6 +50,7 @@ export class HeaderComponent implements OnInit {
     let MenuAdministracion = this.Menus.filter((elemento: any, index: any) => {
       return (
         elemento.men_url === 'cantones' ||
+        elemento.men_url === 'calificador' ||
         elemento.men_url === 'estado' ||
         elemento.men_url === 'estadoseguimiento' ||
         elemento.men_url === 'gestores' ||
@@ -66,6 +67,7 @@ export class HeaderComponent implements OnInit {
         elemento.men_url === 'tipolead' ||
         elemento.men_url === 'tiposervicio' ||
         elemento.men_url === 'tipotelefono' ||
+        elemento.men_url === 'score' ||
         elemento.men_url === 'servicio' ||
         elemento.men_url === 'usuarios'
       );

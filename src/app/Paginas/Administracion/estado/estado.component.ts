@@ -166,7 +166,7 @@ export class EstadoComponent implements OnInit {
   EstadoForms = new FormGroup({
     est_id: new FormControl( 0, Validators.required),
     est_descripcion: new FormControl('', Validators.required),
-    est_observacion: new FormControl('',),
+    est_observacion: new FormControl(''),
     est_fecha_act: new FormControl(this.Fechas.fecha()),
     est_fecha_desact: new FormControl(this.Fechas.fecha()),
     est_fecha_in: new FormControl(this.Fechas.fecha()),
