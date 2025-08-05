@@ -609,10 +609,10 @@ export class GestionesComponent implements OnInit {
       gest_nombrereplegal: new FormControl(''),
       gest_cedulareplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
-      gest_tipoContribuyente:new FormControl(0),
+      gest_tipoContribuyente: new FormControl(0),
       gest_contesta: new FormControl('', Validators.required),
       gest_cuentaCservicio: new FormControl('', Validators.required),
-      gest_servicioTid:new FormControl(0,Validators.required),
+      gest_servicioTid: new FormControl(0, Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
@@ -634,6 +634,7 @@ export class GestionesComponent implements OnInit {
       ]
     }
   );
+
   GestionLlamadaFormsModal = new FormGroup(
     {
       gest_id: new FormControl(0),
@@ -651,10 +652,10 @@ export class GestionesComponent implements OnInit {
       gest_nombrereplegal: new FormControl(''),
       gest_cedulareplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
-      gest_tipoContribuyente:new FormControl(0),
+      gest_tipoContribuyente: new FormControl(0),
       gest_contesta: new FormControl(''),
-      gest_cuentaservicio: new FormControl(''),
-      gest_servicioTid:new FormControl(0),
+      gest_cuentaCservicio: new FormControl(''),
+      gest_servicioTid: new FormControl(0),
       gest_califica: new FormControl(''),
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
@@ -826,7 +827,7 @@ export class GestionesComponent implements OnInit {
       gest_nombrereplegal: '',
       gest_cedulareplegal: '',
       gest_actividadeconomica: '',
-      gest_tipoContribuyente:0,
+      gest_tipoContribuyente: 0,
       gest_contesta: '',
       gest_califica: '',
       gest_volverallamar: false,
@@ -846,7 +847,7 @@ export class GestionesComponent implements OnInit {
       prodserv_id: 0,
       planserv_id: 0,
       gest_cuentaCservicio: '',
-      gest_servicioTid:0
+      gest_servicioTid: 0
     });
     this.CamposVisuales.patchValue(0);
   }
@@ -860,10 +861,10 @@ export class GestionesComponent implements OnInit {
       serv_id: 0,
       per_id: 0,
       pgs_id: 0,
-      calif_id:0,
-      sco_id:0,
-      prodserv_id:0,
-      planserv_id:0,
+      calif_id: 0,
+      sco_id: 0,
+      prodserv_id: 0,
+      planserv_id: 0,
       gest_id_gestor_asign: 0,
       gest_estadoruc: '',
       gest_nombrecomercial: '',
@@ -1144,13 +1145,13 @@ export class GestionesComponent implements OnInit {
     */
     datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
-    datos.calif_id=Number(datos.calif_id);
-    datos.sco_id=Number(datos.sco_id);
-    datos.prodserv_id=Number(datos.prodserv_id);
-    datos.planserv_id=Number(datos.planserv_id);
-    datos.gest_servicioTid=Number(datos.gest_servicioTid);
-    datos.gest_tipoContribuyente=Number(datos.gest_tipoContribuyente);
-    datos.per_identificacion=this.PersonaInf.per_identificacion;
+    datos.calif_id = Number(datos.calif_id);
+    datos.sco_id = Number(datos.sco_id);
+    datos.prodserv_id = Number(datos.prodserv_id);
+    datos.planserv_id = Number(datos.planserv_id);
+    datos.gest_servicioTid = Number(datos.gest_servicioTid);
+    datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente);
+    datos.per_identificacion = this.PersonaInf.per_identificacion;
 
 
     //datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
@@ -1304,16 +1305,16 @@ export class GestionesComponent implements OnInit {
       per_id: datos.per_id,
       pgs_id: datos.pgs_id,
       gest_id_gestor_asign: datos.gest_id_gestor_asign,
-      calif_id:datos.calf_id,
-      sco_id:datos.sco_id,
-      prodserv_id:datos.prodserv_id,
-      planserv_id:datos.planserv_id,
-      gest_servicioTid:datos.gest_servicioTid,
-      gest_cuentaCservicio:datos.gest_cuentaservicio,
+      calif_id: datos.calif_id,
+      sco_id: datos.sco_id,
+      prodserv_id: datos.prodserv_id,
+      planserv_id: datos.planserv_id,
+      gest_servicioTid: datos.gest_servicioTid,
+      gest_cuentaCservicio: datos.gest_cuentaCservicio,
       gest_estadoruc: datos.gest_estadoruc,
       gest_nombrecomercial: datos.gest_nombrecomercial,
       gest_nombrereplegal: datos.gest_nombrereplegal,
-      gest_cedulareplegal:datos.gest_cedulareplegal,
+      gest_cedulareplegal: datos.gest_cedulareplegal,
       gest_actividadeconomica: datos.gest_actividadeconomica,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,

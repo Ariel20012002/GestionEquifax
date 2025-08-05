@@ -522,6 +522,7 @@ export interface ContratoI
   planserv_id: number;
   tplea_id: number;
   cont_idgestion: number;
+  calif_id: number;
   sco_id: number;
   cont_ruc: string;
   cont_razonsocial: string;
