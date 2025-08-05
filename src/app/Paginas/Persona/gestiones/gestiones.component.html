@@ -780,9 +780,9 @@
                                                                             </div>
                                                                             <div class="card-footer"
                                                                                 style="max-height: 50px;"
-                                                                                *ngIf="TipoVistaInfPersona == 0 && asg.pgs_estado_contacta != 'CONTESTA'
-                                                                                    && asg.pgs_estado_contacta != 'NO CONTESTA' && asg.pgs_estado_contacta != 'SEGUIMIENTO' && asg.pgs_estado_contacta != 'NEGOCIACION'
-                                                                                    && asg.pgs_estado_contacta != 'CONTRATO GENERADO' && asg.pgs_estado_contacta != 'CONTRATO INGRESADO' && asg.pgs_estado_contacta != null">
+                                                                                *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
+                                                                                    && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACION'
+                                                                                    && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
                                                                                     <div class="form-group">
                                                                                         <a class="btn btn-sm btn-info"
@@ -799,7 +799,7 @@
                                                                     </section>
                                                                 </form>
                                                                 <form [formGroup]="GestionLlamadaForms"
-                                                                    *ngIf="TipoVistaInfPersona == 0 && asg.pgs_esaprobacion != '1' && asg.pgs_esnodesea != '1'">
+                                                                    *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_esvendido != '1' && PersonaInf.per_esdesea != '0'">
                                                                     <section
                                                                         class="col-lg-12 connectedSortable ui-sortable">
                                                                         <div class="card direct-chat">
