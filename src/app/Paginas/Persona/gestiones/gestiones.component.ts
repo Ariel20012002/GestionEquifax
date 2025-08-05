@@ -1446,6 +1446,7 @@ export class GestionesComponent implements OnInit {
               descripcion: datos.asignacion.descripcion,
             });
             this.BuscarComplementos(filtro);
+            this.buscarSriInformacion(this.PersonaInf!.per_identificacion,1);
           }
 
           CargandoLoad.classList.remove('modal--show');
@@ -1480,6 +1481,39 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
+    .subscribe();
+  }
+  /*****Variabel sriRecuperado* */
+  infRsri!:any;
+  buscarSriInformacion(valor:string, tipo:number)
+  {
+    this.api
+      .GetInformacionRUCFracionadoFiltro(valor,tipo)
+      .pipe(
+        map((tracks) => {
+          this.infRsri = tracks['data'][0];
+          console.log(this.infRsri);
+          this.GestionLlamadaForms.patchValue({
+              gest_estadoruc: this.infRsri.infosri_estadoruc,
+              gest_nombrecomercial: this.infRsri.infosri_nombrecomercial,
+              gest_nombrereplegal: this.infRsri.infosri_nombrereplegal,
+              gest_cedulareplegal: this.infRsri.infosri_cedulareplegal,
+              gest_actividadeconomica: this.infRsri.infosri_actividadeconomica,
+              gest_tipoContribuyente:this.infRsri.infosri_tipocontribuyente
+            });
+          if (this.infRsri===null||this.infRsri===undefined) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
     .subscribe();
   }
 
