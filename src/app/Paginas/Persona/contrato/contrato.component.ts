@@ -45,6 +45,7 @@ export class ContratoComponent implements OnInit {
 
   ngOnInit(): void {
     let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ultges = this.route.snapshot.paramMap.get('ultges');
 
@@ -83,7 +84,7 @@ export class ContratoComponent implements OnInit {
       if (cant_id) this.ListarParroquia(cant_id);
     });
 
-    if (per && ges && ultges) {
+    if (per && serv && ges && ultges) {
       this.TituloFormulario = 'Generar'
       this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
       this.ContratoForms.get('cont_idgestion')?.patchValue(Number(ultges));
@@ -94,7 +95,9 @@ export class ContratoComponent implements OnInit {
       */
       let varin = {
         identificacion: per,
-        //serv_id: Number(ultges)
+        //gestion: Number(ultges)
+        serv_id: Number(serv),
+        per_id_ultima_gestion: Number(ultges)
       };
       this.BuscarInfPersona(varin, 0);      
     } else {
@@ -432,8 +435,11 @@ export class ContratoComponent implements OnInit {
     cont_contactos: new FormControl('', Validators.required),
     cont_correos: new FormControl('', Validators.required),
     cont_direccion: new FormControl('', Validators.required),
-    //sco_id: new FormControl(0, Validators.required),
-    sco_id: new FormControl(0),
+    serv_id: new FormControl(0, Validators.required),
+    prodserv_id: new FormControl(0, Validators.required),
+    planserv_id: new FormControl(0, Validators.required),
+    calif_id: new FormControl(0, Validators.required),
+    sco_id: new FormControl(0, Validators.required),
     cont_actividadcomercial: new FormControl(''),
     cont_formapago: new FormControl('', Validators.required),
     cont_gestorquegenera: new FormControl(0, Validators.required),
@@ -461,6 +467,10 @@ export class ContratoComponent implements OnInit {
       cont_contactos: '',
       cont_correos: '',
       cont_direccion: '',
+      serv_id: 0,
+      prodserv_id: 0,
+      planserv_id: 0,
+      calif_id: 0,
       sco_id: 0,
       cont_actividadcomercial: '',
       cont_formapago: '',
@@ -506,6 +516,10 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_contactos')?.disable();
       this.ContratoForms.get('cont_correos')?.disable();
       this.ContratoForms.get('cont_direccion')?.disable();
+      this.ContratoForms.get('serv_id')?.disable();
+      this.ContratoForms.get('prodserv_id')?.disable();
+      this.ContratoForms.get('planserv_id')?.disable();
+      this.ContratoForms.get('calif_id')?.disable();
       this.ContratoForms.get('sco_id')?.disable();
       this.ContratoForms.get('cont_actividadcomercial')?.disable();
       this.ContratoForms.get('cont_formapago')?.disable();
@@ -536,6 +550,10 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_contactos')?.enable();
       this.ContratoForms.get('cont_correos')?.enable();
       this.ContratoForms.get('cont_direccion')?.enable();
+      this.ContratoForms.get('serv_id')?.enable();
+      this.ContratoForms.get('prodserv_id')?.enable();
+      this.ContratoForms.get('planserv_id')?.enable();
+      this.ContratoForms.get('calif_id')?.enable();
       this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
@@ -609,6 +627,10 @@ export class ContratoComponent implements OnInit {
   GuardarObjeto(datos: any) {
     datos.per_id = Number(datos.per_id);
     datos.tplea_id = Number(datos.tplea_id);
+    datos.serv_id = Number(datos.serv_id);
+    datos.prodserv_id = Number(datos.prodserv_id);
+    datos.planserv_id = Number(datos.planserv_id);
+    datos.calif_id = Number(datos.calif_id);
     datos.sco_id = Number(datos.sco_id);
     datos.cont_gestorquegenera = Number(datos.cont_gestorquegenera);
     datos.cont_formapago = Number(datos.cont_formapago);
@@ -701,6 +723,10 @@ export class ContratoComponent implements OnInit {
       cont_contactos: datos.cont_contactos,
       cont_correos: datos.cont_correos,
       cont_direccion: datos.cont_direccion,
+      serv_id: datos.serv_id,
+      prodserv_id: datos.prodserv_id,
+      planserv_id: datos.planserv_id,
+      calif_id: datos.calif_id,
       sco_id: datos.sco_id,
       cont_formapago: datos.cont_formapago,
       cont_gestorquegenera: datos.cont_gestorquegenera,
@@ -752,6 +778,9 @@ export class ContratoComponent implements OnInit {
     let filtro: ContratoPropio = {
       tipo: 0,
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      servicio: dato.serv_id,
+      gestion: dato.per_id_ultima_gestion
+      //gestion: dato.gest_id
       //servicio: dato.serv_id,
     };
 
@@ -767,6 +796,7 @@ export class ContratoComponent implements OnInit {
             this.InformacionRUCInf = datos.ruc;
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
+              serv_id: datos.gestion.serv_id,
               cont_ruc: datos.persona.per_identificacion,
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
@@ -799,6 +829,9 @@ export class ContratoComponent implements OnInit {
     let filtro: ContratoPropio = {
       tipo: 0,
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      servicio: dato.serv_id,
+      gestion: dato.per_id_ultima_gestion
+      //gestion: dato.gest_id
       //servicio: dato.serv_id,
     };
 
@@ -814,14 +847,17 @@ export class ContratoComponent implements OnInit {
             this.InformacionRUCInf = datos.ruc;
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
+              serv_id: datos.gestion.serv_id,
               cont_ruc: datos.persona.per_identificacion,
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
+              
             });
             //this.AsignacionInf = datos.asignacion;
             //this.InformacionRUCInf = datos.ruc;
            // this.GestionLlamadaInf = datos.gestion;
             this.BuscarComplementos(filtro);
+            
           }
 
           CargandoLoad.classList.remove('modal--show');
@@ -879,11 +915,12 @@ export class ContratoComponent implements OnInit {
       identificacion: (this.PersonaInf!.per_identificacion == ''
         ? '0'
         : this.PersonaInf!.per_identificacion)!,
-      /*
       servicio: (this.AsignacionInf!.pgs_id == 0
         ? 0
         : this.AsignacionInf!.pgs_id)!,
-      */
+      gestion: (this.GestionLlamadaInf!.pgs_id == 0
+        ? 0
+        : this.GestionLlamadaInf!.pgs_id)!,
     };
 
     this.api
