@@ -466,9 +466,7 @@ export interface GestionLlamadasAuxI {
   prodserv_id: number;
   gest_estadoruc: string;
   per_identificacion:string;
-  estadoRuc:string;
   tipoContribuyente:string;
-  idtipoIdentifiacion:number;
   gest_nombrecomercial: string;
   gest_nombrereplegal: string;
   gest_cedulareplegal: string;

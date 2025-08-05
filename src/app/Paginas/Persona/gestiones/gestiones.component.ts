@@ -847,7 +847,6 @@ export class GestionesComponent implements OnInit {
       planserv_id: 0,
       gest_cuentaCservicio: '',
       gest_servicioTid:0
-
     });
     this.CamposVisuales.patchValue(0);
   }
@@ -1127,6 +1126,7 @@ export class GestionesComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
+    console.log(datos)
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
 
     /*
@@ -1149,6 +1149,10 @@ export class GestionesComponent implements OnInit {
     datos.prodserv_id=Number(datos.prodserv_id);
     datos.planserv_id=Number(datos.planserv_id);
     datos.gest_servicioTid=Number(datos.gest_servicioTid);
+    datos.gest_tipoContribuyente=Number(datos.gest_tipoContribuyente);
+    datos.per_identificacion=this.PersonaInf.per_identificacion;
+
+
     //datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
     datos.gest_llam_fecha_volverallamar =
       datos.gest_llam_fecha_volverallamar == ''
