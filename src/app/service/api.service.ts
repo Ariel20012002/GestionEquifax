@@ -58,7 +58,7 @@ import {
   CalificadorI,
   ScoreI,
   ContratoPropio,
-  PersonAuxI,
+  PersonAuxI,GestionLlamadasAuxI
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -3069,7 +3069,7 @@ constructor(
     );
   }  
 
-  PostGestionarLlamada(elemento: GestionLlamadasI): Observable<any> {
+  PostGestionarLlamada(elemento: GestionLlamadasAuxI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };

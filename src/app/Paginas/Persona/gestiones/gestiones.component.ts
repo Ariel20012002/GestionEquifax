@@ -609,10 +609,10 @@ export class GestionesComponent implements OnInit {
       gest_nombrereplegal: new FormControl(''),
       gest_cedulareplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
-      calf_id: new FormControl(''),
-      gest_score: new FormControl(''),
+      gest_tipoContribuyente:new FormControl(0),
       gest_contesta: new FormControl('', Validators.required),
-      gest_cuentaservicio: new FormControl('', Validators.required),
+      gest_cuentaCservicio: new FormControl('', Validators.required),
+      gest_servicioTid:new FormControl(0,Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
@@ -621,13 +621,12 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
-      //gest_llam_contactado: new FormControl(''),
       gest_llam_contactos: new FormControl(''),
       gest_llam_correos: new FormControl(''),
       gest_esactivo: new FormControl(true),
       correos: new FormArray([]),
       telefonos: new FormArray([]),
-      editable: new FormControl(0),
+      editable: new FormControl(0)
     },
     {
       validators: [
@@ -635,7 +634,6 @@ export class GestionesComponent implements OnInit {
       ]
     }
   );
-
   GestionLlamadaFormsModal = new FormGroup(
     {
       gest_id: new FormControl(0),
@@ -643,15 +641,20 @@ export class GestionesComponent implements OnInit {
       serv_id: new FormControl(0),
       per_id: new FormControl(0),
       pgs_id: new FormControl(0),
+      calif_id: new FormControl(0),
+      sco_id: new FormControl(0),
+      prodserv_id: new FormControl(0),
+      planserv_id: new FormControl(0),
       gest_id_gestor_asign: new FormControl(0),
       gest_estadoruc: new FormControl(''),
       gest_nombrecomercial: new FormControl(''),
       gest_nombrereplegal: new FormControl(''),
       gest_cedulareplegal: new FormControl(''),
       gest_actividadeconomica: new FormControl(''),
-      calf_id: new FormControl(''),
-      gest_score: new FormControl(''),
+      gest_tipoContribuyente:new FormControl(0),
       gest_contesta: new FormControl(''),
+      gest_cuentaservicio: new FormControl(''),
+      gest_servicioTid:new FormControl(0),
       gest_califica: new FormControl(''),
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
@@ -660,7 +663,6 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
-      //gest_llam_contactado: new FormControl(''),
       gest_llam_contactos: new FormControl(''),
       gest_llam_correos: new FormControl(''),
       gest_esactivo: new FormControl(true),
@@ -824,8 +826,7 @@ export class GestionesComponent implements OnInit {
       gest_nombrereplegal: '',
       gest_cedulareplegal: '',
       gest_actividadeconomica: '',
-      calf_id: '',
-      gest_score: '',
+      gest_tipoContribuyente:0,
       gest_contesta: '',
       gest_califica: '',
       gest_volverallamar: false,
@@ -844,7 +845,9 @@ export class GestionesComponent implements OnInit {
       sco_id: 0,
       prodserv_id: 0,
       planserv_id: 0,
-      gest_cuentaservicio: ''
+      gest_cuentaCservicio: '',
+      gest_servicioTid:0
+
     });
     this.CamposVisuales.patchValue(0);
   }
@@ -858,14 +861,16 @@ export class GestionesComponent implements OnInit {
       serv_id: 0,
       per_id: 0,
       pgs_id: 0,
+      calif_id:0,
+      sco_id:0,
+      prodserv_id:0,
+      planserv_id:0,
       gest_id_gestor_asign: 0,
       gest_estadoruc: '',
       gest_nombrecomercial: '',
-      gest_nombrereplegal: '',
+      gest_nombrereplegal: '', 
       gest_cedulareplegal: '',
       gest_actividadeconomica: '',
-      calf_id: '',
-      gest_score: '',
       gest_contesta: '',
       gest_califica: '',
       gest_volverallamar: false,
@@ -896,13 +901,11 @@ export class GestionesComponent implements OnInit {
     this.ListaCalificacion = [];
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
-      calf_id: '',
       est_id: '',
       gest_llam_contactos: '',
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
-      gest_score: '',
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
@@ -1001,8 +1004,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_nombrereplegal').disable();
       this.GestionLlamadaForms.get('gest_cedulareplegal').disable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').disable();
-      this.GestionLlamadaForms.get('calf_id').disable();
-      this.GestionLlamadaForms.get('gest_score').disable();
+     
       this.GestionLlamadaForms.get('gest_contesta').disable();
       this.GestionLlamadaForms.get('gest_califica').disable();
       this.GestionLlamadaForms.get('gest_volverallamar').disable();
@@ -1031,8 +1033,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_nombrereplegal').enable();
       this.GestionLlamadaForms.get('gest_cedulareplegal').enable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').enable();
-      this.GestionLlamadaForms.get('calf_id').enable();
-      this.GestionLlamadaForms.get('gest_score').enable();
+    
       this.GestionLlamadaForms.get('gest_contesta').enable();
       this.GestionLlamadaForms.get('gest_califica').enable();
       this.GestionLlamadaForms.get('gest_volverallamar').enable();
@@ -1061,8 +1062,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaFormsModal.get('gest_nombrecomercial').disable();
       this.GestionLlamadaFormsModal.get('gest_nombrereplegal').disable();
       this.GestionLlamadaFormsModal.get('gest_actividadeconomica').disable();
-      this.GestionLlamadaFormsModal.get('calf_id').disable();
-      this.GestionLlamadaFormsModal.get('gest_score').disable();
+      
       this.GestionLlamadaFormsModal.get('gest_contesta').disable();
       this.GestionLlamadaFormsModal.get('gest_califica').disable();
       this.GestionLlamadaFormsModal.get('gest_volverallamar').disable();
@@ -1137,13 +1137,18 @@ export class GestionesComponent implements OnInit {
     */
     //datos.gest_id_gestor_asign = Number(datos.gest_id_gestor_asign);
     //datos.gest_estadoruc = Number(datos.gest_estadoruc);
-    datos.calf_id = Number(datos.calf_id);
+    //datos.calf_id = Number(datos.calf_id);
     /*
     datos.gest_contesta = datos.gest_contesta.toString() === 'true' ? '1' : '0';
     datos.gest_califica = datos.gest_califica.toString() === 'true' ? '1' : '0';
     */
     datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
+    datos.calif_id=Number(datos.calif_id);
+    datos.sco_id=Number(datos.sco_id);
+    datos.prodserv_id=Number(datos.prodserv_id);
+    datos.planserv_id=Number(datos.planserv_id);
+    datos.gest_servicioTid=Number(datos.gest_servicioTid);
     //datos.gest_llam_pendiente = datos.gest_llam_pendiente.toString() === 'true' ? '1' : '0';
     datos.gest_llam_fecha_volverallamar =
       datos.gest_llam_fecha_volverallamar == ''
@@ -1278,6 +1283,7 @@ export class GestionesComponent implements OnInit {
       gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
       gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
       gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
+      gest_cedulareplegal:v.informacionSriInterno.infosri_cedulareplegal,
       gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica
     });
     this.ActDesControles(1);
@@ -1294,12 +1300,17 @@ export class GestionesComponent implements OnInit {
       per_id: datos.per_id,
       pgs_id: datos.pgs_id,
       gest_id_gestor_asign: datos.gest_id_gestor_asign,
+      calif_id:datos.calf_id,
+      sco_id:datos.sco_id,
+      prodserv_id:datos.prodserv_id,
+      planserv_id:datos.planserv_id,
+      gest_servicioTid:datos.gest_servicioTid,
+      gest_cuentaCservicio:datos.gest_cuentaservicio,
       gest_estadoruc: datos.gest_estadoruc,
       gest_nombrecomercial: datos.gest_nombrecomercial,
       gest_nombrereplegal: datos.gest_nombrereplegal,
+      gest_cedulareplegal:datos.gest_cedulareplegal,
       gest_actividadeconomica: datos.gest_actividadeconomica,
-      calf_id: datos.calf_id ? datos.calf_id : '',
-      gest_score: datos.gest_score,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
@@ -1349,8 +1360,6 @@ export class GestionesComponent implements OnInit {
       gest_nombrecomercial: datos.gest_nombrecomercial,
       gest_nombrereplegal: datos.gest_nombrereplegal,
       gest_actividadeconomica: datos.gest_actividadeconomica,
-      calf_id: datos.calf_id,
-      gest_score: datos.gest_score,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
