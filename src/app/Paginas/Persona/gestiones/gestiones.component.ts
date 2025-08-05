@@ -1314,7 +1314,7 @@ export class GestionesComponent implements OnInit {
       gest_estadoruc: datos.gest_estadoruc,
       gest_nombrecomercial: datos.gest_nombrecomercial,
       gest_nombrereplegal: datos.gest_nombrereplegal,
-      gest_cedulareplegal: datos.gest_cedulareplegal,
+      //gest_cedulareplegal: datos.gest_cedulareplegal,
       gest_actividadeconomica: datos.gest_actividadeconomica,
       gest_contesta: datos.gest_contesta,
       gest_califica: datos.gest_califica,

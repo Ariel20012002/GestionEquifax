@@ -752,7 +752,7 @@ export interface GestionGC {
 export interface ContratoPropio {
   tipo: number;
   identificacion: string;
-  //servicio: number;
+  //gestion: number;
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
 export interface ArchivoEliminar
