@@ -1294,8 +1294,6 @@ export class GestionesComponent implements OnInit {
     this.ActDesControles(1);
   }
 
-
-
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   CargarElemento(datos: any, num: number) {
     this.GestionLlamadaForms.patchValue({
