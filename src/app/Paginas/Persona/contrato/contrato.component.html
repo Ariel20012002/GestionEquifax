@@ -147,14 +147,6 @@
                                                                         <input type="text" class="form-control" id="cont_id" placeholder="" formControlName="cont_id">
                                                                     </div>
                                                                 </div> 
-                                                                <!-- <div class="col-md-3" *ngIf="TituloFormulario != 'Generar'">
-                                                                    <div class="form-group">
-                                                                        <span title="Id Contrato">
-                                                                            Id Contrato
-                                                                        </span>
-                                                                        <input type="text" class="form-control" id="cont_id" placeholder="" formControlName="cont_id">
-                                                                    </div>
-                                                                </div>   -->
                                                             </div>
                                                             <div class="row">
                                                                 <br>
@@ -193,29 +185,6 @@
                                                                             formControlName="cont_referido">
                                                                     </div>
                                                                 </div>
-                                                                <!-- <div class="col-md-3">
-                                                                    <div class="form-group">
-                                                                        <span title="Score">
-                                                                            Score:
-                                                                        </span>
-                                                                        <select style="height: 35px;" class="form-select"
-                                                                        formControlName="sco_id" 
-                                                                        (click)="ListaScore.length != 0?null:ListarScore()">
-                                                                            <option value="0" disabled selected>
-                                                                                Seleccione ...
-                                                                            </option>                                                         	
-                                                                            <option *ngFor="let s of ListaScore" [value]="s.sco_id">
-                                                                                {{s.sco_score}}
-                                                                            </option>
-                                                                        </select>
-                                                                        <Section>
-                                                                            <div class="error-message" *ngIf="ContratoForms.get('sco_id')?.hasError('required') 
-                                                                            && ContratoForms.get('sco_id')?.touched">
-                                                                                <span style="color: brown;">*Campo obligatorio.</span>
-                                                                            </div>
-                                                                        </Section>
-                                                                    </div>
-                                                                </div> -->
                                                             </div>
                                                             <div class="row">
                                                                 <br>
@@ -1045,7 +1014,7 @@
                                         </th> -->
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer" (click)="CargarElemento(datos,3)">
+                                                <button class="btnVer" (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,3)">
                                                     <i class="fa-regular fa-eye"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"

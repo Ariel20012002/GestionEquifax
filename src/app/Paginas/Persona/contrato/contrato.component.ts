@@ -23,6 +23,7 @@ import {
   Tipo_DireccionI,
   Tipo_CorreoI,
   InformacionSRII,
+  ContratoEditarPropio,
   ScoreI,
   CalificadorI,
   Producto_ServicioI
@@ -751,6 +752,7 @@ export class ContratoComponent implements OnInit {
   AsignacionInf!: Persona_Gestor_ServicioI | null;
   InformacionRUCInf!: InformacionSRII | null;
   GestionLlamadaInf!: GestionLlamadasI | null;
+  ContratoInf!: ContratoI | null;
   ListaCorreosModal: any[] = [];
   ListaDireccionesModal: any[] = [];
   ListaTelefonosModal: any[] = [];
@@ -777,6 +779,7 @@ export class ContratoComponent implements OnInit {
     this.TipoVistaInfPersona = tipo;
     this.TituloFormulario = 'Generar';
     this.ActDesControles(1);
+
     let filtro: ContratoPropio = {
       tipo: 0,
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
@@ -793,11 +796,31 @@ export class ContratoComponent implements OnInit {
           const datos = tracks['data'];
           if (!datos) {
             this.alerta.NoExistenDatos();
-          } else {
-            this.PersonaInf = datos.persona;
-            this.InformacionRUCInf = datos.ruc;
-            this.AsignacionInf = datos.asignacion;
-            this.GestionLlamadaInf = datos.gestion;
+            CargandoLoad.classList.remove('modal--show');
+            return;
+          }
+
+          this.PersonaInf = datos.persona;
+          this.InformacionRUCInf = datos.ruc;
+          this.AsignacionInf = datos.asignacion;
+          this.GestionLlamadaInf = datos.gestion;
+
+          // Cargar listas antes del patchValue
+          forkJoin({
+            calificadores: this.api.GetCalificadorFracionado(0, 0),
+            productos: this.api.GetProductoServicioFracionado(0, 0),
+            scores: this.api.GetScoreFracionadoFiltro(datos.gestion.calif_id.toString(), 9),
+            planes: this.api.GetPlanServicioFracionadoFiltro(datos.gestion.prodserv_id.toString(), 9),
+          }).subscribe({
+          next: ({ calificadores, productos, scores, planes }) => {
+            this.ListaCalificador = calificadores.data;
+            this.ListaProducto = productos.data.filter(
+              (x: any) => x.serv_id == this.GestionLlamadaInf?.serv_id
+            );
+            this.ListaScore = scores.data;
+            this.ListaPlan = planes.data;
+
+            // patchValue cuando ya están listas cargadas
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
               serv_id: datos.gestion.serv_id,
@@ -809,24 +832,27 @@ export class ContratoComponent implements OnInit {
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
             });
+
             this.InformacionForms.patchValue({
               tipo_servicio: datos.gestion.tipo_servicio,
               servicio: datos.gestion.servicio,
             });
-            //this.AsignacionInf = datos.asignacion;
-            //this.InformacionRUCInf = datos.ruc;
-           // this.GestionLlamadaInf = datos.gestion;
-            this.BuscarComplementos(filtro);
-          }
 
-          CargandoLoad.classList.remove('modal--show');
-        }),
-        catchError((error) => {
-          CargandoLoad.classList.remove('modal--show');
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
+            this.BuscarComplementos(filtro);
+          },
+          error: (err) => {
+            this.alerta.ErrorAlRecuperarElementos();
+            console.error(err);
+          },
+          complete: () => CargandoLoad.classList.remove('modal--show'),
+        });
+      }),
+      catchError((error) => {
+        CargandoLoad.classList.remove('modal--show');
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
     .subscribe();
   }
 
@@ -838,7 +864,8 @@ export class ContratoComponent implements OnInit {
     this.TipoVistaInfPersona = tipo;
     this.TituloFormulario = 'Editar';
     this.ActDesControles(1);
-    let filtro: ContratoPropio = {
+
+    let filtro: ContratoEditarPropio = {
       tipo: 0,
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
       servicio: dato.serv_id,
@@ -848,17 +875,37 @@ export class ContratoComponent implements OnInit {
     };
 
     this.api
-      .GetContratoContactoFracionadoFiltro(filtro)
+      .GetContratoEditarFracionadoFiltro(filtro)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'];
           if (!datos) {
             this.alerta.NoExistenDatos();
-          } else {
-            this.PersonaInf = datos.persona;
-            this.InformacionRUCInf = datos.ruc;
-            this.AsignacionInf = datos.asignacion;
-            this.GestionLlamadaInf = datos.gestion;
+            CargandoLoad.classList.remove('modal--show');
+            return;
+          }
+
+          this.PersonaInf = datos.persona;
+          this.InformacionRUCInf = datos.ruc;
+          this.AsignacionInf = datos.asignacion;
+          this.GestionLlamadaInf = datos.gestion;
+
+          // Cargar listas antes del patchValue
+          forkJoin({
+            calificadores: this.api.GetCalificadorFracionado(0, 0),
+            productos: this.api.GetProductoServicioFracionado(0, 0),
+            scores: this.api.GetScoreFracionadoFiltro(datos.gestion.calif_id.toString(), 9),
+            planes: this.api.GetPlanServicioFracionadoFiltro(datos.gestion.prodserv_id.toString(), 9),
+          }).subscribe({
+          next: ({ calificadores, productos, scores, planes }) => {
+            this.ListaCalificador = calificadores.data;
+            this.ListaProducto = productos.data.filter(
+              (x: any) => x.serv_id == this.GestionLlamadaInf?.serv_id
+            );
+            this.ListaScore = scores.data;
+            this.ListaPlan = planes.data;
+
+            // patchValue cuando ya están listas cargadas
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
               serv_id: datos.gestion.serv_id,
@@ -870,25 +917,27 @@ export class ContratoComponent implements OnInit {
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
             });
+
             this.InformacionForms.patchValue({
               tipo_servicio: datos.gestion.tipo_servicio,
               servicio: datos.gestion.servicio,
             });
-            //this.AsignacionInf = datos.asignacion;
-            //this.InformacionRUCInf = datos.ruc;
-           // this.GestionLlamadaInf = datos.gestion;
-            this.BuscarComplementos(filtro);
-            
-          }
 
-          CargandoLoad.classList.remove('modal--show');
-        }),
-        catchError((error) => {
-          CargandoLoad.classList.remove('modal--show');
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
+            this.BuscarComplementos(filtro);
+          },
+          error: (err) => {
+            this.alerta.ErrorAlRecuperarElementos();
+            console.error(err);
+          },
+          complete: () => CargandoLoad.classList.remove('modal--show'),
+        });
+      }),
+      catchError((error) => {
+        CargandoLoad.classList.remove('modal--show');
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
     .subscribe();
   }
 
@@ -896,6 +945,44 @@ export class ContratoComponent implements OnInit {
     (dato.tipo = 1),
     this.api
       .GetContratoContactoFracionadoFiltro(dato)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
+
+            this.ListaCorreosModal = datos.correos.map((correo: any) => ({
+              ...correo,
+              selected: correos.includes(correo.cor_mail)
+            }));
+
+            this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
+              ...direccion,
+              selected: direcciones.includes(direccion.dir_completa)
+            }));
+
+            this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
+              ...telefono,
+              selected: contactos.includes(telefono.telf_numero)
+            }));
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  BuscarComplementosEditar(dato: any) {
+    (dato.tipo = 1),
+    this.api
+      .GetContratoEditarFracionadoFiltro(dato)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'];
@@ -946,6 +1033,68 @@ export class ContratoComponent implements OnInit {
 
     this.api
       .GetContratoContactoFracionadoFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'] ?? [];
+          if (!datos || datos.length == 0) {
+            this.alerta.NoExistenDatos();
+          } else {
+            if (tipo == 2) {
+              const seleccionadosAntes = this.ListaCorreosModal
+                .filter(c => c.selected)
+                .map(c => c.cor_id);
+
+              this.ListaCorreosModal = datos.map((correo: any) => ({
+                ...correo,
+                selected: seleccionadosAntes.includes(correo.cor_id)
+              }));
+            }
+            if (tipo == 3) {
+              const seleccionadasAntes = this.ListaDireccionesModal
+                .filter(d => d.selected)
+                .map(d => d.dir_id);
+
+              this.ListaDireccionesModal = datos.map((direccion: any) => ({
+                ...direccion,
+                selected: seleccionadasAntes.includes(direccion.dir_id)
+              }));
+            }
+            if (tipo == 4) {
+              const seleccionadosAntes = this.ListaTelefonosModal
+              .filter(t => t.selected)
+              .map(t => t.telf_id);
+
+              this.ListaTelefonosModal = datos.map((telefono: any) => ({
+                ...telefono,
+                selected: seleccionadosAntes.includes(telefono.telf_id)
+              }));
+            }
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  BuscarInfAdicionalEditar(tipo: number) {
+    let filtro: ContratoEditarPropio = {
+      tipo: tipo,
+      identificacion: (this.PersonaInf!.per_identificacion == ''
+        ? '0'
+        : this.PersonaInf!.per_identificacion)!,
+      servicio: (this.AsignacionInf!.pgs_id == 0
+        ? 0
+        : this.AsignacionInf!.pgs_id)!,
+      gestion: (this.GestionLlamadaInf!.pgs_id == 0
+        ? 0
+        : this.GestionLlamadaInf!.pgs_id)!,
+    };
+
+    this.api
+      .GetContratoEditarFracionadoFiltro(filtro)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'] ?? [];
@@ -2024,27 +2173,37 @@ export class ContratoComponent implements OnInit {
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - SERVICIO   ////////////////////////////////////////////////
   ListaProducto: Producto_ServicioI[] = [];
-    ListarProductoServicio() {
-      this.ListaProducto = [];
-      this.api
-        .GetProductoServicioFracionado(0, 0)
-        .pipe(
-          map((tracks) => {
-            this.ListaProducto = tracks['data'];
-            this.ListaProducto = this.ListaProducto.filter(
-              //x => x.serv_id == this.AsignacionInf.serv_id
-              x => x.serv_id == this.GestionLlamadaInf.serv_id
-            );
-            console.log(this.ListaProducto);
-          }),
-          catchError((error) => {
-            this.loading = false;
-            this.alerta.ErrorAlRecuperarElementos();
-            throw new Error(error);
-          })
-        )
-      .subscribe();
-    }
+  ListarProductoServicio() {
+    this.ListaProducto = [];
+
+    this.api.GetProductoServicioFracionado(0, 0).pipe(
+      map((tracks) => {
+        this.ListaProducto = tracks['data'];
+
+        let servicioId: number | undefined;
+
+        if (this.TituloFormulario === 'Editar') {
+          servicioId = this.AsignacionInf?.serv_id;
+        } else {
+          servicioId = this.GestionLlamadaInf?.serv_id;
+        }
+
+        if (servicioId !== undefined) {
+          this.ListaProducto = this.ListaProducto.filter(
+            (x: any) => x.serv_id === servicioId
+          );
+        } else {
+          console.warn('No se pudo obtener el serv_id para filtrar productos');
+        }
+
+      }),
+      catchError((error) => {
+        this.loading = false;
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    ).subscribe();
+  }
   
   SeleccionarProducto() {
     let prodserv_id = this.ContratoForms.get('prodserv_id')?.value;
