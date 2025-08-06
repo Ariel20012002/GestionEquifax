@@ -1380,7 +1380,9 @@ export class GestionesComponent implements OnInit {
     });
 
     this.ListarEstado();
-    this.ListarCalificacion();
+    this.ListarServicioT();
+    this.ListarCalificador();
+    this.ListarProductoServicio();
     this.TituloFormulario = 'Gestionar';
   }
 
