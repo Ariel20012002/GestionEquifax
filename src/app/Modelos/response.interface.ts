@@ -754,7 +754,6 @@ export interface ContratoPropio {
   identificacion: string;
   servicio: number;
   gestion: number;
-  //gestion: number;
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
 
@@ -762,8 +761,7 @@ export interface ContratoEditarPropio {
   tipo: number;
   identificacion: string;
   servicio: number;
-  gestion: number;
-  //gestion: number;
+  contrato: number;
   [key: string]: string | number | boolean | string[] | number[] | boolean[];
 }
 export interface ArchivoEliminar

@@ -91,11 +91,7 @@ export class ContratoComponent implements OnInit {
       this.TituloFormulario = 'Generar'
       this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
       this.ContratoForms.get('cont_idgestion')?.patchValue(Number(ultges));
-      /*
-      this.ContratoForms.get('per_id')?.patchValue(Number(per));
-      this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
-      this.ContratoForms.get('cont_idgestion')?.patchValue(Number(ultges));
-      */
+
       let varin = {
         identificacion: per,
         //gestion: Number(ultges)
@@ -283,25 +279,6 @@ export class ContratoComponent implements OnInit {
       )
     .subscribe();
   }
-
-  /*
-  ListarTipoLead() {
-    this.ListaTiposLead = [];
-    this.api
-      .GetTipo_LeadFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.ListaTiposLead = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-    .subscribe();
-  }
-  */
 
   ListarTipoLead(tplea_idSeleccionado?: number) {
   this.ListaTiposLead = [];
@@ -785,8 +762,6 @@ export class ContratoComponent implements OnInit {
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
       servicio: dato.serv_id,
       gestion: dato.per_id_ultima_gestion
-      //gestion: dato.gest_id
-      //servicio: dato.serv_id,
     };
 
     this.api
@@ -869,9 +844,7 @@ export class ContratoComponent implements OnInit {
       tipo: 0,
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
       servicio: dato.serv_id,
-      gestion: dato.per_id_ultima_gestion
-      //gestion: dato.gest_id
-      //servicio: dato.serv_id,
+      contrato: dato.cont_id
     };
 
     this.api
@@ -888,19 +861,19 @@ export class ContratoComponent implements OnInit {
           this.PersonaInf = datos.persona;
           this.InformacionRUCInf = datos.ruc;
           this.AsignacionInf = datos.asignacion;
-          this.GestionLlamadaInf = datos.gestion;
+          this.ContratoInf = datos.contrato;
 
           // Cargar listas antes del patchValue
           forkJoin({
             calificadores: this.api.GetCalificadorFracionado(0, 0),
             productos: this.api.GetProductoServicioFracionado(0, 0),
-            scores: this.api.GetScoreFracionadoFiltro(datos.gestion.calif_id.toString(), 9),
-            planes: this.api.GetPlanServicioFracionadoFiltro(datos.gestion.prodserv_id.toString(), 9),
+            scores: this.api.GetScoreFracionadoFiltro(datos.contrato.calif_id.toString(), 9),
+            planes: this.api.GetPlanServicioFracionadoFiltro(datos.contrato.prodserv_id.toString(), 9),
           }).subscribe({
           next: ({ calificadores, productos, scores, planes }) => {
             this.ListaCalificador = calificadores.data;
             this.ListaProducto = productos.data.filter(
-              (x: any) => x.serv_id == this.GestionLlamadaInf?.serv_id
+              (x: any) => x.serv_id == this.ContratoInf?.serv_id
             );
             this.ListaScore = scores.data;
             this.ListaPlan = planes.data;
@@ -908,19 +881,19 @@ export class ContratoComponent implements OnInit {
             // patchValue cuando ya están listas cargadas
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
-              serv_id: datos.gestion.serv_id,
-              calif_id: datos.gestion.calif_id,
-              sco_id: datos.gestion.sco_id,
-              prodserv_id: datos.gestion.prodserv_id,
-              planserv_id: datos.gestion.planserv_id,
+              serv_id: datos.contrato.serv_id,
+              calif_id: datos.contrato.calif_id,
+              sco_id: datos.contrato.sco_id,
+              prodserv_id: datos.contrato.prodserv_id,
+              planserv_id: datos.contrato.planserv_id,
               cont_ruc: datos.persona.per_identificacion,
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
             });
 
             this.InformacionForms.patchValue({
-              tipo_servicio: datos.gestion.tipo_servicio,
-              servicio: datos.gestion.servicio,
+              tipo_servicio: datos.contrato.tipo_servicio,
+              servicio: datos.contrato.servicio,
             });
 
             this.BuscarComplementos(filtro);
@@ -1088,9 +1061,9 @@ export class ContratoComponent implements OnInit {
       servicio: (this.AsignacionInf!.pgs_id == 0
         ? 0
         : this.AsignacionInf!.pgs_id)!,
-      gestion: (this.GestionLlamadaInf!.pgs_id == 0
+      contrato: (this.ContratoInf!.cont_id == 0
         ? 0
-        : this.GestionLlamadaInf!.pgs_id)!,
+        : this.ContratoInf!.cont_id)!,
     };
 
     this.api
@@ -2183,7 +2156,7 @@ export class ContratoComponent implements OnInit {
         let servicioId: number | undefined;
 
         if (this.TituloFormulario === 'Editar') {
-          servicioId = this.AsignacionInf?.serv_id;
+          servicioId = this.ContratoInf?.serv_id;
         } else {
           servicioId = this.GestionLlamadaInf?.serv_id;
         }
