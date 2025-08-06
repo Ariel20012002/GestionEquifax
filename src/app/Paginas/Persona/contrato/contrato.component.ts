@@ -1178,18 +1178,6 @@ export class ContratoComponent implements OnInit {
     });
   }
 
-  PersonaConsultaForms = new FormGroup({
-    per_identificacion: new FormControl(''),
-    per_nombrecompleto: new FormControl(''),
-  });
-
-  ResetPersonaConsultaForms() {
-    this.PersonaConsultaForms.reset({
-      per_identificacion: '',
-      per_nombrecompleto: ''
-    });
-  }
-  
   // ****************************************** MODAL AGREGAR CORREOS *****************************************************************
   TituloFormularioAgregarCorreos = '';
   CorreosForms = new FormGroup({
@@ -1719,7 +1707,128 @@ export class ContratoComponent implements OnInit {
       }
     });
   }
+
+  // ****************************************** MODAL INFORMACION CLIENTE *****************************************************************
+  TituloFormularioInformacionCliente = '';
+  TipoIdentificacion: any[] = [
+    { id: 1, name: 'Cedula', value:'1'},
+    { id: 2, name: 'Ruc', value:'2'},
+    { id: 3, name: 'Pasaporte', value:'3'},
+  ];
+
+  Genero: any[] = [
+    { id: 1, name: 'Hombre', value:'M' },
+    { id: 2, name: 'Mujer', value:'F' },
+    { id: 3, name: 'No responder', value:'3' },
+  ];
+
+  EstadoCivil: any[] = [
+    { id: 1, name: 'Soltero/a', value:'1' },
+    { id: 2, name: 'Casado/a', value:'2' },
+    { id: 3, name: 'Divorciado/a', value:'3' },
+    { id: 4, name: 'Viudo/a', value:'4' },
+    { id: 5, name: 'Union-Libre', value:'5' },
+    { id: 6, name: 'No especificado', value:'6' },
+  ];
+
+  EstadoRUC: any[] = [
+    { id: 1, name: 'ACTIVO', value: 'ACTIVO' },
+    { id: 2, name: 'SUSPENDIDO', value: 'SUSPENDIDO' },
+    { id: 3, name: 'PASIVO', value: 'PASIVO' }
+  ];
+
+  TipoContribuyente: any[] = [
+    { id: 1, name: 'SOCIEDAD', value: '1'},
+    { id: 2, name: 'PERSONA NATURAL', value: '2'},
+    { id: 3, name: 'OTROS', value: '3'},
+  ];
+
+  Regimen: any[] = [
+    { id: 1, name: 'GENERAL', value: '1'},
+    { id: 2, name: 'RIMPE', value: '2'},
+  ];
+
+  Categoria: any[] = [
+    { id: 1, name: 'NEGOCIO POPULAR', value: '1'},
+    { id: 2, name: 'EMPRENDEDOR', value: '2'},
+  ];
   
+  PersonaConsultaForms = new FormGroup({
+    per_identificacion: new FormControl(''),
+    per_nombrecompleto: new FormControl(''),
+    per_fechanacimiento: new FormControl(this.Fechas.fecha()),
+    per_genero: new FormControl(''),
+    per_idtipodeidentificacion: new FormControl(''),
+    per_idestadocivil: new FormControl(''),
+    per_esempresa: new FormControl(true),
+    per_descripcion: new FormControl(''),
+    per_fallecido: new FormControl(true),
+  });
+
+  ResetPersonaConsultaForms() {
+    this.PersonaConsultaForms.reset({
+      per_identificacion: '',
+      per_nombrecompleto: '',
+      per_fechanacimiento:'',
+      per_idtipodeidentificacion: '',
+      per_genero: '',
+      per_idestadocivil: '',
+      per_descripcion: '',
+      per_esempresa: true,
+      per_fallecido: true,
+    });
+  }
+
+  InformacionSRIForms = new FormGroup({
+    infosri_actividadeconomica: new FormControl(''),
+    infosri_nombrecomercial: new FormControl(''),
+    infosri_cedulareplegal: new FormControl(''),
+    infosri_nombrereplegal: new FormControl(''),
+    infosri_estadoruc: new FormControl(''),
+    infosri_tipocontribuyente: new FormControl(''),
+    infosri_regimen: new FormControl(''),
+    infosri_categoria: new FormControl(''),
+  },
+  );
+  
+  ResetInformacionSRIForms() {
+    this.InformacionSRIForms.reset({
+      infosri_actividadeconomica: '',
+      infosri_nombrecomercial: '',
+      infosri_cedulareplegal: '',
+      infosri_nombrereplegal: '',
+      infosri_estadoruc: '',
+      infosri_tipocontribuyente: '',
+      infosri_regimen: '',
+      infosri_categoria: ''
+    });
+  }
+
+  AbrirModalInformacionCliente(num: number) {
+    if (num == 0) {
+      this.TituloFormularioInformacionCliente = 'Agregar';
+    } else {
+      this.TituloFormularioInformacionCliente = 'Editar';
+    }
+
+    this.PersonaConsultaForms.patchValue({
+      per_identificacion: this.PersonaInf.per_identificacion,
+      per_nombrecompleto: this.PersonaInf.per_nombrecompleto
+    });
+
+    (<HTMLElement>(
+      document.getElementById('ModalInformacionCliente')
+    )).classList.add('modal--show');
+  }
+  
+  CerrarModalInformacionCliente() {
+    (<HTMLElement>(
+      document.getElementById('ModalInformacionCliente')
+    )).classList.remove('modal--show');
+    this.TituloFormularioInformacionCliente = '';
+    this.ResetPersonaConsultaForms();
+  }
+
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION   ////////////////////////////////////////////////
