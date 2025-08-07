@@ -437,7 +437,7 @@ export class TelefonoComponent implements OnInit {
     this.TelefonosForms.patchValue({
       telf_id: datos.telf_id,
       per_id: datos.per_id,
-      tiptelf_id: datos.tiptelf_id,
+      tiptelf_id: datos.tiptelf_id ?? '',
       
       // idoperadoratelefonica: datos.idoperadoratelefonica,
       // telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
@@ -445,7 +445,7 @@ export class TelefonoComponent implements OnInit {
       telf_numero: datos.telf_numero,
       telf_descripcion: datos.telf_descripcion,
       telf_predeterminado: datos.telf_predeterminado  === '1' ? true : false,
-      telf_estado: datos.telf_estado,
+      telf_estado: datos.telf_estado ?? '',
       telf_fecha_act: this.Fechas.fechaFormato(datos.telf_fecha_act),
       telf_fecha_desact: this.Fechas.fechaFormato(datos.telf_fecha_desact),
       telf_fecha_in: this.Fechas.fechaFormato(datos.telf_fecha_in),

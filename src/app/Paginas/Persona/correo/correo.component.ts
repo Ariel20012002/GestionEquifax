@@ -424,7 +424,7 @@ export class CorreoComponent implements OnInit {
     this.CorreoForms.patchValue({
       cor_id: datos.cor_id,
       per_id: datos.per_id,
-      corr_tip_id: datos.corr_tip_id,
+      corr_tip_id: datos.corr_tip_id ?? '',
       cor_mail: datos.cor_mail,
       cor_descripcion: datos.cor_descripcion,
       cor_predeterminado: datos.cor_predeterminado === '1' ? true : false,
