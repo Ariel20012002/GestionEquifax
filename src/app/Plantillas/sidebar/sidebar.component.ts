@@ -23,8 +23,33 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit(): void {
     this.ImgPerfil = this.cookeService.get('img').trim();
+    this.detectarColapsoSidebar();
     this.SubMenus();
+
   }
+
+  detectarColapsoSidebar() {
+  const observer = new MutationObserver(() => {
+    const body = document.body;
+    const sidebarColapsado = body.classList.contains('sidebar-collapse');
+
+    if (sidebarColapsado) {
+      this.cerrarTodosLosSubmenus();
+    }
+  });
+
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+}
+
+cerrarTodosLosSubmenus() {
+  const submenusAbiertos = document.querySelectorAll('.nav.collapse.show');
+  submenusAbiertos.forEach((submenu: Element) => {
+    submenu.classList.remove('show');
+  });
+}
   
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
 
@@ -109,7 +134,7 @@ export class SidebarComponent implements OnInit {
           men_icono: elemento.men_icono || 'fa-solid fa-file-contract',
           submenus: [
             { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONT. GENERADOS', men_url: 'contratos/contratosgenerados' },
-            { men_icono: 'fa-solid fa-file-circle-plus', men_descripcion: 'CONT. POR GENERAR', men_url: 'contratos/contratosporgenerar'},
+            { men_icono: 'fa-solid fa-file-circle-plus', men_descripcion: 'C. POR GENERAR', men_url: 'contratos/contratosporgenerar'},
             //{ men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONT. POR GENERAR', men_url: 'contratos/contratosporgenerar' }
           ]
         });
