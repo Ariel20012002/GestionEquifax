@@ -25,7 +25,19 @@ export class SidebarComponent implements OnInit {
     this.ImgPerfil = this.cookeService.get('img').trim();
     this.detectarColapsoSidebar();
     this.SubMenus();
+  }
 
+  ngAfterViewInit(): void {
+  const sidebar = document.querySelector('.main-sidebar');
+
+    if (sidebar) {
+      sidebar.addEventListener('mouseleave', () => {
+        const sidebarColapsado = document.body.classList.contains('sidebar-collapse');
+        if (sidebarColapsado) {
+          this.cerrarTodosLosSubmenus();
+        }
+      });
+    }
   }
 
   detectarColapsoSidebar() {
