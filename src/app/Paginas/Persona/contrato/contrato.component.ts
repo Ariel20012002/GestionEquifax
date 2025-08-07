@@ -23,7 +23,9 @@ import {
   Tipo_DireccionI,
   Tipo_CorreoI,
   InformacionSRII,
-  ScoreI
+  ScoreI,
+  CalificadorI,
+  Producto_ServicioI
 } from 'src/app/Modelos/response.interface';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -116,7 +118,6 @@ export class ContratoComponent implements OnInit {
   ListaContrato: any[] = [];
   ListaPersonas: PersonaI[] = [];
   ListaTiposLead: Tipo_LeadI[] = [];
-  ListaScore: ScoreI[] = [];
   ListaTelefonos: TelefonoI[] = [];
   ListaDirecciones: DireccionI[] = [];
   ListaCorreos: CorreoI[] = [];
@@ -328,23 +329,6 @@ export class ContratoComponent implements OnInit {
   .subscribe();
 }
 
-  ListarScore() {
-    this.ListaScore = [];
-    this.api
-      .GetScoreFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.ListaScore = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-    .subscribe();
-  }
-
   ListarPersonas()
   {
     this.ListaPersonas = [];
@@ -436,10 +420,10 @@ export class ContratoComponent implements OnInit {
     cont_correos: new FormControl('', Validators.required),
     cont_direccion: new FormControl('', Validators.required),
     serv_id: new FormControl(0, Validators.required),
-    prodserv_id: new FormControl(0, Validators.required),
-    planserv_id: new FormControl(0, Validators.required),
     calif_id: new FormControl(0, Validators.required),
     sco_id: new FormControl(0, Validators.required),
+    prodserv_id: new FormControl(0, Validators.required),
+    planserv_id: new FormControl(0, Validators.required),
     cont_actividadcomercial: new FormControl(''),
     cont_formapago: new FormControl('', Validators.required),
     cont_gestorquegenera: new FormControl(0, Validators.required),
@@ -468,10 +452,10 @@ export class ContratoComponent implements OnInit {
       cont_correos: '',
       cont_direccion: '',
       serv_id: 0,
-      prodserv_id: 0,
-      planserv_id: 0,
       calif_id: 0,
       sco_id: 0,
+      prodserv_id: 0,
+      planserv_id: 0,
       cont_actividadcomercial: '',
       cont_formapago: '',
       cont_gestorquegenera: 0,
@@ -580,6 +564,10 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_correos')?.enable();
       this.ContratoForms.get('cont_direccion')?.enable();
       this.ContratoForms.get('cont_referido')?.enable();
+      this.ContratoForms.get('serv_id')?.enable();
+      this.ContratoForms.get('prodserv_id')?.enable();
+      this.ContratoForms.get('planserv_id')?.enable();
+      this.ContratoForms.get('calif_id')?.enable();
       this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
@@ -753,6 +741,8 @@ export class ContratoComponent implements OnInit {
     });
 
     this.ListarTipoLead(datos.tplea_id);
+    this.ListarCalificador();
+    this.ListarProductoServicio();
     this.AgregarEditarElemento(num);
   }
 
@@ -764,6 +754,18 @@ export class ContratoComponent implements OnInit {
   ListaCorreosModal: any[] = [];
   ListaDireccionesModal: any[] = [];
   ListaTelefonosModal: any[] = [];
+
+  InformacionForms = new FormGroup({
+      tipo_servicio: new FormControl(''),
+      servicio: new FormControl(''),
+  });
+
+  ResetInformacionForms() {
+    this.InformacionForms.reset({
+      tipo_servicio: '',
+      servicio: '',
+    });
+  }  
 
   TipoVistaInfPersona: number = 0;
 
@@ -794,12 +796,22 @@ export class ContratoComponent implements OnInit {
           } else {
             this.PersonaInf = datos.persona;
             this.InformacionRUCInf = datos.ruc;
+            this.AsignacionInf = datos.asignacion;
+            this.GestionLlamadaInf = datos.gestion;
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
               serv_id: datos.gestion.serv_id,
+              calif_id: datos.gestion.calif_id,
+              sco_id: datos.gestion.sco_id,
+              prodserv_id: datos.gestion.prodserv_id,
+              planserv_id: datos.gestion.planserv_id,
               cont_ruc: datos.persona.per_identificacion,
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
+            });
+            this.InformacionForms.patchValue({
+              tipo_servicio: datos.gestion.tipo_servicio,
+              servicio: datos.gestion.servicio,
             });
             //this.AsignacionInf = datos.asignacion;
             //this.InformacionRUCInf = datos.ruc;
@@ -845,13 +857,22 @@ export class ContratoComponent implements OnInit {
           } else {
             this.PersonaInf = datos.persona;
             this.InformacionRUCInf = datos.ruc;
+            this.AsignacionInf = datos.asignacion;
+            this.GestionLlamadaInf = datos.gestion;
             this.ContratoForms.patchValue({
               per_id: datos.persona.per_id,
               serv_id: datos.gestion.serv_id,
+              calif_id: datos.gestion.calif_id,
+              sco_id: datos.gestion.sco_id,
+              prodserv_id: datos.gestion.prodserv_id,
+              planserv_id: datos.gestion.planserv_id,
               cont_ruc: datos.persona.per_identificacion,
               cont_razonsocial: datos.persona.per_nombrecompleto,
               cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
-              
+            });
+            this.InformacionForms.patchValue({
+              tipo_servicio: datos.gestion.tipo_servicio,
+              servicio: datos.gestion.servicio,
             });
             //this.AsignacionInf = datos.asignacion;
             //this.InformacionRUCInf = datos.ruc;
@@ -1002,7 +1023,11 @@ export class ContratoComponent implements OnInit {
     this.ResetContratoForms();
     this.ResetContratoFormsObj();
     this.ListaTiposLead = [];
-
+    this.ListaCalificador = [];
+    this.ListaScore = [];
+    this.ListaProducto = [];
+    this.ListaPlan = [];
+    this.ResetInformacionForms();
     /************ variables de Contenido ********** */
     this.loading = false;
     // this.visible = false;
@@ -1952,6 +1977,95 @@ export class ContratoComponent implements OnInit {
           this.ParroquiaList = datos;
         })
       )
+    .subscribe();
+  }
+
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - CALIFICADOR   ////////////////////////////////////////////////
+  ListaCalificador: CalificadorI[] = [];
+  ListarCalificador() {
+    this.ListaCalificador = [];
+    this.api
+      .GetCalificadorFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaCalificador = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  SeleccionarCalificador() {
+    let calif_id = this.ContratoForms.get('calif_id')?.value;
+    this.ListaScore = [];
+
+    this.ContratoForms.patchValue({
+      sco_id: 0
+    });
+
+    if (calif_id) {
+      this.ListarScores(calif_id);
+    }
+  }
+
+  ListaScore: any[] = [];
+  ListarScores(calif_id: number) {
+    return this.api
+      .GetScoreFracionadoFiltro(calif_id.toString(), 9)
+      .pipe(map((tracks) => {
+        this.ListaScore = tracks['data'];
+      }))
+    .subscribe();
+  }
+
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - SERVICIO   ////////////////////////////////////////////////
+  ListaProducto: Producto_ServicioI[] = [];
+    ListarProductoServicio() {
+      this.ListaProducto = [];
+      this.api
+        .GetProductoServicioFracionado(0, 0)
+        .pipe(
+          map((tracks) => {
+            this.ListaProducto = tracks['data'];
+            this.ListaProducto = this.ListaProducto.filter(
+              //x => x.serv_id == this.AsignacionInf.serv_id
+              x => x.serv_id == this.GestionLlamadaInf.serv_id
+            );
+            console.log(this.ListaProducto);
+          }),
+          catchError((error) => {
+            this.loading = false;
+            this.alerta.ErrorAlRecuperarElementos();
+            throw new Error(error);
+          })
+        )
+      .subscribe();
+    }
+  
+  SeleccionarProducto() {
+    let prodserv_id = this.ContratoForms.get('prodserv_id')?.value;
+    this.ListaPlan = [];
+
+    this.ContratoForms.patchValue({
+      planserv_id: 0
+    });
+
+    if (prodserv_id) {
+      this.ListarPlan(prodserv_id);
+    }
+  }
+
+  ListaPlan: any[] = [];
+  ListarPlan(prodserv_id: number) {
+    return this.api
+      .GetPlanServicioFracionadoFiltro(prodserv_id.toString(), 9)
+      .pipe(map((tracks) => {
+        this.ListaPlan = tracks['data'];
+      }))
     .subscribe();
   }
 }
