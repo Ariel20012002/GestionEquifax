@@ -994,7 +994,7 @@ export class GestionesComponent implements OnInit {
     });
   }
 
-  UltimaGestion() {
+  UltimaGestion() {    
     let filtro: FiltroGestion = {
       // tipo: 12,
       tipo: 11,
@@ -1025,7 +1025,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ActDesControles(num: number) {
@@ -1136,10 +1136,11 @@ export class GestionesComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
+    const currentUrl = this.router.url;
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
-    if (per && serv && ges) {
+    if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
       this.router.navigate(['/gestionesrealizadas']);
     } else {
       this.EncerarComponentes();
@@ -1151,7 +1152,7 @@ export class GestionesComponent implements OnInit {
         this.EncerarComponentes();
         this.ListarElementos(1);
       }
-    }
+    } 
   }
 
   PersonaConsultaForms = new FormGroup({
@@ -1576,11 +1577,6 @@ export class GestionesComponent implements OnInit {
           if (!datos) {
             this.alerta.NoExistenDatos();
           } else {
-            /*
-            this.ListaCorreos = datos.correos;
-            this.ListaDirecciones = datos.direcciones;
-            this.ListaTelefonos = datos.telefonos;
-            */
             this.ListaDirecciones = datos.direcciones;
             //this.ListaPersonaGestorServicio = datos.asignaciones
             const contactos = this.GestionLlamadaForms.get('gest_llam_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
