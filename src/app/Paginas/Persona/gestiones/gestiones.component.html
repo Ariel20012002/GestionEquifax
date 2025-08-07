@@ -819,11 +819,9 @@
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
-                                                                                                formControlName="gest_contesta">
-                                                                                                <option value="" disabled
-                                                                                                    selected>
-                                                                                                    Seleccione ...
-                                                                                                </option>
+                                                                                                formControlName="gest_contesta"
+                                                                                                (change)="SeleccionarControlesActivar()">
+                                                                                                  <option value="" disabled selected>Seleccione ...</option>
                                                                                                 <option
                                                                                                     *ngFor="let s of ContestaOpc"
                                                                                                     [value]="s.id">
@@ -1012,7 +1010,6 @@
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
-                                                                                                (click)="ListaEstado.length != 0?null:ListarEstado()"
                                                                                                 formControlName="est_id">
                                                                                                 <option value="" disabled
                                                                                                     selected>

@@ -37,7 +37,8 @@ import {
   CalificadorI,
   ScoreI,
   Producto_ServicioI,
-  Plan_ServicioI
+  Plan_ServicioI,
+  EstadoSeguimientoI
 } from 'src/app/Modelos/response.interface';
 
 @Component({
@@ -56,7 +57,7 @@ export class GestionesComponent implements OnInit {
     public validar: TipoDeTexto,
     private router: Router
   ) { }
-  
+
   identificacionBusqueda = '';
   buscarPersona(datos: any) {
     this.api
@@ -93,15 +94,15 @@ export class GestionesComponent implements OnInit {
                 descripcion: dato.serv_descripcion,
               });
             });
-          this.GestionLlamadaForms.patchValue({
+            this.GestionLlamadaForms.patchValue({
               gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
               gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
-              gest_nombrereplegal:v.informacionSriInterno.infosri_nombrereplegal,
+              gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
               gest_cedulareplegal: v.informacionSriInterno.infosri_cedulareplegal,
               gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica,
-              gest_tipoContribuyente:v.informacionSriInterno.infosri_tipocontribuyente,
-              ges_id:Number(this.Usuario.ges_id)
-            });
+              gest_tipoContribuyente: v.informacionSriInterno.infosri_tipocontribuyente,
+              ges_id: Number(this.Usuario.ges_id)
+            });
             this.ActDesControles(1);
             this.GestionLlamadaForms.get('serv_id').patchValue(this.AsignacionInf.serv_id);
             this.GestionLlamadaForms.get('pgs_id').patchValue(this.AsignacionInf.pgs_id);
@@ -116,7 +117,7 @@ export class GestionesComponent implements OnInit {
           console.log(error)
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   tipoBusqueda: any[] = [
@@ -127,6 +128,7 @@ export class GestionesComponent implements OnInit {
 
   esEmpresaSeleccionada: boolean = true;
   ngOnInit(): void {
+    this.ListarEstado();
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
@@ -219,6 +221,7 @@ export class GestionesComponent implements OnInit {
 
         }
       }
+
 
     }
     // Detecta cambios en el checkbox
@@ -326,7 +329,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   ListaCalificador: CalificadorI[] = [];
@@ -344,7 +347,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   SeleccionarCalificador() {
@@ -359,6 +362,46 @@ export class GestionesComponent implements OnInit {
       this.ListarScores(calif_id);
     }
   }
+  SeleccionarControlesActivar() {
+    setTimeout(() => {
+      const respuesta = this.GestionLlamadaForms.get('gest_contesta')?.value;
+      if (respuesta?.toString() === '0') {
+        this.desabilitarC();
+      } else {
+        this.habilitarC();
+      }
+    });
+  }
+  desabilitarC() {
+    this.GestionLlamadaForms.get('gest_cuentaCservicio')?.disable();
+    this.GestionLlamadaForms.get('gest_servicioTid').disable();
+    this.GestionLlamadaForms.get('gest_califica').disable();
+    this.GestionLlamadaForms.get('calif_id').disable();
+    this.GestionLlamadaForms.get('sco_id').disable();
+    this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').disable();
+    this.GestionLlamadaForms.get('prodserv_id').disable();
+    this.GestionLlamadaForms.get('planserv_id').disable();
+    let estado: EstadoI | undefined = this.ListaEstado.find(
+      c => c.est_descripcion==='NO CONTESTA'
+    );
+    if (estado) {
+      this.GestionLlamadaForms.get('est_id')?.patchValue(estado.est_id.toString());
+    } else {
+      console.warn("Estado 'NO CONTESTA' no encontrado en ListaEstado");
+    }
+  }
+  habilitarC() {
+    this.GestionLlamadaForms.get('est_id')?.patchValue('0');
+    this.GestionLlamadaForms.get('gest_cuentaCservicio')?.enable();
+    this.GestionLlamadaForms.get('gest_servicioTid').enable();
+    this.GestionLlamadaForms.get('gest_califica').enable();
+    this.GestionLlamadaForms.get('calif_id').enable();
+    this.GestionLlamadaForms.get('sco_id').enable();
+    this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+    this.GestionLlamadaForms.get('prodserv_id').enable();
+    this.GestionLlamadaForms.get('planserv_id').enable();
+
+  }
 
   ListaScore: any[] = [];
   ListarScores(calif_id: number) {
@@ -367,7 +410,7 @@ export class GestionesComponent implements OnInit {
       .pipe(map((tracks) => {
         this.ListaScore = tracks['data'];
       }))
-    .subscribe();
+      .subscribe();
   }
 
   ListaProducto: Producto_ServicioI[] = [];
@@ -389,7 +432,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   SeleccionarProducto() {
@@ -412,7 +455,7 @@ export class GestionesComponent implements OnInit {
       .pipe(map((tracks) => {
         this.ListaPlan = tracks['data'];
       }))
-    .subscribe();
+      .subscribe();
   }
 
   ListaCalificacion: CalificacionI[] = [];
@@ -430,7 +473,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   ListaGestores: GestorI[] = [];
@@ -448,7 +491,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   GetFiltrarElemento(datos: any) {
@@ -485,12 +528,12 @@ export class GestionesComponent implements OnInit {
         }),
         catchError((error) => {
           this.loading = false;
-          console.error('Error capturado:', error); 
+          console.error('Error capturado:', error);
           this.alerta.ErrorAlRecuperarElementos();
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   GenerarContrato(datos: any) {
@@ -562,7 +605,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -876,7 +919,7 @@ export class GestionesComponent implements OnInit {
       gest_id_gestor_asign: 0,
       gest_estadoruc: '',
       gest_nombrecomercial: '',
-      gest_nombrereplegal: '', 
+      gest_nombrereplegal: '',
       gest_cedulareplegal: '',
       gest_actividadeconomica: '',
       gest_contesta: '',
@@ -955,7 +998,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   VolverLlamarCheck() {
@@ -995,7 +1038,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   ActDesControles(num: number) {
@@ -1012,7 +1055,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_nombrereplegal').disable();
       this.GestionLlamadaForms.get('gest_cedulareplegal').disable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').disable();
-     
+
       this.GestionLlamadaForms.get('gest_contesta').disable();
       this.GestionLlamadaForms.get('gest_califica').disable();
       this.GestionLlamadaForms.get('gest_volverallamar').disable();
@@ -1041,7 +1084,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_nombrereplegal').enable();
       this.GestionLlamadaForms.get('gest_cedulareplegal').enable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').enable();
-    
+
       this.GestionLlamadaForms.get('gest_contesta').enable();
       this.GestionLlamadaForms.get('gest_califica').enable();
       this.GestionLlamadaForms.get('gest_volverallamar').enable();
@@ -1070,7 +1113,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaFormsModal.get('gest_nombrecomercial').disable();
       this.GestionLlamadaFormsModal.get('gest_nombrereplegal').disable();
       this.GestionLlamadaFormsModal.get('gest_actividadeconomica').disable();
-      
+
       this.GestionLlamadaFormsModal.get('gest_contesta').disable();
       this.GestionLlamadaFormsModal.get('gest_califica').disable();
       this.GestionLlamadaFormsModal.get('gest_volverallamar').disable();
@@ -1113,7 +1156,7 @@ export class GestionesComponent implements OnInit {
       this.router.navigate(['/gestionesrealizadas']);
     } else {
       this.EncerarComponentes();
-        this.ListarElementos(1);
+      this.ListarElementos(1);
       this.router.navigate(['/gestionar/gestiones']);
       if (this.PaginaEstilo.trim() != '') {
         this.EncerarComponentes();
@@ -1162,8 +1205,8 @@ export class GestionesComponent implements OnInit {
     datos.gest_servicioTid = Number(datos.gest_servicioTid);
     datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente);
     datos.per_identificacion = this.PersonaInf.per_identificacion;
-    datos.per_id=this.PersonaInf.per_id;
-    datos.pgs_id=this.AsignacionInf.pgs_id;
+    datos.per_id = this.PersonaInf.per_id;
+    datos.pgs_id = this.AsignacionInf.pgs_id;
     this.BuscarForms.get('servicio').patchValue(0);
 
 
@@ -1226,7 +1269,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-      .subscribe();
+        .subscribe();
     }
   }
 
@@ -1269,7 +1312,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   cargarInformacionRecient(datos: any) {
@@ -1302,19 +1345,19 @@ export class GestionesComponent implements OnInit {
     });
 
     this.GestionLlamadaForms.patchValue({
-    gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
-              gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
-              gest_nombrereplegal:v.informacionSriInterno.infosri_nombrereplegal,
-              gest_cedulareplegal: v.informacionSriInterno.infosri_cedulareplegal,
-              gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica,
-              gest_tipoContribuyente:v.informacionSriInterno.infosri_tipocontribuyente,
-              ges_id:Number(this.Usuario.ges_id)
+      gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
+      gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
+      gest_nombrereplegal: v.informacionSriInterno.infosri_nombrereplegal,
+      gest_cedulareplegal: v.informacionSriInterno.infosri_cedulareplegal,
+      gest_actividadeconomica: v.informacionSriInterno.infosri_actividadeconomica,
+      gest_tipoContribuyente: v.informacionSriInterno.infosri_tipocontribuyente,
+      ges_id: Number(this.Usuario.ges_id)
     });
     this.ActDesControles(1);
-            this.GestionLlamadaForms.get('serv_id').patchValue(this.AsignacionInf.serv_id);
-            this.GestionLlamadaForms.get('pgs_id').patchValue(this.AsignacionInf.pgs_id);
-            this.GestionLlamadaForms.get('gest_id_gestor_asign').patchValue(v.informacionpsg.ges_idasignado);
-            this.ServiciosGestor();
+    this.GestionLlamadaForms.get('serv_id').patchValue(this.AsignacionInf.serv_id);
+    this.GestionLlamadaForms.get('pgs_id').patchValue(this.AsignacionInf.pgs_id);
+    this.GestionLlamadaForms.get('gest_id_gestor_asign').patchValue(v.informacionpsg.ges_idasignado);
+    this.ServiciosGestor();
   }
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
@@ -1470,7 +1513,7 @@ export class GestionesComponent implements OnInit {
               descripcion: datos.asignacion.descripcion,
             });
             this.BuscarComplementos(filtro);
-            this.buscarSriInformacion(this.PersonaInf!.per_identificacion,1);
+            this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
           }
 
           CargandoLoad.classList.remove('modal--show');
@@ -1481,7 +1524,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   BuscarComplementos(dato: any) {
@@ -1505,27 +1548,26 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-    .subscribe();
+        .subscribe();
   }
   /*****Variabel sriRecuperado* */
-  infRsri!:any;
-  buscarSriInformacion(valor:string, tipo:number)
-  {
+  infRsri!: any;
+  buscarSriInformacion(valor: string, tipo: number) {
     this.api
-      .GetInformacionRUCFracionadoFiltro(valor,tipo)
+      .GetInformacionRUCFracionadoFiltro(valor, tipo)
       .pipe(
         map((tracks) => {
           this.infRsri = tracks['data'][0];
           console.log(this.infRsri);
           this.GestionLlamadaForms.patchValue({
-              gest_estadoruc: this.infRsri.infosri_estadoruc,
-              gest_nombrecomercial: this.infRsri.infosri_nombrecomercial,
-              gest_nombrereplegal: this.infRsri.infosri_nombrereplegal,
-              gest_cedulareplegal: this.infRsri.infosri_cedulareplegal,
-              gest_actividadeconomica: this.infRsri.infosri_actividadeconomica,
-              gest_tipoContribuyente:this.infRsri.infosri_tipocontribuyente
-            });
-          if (this.infRsri===null||this.infRsri===undefined) {
+            gest_estadoruc: this.infRsri.infosri_estadoruc,
+            gest_nombrecomercial: this.infRsri.infosri_nombrecomercial,
+            gest_nombrereplegal: this.infRsri.infosri_nombrereplegal,
+            gest_cedulareplegal: this.infRsri.infosri_cedulareplegal,
+            gest_actividadeconomica: this.infRsri.infosri_actividadeconomica,
+            gest_tipoContribuyente: this.infRsri.infosri_tipocontribuyente
+          });
+          if (this.infRsri === null || this.infRsri === undefined) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
@@ -1538,7 +1580,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   // ****************************************** INFORMACION ADICIONAL DEL CLIENTE (PERSONA)  *****************************************************************
@@ -1589,7 +1631,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS Y CORREOS *****************************************************************
@@ -1665,7 +1707,7 @@ export class GestionesComponent implements OnInit {
 
         this.loading = false;
 
-    });
+      });
   }
 
   // ****************************************** LLAMADA A METODOS PARA LA GESTION *****************************************************************
@@ -1723,7 +1765,7 @@ export class GestionesComponent implements OnInit {
           this.TipoCorreoList = tracks['data'];
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   GuardarObjetoCorreo(datos: any) {
@@ -1782,7 +1824,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-      .subscribe();
+        .subscribe();
     }
   }
 
@@ -1893,7 +1935,7 @@ export class GestionesComponent implements OnInit {
           this.TipoDireccionList = tracks['data'];
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   AbrirModalAgregarDirecciones(num: number) {
@@ -1984,7 +2026,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-      .subscribe();
+        .subscribe();
     }
   }
 
@@ -2077,7 +2119,7 @@ export class GestionesComponent implements OnInit {
           this.TipoTelefonoList = tracks['data'];
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   Operadora: any[] = [
@@ -2161,7 +2203,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-      .subscribe();
+        .subscribe();
     }
   }
 
@@ -2286,7 +2328,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   SeleccionarPais() {
@@ -2306,7 +2348,7 @@ export class GestionesComponent implements OnInit {
           this.ProvinciaList = datos;
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   SeleccionarProvincia() {
@@ -2326,7 +2368,7 @@ export class GestionesComponent implements OnInit {
           this.CantonList = datos;
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   SeleccionarCanton() {
@@ -2346,7 +2388,7 @@ export class GestionesComponent implements OnInit {
           this.ParroquiaList = datos;
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
@@ -2538,7 +2580,7 @@ export class GestionesComponent implements OnInit {
           console.log(tracks['data'])
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   servicioRecuperado: any;
@@ -2549,7 +2591,7 @@ export class GestionesComponent implements OnInit {
       .subscribe((dato) => {
         this.servicioRecuperado = dato;
         callback(dato);
-    });
+      });
   }
   ListarGDNG(num: number) {
     const CargandoLoad = document.getElementById(
@@ -2560,7 +2602,7 @@ export class GestionesComponent implements OnInit {
       this.FraccionDatos = 0;
     }
     let datos = this.BuscarForms.value;
-     this.AsignacionInf
+    this.AsignacionInf
     let filtro: FiltroAsignacionesGestoresGestion = {
       identificacion: (datos.identificacion == ''
         ? '0'
@@ -2569,9 +2611,9 @@ export class GestionesComponent implements OnInit {
         ? '0'
         : datos.nombres_persona)!,
       servicio:
-     datos.servicio == 0 ? this.TodasServicios : [Number(datos.servicio)],
+        datos.servicio == 0 ? this.TodasServicios : [Number(datos.servicio)],
       // cartera: [7,10],
-      gestor:datos.gestor!,
+      gestor: datos.gestor!,
       tipo: 0,
     }
     this.loading = true;
@@ -2601,7 +2643,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
 }
