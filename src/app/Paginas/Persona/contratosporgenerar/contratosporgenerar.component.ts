@@ -239,6 +239,7 @@ export class ContratosporgenerarComponent implements OnInit {
     this.router.navigate([
       '/contrato',
       datos.identificacion,
+      datos.serv_id,
       datos.ges_id,
       datos.per_id_ultima_gestion
     ]);
