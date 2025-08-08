@@ -354,7 +354,7 @@
                                                             Actividad Economica
                                                         </a>
 
-                                                        <a *ngIf="ListaGestionesAnt?.length > 0" class="btn btn-sm btn-info mb-2"
+                                                        <a  class="btn btn-sm btn-info mb-2"
                                                             (click)="AbrirModalGestionesAnteriores()">
                                                             <i class="fa-solid fa-clock-rotate-left"></i>
                                                             Gestiones Realizadas
@@ -1387,7 +1387,7 @@
                                                                     No Contactado
                                                                 </button> -->
                                                                 <button  class="btnInfo4 ml-2"
-                                                                    *ngIf="TituloFormulario != 'Editar'&&ListaGestionesAnt?.length > 0"
+                                                                    *ngIf="TituloFormulario != 'Editar'"
                                                                     (click)="ResetGestionFormsLimpiar();UltimaGestion()">&Uacute;ltima
                                                                     Gestión</button>
                                                             </small>
