@@ -2440,6 +2440,23 @@ constructor(
       })
     );
   }
+  GetContratoFiltrarContratoXEstadoRecUnico(codigo: string, tipo: number): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato/FiltrarContratoUXEstado' + codigo + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
   
   GetContratoDesactivados(
     codigo: number,

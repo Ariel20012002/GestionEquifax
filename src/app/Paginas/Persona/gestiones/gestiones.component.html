@@ -354,7 +354,7 @@
                                                             Actividad Economica
                                                         </a>
 
-                                                        <a class="btn btn-sm btn-info mb-2"
+                                                        <a *ngIf="ListaGestionesAnt?.length > 0" class="btn btn-sm btn-info mb-2"
                                                             (click)="AbrirModalGestionesAnteriores()">
                                                             <i class="fa-solid fa-clock-rotate-left"></i>
                                                             Gestiones Realizadas
@@ -405,10 +405,9 @@
                                                                         class="input-group-text ig-label py-0 px-1 ms-2">Tipo</span>
                                                                     <select id="seltipo" class="form-select flex-grow-1"
                                                                         formControlName="tipo">
-                                                                        <option value="" disabled selected>Seleccione
-                                                                            ...
+                                                                        <option value="0" disabled selected>Seleccione...
                                                                         </option>
-                                                                        <option *ngIf="TodasServicioList.length == 0"
+                                                                        <option *ngIf="tipoBusqueda.length == 0"
                                                                             disabled>
                                                                             Cargando ...</option>
                                                                         <option *ngFor="let s of tipoBusqueda"
@@ -1387,8 +1386,8 @@
                                                                 (click)="ResetGestionFormsLimpiar();ResetGestionFormsNoContactado();ResetSeleccionadosCheckBox()">
                                                                     No Contactado
                                                                 </button> -->
-                                                                <button class="btnInfo4 ml-2"
-                                                                    *ngIf="TituloFormulario != 'Editar'"
+                                                                <button  class="btnInfo4 ml-2"
+                                                                    *ngIf="TituloFormulario != 'Editar'&&ListaGestionesAnt?.length > 0"
                                                                     (click)="ResetGestionFormsLimpiar();UltimaGestion()">&Uacute;ltima
                                                                     Gestión</button>
                                                             </small>
