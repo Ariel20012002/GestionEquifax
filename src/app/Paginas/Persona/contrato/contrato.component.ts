@@ -282,7 +282,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarTipoLead(tplea_idSeleccionado?: number) {
@@ -309,7 +309,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarPersonas() {
@@ -332,7 +332,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListaGestores: GestorI[] = [];
@@ -350,7 +350,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarGestores() {
@@ -372,7 +372,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   resultado: string = '';
@@ -593,10 +593,9 @@ export class ContratoComponent implements OnInit {
     }
   }
   CerrarAgregarEditarElemento2() {
-   
-      this.router.navigate(['/contratos/contratosgenerados']);
-      this.EncerarComponentes();
-      this.ListarElementos(1);
+    this.router.navigate(['/contratos/contratosgenerados']);
+    this.EncerarComponentes();
+    this.ListarElementos(1);
   }
 
   GuardarObjeto(datos: any) {
@@ -936,7 +935,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BuscarComplementos(dato: any) {

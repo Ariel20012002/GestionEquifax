@@ -158,7 +158,7 @@
                                                                         <select style="height: 35px;" class="form-select"
                                                                         formControlName="tplea_id" 
                                                                         (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
-                                                                            <option value="0" disabled selected>
+                                                                            <option value="0" disabled>
                                                                                 Seleccione ...
                                                                             </option>                                                         	
                                                                             <option *ngFor="let s of ListaTiposLead" [value]="s.tplea_id">
@@ -200,7 +200,7 @@
 
                                                             <div class="row">
                                                                 <br>
-                                                                <div class="col-md-5" div id="contactos" [hidden]="TituloFormulario === 'Generar' || TituloFormulario === 'Editar'">
+                                                                <div class="col-md-5" div id="contactos">
                                                                     <div class="form-group">
                                                                         <span title="Telefonos Contestados">
                                                                             Telefonos Contestados
@@ -222,7 +222,7 @@
                                                                         </Section>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-md-6" id="cont_correos" [hidden]="TituloFormulario === 'Generar' || TituloFormulario === 'Editar'">
+                                                                <div class="col-md-6" id="cont_correos">
                                                                     <div class="form-group">
                                                                         <span title="Correos Contestados">
                                                                             Correos Contestados
@@ -379,7 +379,7 @@
                                                                     </div>
                                                                 </div>
 
-                                                                <div class="col-sm-2">
+                                                                <div class="col-sm-3">
                                                                     <div class="form-group">
                                                                         <span title="Score">
                                                                             Score:
