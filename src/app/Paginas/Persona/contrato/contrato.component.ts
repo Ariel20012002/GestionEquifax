@@ -138,6 +138,9 @@ export class ContratoComponent implements OnInit {
   loading: boolean = false;
   OcultarReferido: boolean = false;
 
+  MostrarContactos: boolean = false;
+  PestanaActiva: string = 'telefonos';
+
   ServiciosGestor() {
     for (let datos of this.Servicio) {
       let servicio: any = {
@@ -757,6 +760,19 @@ export class ContratoComponent implements OnInit {
 
   TipoVistaInfPersona: number = 0;
 
+  private setPestanaActivaPorDatos(): void {
+    if ((this.ListaTelefonos?.length ?? 0) > 0) {
+      this.PestanaActiva = 'telefonos';
+    } else if ((this.ListaCorreos?.length ?? 0) > 0) {
+      this.PestanaActiva = 'correos';
+    } else if ((this.ListaDirecciones?.length ?? 0) > 0) {
+      this.PestanaActiva = 'direcciones';
+    } else {
+      // Si no hay nada, déjala como está o pon una por defecto
+      this.PestanaActiva = 'telefonos';
+    }
+  }
+
   BuscarInfPersona(dato: any, tipo: number) {
     const CargandoLoad = document.getElementById(
       'Cargando'
@@ -928,37 +944,44 @@ export class ContratoComponent implements OnInit {
       this.api
         .GetContratoContactoFracionadoFiltro(dato)
         .pipe(
-          map((tracks) => {
-            const datos = tracks['data'];
-            if (!datos) {
-              this.alerta.NoExistenDatos();
-            } else {
-              const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
-              const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
-              const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
 
-              this.ListaCorreosModal = datos.correos.map((correo: any) => ({
-                ...correo,
-                selected: correos.includes(correo.cor_mail)
-              }));
+            this.ListaCorreosModal = datos.correos.map((correo: any) => ({
+              ...correo,
+              selected: correos.includes(correo.cor_mail)
+            }));
 
-              this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
-                ...direccion,
-                selected: direcciones.includes(direccion.dir_completa)
-              }));
+            this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
+              ...direccion,
+              selected: direcciones.includes(direccion.dir_completa)
+            }));
 
-              this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
-                ...telefono,
-                selected: contactos.includes(telefono.telf_numero)
-              }));
-            }
-          }),
-          catchError((error) => {
-            this.alerta.ErrorAlRecuperarElementos();
-            throw new Error(error);
-          })
-        )
-        .subscribe();
+            this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
+              ...telefono,
+              selected: contactos.includes(telefono.telf_numero)
+            }));
+
+            this.MostrarContactos =
+              (this.ListaCorreos?.length ?? 0) > 0 ||
+              (this.ListaTelefonos?.length ?? 0) > 0 ||
+              (this.ListaDirecciones?.length ?? 0) > 0;
+
+            this.setPestanaActivaPorDatos();
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
   }
 
   BuscarComplementosEditar(dato: any) {
@@ -989,6 +1012,13 @@ export class ContratoComponent implements OnInit {
                 ...telefono,
                 selected: contactos.includes(telefono.telf_numero)
               }));
+
+              this.MostrarContactos =
+                (this.ListaCorreos?.length ?? 0) > 0 ||
+                (this.ListaTelefonos?.length ?? 0) > 0 ||
+                (this.ListaDirecciones?.length ?? 0) > 0;
+
+              this.setPestanaActivaPorDatos();
             }
           }),
           catchError((error) => {
@@ -1058,7 +1088,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BuscarInfAdicionalEditar(tipo: number) {
@@ -1120,7 +1150,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS, CORREOS y DIRECCION PARA CHECKS *****************************************************************
@@ -1433,7 +1463,13 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarCorreos();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(2);
+              //this.BuscarInfAdicional(2);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1458,7 +1494,13 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarCorreos();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(2);
+              //this.BuscarInfAdicional(2);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1522,7 +1564,13 @@ export class ContratoComponent implements OnInit {
       if (confirmado) {
         elemento.cor_esactivo = '3';
         this.api.PutCorreo(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(2);
+          //this.BuscarInfAdicional(2);
+          this.MostrarContactos = true;
+          this.BuscarComplementos({
+            tipo: 1,
+            identificacion: this.PersonaInf.per_identificacion,
+            servicio: this.AsignacionInf.pgs_id
+          });
           this.alerta.RegistroEliminado();
         });
       }
@@ -1635,7 +1683,13 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarDirecciones();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(3);
+              //this.BuscarInfAdicional(3);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1660,7 +1714,13 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarDirecciones();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(3);
+              //this.BuscarInfAdicional(3);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1707,7 +1767,13 @@ export class ContratoComponent implements OnInit {
       if (confirmado) {
         elemento.dir_esactivo = '3';
         this.api.PutDirecciones(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(3);
+          //this.BuscarInfAdicional(3);
+          this.MostrarContactos = true;
+          this.BuscarComplementos({
+            tipo: 1,
+            identificacion: this.PersonaInf.per_identificacion,
+            servicio: this.AsignacionInf.pgs_id
+          });
           this.alerta.RegistroEliminado();
         });
       }
@@ -1804,7 +1870,13 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(4);
+              //this.BuscarInfAdicional(4);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1829,7 +1901,13 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(4);
+              //this.BuscarInfAdicional(4);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1839,7 +1917,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1894,7 +1972,13 @@ export class ContratoComponent implements OnInit {
       if (confirmado) {
         elemento.telf_esactivo = '3';
         this.api.PutTelefono(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(4);
+          //this.BuscarInfAdicional(4);
+          this.MostrarContactos = true;
+          this.BuscarComplementos({
+            tipo: 1,
+            identificacion: this.PersonaInf.per_identificacion,
+            servicio: this.AsignacionInf.pgs_id
+          });
           this.alerta.RegistroEliminado();
         });
       }

@@ -503,11 +503,6 @@
                                                                 </div>
                                                             </div>
 
-                                                            <!-- <div class="row">
-                                                                <br>
-                                                                
-                                                            </div> -->
-
                                                             <div class="row">
                                                                 <br>
                                                                 <div class="col-md-3" hidden>
@@ -609,37 +604,49 @@
                                         </section>
 
                                         <!-- Informacion del Contactos -->
-                                        <section class="col-lg-5 connectedSortable ui-sortable" *ngIf="TituloFormulario != 'Visualizar'">
+                                        <section class="col-lg-5 connectedSortable ui-sortable" *ngIf="TituloFormulario != 'Visualizar' && MostrarContactos || PersonaInf">
                                             <div class="card direct-chat direct-chat-primary">
                                                 <div class="card-header card-info card-outline">
                                                     <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
                                                         <li class="nav-item" *ngIf="ListaCorreosModal!.length > 0">
-                                                            <a class="nav-link" id="custom-tabs-three-correos-tab"
-                                                                data-toggle="pill" href="#custom-tabs-three-correos"
-                                                                role="tab" aria-controls="custom-tabs-three-correos"
-                                                                aria-selected="false" ngbTooltip="Correos"
-                                                                tooltipClass="tooltip-colorido"
-                                                                (click)="ListaCorreosModal!.length > 0?null: BuscarInfAdicional(2)">
+                                                            <a class="nav-link" [class.active]="PestanaActiva==='correos'"
+                                                            [attr.aria-selected]="PestanaActiva==='correos'"
+                                                            id="custom-tabs-three-correos-tab"
+                                                            data-toggle="pill"
+                                                            href="#custom-tabs-three-correos"
+                                                            role="tab"
+                                                            aria-controls="custom-tabs-three-correos"
+                                                            ngbTooltip="Correos"
+                                                            tooltipClass="tooltip-colorido"
+                                                            (click)="PestanaActiva='correos'">
                                                                 <i class="fa-solid fa-envelopes-bulk"></i>
                                                             </a>
                                                         </li>
                                                         <li class="nav-item" *ngIf="ListaDireccionesModal!.length > 0">
-                                                            <a class="nav-link" id="custom-tabs-three-direcciones-tab"
-                                                                data-toggle="pill" href="#custom-tabs-three-direcciones"
-                                                                role="tab" aria-controls="custom-tabs-three-direcciones"
-                                                                aria-selected="false" ngbTooltip="Direcciones"
-                                                                tooltipClass="tooltip-colorido"
-                                                                (click)="ListaDireccionesModal!.length > 0?null: BuscarInfAdicional(3)">
+                                                            <a class="nav-link" [class.active]="PestanaActiva==='direcciones'"
+                                                            [attr.aria-selected]="PestanaActiva==='direcciones'"
+                                                            id="custom-tabs-three-direcciones-tab"
+                                                            data-toggle="pill"
+                                                            href="#custom-tabs-three-direcciones"
+                                                            role="tab"
+                                                            aria-controls="custom-tabs-three-direcciones"
+                                                            ngbTooltip="Direcciones"
+                                                            tooltipClass="tooltip-colorido"
+                                                            (click)="PestanaActiva='direcciones'">
                                                                 <i class="fa-solid fa-map-location-dot"></i>
                                                             </a>
                                                         </li>
                                                         <li class="nav-item" *ngIf="ListaTelefonosModal!.length > 0">
-                                                            <a class="nav-link active" id="custom-tabs-three-telefonos-tab"
-                                                                data-toggle="pill" href="#custom-tabs-three-telefonos"
-                                                                role="tab" aria-controls="custom-tabs-three-telefonos"
-                                                                aria-selected="true" ngbTooltip="Teléfonos"
-                                                                tooltipClass="tooltip-colorido"
-                                                                (click)="ListaTelefonosModal!.length > 0?null: BuscarInfAdicional(4)">
+                                                            <a class="nav-link" [class.active]="PestanaActiva==='telefonos'"
+                                                            [attr.aria-selected]="PestanaActiva==='telefonos'"
+                                                            id="custom-tabs-three-telefonos-tab"
+                                                            data-toggle="pill"
+                                                            href="#custom-tabs-three-telefonos"
+                                                            role="tab"
+                                                            aria-controls="custom-tabs-three-telefonos"
+                                                            ngbTooltip="Teléfonos"
+                                                            tooltipClass="tooltip-colorido"
+                                                            (click)="PestanaActiva='telefonos'">
                                                                 <i class="fa-solid fa-phone-volume"></i>
                                                             </a>
                                                         </li>
@@ -653,8 +660,12 @@
                                                         &nbsp; No hay contactos disponibles.
                                                     </div>
                                                     <div class="tab-content" id="custom-tabs-three-tabContent">       
-                                                        <div class="tab-pane fade" id="custom-tabs-three-correos"
-                                                            role="tabpanel" aria-labelledby="custom-tabs-three-correos-tab">
+                                                        <div class="tab-pane fade"
+                                                        [class.active]="PestanaActiva==='correos'"
+                                                        [class.show]="PestanaActiva==='correos'"
+                                                        id="custom-tabs-three-correos"
+                                                        role="tabpanel"
+                                                        aria-labelledby="custom-tabs-three-correos-tab">
                                                             <div class="table table-sm table-responsive table-hover"
                                                                 style="max-height: 160px">
                                                                 <div *ngIf="ListaCorreosModal.length > 0">
@@ -713,9 +724,12 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="tab-pane fade" id="custom-tabs-three-direcciones"
-                                                            role="tabpanel"
-                                                            aria-labelledby="custom-tabs-three-direcciones-tab">
+                                                        <div class="tab-pane fade"
+                                                        [class.active]="PestanaActiva==='direcciones'"
+                                                        [class.show]="PestanaActiva==='direcciones'"
+                                                        id="custom-tabs-three-direcciones"
+                                                        role="tabpanel"
+                                                        aria-labelledby="custom-tabs-three-direcciones-tab">
                                                             <div class="table table-sm table-responsive table-hover"
                                                                 style="max-height: 160px">
                                                                 <div *ngIf="ListaDireccionesModal.length > 0">
@@ -782,9 +796,12 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="tab-pane fade active show"
-                                                            id="custom-tabs-three-telefonos" role="tabpanel"
-                                                            aria-labelledby="custom-tabs-three-telefonos-tab">
+                                                        <div class="tab-pane fade"
+                                                        [class.active]="PestanaActiva==='telefonos'"
+                                                        [class.show]="PestanaActiva==='telefonos'"
+                                                        id="custom-tabs-three-telefonos"
+                                                        role="tabpanel"
+                                                        aria-labelledby="custom-tabs-three-telefonos-tab">
                                                             <div class="table table-sm table-responsive table-hover"
                                                                 style="max-height: 160px" *ngIf="ListaTelefonosModal.length > 0">
                                                                 <table class="table-auto small">
