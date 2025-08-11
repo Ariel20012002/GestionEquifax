@@ -48,8 +48,8 @@ export class AdministracionComponent implements OnInit {
         elemento.men_url === 'score' ||
         elemento.men_url === 'servicio' ||
         elemento.men_url === 'usuarios' ||
-        elemento.men_url=== 'rol-estado'||
-        elemento.men_url=== 'rol-estado-seguimiento'
+        elemento.men_url === 'rol-estado' ||
+        elemento.men_url === 'rol-estado-seguimiento'
 
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
