@@ -523,7 +523,8 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-md-3" [hidden]="TituloFormulario === 'Generar'">
+                                                                <div class="col-md-3" [hidden]="TituloFormulario === 'Generar'" *ngIf="this.Rol == 'COORDINADOR' 
+                                                                    || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'">
                                                                     <div class="form-group">
                                                                         <span title="¿Dar de Baja?">
                                                                             ¿Dar de Baja?
@@ -1007,7 +1008,9 @@
                                                     (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,2)">
                                                     <i class="bi bi-pencil-fill"></i>
                                                 </button>
-                                                <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
+                                                <button *ngIf="LecturaEscritura != 0 && this.Rol == 'COORDINADOR' 
+                                                || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'" 
+                                                class="ml-2 btnEliminar"
                                                     (click)="EliminarElemento(datos)">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
