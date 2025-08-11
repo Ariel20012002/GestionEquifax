@@ -82,7 +82,7 @@ export class PersonagestorservicioComponent implements OnInit {
   realizarConsultaExterna(datos:any)
   {
     console.log(datos)
-     this.api
+    this.api
       .GetBusquedaExternaMod(datos.identificacion,Number(datos.tipo),Number(datos.servicio))
       .pipe(
         map((tracks) => {
@@ -161,7 +161,7 @@ export class PersonagestorservicioComponent implements OnInit {
           this.TodasServicioList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   TodosGestorList: GestorI[] = [];
@@ -180,7 +180,7 @@ export class PersonagestorservicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GetFiltrarElemento(datos: any) {
@@ -219,7 +219,7 @@ export class PersonagestorservicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -401,7 +401,7 @@ export class PersonagestorservicioComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
   
