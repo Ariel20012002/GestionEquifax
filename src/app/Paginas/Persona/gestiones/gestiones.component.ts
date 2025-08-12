@@ -38,7 +38,8 @@ import {
   ScoreI,
   Producto_ServicioI,
   Plan_ServicioI,
-  EstadoSeguimientoI
+  EstadoSeguimientoI,
+  Tipo_ServicioI
 } from 'src/app/Modelos/response.interface';
 import { Estados } from 'src/app/Clases/Estados';
 
@@ -57,10 +58,11 @@ export class GestionesComponent implements OnInit {
     private route: ActivatedRoute,
     public validar: TipoDeTexto,
     private router: Router,
-    private Estados:Estados
+    private Estados: Estados
   ) { }
 
   identificacionBusqueda = '';
+  banderaBotonGuradar = false;
   buscarPersona(datos: any) {
     this.api
       .GetBusquedaExternaMod(datos.identificacion, Number(datos.tipo), Number(datos.servicio))
@@ -92,11 +94,21 @@ export class GestionesComponent implements OnInit {
               gest_tipoContribuyente: v.informacionSriInterno.infosri_tipocontribuyente,
               ges_id: Number(this.Usuario.ges_id)
             });
-            this.ActDesControles(1);
+            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado) {
+              this.banderaBotonGuradar = false;
+              this.ActDesControles(1);
+
+            } else {
+              this.banderaBotonGuradar = true;
+              this.ActDesControles(0);
+            }
             this.GestionLlamadaForms.get('serv_id').patchValue(this.AsignacionInf.serv_id);
+            this.obtenerTipoServicio(this.AsignacionInf.serv_id);
+            //this.GestionLlamadaForms.get('gest_servicioTid').patchValue(this.AsignacionInf.serv_id);
             this.GestionLlamadaForms.get('pgs_id').patchValue(this.AsignacionInf.pgs_id);
             this.GestionLlamadaForms.get('gest_id_gestor_asign').patchValue(v.informacionpsg.ges_idasignado);
             this.ServiciosGestor();
+            this.GestionLlamadaForms.get('per_id').patchValue(this.PersonaInf.per_id);
             this.BuscarInfAdicional(5);
           }
         }),
@@ -122,6 +134,7 @@ export class GestionesComponent implements OnInit {
     this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.ListarServicioT();
     this.ListarEstado();
+    this.ListarTipoS();
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
@@ -220,18 +233,17 @@ export class GestionesComponent implements OnInit {
     this.esEmpresaSeleccionada = this.PersonaForms.get('per_esempresa')?.value;
 
   }
-  valor:any[]=[];
-  cargarEstadosXRol(valor:string)
-  {
+  valor: any[] = [];
+  cargarEstadosXRol(valor: string) {
     this.api
-      .GetRolEstadosFracionadoFiltro(valor,1)
+      .GetRolEstadosFracionadoFiltro(valor, 1)
       .pipe(
         map((tracks) => {
           this.valor = tracks['data'][0].detalle;
-          
+
           this.ListadoEstados(this.valor);
-          
-          
+
+
         }),
         catchError((error) => {
           this.loading = false;
@@ -244,42 +256,42 @@ export class GestionesComponent implements OnInit {
   ListaEstadosRecuperados: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
 
- ListadoEstados(
-  detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
-) {
-  // Limpia listas
-  this.ListaEstadosRecuperados = [];
-  this.DatosTemporalesBusquedaM = [];
+  ListadoEstados(
+    detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
+  ) {
+    // Limpia listas
+    this.ListaEstadosRecuperados = [];
+    this.DatosTemporalesBusquedaM = [];
 
-  this.Estados.ListarElementos(0, 0)
-    .pipe(
-      map((resp: any) => {
-        const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string }> =
-          Array.isArray(resp) ? resp : (resp?.data ?? []);
+    this.Estados.ListarElementos(0, 0)
+      .pipe(
+        map((resp: any) => {
+          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string }> =
+            Array.isArray(resp) ? resp : (resp?.data ?? []);
 
-        // Indices por ID (numéricos)
-        const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
-        const detById    = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
+          // Indices por ID (numéricos)
+          const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
+          const detById = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
 
-        // SOLO los estados cuyo est_id esté en 'detalle'
-        const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
+          // SOLO los estados cuyo est_id esté en 'detalle'
+          const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
 
-        // Mapea manteniendo la descripción del catálogo y los datos del detalle
-        this.ListaEstadosRecuperados = base.map(d => {
-          const id  = Number(d.est_id);
-          const det = detById.get(id);
-          return {
-            est_id: id,
-            est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
-          };
-        });
-        // (si necesitas la copia temporal)
-        this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
-        return this.ListaEstadosRecuperados;
-      })
-    )
-    .subscribe();
-}
+          // Mapea manteniendo la descripción del catálogo y los datos del detalle
+          this.ListaEstadosRecuperados = base.map(d => {
+            const id = Number(d.est_id);
+            const det = detById.get(id);
+            return {
+              est_id: id,
+              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
+            };
+          });
+          // (si necesitas la copia temporal)
+          this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
+          return this.ListaEstadosRecuperados;
+        })
+      )
+      .subscribe();
+  }
   PaginaEstilo: string = '';
   Animacion() { }
 
@@ -312,6 +324,7 @@ export class GestionesComponent implements OnInit {
       this.TodasServicios.push(servicio.serv_id);
     }
   }
+
 
   // ****************************************** CONTROLADORES PARA BUSQUEDA *****************************************************************
   OpcionesBusqueda: any[] = [
@@ -427,7 +440,7 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('prodserv_id').disable();
     this.GestionLlamadaForms.get('planserv_id').disable();
     let estado: EstadoI | undefined = this.ListaEstado.find(
-      c => c.est_descripcion==='NO CONTESTA'
+      c => c.est_descripcion === 'NO CONTESTA'
     );
     if (estado) {
       this.GestionLlamadaForms.get('est_id')?.patchValue(estado.est_id.toString());
@@ -446,7 +459,7 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
     let estado: EstadoI | undefined = this.ListaEstado.find(
-      c => c.est_descripcion==='CONTESTA'
+      c => c.est_descripcion === 'CONTESTA'
     );
     if (estado) {
       this.GestionLlamadaForms.get('est_id')?.patchValue(estado.est_id.toString());
@@ -718,14 +731,14 @@ export class GestionesComponent implements OnInit {
       gest_servicioTid: new FormControl(0, Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
-      gest_detalle: new FormControl('',Validators.required),
-      est_id: new FormControl('',Validators.required),
+      gest_detalle: new FormControl('', Validators.required),
+      est_id: new FormControl('', Validators.required),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
-      gest_llam_contactos: new FormControl('',Validators.required),
-      gest_llam_correos: new FormControl('',Validators.required),
+      gest_llam_contactos: new FormControl('', Validators.required),
+      gest_llam_correos: new FormControl('', Validators.required),
       gest_esactivo: new FormControl(true),
       correos: new FormArray([]),
       telefonos: new FormArray([]),
@@ -1061,7 +1074,7 @@ export class GestionesComponent implements OnInit {
   }
 
   UltimaGestion() {
-    console.log(this.GestionLlamadaForms.get('per_id')?.value.toString());
+    //console.log(this.GestionLlamadaForms.get('per_id')?.value.toString());
     let filtro: FiltroGestion = {
       // tipo: 12,
       tipo: 11,
@@ -1075,7 +1088,6 @@ export class GestionesComponent implements OnInit {
       fecha_final: this.fechas.fecha(),
       ultima_gestion: '1',
     };
-    console.log(filtro);
     this.api
       .GetGestionFracionadoFiltro(filtro)
       .pipe(
@@ -1083,6 +1095,12 @@ export class GestionesComponent implements OnInit {
           let datos = tracks['data'];
           if (datos == null) {
             this.alerta.NoExistenDatos();
+            if (this.banderaBotonGuradar === true) {
+              this.ActDesControles(0);
+
+            } else {
+              this.ActDesControles(1);
+            }
           } else {
             this.CargarElementoUltGestion(datos, 0);
           }
@@ -1093,7 +1111,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   ActDesControles(num: number) {
@@ -1112,6 +1130,14 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_actividadeconomica').disable();
 
       this.GestionLlamadaForms.get('gest_contesta').disable();
+      this.GestionLlamadaForms.get('gest_cuentaCservicio').disable();
+      this.GestionLlamadaForms.get('gest_servicioTid').disable();
+      this.GestionLlamadaForms.get('calif_id').disable();
+      this.GestionLlamadaForms.get('sco_id').disable();
+      this.GestionLlamadaForms.get('prodserv_id').disable();
+      this.GestionLlamadaForms.get('planserv_id').disable();
+      this.GestionLlamadaForms.get('gest_tipoContribuyente').disable();
+
       this.GestionLlamadaForms.get('gest_califica').disable();
       this.GestionLlamadaForms.get('gest_volverallamar').disable();
       this.GestionLlamadaForms.get('gest_detalle').disable();
@@ -1124,6 +1150,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_contactos').disable();
       this.GestionLlamadaForms.get('gest_llam_correos').disable();
       this.GestionLlamadaForms.get('gest_esactivo').disable();
+      //this.banderaBotonGuradar=true;
     }
     if (num === 1) {
       //activos
@@ -1149,10 +1176,19 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_llam_fecha_up').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_gestion').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+      this.GestionLlamadaForms.get('gest_contesta').enable();
+      this.GestionLlamadaForms.get('gest_cuentaCservicio').enable();
+      this.GestionLlamadaForms.get('gest_servicioTid').enable();
+      this.GestionLlamadaForms.get('calif_id').enable();
+      this.GestionLlamadaForms.get('sco_id').enable();
+      this.GestionLlamadaForms.get('prodserv_id').enable();
+      this.GestionLlamadaForms.get('planserv_id').enable();
+      this.GestionLlamadaForms.get('gest_tipoContribuyente').enable();
       //this.GestionLlamadaForms.get('gest_llam_contactado').enable();
       this.GestionLlamadaForms.get('gest_llam_contactos').enable();
       this.GestionLlamadaForms.get('gest_llam_correos').enable();
       this.GestionLlamadaForms.get('gest_esactivo').enable();
+
 
       this.InformacionForms.get('tipo_servicio').disable();
       this.InformacionForms.get('servicio').disable();
@@ -1182,6 +1218,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaFormsModal.get('gest_llam_contactos').disable();
       this.GestionLlamadaFormsModal.get('gest_llam_correos').disable();
       this.GestionLlamadaFormsModal.get('gest_esactivo').disable();
+      //this.banderaBotonGuradar=false;
     }
   }
 
@@ -1220,7 +1257,7 @@ export class GestionesComponent implements OnInit {
         this.EncerarComponentes();
         this.ListarElementos(1);
       }
-    } 
+    }
   }
 
   PersonaConsultaForms = new FormGroup({
@@ -1350,7 +1387,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   cargarInformacionRecient(datos: any) {
@@ -1420,25 +1457,25 @@ export class GestionesComponent implements OnInit {
       gest_esactivo: datos.gest_esactivo == '1' ? true : false
     });
 
-  /*
-  if (datos.gest_llam_contactos) {
-    const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
-    this.ListaTelefonos.forEach(t => {
-      t.selected = numerosSeleccionados.includes(t.telf_numero);
-    });
-	}
-
-	if (datos.gest_llam_correos) {
-    const correosSeleccionados = datos.gest_llam_correos.split(',').map((c: string) => c.trim());
-    this.ListaCorreos.forEach(c => {
-      c.selected = correosSeleccionados.includes(c.cor_mail);
-    });
-	}
-
-	this.ActualizarTelefonosSeleccionados();
-	this.ActualizarCorreosSeleccionados();
-
-  */
+    /*
+    if (datos.gest_llam_contactos) {
+      const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
+      this.ListaTelefonos.forEach(t => {
+        t.selected = numerosSeleccionados.includes(t.telf_numero);
+      });
+    }
+  
+    if (datos.gest_llam_correos) {
+      const correosSeleccionados = datos.gest_llam_correos.split(',').map((c: string) => c.trim());
+      this.ListaCorreos.forEach(c => {
+        c.selected = correosSeleccionados.includes(c.cor_mail);
+      });
+    }
+  
+    this.ActualizarTelefonosSeleccionados();
+    this.ActualizarCorreosSeleccionados();
+  
+    */
     this.ListarEstado();
     this.ListarServicioT();
     this.ListarCalificador();
@@ -1485,6 +1522,12 @@ export class GestionesComponent implements OnInit {
   }
 
   CargarElementoUltGestion(datos: any, num: number) {
+    if (this.banderaBotonGuradar === true) {
+      this.ActDesControles(0);
+
+    } else {
+      this.ActDesControles(1);
+    }
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       ges_id: datos.ges_id,
@@ -1603,6 +1646,7 @@ export class GestionesComponent implements OnInit {
     CargandoLoad.classList.add('modal--show');
     this.TipoVistaInfPersona = tipo;
     this.TituloFormulario = 'Gestionar';
+
     this.ActDesControles(1);
     let filtro: GestionarPropio = {
       tipo: 0,
@@ -1610,7 +1654,6 @@ export class GestionesComponent implements OnInit {
       servicio: dato.serv_id,
     };
 
-    console.log(filtro);
 
     this.api
       .GetGestionarFracionadoFiltro(filtro)
@@ -1639,7 +1682,14 @@ export class GestionesComponent implements OnInit {
             this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
             this.BuscarInfAdicional(5);
             this.obtenerTipoServicio(this.AsignacionInf.serv_id);
-            
+            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado) {
+              this.banderaBotonGuradar = false;
+              this.ActDesControles(1);
+            } else {
+              this.banderaBotonGuradar = true;
+              this.ActDesControles(0);
+            }
+
           }
 
           CargandoLoad.classList.remove('modal--show');
@@ -1651,21 +1701,20 @@ export class GestionesComponent implements OnInit {
         })
       )
       .subscribe();
-         
+
 
   }
-  tipoS:number;
-  obtenerTipoServicio(servicio:number)
-  {
-    this.api.GetServicioFracionadoFiltro(servicio.toString(),5)
+  tipoS: number;
+  obtenerTipoServicio(servicio: number) {
+    this.api.GetServicioFracionadoFiltro(servicio.toString(), 5)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'];
           if (!datos) {
             this.alerta.NoExistenDatos();
           } else {
-            this.tipoS=tracks['data'][0].tippserv_id;
-            this.TodasServicioList=this.TodasServicioList.filter(item=>item.tippserv_id===this.tipoS);
+            this.tipoS = tracks['data'][0].tippserv_id;
+            this.TodasServicioList = this.TodasServicioList.filter(item => item.tippserv_id === this.tipoS);
           }
         }),
         catchError((error) => {
@@ -1673,51 +1722,51 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
 
   }
 
   BuscarComplementos(dato: any) {
     (dato.tipo = 1),
-    this.api
-      .GetGestionarFracionadoFiltro(dato)
-      .pipe(
-        map((tracks) => {
-          const datos = tracks['data'];
-          if (!datos) {
-            this.alerta.NoExistenDatos();
-          } else {
-            this.ListaDirecciones = datos.direcciones;
-            //this.ListaPersonaGestorServicio = datos.asignaciones
-            const contactos = this.GestionLlamadaForms.get('gest_llam_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
-            const correos = this.GestionLlamadaForms.get('gest_llam_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
+      this.api
+        .GetGestionarFracionadoFiltro(dato)
+        .pipe(
+          map((tracks) => {
+            const datos = tracks['data'];
+            if (!datos) {
+              this.alerta.NoExistenDatos();
+            } else {
+              this.ListaDirecciones = datos.direcciones;
+              //this.ListaPersonaGestorServicio = datos.asignaciones
+              const contactos = this.GestionLlamadaForms.get('gest_llam_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
+              const correos = this.GestionLlamadaForms.get('gest_llam_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
 
-            this.ListaCorreos = datos.correos.map((correo: any) => ({
-              ...correo,
-              selected: correos.includes(correo.cor_mail)
-            }));
+              this.ListaCorreos = datos.correos.map((correo: any) => ({
+                ...correo,
+                selected: correos.includes(correo.cor_mail)
+              }));
 
-            this.ListaTelefonos = datos.telefonos.map((telefono: any) => ({
-              ...telefono,
-              selected: contactos.includes(telefono.telf_numero)
-            }));
+              this.ListaTelefonos = datos.telefonos.map((telefono: any) => ({
+                ...telefono,
+                selected: contactos.includes(telefono.telf_numero)
+              }));
 
-            this.MostrarContactos =
-              (this.ListaCorreos?.length ?? 0) > 0 ||
-              (this.ListaTelefonos?.length ?? 0) > 0 ||
-              (this.ListaDirecciones?.length ?? 0) > 0;
+              this.MostrarContactos =
+                (this.ListaCorreos?.length ?? 0) > 0 ||
+                (this.ListaTelefonos?.length ?? 0) > 0 ||
+                (this.ListaDirecciones?.length ?? 0) > 0;
 
-            this.setPestanaActivaPorDatos();
-            this.ActualizarTelefonosSeleccionados();
-            this.ActualizarCorreosSeleccionados();
-          }
-        }),
-        catchError((error) => {
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-    .subscribe();
+              this.setPestanaActivaPorDatos();
+              this.ActualizarTelefonosSeleccionados();
+              this.ActualizarCorreosSeleccionados();
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorAlRecuperarElementos();
+            throw new Error(error);
+          })
+        )
+        .subscribe();
   }
 
   /*****Variabel sriRecuperado* */
@@ -1775,7 +1824,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           const datos = tracks['data'];
           if (!datos || datos.length == 0) {
-            this.alerta.MensajePersonalizado('Gestiones Anteriores','No tiene gestiones Anteriores',2);
+            this.alerta.MensajePersonalizado('Gestiones Anteriores', 'No tiene gestiones Anteriores', 2);
             if (tipo == 5) {
               (<HTMLElement>(
                 document.getElementById('ModalGestionesAnteriores')
@@ -1799,8 +1848,8 @@ export class GestionesComponent implements OnInit {
             if (tipo == 4) {
               //this.ListaTelefonos = datos;
               const seleccionadosAntes = this.ListaTelefonos
-              .filter(t => t.selected)
-              .map(t => t.telf_id);
+                .filter(t => t.selected)
+                .map(t => t.telf_id);
 
               this.ListaTelefonos = datos.map((telefono: any) => ({
                 ...telefono,
@@ -1817,7 +1866,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   // ****************************************** LLAMADA A METODOS PARA LA GESTION *****************************************************************
@@ -1946,7 +1995,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-      .subscribe();
+        .subscribe();
     }
   }
 
@@ -2096,13 +2145,13 @@ export class GestionesComponent implements OnInit {
   }
 
   GuardarObjetoDirecciones(datos: any) {
-      datos.dir_tip_id = Number(datos.dir_tip_id);
-      datos.per_id = Number(datos.per_id);
-      datos.pais_id = Number(datos.pais_id);
-      datos.pro_id = Number(datos.pro_id);
-      datos.cant_id = Number(datos.cant_id);
-      datos.parr_id = Number(datos.parr_id);
-      datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
+    datos.dir_tip_id = Number(datos.dir_tip_id);
+    datos.per_id = Number(datos.per_id);
+    datos.pais_id = Number(datos.pais_id);
+    datos.pro_id = Number(datos.pro_id);
+    datos.cant_id = Number(datos.cant_id);
+    datos.parr_id = Number(datos.parr_id);
+    datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
 
     if (this.TituloFormularioAgregarDirecciones === 'Editar') {
       datos.dir_origendatos =
@@ -2166,10 +2215,10 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-      .subscribe();
+        .subscribe();
     }
   }
-  
+
   CargarElementoAgregarDirecciones(datos: any, num: number) {
     this.DireccionesForms.patchValue({
       dir_id: datos.dir_id,
@@ -2215,7 +2264,7 @@ export class GestionesComponent implements OnInit {
       }
     });
   }
-  
+
 
   // ****************************************** MODAL AGREGAR TELEFONOS *****************************************************************
   TituloFormularioAgregarTelefonos = '';
@@ -2553,7 +2602,7 @@ export class GestionesComponent implements OnInit {
           this.ParroquiaList = datos;
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS, CORREOS y DIRECCION PARA CHECKS *****************************************************************
@@ -2768,6 +2817,7 @@ export class GestionesComponent implements OnInit {
           let datos = tracks['data'];
           this.TodasServicioList = datos;
           console.log(this.TodasServicioList)
+          //this.ListarTipoS();
         })
       )
       .subscribe();
@@ -2829,6 +2879,43 @@ export class GestionesComponent implements OnInit {
         catchError((error) => {
           this.loading = false;
           CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListaTipos: Tipo_ServicioI[] = [];
+  ListarTipoS() {
+    this.ListaEstado = [];
+    this.api
+      .GetTipoServicioFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaTipos = tracks['data'];
+          console.log(this.ListaTipos);
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  idtipoServicio = 0;
+  buscarTipoServicio(idServicio: number) {
+    this.api
+      .GetServicioFracionadoFiltro(idServicio.toString(), 5)
+      .pipe(
+        map((tracks) => {
+          this.idtipoServicio = tracks['data'][0].tippserv_id;
+          this.TodasServicioList = this.TodasServicioList.filter(
+            item => Number(item.tippserv_id) === this.idtipoServicio
+          );
+        }),
+        catchError((error) => {
+          this.loading = false;
           this.alerta.ErrorAlRecuperarElementos();
           throw new Error(error);
         })

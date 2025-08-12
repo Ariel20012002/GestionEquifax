@@ -1109,6 +1109,13 @@ export class ClientecontratoComponent implements OnInit {
   CerrarModales() {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    if(this.CabeceraForms.invalid===true)
+      {
+
+      }else
+        {
+
+        }
 
     // primero remueve la clase si el modal existe
     const modalPreview = document.getElementById('ModalPreview');
@@ -1140,6 +1147,10 @@ export class ClientecontratoComponent implements OnInit {
     //     modalAgregarEditar.classList.remove('modal--show');
     //   }
     // }
+  }
+  recuperarClicnotrato(numero:number)
+  {
+    //this.api.get
   }
 
   CerrarModalesInfo() {

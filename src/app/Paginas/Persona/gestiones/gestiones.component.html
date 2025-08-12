@@ -389,14 +389,13 @@
                                                                         class="input-group-text ig-label py-0 px-1">Servicio</span>
                                                                     <select id="selServ" class="form-select flex-grow-1"
                                                                         formControlName="servicio"
-                                                                        (click)="TodasServicioList.length === 0 && ListarServicioT()">
+                                                                        (click)="ListaTipos.length === 0 && ListarTipoS()">
                                                                         <option [value]="0">Todas</option>
-                                                                        <option *ngIf="TodasServicioList.length === 0"
+                                                                        <option *ngIf="ListaTipos.length === 0"
                                                                             disabled>Cargando…</option>
-                                                                        <option *ngFor="let s of TodasServicioList"
-                                                                            [value]="s.serv_id">
-                                                                            {{ s.serv_nombre + ' - ' + s.tippserv_nombre
-                                                                            }}
+                                                                        <option *ngFor="let s of ListaTipos"
+                                                                            [value]="s.tippserv_id">
+                                                                            {{s.tippserv_nombre}}
                                                                         </option>
                                                                     </select>
 
@@ -1377,7 +1376,7 @@
                                                             <small>
                                                                 <button class="btnAceptar ml-2"
                                                                     *ngIf="TituloFormulario != 'Editar'"
-                                                                    [disabled]="GestionLlamadaForms.invalid"
+                                                                    [disabled]="GestionLlamadaForms.invalid ||banderaBotonGuradar"
                                                                     (click)="GuardarObjeto(GestionLlamadaForms.value)">
                                                                     Guardar
                                                                 </button>
