@@ -138,11 +138,14 @@
                                                 <div class="col-sm">
                                                     <span><small>*</small> Seleccionar el Estado de Seguimiento </span>
                                                     <select style="height: 35px;" class="form-select"
-                                                        formControlName="ests_id">
-                                                        <option value=null disabled>
+                                                        formControlName="ests_id"
+                                                        (change)="onEstadoChange()">
+                                                        <!-- <option [ngValue]="null" disabled>Seleccione ...</option> -->
+                                                        <option value="0" disabled selected>
                                                             Seleccione ...
                                                         </option>
-                                                        <option *ngFor="let s of ListaEstadosRecuperados" [value]="s.ests_id">
+                                                        <option *ngFor="let s of ListaEstadosRecuperados"
+                                                            [value]="s.ests_id">
                                                             {{ s.ests_descripcion }}
                                                         </option>
                                                     </select>
@@ -253,7 +256,11 @@
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
                                     <small>
-                                        <button class="btnAceptar" [disabled]="ClienteCForms.invalid"
+                                        <!-- <button class="btnAceptar"
+                                            [disabled]="ClienteCForms.invalid||banderaControldeCC===true"
+                                            *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
+                                            (click)="ActDesControles(1);GuardarObjeto(ClienteCForms.value);ActDesControles(0)">Guardar</button> -->
+                                        <button class="btnAceptar"
                                             *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
                                             (click)="ActDesControles(1);GuardarObjeto(ClienteCForms.value);ActDesControles(0)">Guardar</button>
                                         <button class="btnCancelar ml-3"
