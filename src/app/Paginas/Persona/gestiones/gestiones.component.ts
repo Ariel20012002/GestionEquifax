@@ -95,6 +95,7 @@ export class GestionesComponent implements OnInit {
             this.GestionLlamadaForms.get('pgs_id').patchValue(this.AsignacionInf.pgs_id);
             this.GestionLlamadaForms.get('gest_id_gestor_asign').patchValue(v.informacionpsg.ges_idasignado);
             this.ServiciosGestor();
+            this.BuscarInfAdicional(5);
           }
         }),
         catchError((error) => {
@@ -233,6 +234,7 @@ export class GestionesComponent implements OnInit {
   LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
+  MostrarContactos: boolean = false;
 
   ServiciosGestor() {
     for (let datos of this.Servicio) {
@@ -994,7 +996,8 @@ export class GestionesComponent implements OnInit {
     });
   }
 
-  UltimaGestion() {    
+  UltimaGestion() {
+    console.log(this.GestionLlamadaForms.get('per_id')?.value.toString());
     let filtro: FiltroGestion = {
       // tipo: 12,
       tipo: 11,
@@ -1008,6 +1011,7 @@ export class GestionesComponent implements OnInit {
       fecha_final: this.fechas.fecha(),
       ultima_gestion: '1',
     };
+    console.log(filtro);
     this.api
       .GetGestionFracionadoFiltro(filtro)
       .pipe(
@@ -1513,6 +1517,20 @@ export class GestionesComponent implements OnInit {
     });
   }
 
+  private setPestanaActivaPorDatos(): void {
+    if ((this.ListaTelefonos?.length ?? 0) > 0) {
+      this.PestanaActiva = 'telefonos';
+    } else if ((this.ListaCorreos?.length ?? 0) > 0) {
+      this.PestanaActiva = 'correos';
+    } else if ((this.ListaDirecciones?.length ?? 0) > 0) {
+      this.PestanaActiva = 'direcciones';
+    } else {
+      // Si no hay nada, déjala como está o pon una por defecto
+      this.PestanaActiva = 'telefonos';
+    }
+  }
+
+
   BuscarInfPersona(dato: any, tipo: number) {
     console.log(dato)
     const CargandoLoad = document.getElementById(
@@ -1527,6 +1545,7 @@ export class GestionesComponent implements OnInit {
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
       servicio: dato.serv_id,
     };
+
     console.log(filtro);
 
     this.api
@@ -1554,6 +1573,7 @@ export class GestionesComponent implements OnInit {
             });
             this.BuscarComplementos(filtro);
             this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
+            this.BuscarInfAdicional(5);
           }
 
           CargandoLoad.classList.remove('modal--show');
@@ -1565,6 +1585,8 @@ export class GestionesComponent implements OnInit {
         })
       )
       .subscribe();
+         
+
   }
 
   BuscarComplementos(dato: any) {
@@ -1592,6 +1614,12 @@ export class GestionesComponent implements OnInit {
               selected: contactos.includes(telefono.telf_numero)
             }));
 
+            this.MostrarContactos =
+              (this.ListaCorreos?.length ?? 0) > 0 ||
+              (this.ListaTelefonos?.length ?? 0) > 0 ||
+              (this.ListaDirecciones?.length ?? 0) > 0;
+
+            this.setPestanaActivaPorDatos();
             this.ActualizarTelefonosSeleccionados();
             this.ActualizarCorreosSeleccionados();
           }
@@ -1659,7 +1687,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           const datos = tracks['data'];
           if (!datos || datos.length == 0) {
-            this.alerta.NoExistenDatos();
+            this.alerta.MensajePersonalizado('Gestiones Anteriores','No tiene gestiones Anteriores',2);
             if (tipo == 5) {
               (<HTMLElement>(
                 document.getElementById('ModalGestionesAnteriores')
@@ -1783,7 +1811,13 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarCorreos();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(2);
+              //this.BuscarInfAdicional(2);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1808,7 +1842,13 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarCorreos();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(2);
+              //this.BuscarInfAdicional(2);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -1818,7 +1858,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1872,7 +1912,13 @@ export class GestionesComponent implements OnInit {
       if (confirmado) {
         elemento.cor_esactivo = '3';
         this.api.PutCorreo(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(2);
+          //this.BuscarInfAdicional(2);
+          this.MostrarContactos = true;
+          this.BuscarComplementos({
+            tipo: 1,
+            identificacion: this.PersonaInf.per_identificacion,
+            servicio: this.AsignacionInf.pgs_id
+          });
           this.alerta.RegistroEliminado();
         });
       }
@@ -1962,13 +2008,13 @@ export class GestionesComponent implements OnInit {
   }
 
   GuardarObjetoDirecciones(datos: any) {
-    datos.dir_tip_id = Number(datos.dir_tip_id);
-    datos.per_id = Number(datos.per_id);
-    datos.pais_id = Number(datos.pais_id);
-    datos.pro_id = Number(datos.pro_id);
-    datos.cant_id = Number(datos.cant_id);
-    datos.parr_id = Number(datos.parr_id);
-    datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
+      datos.dir_tip_id = Number(datos.dir_tip_id);
+      datos.per_id = Number(datos.per_id);
+      datos.pais_id = Number(datos.pais_id);
+      datos.pro_id = Number(datos.pro_id);
+      datos.cant_id = Number(datos.cant_id);
+      datos.parr_id = Number(datos.parr_id);
+      datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
 
     if (this.TituloFormularioAgregarDirecciones === 'Editar') {
       datos.dir_origendatos =
@@ -1985,7 +2031,13 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarDirecciones();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(3);
+              //this.BuscarInfAdicional(3);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -2010,7 +2062,13 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarDirecciones();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(3);
+              //this.BuscarInfAdicional(3);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -2020,10 +2078,10 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
+  
   CargarElementoAgregarDirecciones(datos: any, num: number) {
     this.DireccionesForms.patchValue({
       dir_id: datos.dir_id,
@@ -2057,12 +2115,19 @@ export class GestionesComponent implements OnInit {
       if (confirmado) {
         elemento.dir_esactivo = '3';
         this.api.PutDirecciones(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(3);
+          //this.BuscarInfAdicional(3);
+          this.MostrarContactos = true;
+          this.BuscarComplementos({
+            tipo: 1,
+            identificacion: this.PersonaInf.per_identificacion,
+            servicio: this.AsignacionInf.pgs_id
+          });
           this.alerta.RegistroEliminado();
         });
       }
     });
   }
+  
 
   // ****************************************** MODAL AGREGAR TELEFONOS *****************************************************************
   TituloFormularioAgregarTelefonos = '';
@@ -2162,7 +2227,13 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroActualizado();
-              this.BuscarInfAdicional(4);
+              //this.BuscarInfAdicional(4);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -2187,7 +2258,13 @@ export class GestionesComponent implements OnInit {
             if (exito == 1) {
               this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroAgregado();
-              this.BuscarInfAdicional(4);
+              //this.BuscarInfAdicional(4);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
             } else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             }
@@ -2257,7 +2334,13 @@ export class GestionesComponent implements OnInit {
       if (confirmado) {
         elemento.telf_esactivo = '3';
         this.api.PutTelefono(elemento).subscribe((x) => {
-          this.BuscarInfAdicional(4);
+          //this.BuscarInfAdicional(4);
+          this.MostrarContactos = true;
+          this.BuscarComplementos({
+            tipo: 1,
+            identificacion: this.PersonaInf.per_identificacion,
+            servicio: this.AsignacionInf.pgs_id
+          });
           this.alerta.RegistroEliminado();
         });
       }
@@ -2274,7 +2357,7 @@ export class GestionesComponent implements OnInit {
   }
 
   CerrarModalGestionesAnteriores() {
-    this.ListaGestionesAnt = [];
+    //this.ListaGestionesAnt = [];
     (<HTMLElement>(
       document.getElementById('ModalGestionesAnteriores')
     )).classList.remove('modal--show');

@@ -354,7 +354,7 @@
                                                             Actividad Economica
                                                         </a>
 
-                                                        <a  class="btn btn-sm btn-info mb-2"
+                                                        <a *ngIf="ListaGestionesAnt?.length > 0" class="btn btn-sm btn-info mb-2"
                                                             (click)="AbrirModalGestionesAnteriores()">
                                                             <i class="fa-solid fa-clock-rotate-left"></i>
                                                             Gestiones Realizadas
@@ -431,7 +431,7 @@
                                     </section>
                                     <!-- Informacion del Contactos -->
                                     <section class="col-lg-5 connectedSortable ui-sortable"
-                                        *ngIf="ListaCorreos!.length > 0 || ListaDirecciones!.length > 0 || ListaTelefonos!.length > 0 || PersonaInf">
+                                        *ngIf="MostrarContactos || PersonaInf">
                                         <div class="card direct-chat direct-chat-primary">
                                             <div class="card-header card-info card-outline">
                                                 <div class="card-tools">
@@ -442,32 +442,44 @@
                                                 </div>
                                                 <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
                                                     <li class="nav-item" *ngIf="ListaCorreos!.length > 0">
-                                                        <a class="nav-link" id="custom-tabs-three-correos-tab"
-                                                            data-toggle="pill" href="#custom-tabs-three-correos"
-                                                            role="tab" aria-controls="custom-tabs-three-correos"
-                                                            aria-selected="false" ngbTooltip="Correos"
+                                                        <a class="nav-link" [class.active]="PestanaActiva==='correos'"
+                                                            [attr.aria-selected]="PestanaActiva==='correos'"
+                                                            id="custom-tabs-three-correos-tab"
+                                                            data-toggle="pill"
+                                                            href="#custom-tabs-three-correos"
+                                                            role="tab"
+                                                            aria-controls="custom-tabs-three-correos"
+                                                            ngbTooltip="Correos"
                                                             tooltipClass="tooltip-colorido"
-                                                            (click)="ListaCorreos!.length > 0?null: BuscarInfAdicional(2)">
+                                                            (click)="PestanaActiva='correos'">
                                                             <i class="fa-solid fa-envelopes-bulk"></i>
                                                         </a>
                                                     </li>
                                                     <li class="nav-item" *ngIf="ListaDirecciones!.length > 0">
-                                                        <a class="nav-link" id="custom-tabs-three-direcciones-tab"
-                                                            data-toggle="pill" href="#custom-tabs-three-direcciones"
-                                                            role="tab" aria-controls="custom-tabs-three-direcciones"
-                                                            aria-selected="false" ngbTooltip="Direcciones"
+                                                        <a class="nav-link" [class.active]="PestanaActiva==='direcciones'"
+                                                            [attr.aria-selected]="PestanaActiva==='direcciones'"
+                                                            id="custom-tabs-three-direcciones-tab"
+                                                            data-toggle="pill"
+                                                            href="#custom-tabs-three-direcciones"
+                                                            role="tab"
+                                                            aria-controls="custom-tabs-three-direcciones"
+                                                            ngbTooltip="Direcciones"
                                                             tooltipClass="tooltip-colorido"
-                                                            (click)="ListaDirecciones!.length > 0?null: BuscarInfAdicional(3)">
+                                                            (click)="PestanaActiva='direcciones'">
                                                             <i class="fa-solid fa-map-location-dot"></i>
                                                         </a>
                                                     </li>
                                                     <li class="nav-item" *ngIf="ListaTelefonos!.length > 0">
-                                                        <a class="nav-link active" id="custom-tabs-three-telefonos-tab"
-                                                            data-toggle="pill" href="#custom-tabs-three-telefonos"
-                                                            role="tab" aria-controls="custom-tabs-three-telefonos"
-                                                            aria-selected="true" ngbTooltip="Teléfonos"
+                                                        <a class="nav-link" [class.active]="PestanaActiva==='telefonos'"
+                                                            [attr.aria-selected]="PestanaActiva==='telefonos'"
+                                                            id="custom-tabs-three-telefonos-tab"
+                                                            data-toggle="pill"
+                                                            href="#custom-tabs-three-telefonos"
+                                                            role="tab"
+                                                            aria-controls="custom-tabs-three-telefonos"
+                                                            ngbTooltip="Teléfonos"
                                                             tooltipClass="tooltip-colorido"
-                                                            (click)="ListaTelefonos!.length > 0?null: BuscarInfAdicional(4)">
+                                                            (click)="PestanaActiva='telefonos'">
                                                             <i class="fa-solid fa-phone-volume"></i>
                                                         </a>
                                                     </li>
@@ -476,9 +488,12 @@
 
                                             <div class="card-body">
                                                 <div class="tab-content" id="custom-tabs-three-tabContent">
-
-                                                    <div class="tab-pane fade" id="custom-tabs-three-correos"
-                                                        role="tabpanel" aria-labelledby="custom-tabs-three-correos-tab">
+                                                    <div class="tab-pane fade"
+                                                        [class.active]="PestanaActiva==='correos'"
+                                                        [class.show]="PestanaActiva==='correos'"
+                                                        id="custom-tabs-three-correos"
+                                                        role="tabpanel"
+                                                        aria-labelledby="custom-tabs-three-correos-tab">
                                                         <div class="table table-sm table-responsive table-hover"
                                                             style="max-height: 160px">
                                                             <div *ngIf="ListaCorreos.length > 0">
@@ -537,7 +552,10 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="tab-pane fade" id="custom-tabs-three-direcciones"
+                                                    <div class="tab-pane fade"
+                                                        [class.active]="PestanaActiva==='direcciones'"
+                                                        [class.show]="PestanaActiva==='direcciones'"
+                                                        id="custom-tabs-three-direcciones"
                                                         role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-direcciones-tab">
                                                         <div class="table table-sm table-responsive table-hover"
@@ -602,8 +620,11 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="tab-pane fade active show"
-                                                        id="custom-tabs-three-telefonos" role="tabpanel"
+                                                    <div class="tab-pane fade"
+                                                        [class.active]="PestanaActiva==='telefonos'"
+                                                        [class.show]="PestanaActiva==='telefonos'"
+                                                        id="custom-tabs-three-telefonos"
+                                                        role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-telefonos-tab">
                                                         <div class="table table-sm table-responsive table-hover"
                                                             style="max-height: 160px" *ngIf="ListaTelefonos.length > 0">
@@ -716,7 +737,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="card-body p-0" style="max-height: 250px; overflow-y: auto;">
+                                                    <div class="card-body p-0 flex-grow-1 overflow-auto">
                                                         <div class="p-3">
                                                             <!-- INFORMACION DEL REGISTRO DE GESTIÓN -->
                                                             <div class="row">
@@ -825,7 +846,7 @@
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <br>
-                                                                                    <div class="col-sm-2">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Contesta">
                                                                                                 <small>*</small>Contesta:
@@ -852,7 +873,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-sm-2">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="C.Servicio">
                                                                                                 Cuenta con el servicio:
@@ -881,7 +902,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-sm-3">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="QueServicio">
                                                                                                 <small>*</small>Que
@@ -916,7 +937,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-sm-2">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Califica">
                                                                                                 <small>*</small>Califica:
@@ -945,11 +966,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-
-                                                                                </div>
-                                                                                <div class="row">
-                                                                                    <br>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Calificador">
                                                                                                 Calificador:
@@ -983,7 +1000,7 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-sm-2">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Score">
                                                                                                 Score:
@@ -1016,7 +1033,7 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
                                                                                                 Estado:
@@ -1040,7 +1057,7 @@
                                                                                             </select>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <label for="chkVolverLlamar"
                                                                                                 class="form-label d-block">
@@ -1064,10 +1081,8 @@
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>
-                                                                                <div class="row">
                                                                                     <br>
-                                                                                    <div class="col-md-3"
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6"
                                                                                         *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
                                                                                         <div class="form-group">
                                                                                             <span
@@ -1081,7 +1096,7 @@
                                                                                                 placeholder="">
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Producto">
                                                                                                 Producto Servicio:
@@ -1115,7 +1130,7 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-1 col-lg-2 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Plan">
                                                                                                 Plan Servicio:
@@ -1148,10 +1163,8 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>
-                                                                                <div class="row">
                                                                                     <br>
-                                                                                    <div class="col-md-11">
+                                                                                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Detalle de Gestion">
@@ -1164,8 +1177,9 @@
                                                                                                 formControlName="gest_detalle"></textarea>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>
 
+                                                                                </div>
+                                                                                    
                                                                                 <br>
                                                                                 <div class="row" hidden>
                                                                                     <br>
@@ -1232,7 +1246,7 @@
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <br>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado Ruc">
                                                                                                 <small>*</small>Estado RUC:
@@ -1262,7 +1276,7 @@
                                                                                         </div>
                                                                                     </div>
 
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Nombre Comercial">
                                                                                                 Nombre Comercial:
@@ -1275,7 +1289,7 @@
                                                                                         </div>
                                                                                     </div>
 
-                                                                                    <div class="col-md-5">
+                                                                                    <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-6">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Representante Legal">
@@ -1288,10 +1302,7 @@
                                                                                                 formControlName="gest_nombrereplegal">
                                                                                         </div>
                                                                                     </div> 
-                                                                                </div>
-                                                                                <div class="row">
-                                                                                    <br>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Cedula Representante Legal">
@@ -1304,7 +1315,7 @@
                                                                                                 formControlName="gest_cedulareplegal">
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-md-3">
+                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Estado Contribuyente">
@@ -1334,10 +1345,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>
-                                                                                <div class="row">
-                                                                                    <br>
-                                                                                    <div class="col-md-11">
+                                                                                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Actividad Economica">
@@ -1387,7 +1395,7 @@
                                                                     No Contactado
                                                                 </button> -->
                                                                 <button  class="btnInfo4 ml-2"
-                                                                    *ngIf="TituloFormulario != 'Editar'"
+                                                                    *ngIf="TituloFormulario != 'Editar'&&ListaGestionesAnt?.length > 0"
                                                                     (click)="ResetGestionFormsLimpiar();UltimaGestion()">&Uacute;ltima
                                                                     Gestión</button>
                                                             </small>
@@ -1466,7 +1474,7 @@
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'NO CALIFICA', 'NO DESEA'].includes(datos.estado_per)
+                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'NO CALIFICA', 'NO DESEA', ''].includes(datos.estado_per)
                                                     && !['1'].includes(datos.per_escontgenerado)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
