@@ -116,6 +116,7 @@ export class GestionesComponent implements OnInit {
 
   esEmpresaSeleccionada: boolean = true;
   ngOnInit(): void {
+    this.ListarServicioT();
     this.ListarEstado();
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
@@ -654,14 +655,14 @@ export class GestionesComponent implements OnInit {
       gest_servicioTid: new FormControl(0, Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
-      gest_detalle: new FormControl(''),
-      est_id: new FormControl(''),
+      gest_detalle: new FormControl('',Validators.required),
+      est_id: new FormControl('',Validators.required),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
-      gest_llam_contactos: new FormControl(''),
-      gest_llam_correos: new FormControl(''),
+      gest_llam_contactos: new FormControl('',Validators.required),
+      gest_llam_correos: new FormControl('',Validators.required),
       gest_esactivo: new FormControl(true),
       correos: new FormArray([]),
       telefonos: new FormArray([]),
@@ -1574,6 +1575,8 @@ export class GestionesComponent implements OnInit {
             this.BuscarComplementos(filtro);
             this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
             this.BuscarInfAdicional(5);
+            this.obtenerTipoServicio(this.AsignacionInf.serv_id);
+            
           }
 
           CargandoLoad.classList.remove('modal--show');
@@ -1586,6 +1589,28 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
          
+
+  }
+  tipoS:number;
+  obtenerTipoServicio(servicio:number)
+  {
+    this.api.GetServicioFracionadoFiltro(servicio.toString(),5)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            this.tipoS=tracks['data'][0].tippserv_id;
+            this.TodasServicioList=this.TodasServicioList.filter(item=>item.tippserv_id===this.tipoS);
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
 
   }
 
@@ -2679,7 +2704,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           let datos = tracks['data'];
           this.TodasServicioList = datos;
-          console.log(tracks['data'])
+          console.log(this.TodasServicioList)
         })
       )
       .subscribe();
