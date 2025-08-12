@@ -162,7 +162,7 @@
                                             <div class="btn-group" role="group">
                                                 <button
                                                     *ngIf="LecturaEscritura != 0 
-                                                && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'CAPACITACION', 'NO CALIFICA'].includes(datos.estado_per)"
+                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'CAPACITACION', 'NO CALIFICA'].includes(datos.estado_per)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>
