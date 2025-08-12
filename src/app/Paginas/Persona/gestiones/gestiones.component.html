@@ -816,7 +816,7 @@
                                                                             <div class="card-footer"
                                                                                 style="max-height: 50px;"
                                                                                 *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
-                                                                                    && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACION'
+                                                                                    && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACIÓN'
                                                                                     && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
                                                                                     <div class="form-group">
@@ -1472,7 +1472,7 @@
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACION', 'CONTRATO INGRESADO', 'NO CALIFICA', 'NO DESEA', ''].includes(datos.estado_per)
+                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACIÓN', 'CONTRATO INGRESADO', 'NO CALIFICA', 'NO DESEA', ''].includes(datos.estado_per)
                                                     && !['1'].includes(datos.per_escontgenerado)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
