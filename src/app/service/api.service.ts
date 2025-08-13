@@ -59,7 +59,9 @@ import {
   ScoreI,
   ContratoPropio,
   ContratoEditarPropio,
-  PersonAuxI,GestionLlamadasAuxI
+  PersonAuxI,GestionLlamadasAuxI,
+  RolEI,
+  RolESI
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -843,7 +845,7 @@ constructor(
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Roles';
+    let direccion = this.url + 'Roles/Agregar';
     return this.http.post<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -865,7 +867,7 @@ constructor(
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Roles';
+    let direccion = this.url + 'Roles/Actualizar';
     return this.http.put<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
@@ -883,6 +885,178 @@ constructor(
     );
   }
 
+/**********************************ROLES-ESTADOS******************************** */
+GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Roles/GetRolesEstadoT' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetRolEstadosFracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Roles/GetRolesEstadosFiltro' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PostRolEstado(elemento: RolEI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Roles/rolesEstadoAgregar';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PutRolEstados(elemento:RolEI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Roles/ActualizarRolEstado';
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  /********************************ROL-ESTADO-SEGUIMIENTO******************************************* */
+  GetRolEstadoSeguimientoFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Roles/GetRolesEstadoSeguimienTodos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  GetRolEstadoSeguimientoFracionadoFiltro(
+    variable: string,
+    tipo: number
+  ): Observable<ResponseI> {
+    const cod = encodeURIComponent(variable);
+    let direccion = this.url + 'Roles/GetRolesEstadoSeguimientoFiltro' + cod + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PostRolEstadoSeguimiento(elemento: RolESI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Roles/rolesEstadoSeguimientoAgregar';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
+  PutRolEstadoSeguimiento(elemento:RolESI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Roles/ActualizarRolEstadoSeguimiento';
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
   //********************* TIPO SERVICIO *********************** */
   GetTipoServicioFracionado(
     codigo: number,
@@ -1138,6 +1312,27 @@ constructor(
     gestor:number
   ): Observable<ResponseI> {
   const direccion = `${this.url}Estados_Seguimiento/Todos/${codigo}/${rango}/${gestor}`;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  GetEstado_SeguimientoFracionadoTodos(
+    codigo: number,
+    rango: number
+  ): Observable<ResponseI> {
+  const direccion = `${this.url}Estados_Seguimiento/GetTodosEstadoSeguimientoT/${codigo}/${rango}`;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

@@ -136,6 +136,17 @@ export interface RolEI {
     rol_esactivo: string;
     detalle: any[];
 }
+export interface RolESI {
+    rol_id: number;
+    rol_descripcion: string;
+    rol_observacion: string;
+    rol_fecha_act: Date;
+    rol_fecha_desact: Date;
+    rol_fecha_in: Date;
+    rol_fecha_up: Date;
+    rol_esactivo: string;
+    detalle: any[];
+}
 
 export interface MenuI {
     men_id: number;

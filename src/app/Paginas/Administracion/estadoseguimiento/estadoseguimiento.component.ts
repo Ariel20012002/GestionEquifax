@@ -87,7 +87,7 @@ export class EstadoseguimientoComponent implements OnInit {
     this.ListaEstadoS = [];
     this.loading = true;
     this.api
-      .GetEstado_SeguimientoFracionado(this.FraccionDatos, this.RangoDatos,Number(this.Usuario.ges_id))
+      .GetEstado_SeguimientoFracionadoTodos(this.FraccionDatos, this.RangoDatos)
       .pipe(
         map((tracks) => {
           this.ListaEstadoS = tracks['data'];

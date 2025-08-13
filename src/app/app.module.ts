@@ -46,6 +46,8 @@ import { InformacionsriComponent } from './Paginas/Persona/informacionsri/inform
 import { ContratosporgenerarComponent } from './Paginas/Persona/contratosporgenerar/contratosporgenerar.component';
 import { CalificadorComponent } from './Paginas/Administracion/calificador/calificador.component';
 import { ScoreComponent } from './Paginas/Administracion/score/score.component';
+import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-estado.component';
+import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -86,7 +88,9 @@ registerLocaleData(localeEs);
     InformacionsriComponent,
     ContratosporgenerarComponent,
     CalificadorComponent,
-    ScoreComponent
+    ScoreComponent,
+    RolEstadoComponent,
+    RolEstadoSeguimientoComponent
   ],
   imports: [
     BrowserModule,

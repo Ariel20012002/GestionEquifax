@@ -37,7 +37,7 @@ import {
     CabeceraDocumentos,
     InformacionSRII,
     CalificadorI,
-    ScoreI,PersonAuxI,GestionLlamadasAuxI
+    ScoreI,PersonAuxI,GestionLlamadasAuxI,RolEI,RolESI
 } from '../Modelos/response.interface';
 
 export class Encriptacion { 
@@ -82,6 +82,8 @@ export class Encriptacion {
         | CalificadorI
         | ScoreI
         |PersonAuxI|GestionLlamadasAuxI
+        |RolEI
+        |RolESI
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);

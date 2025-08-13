@@ -39,6 +39,8 @@ import { ContratogeneradoComponent } from './Paginas/Persona/contratogenerado/co
 import { ContratosporgenerarComponent } from './Paginas/Persona/contratosporgenerar/contratosporgenerar.component';
 import { CalificadorComponent } from './Paginas/Administracion/calificador/calificador.component';
 import { ScoreComponent } from './Paginas/Administracion/score/score.component';
+import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-estado.component';
+import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -91,6 +93,9 @@ const routes: Routes = [
   { path: 'informacionsri', component: InformacionsriComponent, canActivate: [TokenGuard] },
   { path: 'calificador', component: CalificadorComponent, canActivate: [TokenGuard] },
   { path: 'score', component: ScoreComponent, canActivate: [TokenGuard] },
+  { path: 'rol-estado', component: RolEstadoComponent, canActivate: [TokenGuard] },
+  { path: 'rol-estado-seguimiento', component: RolEstadoSeguimientoComponent, canActivate: [TokenGuard] },
+
 ];
 
 @NgModule({
@@ -133,5 +138,7 @@ export const routingComponent = [
   ClientecontratoComponent,
   PlanservicioComponent,
   ProductoservicioComponent,
-  InformacionsriComponent
+  InformacionsriComponent,
+  RolEstadoComponent,
+  RolEstadoSeguimientoComponent
 ];

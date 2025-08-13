@@ -1045,11 +1045,11 @@
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngIf="ListaEstado.length == 0"
+                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
                                                                                                     disabled>Cargando ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngFor="let s of ListaEstado"
+                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
                                                                                                     [value]="s.est_id">
                                                                                                     {{s.est_descripcion}}
                                                                                                 </option>

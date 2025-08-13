@@ -40,6 +40,7 @@ import {
   Plan_ServicioI,
   EstadoSeguimientoI
 } from 'src/app/Modelos/response.interface';
+import { Estados } from 'src/app/Clases/Estados';
 
 @Component({
   selector: 'app-gestiones',
@@ -55,7 +56,8 @@ export class GestionesComponent implements OnInit {
     public fechas: Fechas,
     private route: ActivatedRoute,
     public validar: TipoDeTexto,
-    private router: Router
+    private router: Router,
+    private Estados:Estados
   ) { }
 
   identificacionBusqueda = '';
@@ -116,6 +118,8 @@ export class GestionesComponent implements OnInit {
 
   esEmpresaSeleccionada: boolean = true;
   ngOnInit(): void {
+    console.log(this.Usuario.ges_rol);
+    this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.ListarServicioT();
     this.ListarEstado();
     let id = this.route.snapshot.paramMap.get('id');
@@ -216,7 +220,66 @@ export class GestionesComponent implements OnInit {
     this.esEmpresaSeleccionada = this.PersonaForms.get('per_esempresa')?.value;
 
   }
+  valor:any[]=[];
+  cargarEstadosXRol(valor:string)
+  {
+    this.api
+      .GetRolEstadosFracionadoFiltro(valor,1)
+      .pipe(
+        map((tracks) => {
+          this.valor = tracks['data'][0].detalle;
+          
+          this.ListadoEstados(this.valor);
+          
+          
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListaEstadosRecuperados: any[] = [];
+  DatosTemporalesBusquedaM: any[] = [];
 
+ ListadoEstados(
+  detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
+) {
+  // Limpia listas
+  this.ListaEstadosRecuperados = [];
+  this.DatosTemporalesBusquedaM = [];
+
+  this.Estados.ListarElementos(0, 0)
+    .pipe(
+      map((resp: any) => {
+        const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string }> =
+          Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+        // Indices por ID (numéricos)
+        const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
+        const detById    = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
+
+        // SOLO los estados cuyo est_id esté en 'detalle'
+        const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
+
+        // Mapea manteniendo la descripción del catálogo y los datos del detalle
+        this.ListaEstadosRecuperados = base.map(d => {
+          const id  = Number(d.est_id);
+          const det = detById.get(id);
+          return {
+            est_id: id,
+            est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
+          };
+        });
+        // (si necesitas la copia temporal)
+        this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
+        return this.ListaEstadosRecuperados;
+      })
+    )
+    .subscribe();
+}
   PaginaEstilo: string = '';
   Animacion() { }
 
