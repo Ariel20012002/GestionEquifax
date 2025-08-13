@@ -808,9 +808,9 @@ export class GestionesComponent implements OnInit {
 
   /***********************************MODAL PERSONA********************************************************/
   tipoContribuyente: any[] = [
-    { id: 1, name: 'SOCIEDADES', value: 1 },
-    { id: 2, name: 'PERSONAS NATURALES', value: 2 },
-    { id: 3, name: 'N', value: 3 },
+    { id: 1, name: 'SOCIEDAD', value: 1 },
+    { id: 2, name: 'PERSONA NATURAL', value: 2 },
+    { id: 3, name: 'OTROS', value: 3 },
   ];
 
   Genero: any[] = [
