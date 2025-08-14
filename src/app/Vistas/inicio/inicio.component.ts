@@ -17,7 +17,7 @@ import { auto } from '@popperjs/core';
 import { PermisosAcceso } from '../../Control/Permisos';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { FiltroCompuesto, GestorI } from '../../Modelos/response.interface';
+import { EstadoI, FiltroCompuesto, FiltroGestion, GestorI } from '../../Modelos/response.interface';
 import Swal from 'sweetalert2';
 
 @Injectable({
@@ -54,8 +54,13 @@ export class InicioComponent implements OnInit {
         Servicio: val,
       };
     }
+    this.GetFiltrarElemento(this.BuscarForms.value);
+    this.ServiciosGestor();
+    this.ListarEstado();
+
+
   }
-   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
+  permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   // Menu: ResultadoMenuI[] = this.permisos.menu;
   // PaginaActual2: ResultadoMenuI = this.Menu.find((elemento) => {
@@ -96,6 +101,9 @@ export class InicioComponent implements OnInit {
     'home23.gif',
   ];
   randomImageUrl: string = '';
+  ServicioGestor: any[] = [];
+  TodasServicios: number[] = [];
+  Servicio: ResultadoServicioI[] = this.permisos.servicio;
 
   RandomImage(): string {
     const randomIndex = Math.floor(Math.random() * this.imageUrls.length);
@@ -150,6 +158,51 @@ export class InicioComponent implements OnInit {
       todas: false,
     });
   }
+  // ****************************************** PAGINACION *****************************************************************
+  DatosCargaMasiva!: any[];
+  DatosTemporales: any[] = [];
+  ContadorDatos: number = 0;
+  RangoPaginacion: number = 0;
+  InicioPaginacion: number = 0;
+  FinalPaginacion: number = 0;
+  EncerarVariablesPaginacion() {
+    this.ContadorDatos = 0;
+    this.RangoPaginacion = 0;
+    this.InicioPaginacion = 0;
+    this.FinalPaginacion = 0;
+    this.DatosTemporales = [];
+  }
+
+  FraccionarValores(datos?: any, rango?: number) {
+    if (rango != null && datos != null) {
+      this.EncerarVariablesPaginacion();
+      this.ContadorDatos = datos.length;
+      this.DatosTemporales = datos;
+      this.RangoPaginacion = rango;
+      this.FinalPaginacion = rango;
+      this.DatosCargaMasiva = datos.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    } else {
+      this.DatosCargaMasiva = this.DatosTemporales.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    }
+  }
+  ServiciosGestor() {
+    for (let datos of this.Servicio) {
+      let servicio: any = {
+        serv_id: Number(datos.serv_id),
+        serv_descripcion: datos.serv_descripcion,
+        serv_nombre: datos.serv_nombre,
+        tippserv_nombre: datos.tippserv_nombre,
+      };
+      this.ServicioGestor.push(servicio);
+      this.TodasServicios.push(servicio.serv_id);
+    }
+  }
 
 
   // ****************************************** ADMINISTRADORES  *****************************************************************
@@ -168,5 +221,130 @@ export class InicioComponent implements OnInit {
       this.router.navigate(['/inicio']);
     }
   }
+  ListaGestion: any[] = [];
+  DatosTemporalesBusqueda: any[] = [];
+  FraccionDatos: number = 0;
+  ContadorDatosGeneral: number = 0;
+  GetFiltrarElemento(datos: any) {
+    let filtro: FiltroGestion = {
+      tipo: 1,
+      identificacion: ('0')!,
+      nombres_persona: ('0'),
+      servicio: this.TodasServicios,
+      gestor: datos.gestor,
+      estado: 0,
+      fecha_inicial: this.fechas.fechaMinDate(),
+      fecha_final: this.fechas.fechaMinDate(),
+      ultima_gestion: '1',
+    };
+
+
+    datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
+    this.ListaGestion = [];
+    this.loading = true;
+    this.api
+      .GetGestionFracionadoFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          console.log(tracks['data']);
+          this.ListaGestion = tracks['data'];
+          this.buildEstadosConConteo();
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaGestion.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestion.length;
+            this.FraccionarValores(this.ListaGestion, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
+  ListaEstado: EstadoI[] = [];
+  ListarEstado() {
+    this.ListaEstado = [];
+    this.api
+      .GetEstadoFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaEstado = tracks['data'];
+          this.buildEstadosConConteo();
+          console.log(this.ListaEstado)
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  estadosConConteo: Array<EstadoI & { cantidad: number }> = [];
+
+  buildEstadosConConteo() {
+    // 1) Conteo por est_id a partir de ListaGestion
+    const counts = new Map<number, number>();
+
+    for (const item of this.ListaGestion ?? []) {
+      const id = Number(item?.Estado?.est_id);
+      if (!Number.isFinite(id)) continue;
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+
+    // 2) Proyecta el catálogo de estados con su cantidad
+    this.estadosConConteo = (this.ListaEstado ?? []).map(e => ({
+      ...e,
+      cantidad: counts.get(Number(e.est_id)) ?? 0
+    }));
+  }
+
+  colorIconById: Record<number, IconCfg> = {
+    // Ajusta a tus est_id reales
+    1: { color: '#6c757d', icon: 'bi-dash-circle' },          // NO DESEA
+    2: { color: '#dc3545', icon: 'bi-x-circle' },              // NO CALIFICA
+    3: { color: '#0d6efd', icon: 'bi-telephone' },             // CONTESTA
+    4: { color: '#6c757d', icon: 'bi-telephone-x' },           // NO CONTESTA
+    5: { color: '#0dcaf0', icon: 'bi-clock-history' },         // SEGUIMIENTO
+    6: { color: '#20c997', icon: 'bi-graph-up' },              // NEGOCIACIÓN
+    7: { color: '#6610f2', icon: 'bi-send-check' },            // ENVIADO A GENERAR
+    8: { color: '#198754', icon: 'bi-file-earmark-text' },     // CONTRATO GENERADO
+    9: { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },// CONTRATO INGRESADO
+    10: { color: '#ffc107', icon: 'bi-mortarboard' },           // CAPACITACIÓN
+    11: { color: '#198754', icon: 'bi-bag-check' },             // VENDIDO
+  };
+
+  colorIconByName: Record<string, IconCfg> = {
+    'NO DESEA': { color: '#6c757d', icon: 'bi-dash-circle' },
+    'NO CALIFICA': { color: '#dc3545', icon: 'bi-x-circle' },
+    'CONTESTA': { color: '#0d6efd', icon: 'bi-telephone' },
+    'NO CONTESTA': { color: '#6c757d', icon: 'bi-telephone-x' },
+    'SEGUIMIENTO': { color: '#0dcaf0', icon: 'bi-clock-history' },
+    'NEGOCIACIÓN': { color: '#20c997', icon: 'bi-graph-up' },
+    'ENVIADO A GENERAR': { color: '#6610f2', icon: 'bi-send-check' },
+    'CONTRATO GENERADO': { color: '#198754', icon: 'bi-file-earmark-text' },
+    'CONTRATO INGRESADO': { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },
+    'CAPACITACIÓN': { color: '#ffc107', icon: 'bi-mortarboard' },
+    'VENDIDO': { color: '#198754', icon: 'bi-bag-check' },
+  };
+
+  getCfg(e: any): IconCfg {
+    const byId = this.colorIconById?.[Number(e?.est_id)];
+    if (byId) return byId;
+    const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
+    return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
+  }
+
 
 }
+type IconCfg = { color: string; icon: string };
+
+
+

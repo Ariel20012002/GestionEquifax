@@ -18,8 +18,6 @@
   font-size: 12px; /* Tamaño de la fuente pequeño */
 }
 
-
-
 .CardCarteras{
   text-decoration: none;
   color: black;
@@ -52,3 +50,38 @@ to  {transform: rotate3d(0, 0, 1, 0deg);}
 .card-header {
   background-color: var(--color-formulario-primario);
 }
+
+.card-estado {
+  position: relative;
+  border-radius: .75rem;
+}
+.card-estado::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: var(--stripe, #0d6efd);   /* usa el color que llega del TS */
+  border-top-left-radius: .75rem;
+  border-bottom-left-radius: .75rem;
+}
+
+.icon-dot {
+  width: 2rem; height: 2rem;
+  border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--stripe, #0d6efd);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.estado-nombre{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;   
+  line-clamp:2;           /* máximo 2 líneas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.2rem;                  /* reservar alto para 2 líneas */
+  line-height: 1.1rem;
+}
+
+
