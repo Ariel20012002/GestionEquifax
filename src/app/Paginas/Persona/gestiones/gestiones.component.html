@@ -912,6 +912,8 @@
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
+                                                                                                (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value == 0?null: SeleccionarServicio()"
+                                                                                                (click)="TodasServicioList.length != 0?null:ListarServicioT()"
                                                                                                 formControlName="gest_servicioTid">
                                                                                                 <option value="0" disabled>
                                                                                                     Seleccione ...
@@ -1103,19 +1105,19 @@
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
-                                                                                                (ngModelChange)="GestionLlamadaForms.get('prodserv_id')?.value == 0?null: SeleccionarProducto()"
-                                                                                                (click)="ListaProducto.length != 0?null:ListarProductoServicio()"
+                                                                                                (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value ==0?null: SeleccionarServico()"   
+                                                                                                 (click)="ListaProductos.length !== 0 ? null : ListarProducto(GestionLlamadaForms.get('gest_servicioTid')?.value)"
                                                                                                 formControlName="prodserv_id">
                                                                                                 <option value="0" disabled
                                                                                                     selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngIf="ListaProducto.length == 0"
+                                                                                                    *ngIf="ListaProductos.length == 0"
                                                                                                     disabled>Cargando ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngFor="let c of ListaProducto"
+                                                                                                    *ngFor="let c of ListaProductos"
                                                                                                     [value]="c.prodserv_id">
                                                                                                     {{c.prodserv_nombre}}
                                                                                                 </option>

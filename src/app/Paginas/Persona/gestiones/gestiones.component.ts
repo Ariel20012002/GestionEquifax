@@ -132,7 +132,6 @@ export class GestionesComponent implements OnInit {
   ngOnInit(): void {
     console.log(this.Usuario.ges_rol);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
-    this.ListarServicioT();
     this.ListarEstado();
     this.ListarTipoS();
     let id = this.route.snapshot.paramMap.get('id');
@@ -500,6 +499,17 @@ export class GestionesComponent implements OnInit {
       .subscribe();
   }
 
+SeleccionarServico()
+{
+      let gest_servicioTid = this.GestionLlamadaForms.get('gest_servicioTid')?.value;
+      this.ListaProductos = [];
+      
+
+    if (gest_servicioTid) {
+      this.ListarProducto(gest_servicioTid);
+    }
+
+}
   SeleccionarProducto() {
     let prodserv_id = this.GestionLlamadaForms.get('prodserv_id')?.value;
     this.ListaPlan = [];
@@ -519,6 +529,15 @@ export class GestionesComponent implements OnInit {
       .GetPlanServicioFracionadoFiltro(prodserv_id.toString(), 9)
       .pipe(map((tracks) => {
         this.ListaPlan = tracks['data'];
+      }))
+      .subscribe();
+  }
+  ListaProductos: any[] = [];
+  ListarProducto(gest_servicioTid: number) {
+    return this.api
+      .GetProductoServicioFracionadoFiltro(gest_servicioTid.toString(), 10)
+      .pipe(map((tracks) => {
+        this.ListaProductos = tracks['data'];
       }))
       .subscribe();
   }
@@ -2817,11 +2836,32 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           let datos = tracks['data'];
           this.TodasServicioList = datos;
-          console.log(this.TodasServicioList)
+          if(this.busquedaForms.get('servicio')?.value!=0)
+            {
+                  this.TodasServicioList = this.TodasServicioList.filter(f=>f.tippserv_id===Number(this.busquedaForms.get('servicio')?.value));
+            }else
+            {
+              this.buscarTipoServicio(this.AsignacionInf.serv_id);
+            }
+          //this.TodasServicioList = this.TodasServicioList.filter(f=>f.tippserv_id===Number(this.busquedaForms.get('servicio')?.value));
           //this.ListarTipoS();
         })
       )
       .subscribe();
+  }
+  SeleccionarServicio() {
+    let gest_servicioTid = Number(this.GestionLlamadaForms.get('gest_servicioTid')?.value);
+    this.ListaProducto = [];
+    this.ListaPlan = [];
+
+    this.GestionLlamadaForms.patchValue({
+      prodserv_id:0,
+      planserv_id:0
+    });
+
+    if (gest_servicioTid) {
+      this.ListarProducto(gest_servicioTid);
+    }
   }
 
   servicioRecuperado: any;
