@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { CookieService } from 'ngx-cookie-service';
 import { catchError, forkJoin, map, min, of } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
@@ -24,13 +23,10 @@ import {
   Tipo_CorreoI,
   InformacionSRII,
   ContratoEditarPropio,
-  ScoreI,
   CalificadorI,
   Producto_ServicioI,
   Cliente_ContratoI,
-  Cabercera_DocumentosI,
   CabeceraDocumentos,
-  ContratoAuxI
 } from 'src/app/Modelos/response.interface';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -682,7 +678,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
   /************************************** EDITAR ELEMENTO  ******************************************************** */
@@ -866,7 +862,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BuscarInfPersonaEditar(dato: any, tipo: number) {
@@ -1000,46 +996,46 @@ export class ContratoComponent implements OnInit {
   BuscarComplementosEditar(dato: any) {
     (dato.tipo = 1),
       this.api
-        .GetContratoEditarFracionadoFiltro(dato)
-        .pipe(
-          map((tracks) => {
-            const datos = tracks['data'];
-            if (!datos) {
-              this.alerta.NoExistenDatos();
-            } else {
-              const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
-              const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
-              const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
+      .GetContratoEditarFracionadoFiltro(dato)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
 
-              this.ListaCorreosModal = datos.correos.map((correo: any) => ({
-                ...correo,
-                selected: correos.includes(correo.cor_mail)
-              }));
+            this.ListaCorreosModal = datos.correos.map((correo: any) => ({
+              ...correo,
+              selected: correos.includes(correo.cor_mail)
+            }));
 
-              this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
-                ...direccion,
-                selected: direcciones.includes(direccion.dir_completa)
-              }));
+            this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
+              ...direccion,
+              selected: direcciones.includes(direccion.dir_completa)
+            }));
 
-              this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
-                ...telefono,
-                selected: contactos.includes(telefono.telf_numero)
-              }));
+            this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
+              ...telefono,
+              selected: contactos.includes(telefono.telf_numero)
+            }));
 
-              this.MostrarContactos =
-                (this.ListaCorreos?.length ?? 0) > 0 ||
-                (this.ListaTelefonos?.length ?? 0) > 0 ||
-                (this.ListaDirecciones?.length ?? 0) > 0;
+            this.MostrarContactos =
+              (this.ListaCorreos?.length ?? 0) > 0 ||
+              (this.ListaTelefonos?.length ?? 0) > 0 ||
+              (this.ListaDirecciones?.length ?? 0) > 0;
 
-              this.setPestanaActivaPorDatos();
-            }
-          }),
-          catchError((error) => {
-            this.alerta.ErrorAlRecuperarElementos();
-            throw new Error(error);
-          })
-        )
-        .subscribe();
+            this.setPestanaActivaPorDatos();
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
   }
 
   BuscarInfAdicional(tipo: number) {
@@ -1523,7 +1519,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1640,7 +1636,7 @@ export class ContratoComponent implements OnInit {
           this.TipoDireccionList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   AbrirModalAgregarDirecciones(num: number) {
@@ -1712,7 +1708,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       datos.dir_origendatos =
         'Gestion_Equifax IN/' +
@@ -1743,7 +1739,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -1834,7 +1830,7 @@ export class ContratoComponent implements OnInit {
           this.TipoTelefonoList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   Operadora: any[] = [
@@ -1899,7 +1895,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       datos.telf_origendatos =
         'Gestion_Equifax IN/' +
@@ -2078,8 +2074,7 @@ export class ContratoComponent implements OnInit {
     infosri_tipocontribuyente: new FormControl(''),
     infosri_regimen: new FormControl(''),
     infosri_categoria: new FormControl(''),
-  },
-  );
+  });
 
   ResetInformacionSRIForms() {
     this.InformacionSRIForms.reset({
@@ -2145,7 +2140,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarPais() {
@@ -2165,7 +2160,7 @@ export class ContratoComponent implements OnInit {
           this.ProvinciaList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarProvincia() {
@@ -2185,7 +2180,7 @@ export class ContratoComponent implements OnInit {
           this.CantonList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarCanton() {
@@ -2205,7 +2200,7 @@ export class ContratoComponent implements OnInit {
           this.ParroquiaList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - CALIFICADOR   ////////////////////////////////////////////////
@@ -2224,7 +2219,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarCalificador() {
@@ -2247,7 +2242,7 @@ export class ContratoComponent implements OnInit {
       .pipe(map((tracks) => {
         this.ListaScore = tracks['data'];
       }))
-      .subscribe();
+    .subscribe();
   }
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - SERVICIO   ////////////////////////////////////////////////
@@ -2304,8 +2299,9 @@ export class ContratoComponent implements OnInit {
       .pipe(map((tracks) => {
         this.ListaPlan = tracks['data'];
       }))
-      .subscribe();
+    .subscribe();
   }
+
   registrarClienteContrato(dato: Cliente_ContratoI,c:number,mensaje:string) {
     this.api
       .PostClienteContrato(dato)
@@ -2346,6 +2342,7 @@ export class ContratoComponent implements OnInit {
       .subscribe();
 
   }
+
   registrarCabAuto(dato: CabeceraDocumentos) {
     this.api
       .PostCD(dato)
@@ -2368,7 +2365,7 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   contratoRecuperado: any;
 
@@ -2438,6 +2435,6 @@ export class ContratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 }
