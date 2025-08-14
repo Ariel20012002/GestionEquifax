@@ -1530,6 +1530,7 @@ export class ClientecontratoComponent implements OnInit {
     if (tipo === 1) {
       this.api.GetCDLFiltro(valor.toString(), tipo).subscribe((res) => {
         this.CabeceraDocInf = res['data'];
+        console.log(this.CabeceraDocInf);
         this.CabeceraForms.get('cab_doc_id')?.patchValue(this.CabeceraDocInf.cab_doc_id);
         this.CabeceraForms.get('cli_con_id')?.patchValue(this.CabeceraDocInf.cli_con_id);
         this.CabeceraForms.get('cab_doc_observacion')?.patchValue(this.CabeceraDocInf.cab_doc_observacion);
