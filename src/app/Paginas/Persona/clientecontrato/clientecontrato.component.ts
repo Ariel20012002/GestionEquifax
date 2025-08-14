@@ -33,9 +33,11 @@ export class ClientecontratoComponent implements OnInit {
     this.ListaSegClienteContrato = [];
     this.cargarEstadosXRol(this.Usuario.ges_rol)
     const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    const per = this.route.snapshot.paramMap.get('per');
+    const idges = this.route.snapshot.paramMap.get('idges');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
-    if (pnumerico) {
+    if (pnumerico && per && idges) {
       this.ListarCCS(pnumerico, 5);
       this.getContrato(pnumerico);
     }
@@ -416,13 +418,18 @@ export class ClientecontratoComponent implements OnInit {
 
   CerrarAgregarEditarElemento() {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
     }
-    else if (pnumerico) {
-      this.router.navigate(['/contrato']);
+    else if (pnumerico && per && idges) {
+      //this.router.navigate(['/contrato']);
+      
+      this.EncerarComponentes();
+      this.ListarCCS(pnumerico, 5);
     }
     else {
       this.router.navigate(['/contrato']);
@@ -431,7 +438,9 @@ export class ClientecontratoComponent implements OnInit {
 
   CerrarListaElemento() {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
-    if (pnumerico) {
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
+    if (pnumerico && per && idges) {
       this.router.navigate(['/contrato']);
     }
   }
@@ -456,7 +465,7 @@ export class ClientecontratoComponent implements OnInit {
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
               this.TextoFiltro.patchValue('');
-              this.alerta.RegistroActualizado();
+              //this.alerta.RegistroActualizado();
             }
             else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
@@ -504,11 +513,10 @@ export class ClientecontratoComponent implements OnInit {
                     this.CabeceraForms.get('cab_doc_secarga')?.patchValue(true);
                   }
 
-                  if
-                    (
-                    this.estadoSeguimiento.ests_descripcion === 'FIRMADO'
-                    || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS'
-                    || this.estadoSeguimiento.ests_descripcion === 'CAPACITACIÓN'
+                  if (
+                      this.estadoSeguimiento.ests_descripcion === 'FIRMADO'
+                      || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS'
+                      || this.estadoSeguimiento.ests_descripcion === 'CAPACITACIÓN'
                   ) {
                     this.ocultarEs = 'no';
                     this.CabeceraForms.get('cab_doc_secarga')?.patchValue(false);
@@ -663,20 +671,31 @@ export class ClientecontratoComponent implements OnInit {
 
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
-    // this.UsuarioVista = null;
-    this.ResetClienteCForms();
-    /************ variables de Contenido ********** */
-    this.loading = false;
-    // this.visible = false;
-    // this.FraccionDatos = 0;
-    // this.DatosBienInmueble = [];
-    this.itemBusqueda.patchValue('');
-    this.txtBusqueda.patchValue('');
-    // this.buscarPersona.patchValue('');
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    let idges = this.route.snapshot.paramMap.get('idges');
+    let per = this.route.snapshot.paramMap.get('per');
 
-    this.TituloFormulario = '';
+    if (pnumerico && per && idges) {
+      this.ResetClienteCForms();
+      /************ variables de Contenido ********** */
+      this.loading = false;
 
-    this.ActDesControles(0);
+      this.itemBusqueda.patchValue('');
+      this.txtBusqueda.patchValue('');
+
+      this.TituloFormulario = '';
+    } else {
+      this.ResetClienteCForms();
+      /************ variables de Contenido ********** */
+      this.loading = false;
+
+      this.itemBusqueda.patchValue('');
+      this.txtBusqueda.patchValue('');
+
+      this.TituloFormulario = '';
+
+      this.ActDesControles(0);
+    }
   }
 
   ResetearModalCabeceraDetalle() {
@@ -1114,6 +1133,25 @@ export class ClientecontratoComponent implements OnInit {
     );
   }
 
+  CambiarEstado() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');  
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
+    
+    if (pnumerico && per && idges) {
+      this.TituloFormulario = 'Agregar'
+      this.ListarEstadoSeguimientos();
+      this.ListarGestores();
+      this.ClienteCForms.get('cont_id')?.patchValue(Number(pnumerico));
+      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value)
+
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(idges));
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
+      this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
+    }
+
+  }
+
   CerrarModalContrato() {
     (<HTMLElement>document.getElementById('ModalContrato')).classList.remove(
       'modal--show'
@@ -1121,6 +1159,9 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   CerrarModales() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     if (this.CabeceraForms.invalid === true) {
@@ -1138,8 +1179,10 @@ export class ClientecontratoComponent implements OnInit {
 
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
-    }
-    else if (modalPreview) {
+    } 
+    else if (pnumerico && per && idges) {
+      this.router.navigate(['/contrato']);
+    } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
     }
     else {
@@ -1183,7 +1226,7 @@ export class ClientecontratoComponent implements OnInit {
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
               this.TextoFiltro.patchValue('');
-              this.alerta.RegistroActualizado();
+              //this.alerta.RegistroActualizado();
             }
             else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
@@ -1234,7 +1277,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   CerrarModalesInfo() {

@@ -218,6 +218,8 @@ export class ContratoComponent implements OnInit {
     this.router.navigate([
       '/clientecontrato',
       datos.cont_id,
+      datos.per_id,
+      datos.cont_gestorquegenera
     ]);
   }
 
@@ -2082,7 +2084,7 @@ export class ContratoComponent implements OnInit {
 
   AbrirModalInformacionCliente(num: number) {
     if (num == 0) {
-      this.TituloFormularioInformacionCliente = 'Agregar';
+      this.TituloFormularioInformacionCliente = 'Informacion';
     } else {
       this.TituloFormularioInformacionCliente = 'Editar';
     }
