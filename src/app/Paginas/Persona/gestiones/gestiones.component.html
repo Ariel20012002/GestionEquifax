@@ -770,7 +770,7 @@
                                                                                                     <strong>Tipo de
                                                                                                         Servicio:</strong>
                                                                                                     {{
-                                                                                                    InformacionForms.get('tipo_servicio')?.value
+                                                                                                        InformacionForms.get('tipo_servicio')?.value
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
@@ -778,7 +778,7 @@
                                                                                                 <span title="Servicio">
                                                                                                     <strong>Servicio:</strong>
                                                                                                     {{
-                                                                                                    InformacionForms.get('servicio')?.value
+                                                                                                        InformacionForms.get('servicio')?.value
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
@@ -786,8 +786,8 @@
                                                                                                 <span title="Gestor">
                                                                                                     <strong>Gestor:</strong>
                                                                                                     {{
-                                                                                                    Usuario.ges_nombres+'
-                                                                                                    '+Usuario.ges_apellidos
+                                                                                                        Usuario.ges_nombres+'
+                                                                                                        '+Usuario.ges_apellidos
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
@@ -816,14 +816,14 @@
                                                                                     <br>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card-footer"
+                                                                            <div class="card-footer" 
                                                                                 style="max-height: 50px;"
                                                                                 *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
                                                                                     && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACIÓN'
                                                                                     && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
                                                                                     <div class="form-group">
-                                                                                        <a class="btn btn-sm btn-info"
+                                                                                        <a class="btn btn-sm btn-info" hidden
                                                                                             (click)="AbrirModalGestionReciente()">
                                                                                             <i
                                                                                                 class="fa-solid fa-circle-info"></i>
