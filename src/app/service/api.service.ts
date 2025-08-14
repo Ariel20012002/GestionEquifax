@@ -61,7 +61,9 @@ import {
   ContratoEditarPropio,
   PersonAuxI,GestionLlamadasAuxI,
   RolEI,
-  RolESI
+  RolESI,
+  ContratoAuxI,
+  Cabercera_DocumentosI
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -711,6 +713,28 @@ constructor(
     );
 
   }
+  PutCD(elemento: Cabercera_DocumentosI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Cabecera_Documentos/Actualizar';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+
+  }
+
   //********************* MENU *********************** */
   GetMenuFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Menu/Todos' + codigo + ',' + rango;
@@ -3605,7 +3629,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
-    let direccion = this.url + 'Cliente_Contrato';
+    let direccion = this.url + 'Cliente_Contrato/Agregar';
     return this.http.post<any>(direccion, Encryptado).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));

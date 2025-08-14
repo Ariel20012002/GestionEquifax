@@ -29,7 +29,8 @@ import {
   Producto_ServicioI,
   Cliente_ContratoI,
   Cabercera_DocumentosI,
-  CabeceraDocumentos
+  CabeceraDocumentos,
+  ContratoAuxI
 } from 'src/app/Modelos/response.interface';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -647,8 +648,8 @@ export class ContratoComponent implements OnInit {
             if (exito == 1) {
 
               const id = tracks['data'];
-              this.buscarInformacionContrato(id.toString(), 1);
-              //this.ListarElementos(1);
+              this.buscarInformacionContrato(id.toString(), 2);
+              this.ListarElementos(1);
               this.CerrarAgregarEditarElemento2();
               this.EncerarComponentes();
               this.TextoFiltro.patchValue('');
@@ -670,7 +671,6 @@ export class ContratoComponent implements OnInit {
         .subscribe();
     }
   }
-
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: ContratoI) {
     elemento.cont_esactivo = (
@@ -2302,6 +2302,7 @@ export class ContratoComponent implements OnInit {
             const id = tracks['data'];
             const objeto: CabeceraDocumentos =
             {
+              cab_doc_id:0,
               cli_con_id: id,
               cab_doc_gestorsubeid: Number(this.Usuario.ges_id),
               cab_doc_aprobado: '1',
@@ -2364,7 +2365,7 @@ export class ContratoComponent implements OnInit {
         map((tracks) => {
           this.contratoRecuperado = tracks['data'];
           console.log(this.contratoRecuperado)
-          if (this.contratoRecuperado.est_descripcion === 'CONTRATO GENERADO') {
+          if (this.contratoRecuperado.est_descripcion === 'ENVIADO A GENERAR') {
             const objeto: Cliente_ContratoI =
             {
               cli_con_id: 0,
@@ -2407,6 +2408,9 @@ export class ContratoComponent implements OnInit {
             // const aux12 = this.contratoRecuperado.gestorquegenera;
             // const aux22 = this.contratoRecuperado.cont_gestorquegenera;
             // const aux23 = this.contratoRecuperado.planserv_nombre;
+            console.log(aux2);
+            console.log(mensaje);
+            console.log(objeto);
             this.registrarClienteContrato(objeto,aux2,mensaje);
           } else {
 

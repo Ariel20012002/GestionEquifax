@@ -94,7 +94,7 @@ export class GestionesComponent implements OnInit {
               gest_tipoContribuyente: v.informacionSriInterno.infosri_tipocontribuyente,
               ges_id: Number(this.Usuario.ges_id)
             });
-            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado) {
+            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado||this.Usuario.ges_rol==="SUPERVISOR") {
               this.banderaBotonGuradar = false;
               this.ActDesControles(1);
 
@@ -1682,9 +1682,10 @@ export class GestionesComponent implements OnInit {
             this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
             this.BuscarInfAdicional(5);
             this.obtenerTipoServicio(this.AsignacionInf.serv_id);
-            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado) {
+            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado||this.Usuario.ges_rol==="SUPERVISOR") {
               this.banderaBotonGuradar = false;
               this.ActDesControles(1);
+
             } else {
               this.banderaBotonGuradar = true;
               this.ActDesControles(0);

@@ -138,8 +138,7 @@
                                                 <div class="col-sm">
                                                     <span><small>*</small> Seleccionar el Estado de Seguimiento </span>
                                                     <select style="height: 35px;" class="form-select"
-                                                        formControlName="ests_id"
-                                                        (change)="onEstadoChange()">
+                                                        formControlName="ests_id" (change)="onEstadoChange()">
                                                         <!-- <option [ngValue]="null" disabled>Seleccione ...</option> -->
                                                         <option value="0" disabled selected>
                                                             Seleccione ...
@@ -260,8 +259,8 @@
                                             [disabled]="ClienteCForms.invalid||banderaControldeCC===true"
                                             *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
                                             (click)="ActDesControles(1);GuardarObjeto(ClienteCForms.value);ActDesControles(0)">Guardar</button> -->
-                                        <button class="btnAceptar"
-                                            *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
+                                        <button class="btnAceptar" *ngIf="TituloFormulario != 'Visualizar'"
+                                            id="btnAgregar"
                                             (click)="ActDesControles(1);GuardarObjeto(ClienteCForms.value);ActDesControles(0)">Guardar</button>
                                         <button class="btnCancelar ml-3"
                                             (click)="CerrarAgregarEditarElemento()">Cancelar</button>
@@ -324,10 +323,12 @@
                                         <!-- <th>Observacion</th>  -->
                                         <th class="OcultarMax450px">Modificación</th>
                                         <th id="ThUltimoI">U. Interactuar</th>
+                                        <th id="ThAccion">Editar</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index"
+                                        [ngClass]="{'fila-verde': esGenerado(datos.ests_descripcion) && esHoy(datos.clicon_fecha_in),'fila-roja': esGenerado(datos.ests_descripcion) && !esHoy(datos.clicon_fecha_in) }">
                                         <td>{{InicioPaginacion + i + 1}}</td>
                                         <td>{{datos.NombreGestor}}</td>
                                         <td class="OcultarMax450px">{{datos.clicon_fecha_in ==
@@ -338,13 +339,15 @@
                                                 *ngIf="datos.documnetosEntregados?.archivos && datos.documnetosEntregados.archivos.length > 0">
                                                 <button
                                                     *ngFor="let archivo of datos.documnetosEntregados.archivos; let i = index"
-                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo, datos)">
+                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo, datos)"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Ver archivo {{ i + 1 }}">
                                                     <i class="fa-regular fa-file-lines"></i>
                                                 </button>
                                             </ng-container>
                                             <span
                                                 *ngIf="!datos.documnetosEntregados?.archivos || datos.documnetosEntregados.archivos.length == 0">
-                                                <p (click)="abrirObservacion(datos)">Sin documentos</p>
+                                                <p (click)="abrirObservacion(datos)">{{datos.ests_descripcion==="SIN GENERAR"?"MENSAJE":''}}</p>
                                             </span>
                                         </td>
                                         <td>
@@ -352,13 +355,15 @@
                                                 *ngIf="datos.documentosCargados?.archivos && datos.documentosCargados.archivos.length > 0">
                                                 <button
                                                     *ngFor="let archivo of datos.documentosCargados.archivos; let i = index"
-                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo, datos)">
+                                                    class="btnVer btn-sm mr-1 mb-1" (click)="abrirPDF(archivo, datos)"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Ver archivo {{ i + 1 }}">
                                                     <i class="fa-regular fa-file-lines"></i>
                                                 </button>
                                             </ng-container>
                                             <span
                                                 *ngIf="!datos.documentosCargados?.archivos || datos.documentosCargados.archivos.length == 0">
-                                                <p (click)="abrirObservacion(datos)">Sin documentos</p>
+                                                <p (click)="abrirObservacion(datos)">{{datos.ests_descripcion==="SIN GENERAR"?'':''}}</p>
                                             </span>
                                         </td>
                                         <!-- <td>{{datos.observacion}}</td> -->
@@ -366,6 +371,12 @@
                                             null?'':Fechas.fechaCortaAbt(datos.clicon_fecha_up)}}</td>
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
+                                        </td>
+                                        <td>
+                                            <button class="btnEditar small"
+                                                (click)="LlamarCabeceraDocumento(datos)">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </button>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -637,7 +648,7 @@
                             <h2 class="modal-title m-0">
                                 <div class="form-group">
                                     <span>&nbsp;Observacion:&nbsp;</span>
-                                    <button type="button" (click)="CerrarModales()"
+                                    <button type="button" (click)="cerrarModales()"
                                         class="btn btn-close float-right"></button>
                                     <textarea type="text" class="form-control" id="observacion" placeholder=""
                                         formControlName="observacion"

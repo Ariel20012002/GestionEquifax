@@ -572,6 +572,42 @@ export interface ContratoI
   cont_fecha_desact: Date;
   cont_esactivo: string
 }
+export interface ContratoAuxI
+{
+  cont_id: number;
+  per_id: number;
+  serv_id: number;
+  cont_gestorquegenera: number;
+  prodserv_id: number;
+  planserv_id: number;
+  tplea_id: number;
+  cont_idgestion: number;
+  calif_id: number;
+  sco_id: number;
+  cont_ruc: string;
+  cont_razonsocial: string;
+  cont_actividadcomercial: string
+  cont_contactos: string;
+  cont_correos: string;
+  cont_formapago: number;
+  cont_direccion: string
+  cont_referencia: string;
+  cont_monto: string;
+  cont_dardebaja: string;
+  cont_referido: string;
+  cont_gestor_in: string;
+  cont_gestor_mod: string;
+  cont_gestor_rem: string;
+  cont_gestor_act: string;
+  cont_gestor_desact: string;
+  cont_fecha_in: Date;
+  cont_fecha_mod: Date;
+  cont_fecha_rem: Date;
+  cont_fecha_act: Date;
+  cont_fecha_desact: Date;
+  cont_esactivo: string;
+  generar:string;
+}
 
 export interface Cabercera_DocumentosI
 {
@@ -624,6 +660,7 @@ export interface DetalleDocumentosI {
 }
 
 export interface CabeceraDocumentos {
+  cab_doc_id:number,
   cli_con_id: number;
   cab_doc_gestorsubeid: number;
   cab_doc_aprobado: string;

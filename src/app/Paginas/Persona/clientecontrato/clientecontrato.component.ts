@@ -28,7 +28,6 @@ export class ClientecontratoComponent implements OnInit {
     private route: ActivatedRoute,
     private Estados_Seguimiento: Estados_Seguimiento
   ) { }
-
   ngOnInit(): void {
     this.ListaSegClienteContrato = [];
     this.cargarEstadosXRol(this.Usuario.ges_rol)
@@ -987,69 +986,94 @@ export class ClientecontratoComponent implements OnInit {
   GuardarCabeceraDetalle(datos: any) {
     let listaParaGuardar: DetalleDocumentosI[] = [];
     let cab: CabeceraDocumentos;
-    if (this.ocultarEs === 'no') {
-      listaParaGuardar = this.listaArchivosTabla.map(item => ({
-        det_doc_ruta: item.url,
-        det_doc_nombre: item.nombre,
-        det_doc_observacion: item.observacion === "" ? null : item.observacion,
-        det_doc_extension: item.extension,
-        det_doc_esactivo: item.estado
-      }));
-      cab =
+    let v:number=0;
+    let id:number=0;
+    if(this.CabeceraDocInf)
       {
-        cli_con_id: this.CabeceraForms.get('cli_con_id').value,
-        cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
-        cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
-        cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
-        cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
-        cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
-        cab_doc_secarga: this.CabeceraForms.get('cab_doc_secarga').value === true ? '1' : '0',
-        contid: Number(this.route.snapshot.paramMap.get('contid')),
-        detalles: listaParaGuardar
-      };
-    } else {
-      listaParaGuardar = [];
-      cab =
-      {
-        cli_con_id: this.CabeceraForms.get('cli_con_id').value,
-        cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
-        cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
-        cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
-        cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
-        cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
-        cab_doc_secarga: 'N',
-        contid: Number(this.route.snapshot.paramMap.get('contid')),
-        detalles: listaParaGuardar
-      };
-    }
-    this.api
-      .PostCD(cab)
-      .pipe(
-        map((tracks) => {
-          const exito = tracks['exito'];
-          if (exito == 1) {
-            this.CerrarModales();
-            //this.ListarElementos(1);
-            //this.CerrarAgregarEditarElemento();
-            //this.EncerarComponentes();
-            //this.TextoFiltro.patchValue('');
-            this.alerta.RegistroAgregado();
-          }
-          else {
-            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+        const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+        v=Number(pnumerico);
+        id=this.CabeceraDocInf.cab_doc_id;
+      }else
+        {
+
+        }
+      // let objeto: Cabercera_DocumentosI =
+      // {
+      //   cab_doc_id: Number(this.CabeceraForms.get('cab_doc_id')?.value),
+      //   cli_con_id: Number(this.CabeceraForms.get('cli_con_id')?.value),
+      //   cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion')?.value,
+      //   cab_doc_gestorsubeid: Number(this.CabeceraForms.get('cab_doc_gestorsubeid').value),
+      //   cab_doc_aprobado: '1'
+      // };
+      // console.log(objeto);
+      // console.log(this.CabeceraForms.value)
+      if (this.ocultarEs === 'no') {
+        listaParaGuardar = this.listaArchivosTabla.map(item => ({
+          det_doc_ruta: item.url,
+          det_doc_nombre: item.nombre,
+          det_doc_observacion: item.observacion === "" ? null : item.observacion,
+          det_doc_extension: item.extension,
+          det_doc_esactivo: item.estado
+        }));
+        cab =
+        {
+          cab_doc_id:id===0?0:id,
+          cli_con_id: this.CabeceraForms.get('cli_con_id').value,
+          cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
+          cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
+          cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
+          cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
+          cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
+          cab_doc_secarga: this.CabeceraForms.get('cab_doc_secarga').value === true ? '1' : '0',
+          contid: Number(this.route.snapshot.paramMap.get('contid'))===0?v:Number(this.route.snapshot.paramMap.get('contid')),
+          detalles: listaParaGuardar
+        };
+      } else {
+        listaParaGuardar = [];
+        cab =
+        {
+          cab_doc_id:id===0?0:id,
+          cli_con_id: this.CabeceraForms.get('cli_con_id').value,
+          cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
+          cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
+          cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
+          cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
+          cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
+          cab_doc_secarga: 'N',
+          contid: Number(this.route.snapshot.paramMap.get('contid'))===0?v:Number(this.route.snapshot.paramMap.get('contid')),
+          detalles: listaParaGuardar
+        };
+      }
+      this.api
+        .PostCD(cab)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.CerrarModales();
+              this.ListarElementos(1);
+              this.CerrarAgregarEditarElemento();
+              this.EncerarComponentes();
+              this.TextoFiltro.patchValue('');
+              this.alerta.RegistroAgregado();
+            }
+            else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+              this.ActDesControles(0);
+              this.ActDesControles(2);
+            }
+
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
             this.ActDesControles(0);
             this.ActDesControles(2);
-          }
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    
 
-        }),
-        catchError((error) => {
-          this.alerta.ErrorEnLaOperacion();
-          this.ActDesControles(0);
-          this.ActDesControles(2);
-          throw new Error(error);
-        })
-      )
-      .subscribe();
   }
 
   pdfSrc: string | undefined;
@@ -1124,7 +1148,7 @@ export class ClientecontratoComponent implements OnInit {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     if (this.CabeceraForms.invalid === true) {
-      const v=Number(this.CabeceraForms.get('cli_con_id')?.value);
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
       this.buscarCCE(v)
 
 
@@ -1132,8 +1156,6 @@ export class ClientecontratoComponent implements OnInit {
     } else {
 
     }
-
-    // primero remueve la clase si el modal existe
     const modalPreview = document.getElementById('ModalPreview');
 
     if (contid && gesidg) {
@@ -1164,43 +1186,95 @@ export class ClientecontratoComponent implements OnInit {
     //   }
     // }
   }
-  buscarCCE(v:number)
-  {
+  cerrarModales() {
+    let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');                                                                                                                                 // primero remueve la clase si el modal existe
+    const modalPreview = document.getElementById('ModalPreview');
+
+    if (contid && gesidg) {
+      this.router.navigate(['/contrato']);
+    }
+    else if (modalPreview) {
+      modalPreview.classList.remove('modal--show');
+    }
+    else {
+      this.CerrarAgregarEditarElemento();
+      this.TextoFiltro.patchValue('');
+    }
+  }
+  private mesesAbrev = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+  private formatearFecha(d: Date): string {
+    const dia = d.getDate().toString().padStart(2, '0');
+    const mesAbrev = this.mesesAbrev[d.getMonth()];
+    const anio = d.getFullYear();
+    return `${dia}-${mesAbrev}-${anio}`;
+  }
+  esGenerado(estado: string | null | undefined): boolean {
+    return (estado ?? '').trim().toUpperCase() === 'GENERADO';
+  }
+
+  esHoy(fecha: string | Date | null | undefined): boolean {
+    if (!fecha) return false;
+
+    const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    // Normaliza fecha de entrada
+    const fechaObj = new Date(fecha);
+    const dia = fechaObj.getDate().toString().padStart(2, '0');
+    const mes = meses[fechaObj.getMonth()];
+    const anio = fechaObj.getFullYear();
+
+    const fechaFormateada = `${dia}-${mes}-${anio}`;
+
+    // Fecha actual formateada
+    const hoy = new Date();
+    const hoyFormateada = `${hoy.getDate().toString().padStart(2, '0')}-${meses[hoy.getMonth()]}-${hoy.getFullYear()}`;
+
+    return fechaFormateada === hoyFormateada;
+  }
+
+
+
+
+
+
+  buscarCCE(v: number) {
     this.api
-      .GetClienteContratoFracionadoFiltro(v.toString(),10)
+      .GetClienteContratoFracionadoFiltro(v.toString(), 10)
       .pipe(
         map((tracks) => {
-          const datoR=tracks['data'];
-          datoR.clicon_esactivo='3';
+          const datoR = tracks['data'];
+          datoR.clicon_esactivo = '3';
           this.api
-        .PutClienteContrato(datoR)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if (exito == 1) {
-              this.valorPasar = tracks['data'];
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroActualizado();
-            }
-            else {
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(0);
-              this.ActDesControles(2);
-            }
+            .PutClienteContrato(datoR)
+            .pipe(
+              map((tracks) => {
+                const exito = tracks['exito'];
+                if (exito == 1) {
+                  this.valorPasar = tracks['data'];
+                  this.ListarElementos(1);
+                  this.CerrarAgregarEditarElemento();
+                  this.EncerarComponentes();
+                  this.TextoFiltro.patchValue('');
+                  this.alerta.RegistroActualizado();
+                }
+                else {
+                  this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+                  this.ActDesControles(0);
+                  this.ActDesControles(2);
+                }
 
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
-            this.ActDesControles(0);
-            this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
-       
+              }),
+              catchError((error) => {
+                this.alerta.ErrorEnLaOperacion();
+                this.ActDesControles(0);
+                this.ActDesControles(2);
+                throw new Error(error);
+              })
+            )
+            .subscribe();
+
 
 
         }),
@@ -1328,8 +1402,74 @@ export class ClientecontratoComponent implements OnInit {
       )
       .subscribe();
   }
+  LlamarCabeceraDocumento(valor: any) {
+    console.log(valor)
+    this.ListarGestores()
+    const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    if (pnumerico) {
+      this.getBuscarES(valor.ests_id, 1)
+        .subscribe((res) => {
+          this.estadoSeguimiento = res['data'];
+          if
+            (
+            this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
+            || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
+            || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
+            || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'
+            || this.estadoSeguimiento.ests_descripcion === 'NO APRUEBA EQUIFAX'
+            || this.estadoSeguimiento.ests_descripcion === 'APRUEBA EQUIFAX'
+            || this.estadoSeguimiento.ests_descripcion === 'LLAMADA DE BIENVENIDA') {
+            this.ocultarEs = 'si';
+            this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
+            this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+          }
+          if
+            (
+            this.estadoSeguimiento.ests_descripcion === 'GENERADO'
+          ) {
+            this.ocultarEs = 'no';
+            this.CabeceraForms.get('cab_doc_secarga')?.patchValue(true);
+          }
+
+          if
+            (
+            this.estadoSeguimiento.ests_descripcion === 'FIRMADO'
+            || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS'
+            || this.estadoSeguimiento.ests_descripcion === 'CAPACITACIÓN'
+          ) {
+            this.ocultarEs = 'no';
+            this.CabeceraForms.get('cab_doc_secarga')?.patchValue(false);
+          }
+
+          // this.CabeceraForms.get('cli_con_id')?.patchValue(valor.cli_con_id);
+          // this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+          // this.CabeceraForms.get('cab_doc_observacion')?.patchValue(valor.observacion);
+          this.buscarCabecera(valor.cli_con_id, 1);
+          setTimeout(() => {
+            this.AbrirModalAgregarEditar(2);
+          }, 0);
+        });
+
+    }
+
+  }
+  //CabeceraR:Cabercera_DocumentosI;
+  buscarCabecera(valor: number, tipo: number) {
+    if (tipo === 1) {
+      this.api.GetCDLFiltro(valor.toString(), tipo).subscribe((res) => {
+        this.CabeceraDocInf = res['data'];
+        this.CabeceraForms.get('cab_doc_id')?.patchValue(this.CabeceraDocInf.cab_doc_id);
+        this.CabeceraForms.get('cli_con_id')?.patchValue(this.CabeceraDocInf.cli_con_id);
+        this.CabeceraForms.get('cab_doc_observacion')?.patchValue(this.CabeceraDocInf.cab_doc_observacion);
+        this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(this.CabeceraDocInf.cab_doc_gestorsubeid);
+      });
+
+    }
+
+  }
 
 }
+
 
 interface ArchivoTabla {
   nombre: string;

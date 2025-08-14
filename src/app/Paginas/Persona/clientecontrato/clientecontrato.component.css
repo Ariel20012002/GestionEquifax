@@ -1,1 +1,11 @@
 @import "src/app/Estilos/Modal.css";
+tr.fila-verde > td,
+tr.fila-verde > th {
+  background-color: #d4edda !important; /* verde claro */
+  color: #155724;
+}
+tr.fila-roja > td,
+tr.fila-roja > th {
+  background-color: #f8d7da !important; /* rojo */
+  color: #721c24;
+}
