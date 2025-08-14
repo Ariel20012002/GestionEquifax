@@ -28,6 +28,7 @@ export class ClientecontratoComponent implements OnInit {
     private route: ActivatedRoute,
     private Estados_Seguimiento: Estados_Seguimiento
   ) { }
+
   ngOnInit(): void {
     this.ListaSegClienteContrato = [];
     this.cargarEstadosXRol(this.Usuario.ges_rol)
@@ -36,6 +37,7 @@ export class ClientecontratoComponent implements OnInit {
     const idges = this.route.snapshot.paramMap.get('idges');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
+    
     if (pnumerico) {
       this.ListarCCS(pnumerico, 5);
       this.getContrato(pnumerico);
@@ -59,6 +61,7 @@ export class ClientecontratoComponent implements OnInit {
     }
 
   }
+  
   onEstadoChange() {
     const c = Number(this.ClienteCForms.get('ests_id').value);
     const contratosSet = new Set<number>(this.listaClienteContratos);
@@ -99,7 +102,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   estadoSeguimiento!: EstadoSeguimientoI;
@@ -190,7 +193,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarCCS(parametro: string, tipo: number) {
@@ -222,58 +225,8 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
-
-  /*
-  FiltrarElemento() {
-    const valor: any = this.txtBusqueda.value?.toString();
-    let tipo: number;
-    if (this.itemBusqueda.value === 'Estado') {
-      tipo = 0;
-      this.GetFiltrarElemento(valor, tipo);
-    }
-    if (this.itemBusqueda.value === 'Descripción') {
-      tipo = 1;
-      this.GetFiltrarElemento(valor, tipo);
-    }
-    if (this.itemBusqueda.value === 'Descripción Incompleta') {
-      tipo = 3;
-      this.GetFiltrarElemento(valor, tipo);
-    }
-  }
-
-  GetFiltrarElemento(valor: string, tipo: number) {
-    this.ListaClienteC = [];
-    this.loading = true;
-
-    this.api
-      .GetClienteContratoFracionadoFiltro(valor, tipo)
-      .pipe(
-        map((tracks) => {
-          this.ListaClienteC = tracks['data'];
-          this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaClienteC.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            this.loading = false;
-            this.ContadorDatosGeneral = this.ListaClienteC.length;
-            this.FraccionarValores(
-              this.ListaClienteC,
-              this.ConstanteFraccion
-            );
-          }
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-  }
-  */
 
   ListaEstadoS: EstadoSeguimientoI[] = [];
   ocultarEs!: string;
@@ -298,7 +251,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListaGestor: GestorI[] = [];
@@ -321,7 +274,7 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -481,7 +434,7 @@ export class ClientecontratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostClienteContrato(datos)
@@ -505,8 +458,7 @@ export class ClientecontratoComponent implements OnInit {
                     this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
                     this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(Number(this.Usuario.ges_id));
                   }
-                  if
-                    (
+                  if (
                     this.estadoSeguimiento.ests_descripcion === 'GENERADO'
                   ) {
                     this.ocultarEs = 'no';
@@ -548,7 +500,7 @@ export class ClientecontratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -627,14 +579,6 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
-  /*
-  ActualizaEstado(elemento: Tipo_TelefonoI) {
-    elemento.tiptelf_esactivo = (
-      elemento.tiptelf_esactivo == '1' ? 0 : 1
-    ).toString();
-    this.api.PutTipo_Telefono(elemento).subscribe((x) => this.ListarElementos(1));
-  }
-  */
   EliminarElemento(elemento: string) {
     console.log(elemento);
     //const archivo:ArchivoEliminar={  url: 'E:\\bakendEquifax\\BackEndEquifax\\BackEndEquifax\\wwwroot\\Archivos\\' + elemento};
@@ -687,7 +631,7 @@ export class ClientecontratoComponent implements OnInit {
     } else {
   
     }
-      */
+    */
     this.ResetClienteCForms();
     /************ variables de Contenido ********** */
     this.loading = false;
@@ -922,6 +866,7 @@ export class ClientecontratoComponent implements OnInit {
       }
     }, 0);
   }
+
   //ModalEditarCabecera
   AbrirModalEditarCab(num: number) {
     this.TituloSuscripcion = num === 1 ? 'Agregar' : 'Editar';
@@ -943,6 +888,7 @@ export class ClientecontratoComponent implements OnInit {
     title: new FormControl(''),
     archivos: new FormControl([]), // ahora es un array de archivos
   });
+
   archivos: File[] = [];
 
   LeerArchivos(event: any): void {
@@ -992,24 +938,6 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   EditarSuscripcionDetalle(datos: DetalleDocumentosI) {
-    // this.TemporalDetallesSuscripcion = datos;
-
-    // this.DetalleSuscripcionForms.get('iddetsuscripcion')!.setValue(
-    //   datos.iddetsuscripcion!
-    // );
-    // this.DetalleSuscripcionForms.get('idsuscripcion')!.setValue(
-    //   datos.idsuscripcion
-    // );
-    // this.DetalleSuscripcionForms.get('dsusdescripcion')!.setValue(
-    //   datos.dsusdescripcion
-    // );
-    // this.DetalleSuscripcionForms.get('dsusprecio')!.setValue(datos.dsusprecio);
-    // this.DetalleSuscripcionForms.get('dsuscantidad')!.setValue(
-    //   datos.dsuscantidad
-    // );
-    //var date = new Date(datos.d);
-    //let f1 = date.toISOString().slice(0, 10);
-    //this.DetalleSuscripcionForms.get('dsusfecha')!.setValue(f1);
     this.DetalleSuscripcionForms.get('dsusesactivo')!.setValue(
       datos.det_doc_esactivo === '1' ? true : false
     );
@@ -1019,17 +947,18 @@ export class ClientecontratoComponent implements OnInit {
   GuardarCabeceraDetalle(datos: any) {
     let listaParaGuardar: DetalleDocumentosI[] = [];
     let cab: CabeceraDocumentos;
-    let v:number=0;
-    let id:number=0;
+    let v: number = 0;
+    let id: number = 0;
     if(this.CabeceraDocInf)
-      {
-        const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
-        v=Number(pnumerico);
-        id=this.CabeceraDocInf.cab_doc_id;
-      }else
-        {
+    {
+      const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+      v = Number(pnumerico);
+      id = this.CabeceraDocInf.cab_doc_id;
+    }
+    else
+    {
 
-        }
+    }
       // let objeto: Cabercera_DocumentosI =
       // {
       //   cab_doc_id: Number(this.CabeceraForms.get('cab_doc_id')?.value),
@@ -1040,73 +969,71 @@ export class ClientecontratoComponent implements OnInit {
       // };
       // console.log(objeto);
       // console.log(this.CabeceraForms.value)
-      if (this.ocultarEs === 'no') {
-        listaParaGuardar = this.listaArchivosTabla.map(item => ({
-          det_doc_ruta: item.url,
-          det_doc_nombre: item.nombre,
-          det_doc_observacion: item.observacion === "" ? null : item.observacion,
-          det_doc_extension: item.extension,
-          det_doc_esactivo: item.estado
-        }));
-        cab =
-        {
-          cab_doc_id:id===0?0:id,
-          cli_con_id: this.CabeceraForms.get('cli_con_id').value,
-          cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
-          cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
-          cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
-          cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
-          cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
-          cab_doc_secarga: this.CabeceraForms.get('cab_doc_secarga').value === true ? '1' : '0',
-          contid: Number(this.route.snapshot.paramMap.get('contid'))===0?v:Number(this.route.snapshot.paramMap.get('contid')),
-          detalles: listaParaGuardar
-        };
-      } else {
-        listaParaGuardar = [];
-        cab =
-        {
-          cab_doc_id:id===0?0:id,
-          cli_con_id: this.CabeceraForms.get('cli_con_id').value,
-          cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
-          cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
-          cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
-          cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
-          cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
-          cab_doc_secarga: 'N',
-          contid: Number(this.route.snapshot.paramMap.get('contid'))===0?v:Number(this.route.snapshot.paramMap.get('contid')),
-          detalles: listaParaGuardar
-        };
-      }
-      this.api
-        .PostCD(cab)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if (exito == 1) {
-              this.CerrarModales();
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroAgregado();
-            }
-            else {
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(0);
-              this.ActDesControles(2);
-            }
-
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
+    if (this.ocultarEs === 'no') {
+      listaParaGuardar = this.listaArchivosTabla.map(item => ({
+        det_doc_ruta: item.url,
+        det_doc_nombre: item.nombre,
+        det_doc_observacion: item.observacion === "" ? null : item.observacion,
+        det_doc_extension: item.extension,
+        det_doc_esactivo: item.estado
+      }));
+      cab =
+      {
+        cab_doc_id: id === 0 ? 0 : id,
+        cli_con_id: this.CabeceraForms.get('cli_con_id').value,
+        cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
+        cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
+        cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
+        cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
+        cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
+        cab_doc_secarga: this.CabeceraForms.get('cab_doc_secarga').value === true ? '1' : '0',
+        contid: Number(this.route.snapshot.paramMap.get('contid')) === 0 ? v : Number(this.route.snapshot.paramMap.get('contid')),
+        detalles: listaParaGuardar
+      };
+    } else {
+      listaParaGuardar = [];
+      cab =
+      {
+        cab_doc_id:id===0?0:id,
+        cli_con_id: this.CabeceraForms.get('cli_con_id').value,
+        cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
+        cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
+        cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion').value,
+        cab_doc_tipo: this.CabeceraForms.get('cab_doc_tipo').value,
+        cab_doc_esactivo: this.CabeceraForms.get('cab_doc_esactivo').value === true ? '1' : '0',
+        cab_doc_secarga: 'N',
+        contid: Number(this.route.snapshot.paramMap.get('contid')) === 0 ? v : Number(this.route.snapshot.paramMap.get('contid')),
+        detalles: listaParaGuardar
+      };
+    }
+    this.api
+      .PostCD(cab)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            this.CerrarModales();
+            this.ListarElementos(1);
+            this.CerrarAgregarEditarElemento();
+            this.EncerarComponentes();
+            this.TextoFiltro.patchValue('');
+            this.alerta.RegistroAgregado();
+          }
+          else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             this.ActDesControles(0);
             this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
-    
+          }
 
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          this.ActDesControles(0);
+          this.ActDesControles(2);
+          throw new Error(error);
+        })
+      )
+    .subscribe();
   }
 
   pdfSrc: string | undefined;
@@ -1224,26 +1151,10 @@ export class ClientecontratoComponent implements OnInit {
       this.TextoFiltro.patchValue('');
     }
     
-
-    // else {
-    //   this.valorPasar = 0;
-    //   this.ocultarEs = '';
-    /*
-          if (modalPreview) {
-            modalPreview.classList.remove('modal--show');
-          }
-    */
-    //   // luego borra la ruta
-    //   this.pdfSrc = "";
-
-    //   const modalAgregarEditar = document.getElementById('ModalAgregarEditarCabecera');
-    //   if (modalAgregarEditar) {
-    //     modalAgregarEditar.classList.remove('modal--show');
-    //   }
-    // }
   }
+
   cerrarModalesE() {
-   let contid = this.route.snapshot.paramMap.get('contid');
+    let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg'); 
     const modalPreview = document.getElementById('ModalEditarCabecera');
     if (contid && gesidg) {
@@ -1274,6 +1185,7 @@ export class ClientecontratoComponent implements OnInit {
       this.TextoFiltro.patchValue('');
     }
   }
+
   private mesesAbrev = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
   private formatearFecha(d: Date): string {
@@ -1282,6 +1194,7 @@ export class ClientecontratoComponent implements OnInit {
     const anio = d.getFullYear();
     return `${dia}-${mesAbrev}-${anio}`;
   }
+
   esGenerado(estado: string | null | undefined): boolean {
     return (estado ?? '').trim().toUpperCase() === 'GENERADO';
   }
@@ -1305,11 +1218,6 @@ export class ClientecontratoComponent implements OnInit {
 
     return fechaFormateada === hoyFormateada;
   }
-
-
-
-
-
 
   buscarCCE(v: number) {
     this.api
@@ -1345,10 +1253,7 @@ export class ClientecontratoComponent implements OnInit {
                 throw new Error(error);
               })
             )
-            .subscribe();
-
-
-
+          .subscribe();
         }),
         catchError((error) => {
           this.loading = false;
@@ -1357,7 +1262,8 @@ export class ClientecontratoComponent implements OnInit {
         })
       )
       .subscribe();
-  }
+
+    }
   banderaControldeCC = false;
   listaClienteContratos: number[] = []
   recuperarClicnotrato(numero: number) {
@@ -1370,9 +1276,6 @@ export class ClientecontratoComponent implements OnInit {
             this.listaClienteContratos.push(item.ests_id)
           }
           //console.log(this.listaClienteContratos)
-
-
-
         }),
         catchError((error) => {
           this.loading = false;
@@ -1416,6 +1319,7 @@ export class ClientecontratoComponent implements OnInit {
     this.listaArchivosTabla[index].estado = valor ? '1' : '0';
     console.log(this.listaArchivosTabla[index].estado);
   }
+
   valor: any[] = [];
   cargarEstadosXRol(valor: string) {
     this.api
@@ -1433,8 +1337,9 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   ListaEstadosRecuperados: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
 
@@ -1472,8 +1377,9 @@ export class ClientecontratoComponent implements OnInit {
           return this.ListaEstadosRecuperados;
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   LlamarCabeceraDocumento(valor: any) {
     console.log(valor)
     this.ListarGestores()
@@ -1495,16 +1401,14 @@ export class ClientecontratoComponent implements OnInit {
             this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
             this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
           }
-          if
-            (
+          if (
             this.estadoSeguimiento.ests_descripcion === 'GENERADO'
           ) {
             this.ocultarEs = 'no';
             this.CabeceraForms.get('cab_doc_secarga')?.patchValue(true);
           }
 
-          if
-            (
+          if (
             this.estadoSeguimiento.ests_descripcion === 'FIRMADO'
             || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS'
             || this.estadoSeguimiento.ests_descripcion === 'CAPACITACIÓN'
@@ -1520,11 +1424,11 @@ export class ClientecontratoComponent implements OnInit {
           setTimeout(() => {
             this.AbrirModalEditarCab(2);
           }, 0);
-        });
-
+        }
+      );
     }
-
   }
+
   //CabeceraR:Cabercera_DocumentosI;
   buscarCabecera(valor: number, tipo: number) {
     if (tipo === 1) {
@@ -1542,7 +1446,6 @@ export class ClientecontratoComponent implements OnInit {
   }
 
 }
-
 
 interface ArchivoTabla {
   nombre: string;
