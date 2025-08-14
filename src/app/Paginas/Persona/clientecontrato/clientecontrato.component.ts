@@ -1300,7 +1300,7 @@ export class ClientecontratoComponent implements OnInit {
                   this.CerrarAgregarEditarElemento();
                   this.EncerarComponentes();
                   this.TextoFiltro.patchValue('');
-                  this.alerta.RegistroActualizado();
+                  //this.alerta.RegistroActualizado();
                 }
                 else {
                   this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
