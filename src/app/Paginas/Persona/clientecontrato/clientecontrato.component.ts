@@ -922,6 +922,17 @@ export class ClientecontratoComponent implements OnInit {
       }
     }, 0);
   }
+  //ModalEditarCabecera
+  AbrirModalEditarCab(num: number) {
+    this.TituloSuscripcion = num === 1 ? 'Agregar' : 'Editar';
+    this.valorPasar = num; // Asegúrate de que el *ngIf se cumpla
+    setTimeout(() => {
+      const modal = document.getElementById('ModalEditarCabecera');
+      if (modal) {
+        modal.classList.add('modal--show');
+      }
+    }, 0);
+  }
 
   TipoArchivo: any[] = [
     { id: 1, name: 'IMAGEN', value: '1' },
@@ -1195,8 +1206,6 @@ export class ClientecontratoComponent implements OnInit {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
       this.buscarCCE(v)
 
-
-
     } else {
 
     }
@@ -1214,6 +1223,7 @@ export class ClientecontratoComponent implements OnInit {
       this.CerrarAgregarEditarElemento();
       this.TextoFiltro.patchValue('');
     }
+    
 
     // else {
     //   this.valorPasar = 0;
@@ -1232,6 +1242,22 @@ export class ClientecontratoComponent implements OnInit {
     //   }
     // }
   }
+  cerrarModalesE() {
+   let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg'); 
+    const modalPreview = document.getElementById('ModalEditarCabecera');
+    if (contid && gesidg) {
+      this.router.navigate(['/contrato']);
+    }
+    else if (modalPreview) {
+      modalPreview.classList.remove('modal--show');
+    }
+    else {
+      this.CerrarAgregarEditarElemento();
+      this.TextoFiltro.patchValue('');
+    }
+  }
+
   cerrarModales() {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');                                                                                                                                 // primero remueve la clase si el modal existe
@@ -1492,7 +1518,7 @@ export class ClientecontratoComponent implements OnInit {
           // this.CabeceraForms.get('cab_doc_observacion')?.patchValue(valor.observacion);
           this.buscarCabecera(valor.cli_con_id, 1);
           setTimeout(() => {
-            this.AbrirModalAgregarEditar(2);
+            this.AbrirModalEditarCab(2);
           }, 0);
         });
 
