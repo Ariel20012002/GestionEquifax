@@ -36,7 +36,7 @@ export class ClientecontratoComponent implements OnInit {
     const idges = this.route.snapshot.paramMap.get('idges');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
-    if (pnumerico && per && idges) {
+    if (pnumerico) {
       this.ListarCCS(pnumerico, 5);
       this.getContrato(pnumerico);
     }
@@ -424,11 +424,12 @@ export class ClientecontratoComponent implements OnInit {
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
     }
-    else if (pnumerico && per && idges) {
-      //this.router.navigate(['/contrato']);
-      
+    else if (pnumerico) {
+      this.router.navigate(['/contrato']);
+      /*
       this.EncerarComponentes();
       this.ListarCCS(pnumerico, 5);
+      */
     }
     else {
       this.router.navigate(['/contrato']);
@@ -439,7 +440,7 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
-    if (pnumerico && per && idges) {
+    if (pnumerico) {
       this.router.navigate(['/contrato']);
     }
   }
@@ -674,9 +675,9 @@ export class ClientecontratoComponent implements OnInit {
     let idges = this.route.snapshot.paramMap.get('idges');
     let per = this.route.snapshot.paramMap.get('per');
 
+    /*
     if (pnumerico && per && idges) {
       this.ResetClienteCForms();
-      /************ variables de Contenido ********** */
       this.loading = false;
 
       this.itemBusqueda.patchValue('');
@@ -684,17 +685,19 @@ export class ClientecontratoComponent implements OnInit {
 
       this.TituloFormulario = '';
     } else {
-      this.ResetClienteCForms();
-      /************ variables de Contenido ********** */
-      this.loading = false;
-
-      this.itemBusqueda.patchValue('');
-      this.txtBusqueda.patchValue('');
-
-      this.TituloFormulario = '';
-
-      this.ActDesControles(0);
+  
     }
+      */
+    this.ResetClienteCForms();
+    /************ variables de Contenido ********** */
+    this.loading = false;
+
+    this.itemBusqueda.patchValue('');
+    this.txtBusqueda.patchValue('');
+
+    this.TituloFormulario = '';
+
+    this.ActDesControles(0);
   }
 
   ResetearModalCabeceraDetalle() {
@@ -1202,7 +1205,7 @@ export class ClientecontratoComponent implements OnInit {
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
     } 
-    else if (pnumerico && per && idges) {
+    else if (pnumerico) {
       this.router.navigate(['/contrato']);
     } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
