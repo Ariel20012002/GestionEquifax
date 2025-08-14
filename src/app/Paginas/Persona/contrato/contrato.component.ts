@@ -61,13 +61,24 @@ export class ContratoComponent implements OnInit {
     this.ListarGestores();
 
     this.ContratoForms.get('tplea_id')?.valueChanges.subscribe((valor) => {
-      if (!valor || valor === 0) {
-        this.OcultarReferido = true; // Nada seleccionado, ocultar
-        return;
-      }
 
-      const tipoSeleccionado = this.ListaTiposLead.find(t => t.tplea_id == valor);
-      this.OcultarReferido = !tipoSeleccionado || tipoSeleccionado.tplea_descripcion?.toUpperCase() === 'OFICINA';
+      const tipo = this.ListaTiposLead.find(t => t.tplea_id == valor);
+      const esOficina = tipo?.tplea_descripcion?.toUpperCase() === 'OFICINA';
+
+      this.OcultarReferido = !tipo || esOficina;
+
+      if (esOficina) {
+        // guarda y limpia
+        this.ultimoReferido = this.ContratoForms.get('cont_referido')?.value ?? null;
+        this.ContratoForms.patchValue({ cont_referido: '' }, { emitEvent: false });
+        this.ContratoForms.get('cont_referido')?.markAsPristine();
+        this.ContratoForms.get('cont_referido')?.markAsUntouched();
+      } else {
+        // si quieres restaurar el último valor al salir de OFICINA, descomenta:
+        // if (this.ultimoReferido !== null) {
+        //   this.ContratoForms.patchValue({ cont_referido: this.ultimoReferido }, { emitEvent: false });
+        // }
+      }
     });
 
     this.DireccionesForms.get('pais_id')?.valueChanges.subscribe(pais_id => {
@@ -130,6 +141,7 @@ export class ContratoComponent implements OnInit {
     return elemento.men_url === 'contrato';
   }) as ResultadoMenuI;
   Rol: string = this.Usuario.ges_rol;
+  private ultimoReferido: string | null = null;
 
   ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
   RangoDatos: number = Number(this.Usuario.usr_rango_datos);
@@ -296,15 +308,15 @@ export class ContratoComponent implements OnInit {
         map((tracks) => {
           this.ListaTiposLead = tracks['data'];
 
-          if (tplea_idSeleccionado !== undefined) {
-            const tipoSeleccionado = this.ListaTiposLead.find(t => t.tplea_id == tplea_idSeleccionado);
-
-            // Mostrar referido solo si es EQUIFAX y en modo Visualizar o Editar
-            const esEquifax = tipoSeleccionado?.tplea_descripcion?.toUpperCase() === 'EQUIFAX';
-            const esVisualizarOEditar = this.TituloFormulario === 'Visualizar' || this.TituloFormulario === 'Editar';
-
-            this.OcultarReferido = !(esEquifax && esVisualizarOEditar);
+          const idActual = tplea_idSeleccionado ?? this.ContratoForms.get('tplea_id')?.value;
+          const tipo = this.ListaTiposLead.find(t => t.tplea_id == idActual);
+          const esOficina = tipo?.tplea_descripcion?.toUpperCase() === 'OFICINA';
+          this.OcultarReferido = !tipo || esOficina;
+          if (esOficina) {
+            this.ultimoReferido = this.ContratoForms.get('cont_referido')?.value ?? null;
+            this.ContratoForms.patchValue({ cont_referido: '' }, { emitEvent: false });
           }
+
         }),
         catchError((error) => {
           this.loading = false;
