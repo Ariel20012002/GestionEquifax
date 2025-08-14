@@ -15,6 +15,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './gestionesrealizadas.component.html',
   styleUrl: './gestionesrealizadas.component.css'
 })
+
 export class GestionesrealizadasComponent implements OnInit {
   constructor(
     private api: ApiService,
@@ -328,7 +329,6 @@ export class GestionesrealizadasComponent implements OnInit {
     const ThNombreComercial = document.getElementById(
       'ThNombreComercial'
     ) as HTMLInputElement;
-
 
     ThNombre.style.color = '';
     ThIdentificacion.style.color = '';

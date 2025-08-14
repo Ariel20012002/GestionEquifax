@@ -1461,9 +1461,8 @@
                                         <th>Estado</th>
                                         <th>Gestor</th>
                                         <th>Servicio</th>
-                                        <th>Ultima Gestion</th>
-                                        <th>Rango Edad</th>
-                                        <th>Cliente_Contrato_Id</th>
+                                        <th>Fec. Asignación</th>
+                                        <th>Ultima Gestión</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1489,11 +1488,14 @@
                                         <td>{{datos.estado_per}}</td>
                                         <td>{{datos.gestor}}</td>
                                         <td>{{datos.servicio}}</td>
-                                        <td>{{datos.ultima_gestion == null || datos.ultima_gestion ==
+                                        <td>
+                                            {{datos.pgs_fecha_in == null || datos.pgs_fecha_in ==
+                                            ''?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
+                                        </td>
+                                        <td>
+                                            {{datos.ultima_gestion == null || datos.ultima_gestion ==
                                             ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
                                         </td>
-                                        <td>{{datos.edad_per}}</td>
-                                        <td>{{datos.cli_con_id===null?'':datos.cli_con_id}}</td>
                                     </tr>
                                 </tbody>
                             </table>

@@ -44,6 +44,7 @@ import {
   templateUrl: './contratosporgenerar.component.html',
   styleUrl: './contratosporgenerar.component.css'
 })
+
 export class ContratosporgenerarComponent implements OnInit {
 
   constructor(
