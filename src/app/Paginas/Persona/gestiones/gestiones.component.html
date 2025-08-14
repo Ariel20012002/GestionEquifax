@@ -1463,6 +1463,7 @@
                                         <th>Servicio</th>
                                         <th>Ultima Gestion</th>
                                         <th>Rango Edad</th>
+                                        <th>Cliente_Contrato_Id</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1492,6 +1493,7 @@
                                             ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
                                         </td>
                                         <td>{{datos.edad_per}}</td>
+                                        <td>{{datos.cli_con_id===null?'':datos.cli_con_id}}</td>
                                     </tr>
                                 </tbody>
                             </table>

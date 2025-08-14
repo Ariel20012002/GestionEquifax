@@ -237,6 +237,7 @@
                                         <th class="OcultarMax450px">Fecha Gestion</th>
                                         <th class="OcultarMax450px">Detalle</th>
                                         <th class="OcultarMax450px">Asignado</th>
+                                        <th class="OcultarMax450px">ID.Cliente Contrato</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -263,6 +264,7 @@
                                         <th>{{datos.Gestion.gest_llam_fecha_gestion==null?null:Fechas.fechaCortaAbt(datos.Gestion.gest_llam_fecha_gestion)}}</th>
                                         <th>{{datos.Gestion.gest_detalle}}</th>
                                         <th>{{datos.Asignado}}</th>
+                                        <th>{{datos.Gestion.cli_con_id===null?'':datos.Gestion.cli_con_id}}</th>
                                     </tr>
                                 </tbody>
                             </table>

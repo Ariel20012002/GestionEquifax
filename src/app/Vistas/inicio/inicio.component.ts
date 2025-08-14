@@ -1,14 +1,14 @@
-import { 
+import {
   AfterViewInit,
   Component,
   Injectable,
   OnDestroy,
   OnInit,
   ViewChild,
- } from '@angular/core';
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import { ResultadoServicioI } from '../../Modelos/login.interface';
+import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI, ResultadoServicioI } from '../../Modelos/login.interface';
 import { Fechas } from '../../Control/Fechas';
 import { ApiService } from '../../service/api.service';
 import { Alertas } from '../../Control/Alerts';
@@ -37,7 +37,7 @@ export class InicioComponent implements OnInit {
     private router: Router,
     private cookeService: CookieService,
     private route: ActivatedRoute
-  ) {}
+  ) { }
   PaginaActual: any;
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
@@ -55,6 +55,18 @@ export class InicioComponent implements OnInit {
       };
     }
   }
+   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
+  Usuario: ResultadoGestorI = this.permisos.gestor;
+  // Menu: ResultadoMenuI[] = this.permisos.menu;
+  // PaginaActual2: ResultadoMenuI = this.Menu.find((elemento) => {
+  //   return elemento.men_url === 'gestionesrealizadas';
+  // }) as ResultadoMenuI;
+  ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
+  RangoDatos: number = Number(this.Usuario.usr_rango_datos);
+  // LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
+  // PaginaNombre: string = this.PaginaActual.men_descripcion;
+  loading: boolean = false;
+
 
   ///////////////////////////////////////   ANIMACION IMAGEN    //////////////////////////////////////////////////
   imageUrls: string[] = [
@@ -156,5 +168,5 @@ export class InicioComponent implements OnInit {
       this.router.navigate(['/inicio']);
     }
   }
-  
+
 }

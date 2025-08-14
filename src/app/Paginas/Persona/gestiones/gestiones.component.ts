@@ -629,7 +629,6 @@ SeleccionarServico()
       datos.per_id_ultima_gestion
     ]);
   }
-
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaGestionar: any[] = [];
   FraccionDatos: number = 0;
@@ -647,8 +646,6 @@ SeleccionarServico()
       this.FraccionDatos = 0;
     }
     let datos = this.BuscarForms.value;
-    console.log(datos)
-
     let filtro: FiltroAsignacionesGestoresGestion = {
       identificacion: (datos.identificacion == ''
         ? '0'
@@ -2934,7 +2931,6 @@ SeleccionarServico()
       .pipe(
         map((tracks) => {
           this.ListaTipos = tracks['data'];
-          console.log(this.ListaTipos);
         }),
         catchError((error) => {
           this.loading = false;
