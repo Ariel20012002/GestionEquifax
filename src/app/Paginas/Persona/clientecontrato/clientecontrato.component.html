@@ -16,13 +16,19 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="CerrarListaElemento()">
+                                <button class="btnHome" (click)="CerrarListaElemento()" ngbTooltip="Volver">
                                     <i class="fa-solid fa-house"></i>
                                 </button>
                             </div>
                             <div class="btn-group float-right" role="group">
+                                <button type="button" class="btnAgregar ml-1" data-toggle="dropdown"
+                                    (click)="CambiarEstado()" ngbTooltip="Cambiar Estado">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </button>
+                            </div>
+                            <div class="btn-group float-right" role="group">
                                 <button type="button" class="btnFilter ml-1" data-toggle="dropdown"
-                                    (click)="VerContrato()">
+                                    (click)="VerContrato()" ngbTooltip="Información del Contrato">
                                     <i class="bi bi-info-circle"></i>
                                 </button>
                             </div>
@@ -91,21 +97,23 @@
 
                                                 <div class="row mb-2">
                                                     <div class="col-sm-6">
-                                                        <strong>Monto:</strong> <span class="text-muted"> {{
-                                                            contrato.cont_monto }}</span><br />
+                                                        <strong>Forma de Pago:</strong> <span class="text-muted"> {{
+                                                            contrato.cont_formapago == 1 ? 'EFECTIVO' : contrato.cont_formapago == 2 ? 'TARJETA DE CREDITO' : contrato.cont_formapago == 3 ? 'TARJETA DE DEBITO' : contrato.cont_formapago == 4 ? 'TRANS. BANCARIA' : contrato.cont_formapago == 5 ? 'CHEQUE' : contrato.cont_formapago == 6 ? 'PAGO EN LINEA' : 'OTRO' }}</span><br />
                                                         <strong>Razón Social:</strong> <span class="text-muted"> {{
                                                             contrato.cont_razonsocial }}</span><br />
-                                                        <strong>Referencia:</strong> <span class="text-muted"> {{
-                                                            contrato.cont_referencia }}</span><br />
+                                                        <strong>Fecha Creacion Contrato:</strong> <span class="text-muted"> 
+                                                            {{Fechas.fechaCortaAbt(contrato.cont_fecha_in)}}</span><br />
                                                         <strong>RUC:</strong> <span class="text-muted"> {{
                                                             contrato.cont_ruc }}</span>
                                                     </div>
 
                                                     <div class="col-sm-6">
-                                                        <strong>Tipo Plan:</strong> <span class="text-muted"> {{
-                                                            contrato.cont_tipoplan }}</span><br />
-                                                        <strong>Descripcion:</strong> <span class="text-muted"> {{
-                                                            contrato.tplea_descripcion }}</span>
+                                                        <strong>Tipo de Servicio:</strong> <span class="text-muted"> {{
+                                                            contrato.tippserv_nombre }}</span><br />
+                                                        <strong>Servicio:</strong> <span class="text-muted"> {{
+                                                            contrato.serv_nombre }}</span><br />
+                                                        <strong>Producto:</strong> <span class="text-muted"> {{
+                                                            contrato.prodserv_nombre }}</span>
                                                     </div>
                                                 </div>
 
@@ -763,33 +771,40 @@
 
                                         <div class="row mb-2">
                                             <div class="col-sm-6">
-                                                <strong>Monto:</strong> <span class="text-muted"> {{
-                                                    contrato.cont_monto }}</span><br />
                                                 <strong>Razón Social:</strong> <span class="text-muted"> {{
                                                     contrato.cont_razonsocial }}</span><br />
-                                                <strong>Referencia:</strong> <span class="text-muted"> {{
-                                                    contrato.cont_referencia }}</span><br />
+                                                <strong>Fecha Creacion Contrato:</strong> <span class="text-muted"> 
+                                                    {{Fechas.fechaCortaAbt(contrato.cont_fecha_in)}}</span><br />
                                                 <strong>RUC:</strong> <span class="text-muted"> {{
                                                     contrato.cont_ruc }}</span>
                                             </div>
 
                                             <div class="col-sm-6">
-                                                <strong>Tipo Plan:</strong> <span class="text-muted"> {{
-                                                    contrato.cont_tipoplan }}</span><br />
-                                                <strong>Descripcion:</strong> <span class="text-muted"> {{
+                                                <strong>Tipo de Servicio:</strong> <span class="text-muted"> {{
+                                                    contrato.tippserv_nombre }}</span><br />
+                                                <strong>Servicio:</strong> <span class="text-muted"> {{
+                                                    contrato.serv_nombre }}</span><br />
+                                                <strong>Producto:</strong> <span class="text-muted"> {{
+                                                    contrato.prodserv_nombre }}</span><br />
+                                                <strong>Tipo de Lead:</strong> <span class="text-muted"> {{
                                                     contrato.tplea_descripcion }}</span>
                                             </div>
                                         </div>
 
                                         <div class="row mb-2">
                                             <div class="col-sm-6">
-                                                <strong>Tipo Lead:</strong> <span class="text-muted"> {{
-                                                    contrato.tplea_descripcion }}</span><br />
                                                 <strong>Forma de Pago:</strong> <span class="text-muted"> {{
-                                                    contrato.cont_formapago }}</span><br />
+                                                    contrato.cont_formapago == 1 ? 'EFECTIVO' : contrato.cont_formapago == 2 ? 'TARJETA DE CREDITO' : contrato.cont_formapago == 3 ? 'TARJETA DE DEBITO' : contrato.cont_formapago == 4 ? 'TRANS. BANCARIA' : contrato.cont_formapago == 5 ? 'CHEQUE' : contrato.cont_formapago == 6 ? 'PAGO EN LINEA' : 'OTRO' }}</span><br />
                                                 <strong>Gestor que genero el contrato:</strong> <span
                                                     class="text-muted"> {{
                                                     contrato.gestorquegenera }}</span><br />
+                                            </div>
+
+                                            <div class="col-sm-6">
+                                                <strong>Calificador:</strong> <span class="text-muted"> {{
+                                                    contrato.calif_calificacion  }}</span><br />
+                                                <strong>Score:</strong> <span class="text-muted"> {{
+                                                    contrato.sco_score }}</span><br />
                                             </div>
                                         </div>
                                     </div>

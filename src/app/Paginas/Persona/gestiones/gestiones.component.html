@@ -281,7 +281,10 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h6>Estado: {{PersonaInf?.per_estado}}</h6>
+                                                                <h6>Estado: {{ PersonaInf?.per_estado && PersonaInf?.per_estado.trim() !== "" 
+                                                                    ? PersonaInf.per_estado 
+                                                                    : 'No seleccionado' }}
+                                                                </h6>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -767,7 +770,7 @@
                                                                                                     <strong>Tipo de
                                                                                                         Servicio:</strong>
                                                                                                     {{
-                                                                                                    InformacionForms.get('tipo_servicio')?.value
+                                                                                                        InformacionForms.get('tipo_servicio')?.value
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
@@ -775,7 +778,7 @@
                                                                                                 <span title="Servicio">
                                                                                                     <strong>Servicio:</strong>
                                                                                                     {{
-                                                                                                    InformacionForms.get('servicio')?.value
+                                                                                                        InformacionForms.get('servicio')?.value
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
@@ -783,8 +786,8 @@
                                                                                                 <span title="Gestor">
                                                                                                     <strong>Gestor:</strong>
                                                                                                     {{
-                                                                                                    Usuario.ges_nombres+'
-                                                                                                    '+Usuario.ges_apellidos
+                                                                                                        Usuario.ges_nombres+'
+                                                                                                        '+Usuario.ges_apellidos
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
@@ -813,14 +816,14 @@
                                                                                     <br>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card-footer"
+                                                                            <div class="card-footer" 
                                                                                 style="max-height: 50px;"
                                                                                 *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
                                                                                     && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACIÓN'
                                                                                     && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
                                                                                     <div class="form-group">
-                                                                                        <a class="btn btn-sm btn-info"
+                                                                                        <a class="btn btn-sm btn-info" hidden
                                                                                             (click)="AbrirModalGestionReciente()">
                                                                                             <i
                                                                                                 class="fa-solid fa-circle-info"></i>
@@ -848,7 +851,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Contesta">
-                                                                                                <small>*</small><strong>Contesta:</strong>
+                                                                                                <small>* </small><strong>Contesta:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -875,7 +878,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="C.Servicio">
-                                                                                                <strong>Cuenta con el servicio:</strong>
+                                                                                                <small>* </small><strong>Cuenta con el servicio:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -893,7 +896,7 @@
                                                                                             <Section>
                                                                                                 <div class="error-message"
                                                                                                     *ngIf="GestionLlamadaForms.get('gest_cuentaCservicio')?.hasError('required') 
-                                                                                                && GestionLlamadaForms.get('gest_cuentaCservicio')?.touched">
+                                                                                                    && GestionLlamadaForms.get('gest_cuentaCservicio')?.touched">
                                                                                                     <span
                                                                                                         style="color: brown;">*Campo
                                                                                                         obligatorio.</span>
@@ -904,14 +907,13 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="QueServicio">
-                                                                                                <small>*</small><strong>Que
+                                                                                                <small>* </small><strong>Que
                                                                                                 Servicio:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="gest_servicioTid">
-                                                                                                <option value="0" disabled
-                                                                                                    selected>
+                                                                                                <option value="0" disabled>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
@@ -938,7 +940,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Califica">
-                                                                                                <small>*</small><strong>Califica:</strong>
+                                                                                                <small>* </small><strong>Califica:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -967,7 +969,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Calificador">
-                                                                                                <strong>Calificador:</strong>
+                                                                                                <small>* </small><strong>Calificador:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -1001,7 +1003,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Score">
-                                                                                                <strong>Score:</strong>
+                                                                                                <small>* </small><strong>Score:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -1034,7 +1036,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
-                                                                                                <strong>Estado:</strong>
+                                                                                                <small>* </small><strong>Estado:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -1097,7 +1099,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Producto">
-                                                                                                <strong>Producto Servicio:</strong>
+                                                                                                <small>* </small><strong>Producto Servicio:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -1131,7 +1133,7 @@
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Plan">
-                                                                                                <strong>Plan Servicio:</strong>
+                                                                                                <small>* </small><strong>Plan Servicio:</strong>
                                                                                             </span>
                                                                                             <select style="height: 35px;"
                                                                                                 class="form-select"
@@ -1166,7 +1168,7 @@
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Detalle de Gestion">
-                                                                                                <strong>Detalle de Gestion:</strong>
+                                                                                                <small>* </small><strong>Detalle de Gestion:</strong>
                                                                                             </span>
                                                                                             <textarea type="text"
                                                                                                 class="form-control"
@@ -1317,7 +1319,6 @@
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Estado Contribuyente">
-                                                                                                <small>*</small>
                                                                                                 <strong>Estado
                                                                                                 Contribuyente:</strong>
                                                                                             </span>

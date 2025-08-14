@@ -119,7 +119,7 @@
                                                                         <strong>Tipo de
                                                                             Servicio:</strong>
                                                                         {{
-                                                                        InformacionForms.get('tipo_servicio')?.value
+                                                                            InformacionForms.get('tipo_servicio')?.value
                                                                         }}
                                                                     </span>
                                                                 </div>
@@ -127,7 +127,7 @@
                                                                     <span title="Servicio">
                                                                         <strong>Servicio:</strong>
                                                                         {{
-                                                                        InformacionForms.get('servicio')?.value
+                                                                            InformacionForms.get('servicio')?.value
                                                                         }}
                                                                     </span>
                                                                 </div>
@@ -931,12 +931,12 @@
                                                                     <span>&nbsp;Teléfono&nbsp;</span>
                                                                     <i class="fa-solid fa-phone-volume"></i>
                                                                 </a>
-                                                                <!-- <a class="btn btn-sm btn-info ml-2 mb-2"
-
+                                                                <a class="btn btn-sm btn-info ml-2 mb-2"
+                                                                    (click)="AbrirModalInformacionCliente(0)"
                                                                     ngbTooltip="Informacion Cli.">
                                                                     <i class="fa-solid fa-circle-info"></i>
                                                                     <span>&nbsp;Informacion Cli.&nbsp;</span>
-                                                                </a> -->
+                                                                </a>
                                                             </div>
                                                         </small>
                                                     </div>
@@ -1571,6 +1571,203 @@
 <section class="modal frente" id="ModalInformacionCliente">
     <div class="modal__container ">
         <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+            <button type="button" (click)="CerrarModalInformacionCliente()" class="btn btn-close float-right"></button>
+            <h2 class="modal__title Centrar">Información del Cliente</h2>
+            <br>
+            <div class="card-header">
+                <section class="row">
+                    <br>
+                    <h3 class="modal__title Centrar"><i>Datos Personales</i></h3>
+                    <div class="col-lg-12">
+                        <br>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Tipo de Identificacion:&nbsp;</span>
+                                    <span>&nbsp;{{PersonaInf?.per_idtipodeidentificacion  == 1 ? 'Cedula' : PersonaInf?.per_idtipodeidentificacion == 2 ? 'Ruc' : 'Pasaporte' }}&nbsp;</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Cedula:&nbsp;</span>
+                                    <span>&nbsp;{{PersonaInf?.per_identificacion}}&nbsp;</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Nombres:&nbsp;</span>
+                                    <span>&nbsp;{{PersonaInf?.per_nombrecompleto}}&nbsp;</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Fecha de Nacimiento:&nbsp;</span>
+                                    <span>
+                                        &nbsp;
+                                            {{
+                                                Fechas.fechaCortaAbt(PersonaInf?.per_fechanacimiento)
+                                            }}
+                                        &nbsp;
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Genero:&nbsp;</span>
+                                    <span>&nbsp;{{PersonaInf?.per_genero  == '1' ? 'Hombre' :  PersonaInf?.per_genero == '2' ? 'Mujer' : 'No responder'}}&nbsp;</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Estado Civil:&nbsp;</span>
+                                    <span>&nbsp;{{
+                                        PersonaInf?.per_idestadocivil  == '1' ? 'Soltero/a' 
+                                        : PersonaInf?.per_idestadocivil == '2' ? 'Casado/a' 
+                                        : PersonaInf?.per_idestadocivil == '3' ? 'Divorciado/a' 
+                                        : PersonaInf?.per_idestadocivil == '4' ? 'Viudo/a'
+                                        : PersonaInf?.per_idestadocivil == '5' ? 'Union-Libre'
+                                        : 'No especificado'}}&nbsp;
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Estado de Gestion:&nbsp;</span>
+                                    <span>
+                                        <span>
+                                            &nbsp;
+                                                {{
+                                                    PersonaInf?.per_estado
+                                                    && PersonaInf?.per_estado.trim() !== "" 
+                                                    ? PersonaInf?.per_estado
+                                                    : 'No seleccionado'
+                                                }}
+                                            &nbsp;
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;¿Es vendido?:&nbsp;</span>
+                                    <span>
+                                        <span>&nbsp;{{PersonaInf?.per_esvendido == '1' ? 'Si'
+                                        : 'No'}}&nbsp;</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="card-header">
+                <section class="row">
+                    <h3 class="modal__title Centrar"><i>Informacion RUC</i></h3>
+                    <br>
+                    <div class="col-lg-12">
+                        <br>
+                        <div class="row">
+                            <div class="col-lg-10">
+                                <div class="form-group">
+                                    <span>&nbsp;Actividad Completa:&nbsp;</span>
+                                    <span>
+                                        &nbsp;
+                                        {{
+                                            InformacionRUCInf?.infosri_actividadeconomica
+                                            && InformacionRUCInf?.infosri_actividadeconomica.trim() !== "" 
+                                                ? InformacionRUCInf?.infosri_actividadeconomica
+                                                : 'No seleccionado'
+                                        }}
+                                        &nbsp;
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Nombre Comercial:&nbsp;</span>
+                                    <span>
+                                        <span>
+                                            &nbsp;
+                                            {{
+                                                InformacionRUCInf?.infosri_nombrecomercial
+                                                && InformacionRUCInf?.infosri_nombrecomercial.trim() !== "" 
+                                                ? InformacionRUCInf?.infosri_nombrecomercial
+                                                : '-'
+                                            }}
+                                            &nbsp;</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Identificacion Rep. Legal:&nbsp;</span>
+                                    <span>
+                                        <span>
+                                            &nbsp;
+                                            {{
+                                                InformacionRUCInf?.infosri_cedulareplegal
+                                                && InformacionRUCInf?.infosri_cedulareplegal.trim() !== "" 
+                                                ? InformacionRUCInf?.infosri_cedulareplegal
+                                                : '-'
+                                            }}
+                                            &nbsp;
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Representante Legal:&nbsp;</span>
+                                    <span>
+                                        <span>
+                                            &nbsp;
+                                            {{
+                                                InformacionRUCInf?.infosri_nombrereplegal
+                                                && InformacionRUCInf?.infosri_nombrereplegal.trim() !== "" 
+                                                ? InformacionRUCInf?.infosri_nombrereplegal
+                                                : '-'
+                                            }}
+                                            &nbsp;
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Estado RUC:&nbsp;</span>
+                                    <span>
+                                        <span>&nbsp;{{InformacionRUCInf?.infosri_estadoruc}}&nbsp;</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Tipo de Contribuyente:&nbsp;</span>
+                                    <span>
+                                        <span>&nbsp;{{InformacionRUCInf?.infosri_tipocontribuyente == 1 ? 'SOCIEDAD' :  InformacionRUCInf?.infosri_tipocontribuyente== 2 ? 'PERSONA NATURAL' : 'OTROS'}}&nbsp;</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Regimen:&nbsp;</span>
+                                    <span>
+                                        <span>&nbsp;{{InformacionRUCInf?.infosri_regimen == 1 ? 'GENERAL' : 'RIMPE'}}&nbsp;</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <span>&nbsp;Categoria:&nbsp;</span>
+                                    <span>
+                                        <span>&nbsp;{{InformacionRUCInf?.infosri_categoria == 1 ? 'NEGOCIO POPULAR' : 'EMPRENDEDOR'}}&nbsp;</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
 
         </div>
     </div>
