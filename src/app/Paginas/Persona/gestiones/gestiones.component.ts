@@ -1628,6 +1628,8 @@ export class GestionesComponent implements OnInit {
 
     const servicioId = datos.gest_servicioTid;
     const prodservId = datos.prodserv_id;
+        this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId)
+    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id)
 
     this.ListarProducto(servicioId).add(() => {
        this.ListarPlan(prodservId).add(() => {
