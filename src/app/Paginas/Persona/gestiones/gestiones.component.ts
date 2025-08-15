@@ -70,6 +70,14 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           if (Number(tracks.data.exito) === 404) {
             this.AbrirModalInsertPeople(datos.identificacion, Number(datos.servicio), Number(datos.tipo));
+              this.consultarServicioR(Number(datos.servicio).toString(), (dato) => {
+              this.InformacionForms.patchValue({
+                tipo_servicio: dato.tippserv_nombre,
+                servicio: dato.serv_nombre,
+                descripcion: dato.serv_descripcion,
+              });
+            });
+
           } else {
             const v: DataRoot = tracks.data.data;
             this.ListaTelefonos = v.informacionExterna.telefonos;
@@ -77,6 +85,7 @@ export class GestionesComponent implements OnInit {
             this.ListaCorreos = v.informacionExterna.correos;
             this.PersonaInf = v.informacionInterna;
             this.AsignacionInf = v.informacionpsg;
+            console.log(this.AsignacionInf.serv_id+'.........................')
             this.Persona = this.PersonaInf!.per_nombrecompleto;
             this.consultarServicioR(this.AsignacionInf.serv_id.toString(), (dato) => {
               this.InformacionForms.patchValue({
@@ -350,6 +359,7 @@ export class GestionesComponent implements OnInit {
 
   busquedaForms = new FormGroup({
     identificacion: new FormControl('', Validators.required),
+    tipoServicio: new FormControl(0, Validators.required),
     servicio: new FormControl(0, Validators.required),
     tipo: new FormControl(0, Validators.required)
   });
@@ -503,8 +513,6 @@ SeleccionarServico()
 {
       let gest_servicioTid = this.GestionLlamadaForms.get('gest_servicioTid')?.value;
       this.ListaProductos = [];
-      
-
     if (gest_servicioTid) {
       this.ListarProducto(gest_servicioTid);
     }
@@ -930,6 +938,8 @@ SeleccionarServico()
     this.PersonaForms.get('servicio').patchValue(servicio);
     this.PersonaForms.get('gestor').patchValue(Number(this.Usuario.ges_id));
     this.PersonaForms.get('per_idtipodeidentificacion').patchValue(tipo.toString());
+    this.ListarServicioObjeto(servicio);
+    
 
     (<HTMLElement>document.getElementById('ModalInsertPeople')).classList.add(
       'modal--show'
@@ -2568,6 +2578,49 @@ SeleccionarServico()
       this.ListarProvincia(pais_id!.toString());
     }
   }
+  SeleccionarTipoS() {
+  const tips_id = Number(this.busquedaForms.get('tipoServicio')?.value);
+  // limpiar el combo dependiente (servicios), NO ListaTipos
+  this.ListaSb = [];
+  this.busquedaForms.patchValue({ servicio: 0 });
+
+  if (tips_id > 0) {
+    this.ListarServicioObjeto(tips_id);
+  }
+}
+  ListaTipos: Tipo_ServicioI[] = [];
+  ListaSb:ServicioI[] = [];
+  ListarServicioObjeto(valor: number) {
+  this.loading = true;
+  this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
+    .pipe(
+      map(tracks => {
+        this.ListaSb = tracks['data'];
+        console.log(this.ListaSb);
+      }),
+      catchError(error => {
+        this.alerta.ErrorAlRecuperarElementos();
+        throw error;
+      }),
+    )
+    .subscribe();
+}
+  ListarTipoS() {
+    this.ListaEstado = [];
+    this.api
+      .GetTipoServicioFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaTipos = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
 
   ProvinciaList: any[] = [];
   ListarProvincia(pais_id: string) {
@@ -2838,10 +2891,10 @@ SeleccionarServico()
                   this.TodasServicioList = this.TodasServicioList.filter(f=>f.tippserv_id===Number(this.busquedaForms.get('servicio')?.value));
             }else
             {
-              this.buscarTipoServicio(this.AsignacionInf.serv_id);
+              console.log(this.AsignacionInf)
+              //this.buscarTipoServicio(this.AsignacionInf.serv_id);
             }
-          //this.TodasServicioList = this.TodasServicioList.filter(f=>f.tippserv_id===Number(this.busquedaForms.get('servicio')?.value));
-          //this.ListarTipoS();
+        
         })
       )
       .subscribe();
@@ -2923,23 +2976,7 @@ SeleccionarServico()
       )
       .subscribe();
   }
-  ListaTipos: Tipo_ServicioI[] = [];
-  ListarTipoS() {
-    this.ListaEstado = [];
-    this.api
-      .GetTipoServicioFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.ListaTipos = tracks['data'];
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
-  }
+  
   idtipoServicio = 0;
   buscarTipoServicio(idServicio: number) {
     this.api

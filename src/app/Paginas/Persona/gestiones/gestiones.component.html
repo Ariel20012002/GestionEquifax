@@ -131,7 +131,10 @@
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary w-100">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title"><strong>{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</strong></h3>
+                                                <h3 class="card-title"><strong>{{PersonaInf===null?'Datos
+                                                        Busqueda':PersonaInf.per_esempresa==='0'?'Datos
+                                                        Personales':PersonaInf.per_esempresa==='1'?'Datos de la
+                                                        Empresa':''}}</strong></h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -201,9 +204,11 @@
                                                                 <h6>
                                                                     <small class=""><strong>F. Nacimiento</strong>:
                                                                         {{
-                                                                            per.per_fechanacimiento && fechas.fechaCortaAbt(per.per_fechanacimiento) !== '31-Dic-1969'
-                                                                            ? fechas.fechaCortaAbt(per.per_fechanacimiento)
-                                                                            : 'No disponible'
+                                                                        per.per_fechanacimiento &&
+                                                                        fechas.fechaCortaAbt(per.per_fechanacimiento)
+                                                                        !== '31-Dic-1969'
+                                                                        ? fechas.fechaCortaAbt(per.per_fechanacimiento)
+                                                                        : 'No disponible'
                                                                         }}
                                                                     </small>
                                                                 </h6>
@@ -281,8 +286,9 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h6>Estado: {{ PersonaInf?.per_estado && PersonaInf?.per_estado.trim() !== "" 
-                                                                    ? PersonaInf.per_estado 
+                                                                <h6>Estado: {{ PersonaInf?.per_estado &&
+                                                                    PersonaInf?.per_estado.trim() !== ""
+                                                                    ? PersonaInf.per_estado
                                                                     : 'No seleccionado' }}
                                                                 </h6>
                                                             </div>
@@ -299,9 +305,11 @@
                                                                     <small class=""><strong>F.Creacion</strong>:
                                                                         <!-- {{fechas.fechaCortaAbt(per.per_fecha_creacion)==='31-Dic-1969'?'':fechas.fechaCortaAbt(per.per_fecha_creacion)}} -->
                                                                         {{
-                                                                            per.per_fecha_creacion && fechas.fechaCortaAbt(per.per_fecha_creacion) !== '31-Dic-1969'
-                                                                            ? fechas.fechaCortaAbt(per.per_fecha_creacion)
-                                                                            : 'No disponible'
+                                                                        per.per_fecha_creacion &&
+                                                                        fechas.fechaCortaAbt(per.per_fecha_creacion) !==
+                                                                        '31-Dic-1969'
+                                                                        ? fechas.fechaCortaAbt(per.per_fecha_creacion)
+                                                                        : 'No disponible'
                                                                         }}
                                                                     </small>
                                                                 </h6>
@@ -357,7 +365,8 @@
                                                             Actividad Economica
                                                         </a>
 
-                                                        <a *ngIf="ListaGestionesAnt?.length > 0" class="btn btn-sm btn-info mb-2"
+                                                        <a *ngIf="ListaGestionesAnt?.length > 0"
+                                                            class="btn btn-sm btn-info mb-2"
                                                             (click)="AbrirModalGestionesAnteriores()">
                                                             <i class="fa-solid fa-clock-rotate-left"></i>
                                                             Gestiones Realizadas
@@ -367,13 +376,12 @@
                                                 </div>
                                                 <ng-template #sinPersona>
                                                     <form [formGroup]="busquedaForms">
-                                                        <div class="row g-2 align-items-end">
-                                                            <!-- Columna 1: Identificación -->
-                                                            <div class="col-12 col-md-5">
+
+                                                        <div class="row">
+                                                            <div class="col-12 col-md-5 col-lg-3">
                                                                 <div class="input-group input-group-sm">
                                                                     <span class="input-group-text fw-semibold">
-                                                                        <i class="fas fa-id-card me-1"></i>
-                                                                        Identificación
+                                                                        Id
                                                                     </span>
                                                                     <input id="txtidentificacion" type="text"
                                                                         class="form-control"
@@ -381,31 +389,55 @@
                                                                         placeholder="Ingrese ID" />
                                                                 </div>
                                                             </div>
-
-                                                            <!-- Columna 2: Servicio + Gestor + Botón -->
-                                                            <div class="col-12 col-md-7">
-                                                                <div
-                                                                    class="input-group input-group-sm busqueda-servicio flex-wrap">
-
-                                                                    <!-- Servicio -->
-                                                                    <span
-                                                                        class="input-group-text ig-label py-0 px-1">Servicio</span>
+                                                            <div class="col-12 col-md-5 col-lg-4">
+                                                                <div class="input-group input-group-sm">
+                                                                    <span class="input-group-text fw-semibold">
+                                                                        T.Servicio
+                                                                    </span>
                                                                     <select id="selServ" class="form-select flex-grow-1"
-                                                                        formControlName="servicio"
-                                                                        (click)="ListaTipos.length === 0 && ListarTipoS()">
-                                                                        <option [value]="0">Todas</option>
+                                                                        formControlName="tipoServicio"
+                                                                        (focus)="ListaTipos.length ? null : ListarTipoS()"
+                                                                        (change)="SeleccionarTipoS()">
+                                                                        <option [ngValue]="0">Todas</option>
+
                                                                         <option *ngIf="ListaTipos.length === 0"
                                                                             disabled>Cargando…</option>
+
                                                                         <option *ngFor="let s of ListaTipos"
-                                                                            [value]="s.tippserv_id">
-                                                                            {{s.tippserv_nombre}}
+                                                                            [ngValue]="s.tippserv_id">
+                                                                            {{ s.tippserv_nombre }}
                                                                         </option>
                                                                     </select>
+                                                                </div>
+                                                            </div>
 
-                                                                    <!-- Gestor (nuevo) -->
-                                                                    <span
-                                                                        class="input-group-text ig-label py-0 px-1 ms-2">Tipo</span>
-                                                                    <select id="seltipo" class="form-select flex-grow-1"
+                                                            <div class="col-12 col-md-5 col-lg-4">
+                                                                <div class="input-group input-group-sm">
+                                                                    <span class="input-group-text fw-semibold">
+                                                                        Servicio
+                                                                    </span>
+                                                                    <select id="selServ" class="form-select flex-grow-1"
+                                                                        formControlName="servicio">
+                                                                        <option [ngValue]="0">Todas</option>
+
+                                                                        <option *ngIf="ListaSb.length === 0" disabled>
+                                                                            Cargando…</option>
+
+                                                                        <option
+                                                                            *ngFor="let s of ListaSb"
+                                                                            [ngValue]="s.serv_id">
+                                                                            {{ s.serv_nombre || s.serv_descripcion ||
+                                                                            ('Servicio ' + s.serv_id) }}
+                                                                        </option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-12 col-md-5 col-lg-5">
+                                                                <div class="input-group input-group-sm">
+                                                                    <span class="input-group-text fw-semibold">
+                                                                        Tipo Identificacion
+                                                                    </span>
+                                                                      <select id="seltipo" class="form-select flex-grow-1"
                                                                         formControlName="tipo">
                                                                         <option value="0" disabled selected>Seleccione...
                                                                         </option>
@@ -417,13 +449,21 @@
                                                                             {{s.name}}
                                                                         </option>
                                                                     </select>
-
-                                                                    <button class="btn btn-primary ms-2" type="button"
-                                                                        (click)="buscarPersona(busquedaForms.value)">
-                                                                        Buscar
-                                                                    </button>
                                                                 </div>
                                                             </div>
+                                                            <div class="col-12 col-md-5 col-lg-3">
+                                                                <button class="btn btn-primary ms-2" type="button"
+                                                                    (click)="buscarPersona(busquedaForms.value)">
+                                                                    Buscar
+                                                                </button>
+                                                            </div>
+
+
+
+
+
+
+
                                                         </div>
 
                                                     </form>
@@ -446,27 +486,22 @@
                                                     <li class="nav-item" *ngIf="ListaCorreos!.length > 0">
                                                         <a class="nav-link" [class.active]="PestanaActiva==='correos'"
                                                             [attr.aria-selected]="PestanaActiva==='correos'"
-                                                            id="custom-tabs-three-correos-tab"
-                                                            data-toggle="pill"
-                                                            href="#custom-tabs-three-correos"
-                                                            role="tab"
+                                                            id="custom-tabs-three-correos-tab" data-toggle="pill"
+                                                            href="#custom-tabs-three-correos" role="tab"
                                                             aria-controls="custom-tabs-three-correos"
-                                                            ngbTooltip="Correos"
-                                                            tooltipClass="tooltip-colorido"
+                                                            ngbTooltip="Correos" tooltipClass="tooltip-colorido"
                                                             (click)="PestanaActiva='correos'">
                                                             <i class="fa-solid fa-envelopes-bulk"></i>
                                                         </a>
                                                     </li>
                                                     <li class="nav-item" *ngIf="ListaDirecciones!.length > 0">
-                                                        <a class="nav-link" [class.active]="PestanaActiva==='direcciones'"
+                                                        <a class="nav-link"
+                                                            [class.active]="PestanaActiva==='direcciones'"
                                                             [attr.aria-selected]="PestanaActiva==='direcciones'"
-                                                            id="custom-tabs-three-direcciones-tab"
-                                                            data-toggle="pill"
-                                                            href="#custom-tabs-three-direcciones"
-                                                            role="tab"
+                                                            id="custom-tabs-three-direcciones-tab" data-toggle="pill"
+                                                            href="#custom-tabs-three-direcciones" role="tab"
                                                             aria-controls="custom-tabs-three-direcciones"
-                                                            ngbTooltip="Direcciones"
-                                                            tooltipClass="tooltip-colorido"
+                                                            ngbTooltip="Direcciones" tooltipClass="tooltip-colorido"
                                                             (click)="PestanaActiva='direcciones'">
                                                             <i class="fa-solid fa-map-location-dot"></i>
                                                         </a>
@@ -474,13 +509,10 @@
                                                     <li class="nav-item" *ngIf="ListaTelefonos!.length > 0">
                                                         <a class="nav-link" [class.active]="PestanaActiva==='telefonos'"
                                                             [attr.aria-selected]="PestanaActiva==='telefonos'"
-                                                            id="custom-tabs-three-telefonos-tab"
-                                                            data-toggle="pill"
-                                                            href="#custom-tabs-three-telefonos"
-                                                            role="tab"
+                                                            id="custom-tabs-three-telefonos-tab" data-toggle="pill"
+                                                            href="#custom-tabs-three-telefonos" role="tab"
                                                             aria-controls="custom-tabs-three-telefonos"
-                                                            ngbTooltip="Teléfonos"
-                                                            tooltipClass="tooltip-colorido"
+                                                            ngbTooltip="Teléfonos" tooltipClass="tooltip-colorido"
                                                             (click)="PestanaActiva='telefonos'">
                                                             <i class="fa-solid fa-phone-volume"></i>
                                                         </a>
@@ -493,8 +525,7 @@
                                                     <div class="tab-pane fade"
                                                         [class.active]="PestanaActiva==='correos'"
                                                         [class.show]="PestanaActiva==='correos'"
-                                                        id="custom-tabs-three-correos"
-                                                        role="tabpanel"
+                                                        id="custom-tabs-three-correos" role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-correos-tab">
                                                         <div class="table table-sm table-responsive table-hover"
                                                             style="max-height: 160px">
@@ -533,7 +564,9 @@
                                                                                     </small>
                                                                                 </td>
                                                                                 <td>
-                                                                                    <input type="checkbox" [(ngModel)]="datos.selected" (change)="ActualizarCorreosSeleccionados()" />
+                                                                                    <input type="checkbox"
+                                                                                        [(ngModel)]="datos.selected"
+                                                                                        (change)="ActualizarCorreosSeleccionados()" />
                                                                                 </td>
                                                                                 <td><small>{{datos.cor_mail}}</small>
                                                                                 </td>
@@ -543,7 +576,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -557,8 +592,7 @@
                                                     <div class="tab-pane fade"
                                                         [class.active]="PestanaActiva==='direcciones'"
                                                         [class.show]="PestanaActiva==='direcciones'"
-                                                        id="custom-tabs-three-direcciones"
-                                                        role="tabpanel"
+                                                        id="custom-tabs-three-direcciones" role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-direcciones-tab">
                                                         <div class="table table-sm table-responsive table-hover"
                                                             style="max-height: 160px">
@@ -625,8 +659,7 @@
                                                     <div class="tab-pane fade"
                                                         [class.active]="PestanaActiva==='telefonos'"
                                                         [class.show]="PestanaActiva==='telefonos'"
-                                                        id="custom-tabs-three-telefonos"
-                                                        role="tabpanel"
+                                                        id="custom-tabs-three-telefonos" role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-telefonos-tab">
                                                         <div class="table table-sm table-responsive table-hover"
                                                             style="max-height: 160px" *ngIf="ListaTelefonos.length > 0">
@@ -666,7 +699,9 @@
                                                                                 </small>
                                                                             </td>
                                                                             <td>
-                                                                                <input type="checkbox" [(ngModel)]="datos.selected" (change)="ActualizarTelefonosSeleccionados()" />
+                                                                                <input type="checkbox"
+                                                                                    [(ngModel)]="datos.selected"
+                                                                                    (change)="ActualizarTelefonosSeleccionados()" />
                                                                             </td>
                                                                             <td><small>{{datos.telf_tipo_telefono}}</small>
                                                                             </td>
@@ -747,7 +782,8 @@
                                                                     <section
                                                                         class="col-lg-12 connectedSortable ui-sortable">
                                                                         <div class="card direct-chat">
-                                                                            <div class="card-header bg-success-subtle text-warning-emphasis">
+                                                                            <div
+                                                                                class="card-header bg-success-subtle text-warning-emphasis">
                                                                                 <h3 class="card-title">Información de
                                                                                     registro de gestión</h3>
                                                                                 <div class="card-tools">
@@ -761,53 +797,61 @@
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <section class="mb-3">
-                                                                                        
-                                                                                        <div class="d-flex flex-wrap gap-3">
+
+                                                                                        <div
+                                                                                            class="d-flex flex-wrap gap-3">
                                                                                             <br>
-                                                                                            <div style="font-size: 1.1rem;">
+                                                                                            <div
+                                                                                                style="font-size: 1.1rem;">
                                                                                                 <span
                                                                                                     title="Tipo de Servicio">
                                                                                                     <strong>Tipo de
                                                                                                         Servicio:</strong>
                                                                                                     {{
-                                                                                                        InformacionForms.get('tipo_servicio')?.value
+                                                                                                    InformacionForms.get('tipo_servicio')?.value
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
-                                                                                            <div style="font-size: 1.1rem;">
+                                                                                            <div
+                                                                                                style="font-size: 1.1rem;">
                                                                                                 <span title="Servicio">
                                                                                                     <strong>Servicio:</strong>
                                                                                                     {{
-                                                                                                        InformacionForms.get('servicio')?.value
+                                                                                                    InformacionForms.get('servicio')?.value
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
-                                                                                            <div style="font-size: 1.1rem;">
+                                                                                            <div
+                                                                                                style="font-size: 1.1rem;">
                                                                                                 <span title="Gestor">
                                                                                                     <strong>Gestor:</strong>
                                                                                                     {{
-                                                                                                        Usuario.ges_nombres+'
-                                                                                                        '+Usuario.ges_apellidos
+                                                                                                    Usuario.ges_nombres+'
+                                                                                                    '+Usuario.ges_apellidos
                                                                                                     }}
                                                                                                 </span>
                                                                                             </div>
-                                                                                            <div style="font-size: 1.1rem;">
+                                                                                            <div
+                                                                                                style="font-size: 1.1rem;">
                                                                                                 <span title="Desea">
                                                                                                     <strong>Desea el
                                                                                                         Servicio:</strong>
                                                                                                     {{(PersonaInf?.per_esdesea
                                                                                                     ==
                                                                                                     "0"||PersonaInf?.per_esdesea
-                                                                                                    ==null )? "No" : "Si"}}
+                                                                                                    ==null )? "No" :
+                                                                                                    "Si"}}
                                                                                                 </span>
                                                                                             </div>
-                                                                                            <div style="font-size: 1.1rem;">
+                                                                                            <div
+                                                                                                style="font-size: 1.1rem;">
                                                                                                 <span title="Vendido">
                                                                                                     <strong>Vendido:</strong>
                                                                                                     {{(PersonaInf?.per_esvendido
                                                                                                     ==
                                                                                                     "0"||PersonaInf?.per_esvendido
-                                                                                                    ==null) ? "No" : "Si"}}
+                                                                                                    ==null) ? "No" :
+                                                                                                    "Si"}}
                                                                                                 </span>
                                                                                             </div>
 
@@ -816,18 +860,20 @@
                                                                                     <br>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card-footer" 
+                                                                            <div class="card-footer"
                                                                                 style="max-height: 50px;"
                                                                                 *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
                                                                                     && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACIÓN'
                                                                                     && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
                                                                                     <div class="form-group">
-                                                                                        <a class="btn btn-sm btn-info" hidden
+                                                                                        <a class="btn btn-sm btn-info"
+                                                                                            hidden
                                                                                             (click)="AbrirModalGestionReciente()">
                                                                                             <i
                                                                                                 class="fa-solid fa-circle-info"></i>
-                                                                                            <span>&nbsp;Información de la
+                                                                                            <span>&nbsp;Información de
+                                                                                                la
                                                                                                 Gestión&nbsp;</span>
                                                                                         </a>
                                                                                     </div>
@@ -841,23 +887,31 @@
                                                                     <section
                                                                         class="col-lg-12 connectedSortable ui-sortable">
                                                                         <div class="card direct-chat">
-                                                                            <div class="card-header bg-warning-subtle text-success-emphasis">
-                                                                                <h3 class="card-title"><strong>Detalle de Gestion</strong>
+                                                                            <div
+                                                                                class="card-header bg-warning-subtle text-success-emphasis">
+                                                                                <h3 class="card-title"><strong>Detalle
+                                                                                        de Gestion</strong>
                                                                                 </h3>
                                                                             </div>
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <br>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Contesta">
-                                                                                                <small>* </small><strong>Contesta:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Contesta:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="gest_contesta"
                                                                                                 (change)="SeleccionarControlesActivar()">
-                                                                                                <option value="" disabled selected>Seleccione ...</option>
+                                                                                                <option value=""
+                                                                                                    disabled selected>
+                                                                                                    Seleccione ...
+                                                                                                </option>
                                                                                                 <option
                                                                                                     *ngFor="let s of ContestaOpc"
                                                                                                     [value]="s.id">
@@ -875,16 +929,21 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="C.Servicio">
-                                                                                                <small>* </small><strong>Cuenta con el servicio:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Cuenta
+                                                                                                    con el
+                                                                                                    servicio:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="gest_cuentaCservicio">
-                                                                                                <option value="" disabled
-                                                                                                    selected>
+                                                                                                <option value=""
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
@@ -904,26 +963,31 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="QueServicio">
-                                                                                                <small>* </small><strong>Que
-                                                                                                Servicio:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Que
+                                                                                                    Servicio:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value == 0?null: SeleccionarServicio()"
-                                                                                                (click)="TodasServicioList.length != 0?null:ListarServicioT()"
+                                                                                                (click)="ListaSb.length != 0?null:ListarServicioT()"
                                                                                                 formControlName="gest_servicioTid">
-                                                                                                <option value="0" disabled>
+                                                                                                <option value="0"
+                                                                                                    disabled>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngIf="TodasServicioList.length == 0"
-                                                                                                    disabled>Cargando ...
+                                                                                                    *ngIf="ListaSb.length == 0"
+                                                                                                    disabled>Cargando
+                                                                                                    ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngFor="let s of TodasServicioList"
+                                                                                                    *ngFor="let s of ListaSb"
                                                                                                     [value]="s.serv_id">
                                                                                                     {{s.serv_nombre}}
                                                                                                 </option>
@@ -939,16 +1003,19 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Califica">
-                                                                                                <small>* </small><strong>Califica:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Califica:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="gest_califica">
-                                                                                                <option value="" disabled
-                                                                                                    selected>
+                                                                                                <option value=""
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
@@ -968,23 +1035,27 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Calificador">
-                                                                                                <small>* </small><strong>Calificador:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Calificador:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 (ngModelChange)="GestionLlamadaForms.get('calif_id')?.value == 0?null: SeleccionarCalificador()"
                                                                                                 (click)="ListaCalificador.length != 0?null:ListarCalificador()"
                                                                                                 formControlName="calif_id">
-                                                                                                <option value="0" disabled
-                                                                                                    selected>
+                                                                                                <option value="0"
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngIf="ListaCalificador.length == 0"
-                                                                                                    disabled>Cargando ...
+                                                                                                    disabled>Cargando
+                                                                                                    ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngFor="let c of ListaCalificador"
@@ -1002,22 +1073,26 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Score">
-                                                                                                <small>* </small><strong>Score:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Score:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 (click)="ListaScore.length !== 0 ? null : ListarScores(GestionLlamadaForms.get('calif_id')?.value)"
                                                                                                 formControlName="sco_id">
-                                                                                                <option value="0" disabled
-                                                                                                    selected>
+                                                                                                <option value="0"
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngIf="ListaScore.length == 0"
-                                                                                                    disabled>Cargando ...
+                                                                                                    disabled>Cargando
+                                                                                                    ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngFor="let s of ListaScore"
@@ -1035,21 +1110,25 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
-                                                                                                <small>* </small><strong>Estado:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Estado:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="est_id">
-                                                                                                <option value="" disabled
-                                                                                                    selected>
+                                                                                                <option value=""
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngIf="ListaEstadosRecuperados.length == 0"
-                                                                                                    disabled>Cargando ...
+                                                                                                    disabled>Cargando
+                                                                                                    ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngFor="let s of ListaEstadosRecuperados"
@@ -1059,7 +1138,8 @@
                                                                                             </select>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <label for="chkVolverLlamar"
                                                                                                 class="form-label d-block">
@@ -1074,11 +1154,12 @@
                                                                                                     formControlName="gest_volverallamar"
                                                                                                     id="chkVolverLlamar"
                                                                                                     value="0">
-                                                                                                <label class="truncate-text"
+                                                                                                <label
+                                                                                                    class="truncate-text"
                                                                                                     for="chkVolverLlamar"
                                                                                                     class="custom-control-label"><strong>Volver
-                                                                                                    a
-                                                                                                    llamar</strong>
+                                                                                                        a
+                                                                                                        llamar</strong>
                                                                                                 </label>
                                                                                             </div>
                                                                                         </div>
@@ -1098,23 +1179,28 @@
                                                                                                 placeholder="">
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Producto">
-                                                                                                <small>* </small><strong>Producto Servicio:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Producto
+                                                                                                    Servicio:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
-                                                                                                (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value ==0?null: SeleccionarServico()"   
-                                                                                                 (click)="ListaProductos.length !== 0 ? null : ListarProducto(GestionLlamadaForms.get('gest_servicioTid')?.value)"
+                                                                                                (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value ==0?null: SeleccionarServico()"
+                                                                                                (click)="ListaProductos.length !== 0 ? null : ListarProducto(GestionLlamadaForms.get('gest_servicioTid')?.value)"
                                                                                                 formControlName="prodserv_id">
-                                                                                                <option value="0" disabled
-                                                                                                    selected>
+                                                                                                <option value="0"
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngIf="ListaProductos.length == 0"
-                                                                                                    disabled>Cargando ...
+                                                                                                    disabled>Cargando
+                                                                                                    ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngFor="let c of ListaProductos"
@@ -1132,22 +1218,27 @@
                                                                                             </section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Plan">
-                                                                                                <small>* </small><strong>Plan Servicio:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Plan
+                                                                                                    Servicio:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 (click)="ListaPlan.length !== 0 ? null : ListarPlan(GestionLlamadaForms.get('prodserv_id')?.value)"
                                                                                                 formControlName="planserv_id">
-                                                                                                <option value="0" disabled
-                                                                                                    selected>
+                                                                                                <option value="0"
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngIf="ListaPlan.length == 0"
-                                                                                                    disabled>Cargando ...
+                                                                                                    disabled>Cargando
+                                                                                                    ...
                                                                                                 </option>
                                                                                                 <option
                                                                                                     *ngFor="let c of ListaPlan"
@@ -1166,11 +1257,14 @@
                                                                                         </div>
                                                                                     </div>
                                                                                     <br>
-                                                                                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                                                                                    <div
+                                                                                        class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Detalle de Gestion">
-                                                                                                <small>* </small><strong>Detalle de Gestion:</strong>
+                                                                                                <small>*
+                                                                                                </small><strong>Detalle
+                                                                                                    de Gestion:</strong>
                                                                                             </span>
                                                                                             <textarea type="text"
                                                                                                 class="form-control"
@@ -1181,14 +1275,15 @@
                                                                                     </div>
 
                                                                                 </div>
-                                                                                    
+
                                                                                 <br>
                                                                                 <div class="row" hidden>
                                                                                     <br>
                                                                                     <div class="col-md-11">
                                                                                         <div id="gest_llam_contactos"
                                                                                             class="form-group">
-                                                                                            <div class="form-floating mb-3">
+                                                                                            <div
+                                                                                                class="form-floating mb-3">
                                                                                                 <span title="Telefonos">
                                                                                                     Telefonos:
                                                                                                 </span>
@@ -1211,7 +1306,8 @@
                                                                                         </div>
                                                                                         <div id="gest_llam_correos"
                                                                                             class="form-group">
-                                                                                            <div class="form-floating mb-3">
+                                                                                            <div
+                                                                                                class="form-floating mb-3">
                                                                                                 <span title="Correos">
                                                                                                     Correos:
                                                                                                 </span>
@@ -1241,23 +1337,28 @@
                                                                     <section
                                                                         class="col-lg-12 connectedSortable ui-sortable">
                                                                         <div class="card direct-chat">
-                                                                            <div class="card-header bg-info-subtle text-info-emphasis">
-                                                                                <h3 class="card-title"><strong>Información del SRI</strong>
+                                                                            <div
+                                                                                class="card-header bg-info-subtle text-info-emphasis">
+                                                                                <h3 class="card-title">
+                                                                                    <strong>Información del SRI</strong>
                                                                                 </h3>
                                                                             </div>
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <br>
-                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado Ruc">
-                                                                                                <small>*</small><strong>Estado RUC:</strong>
+                                                                                                <small>*</small><strong>Estado
+                                                                                                    RUC:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="gest_estadoruc">
-                                                                                                <option value="" disabled
-                                                                                                    selected>
+                                                                                                <option value=""
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
@@ -1278,10 +1379,13 @@
                                                                                         </div>
                                                                                     </div>
 
-                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
-                                                                                            <span title="Nombre Comercial">
-                                                                                                <strong>Nombre Comercial:</strong>
+                                                                                            <span
+                                                                                                title="Nombre Comercial">
+                                                                                                <strong>Nombre
+                                                                                                    Comercial:</strong>
                                                                                             </span>
                                                                                             <input type="text"
                                                                                                 class="form-control"
@@ -1291,11 +1395,13 @@
                                                                                         </div>
                                                                                     </div>
 
-                                                                                    <div class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-3 col-lg-4 col-md-4 col-sm-5 col-6">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Representante Legal">
-                                                                                                <strong>Representante Legal:</strong>
+                                                                                                <strong>Representante
+                                                                                                    Legal:</strong>
                                                                                             </span>
                                                                                             <input type="text"
                                                                                                 class="form-control"
@@ -1303,12 +1409,15 @@
                                                                                                 placeholder=""
                                                                                                 formControlName="gest_nombrereplegal">
                                                                                         </div>
-                                                                                    </div> 
-                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Cedula Representante Legal">
-                                                                                                <strong>Cedula Representante Legal:</strong>
+                                                                                                <strong>Cedula
+                                                                                                    Representante
+                                                                                                    Legal:</strong>
                                                                                             </span>
                                                                                             <input type="text"
                                                                                                 class="form-control"
@@ -1317,18 +1426,20 @@
                                                                                                 formControlName="gest_cedulareplegal">
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
+                                                                                    <div
+                                                                                        class="col-xl-3 col-lg-3 col-md-4 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Estado Contribuyente">
                                                                                                 <strong>Estado
-                                                                                                Contribuyente:</strong>
+                                                                                                    Contribuyente:</strong>
                                                                                             </span>
-                                                                                            <select style="height: 35px;"
+                                                                                            <select
+                                                                                                style="height: 35px;"
                                                                                                 class="form-select"
                                                                                                 formControlName="gest_tipoContribuyente">
-                                                                                                <option value="0" disabled
-                                                                                                    selected>
+                                                                                                <option value="0"
+                                                                                                    disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
@@ -1347,11 +1458,13 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                                                                                    <div
+                                                                                        class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Actividad Economica">
-                                                                                                <strong>Actividad Economica:</strong>
+                                                                                                <strong>Actividad
+                                                                                                    Economica:</strong>
                                                                                             </span>
                                                                                             <textarea type="text"
                                                                                                 class="form-control"
@@ -1369,7 +1482,7 @@
                                                                 </form>
                                                             </div>
                                                         </div>
-            
+
                                                     </div>
 
                                                     <div class="card-footer"
@@ -1396,7 +1509,7 @@
                                                                 (click)="ResetGestionFormsLimpiar();ResetGestionFormsNoContactado();ResetSeleccionadosCheckBox()">
                                                                     No Contactado
                                                                 </button> -->
-                                                                <button  class="btnInfo4 ml-2"
+                                                                <button class="btnInfo4 ml-2"
                                                                     (click)="ResetGestionFormsLimpiar();UltimaGestion()">&Uacute;ltima
                                                                     Gestión</button>
                                                             </small>
@@ -2511,8 +2624,7 @@
                             <span title="Puntaje">
                                 Puntaje:
                             </span>
-                            <input type="text" class="form-control" id="sco_id" placeholder=""
-                                formControlName="sco_id">
+                            <input type="text" class="form-control" id="sco_id" placeholder="" formControlName="sco_id">
                         </div>
                         <div class="col-md-6">
                             <span title="Contesta">
