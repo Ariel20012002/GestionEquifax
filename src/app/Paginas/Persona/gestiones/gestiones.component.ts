@@ -1286,6 +1286,18 @@ export class GestionesComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
+
+    if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
+      this.router.navigate(['/gestionar/gestiones']);
+    } else {
+      if (this.PaginaEstilo.trim() != '') {
+        this.EncerarComponentes();
+      } else {
+        this.EncerarComponentes();
+        this.ListarElementos(1);
+      }
+    }
+    /*
     if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
       this.router.navigate(['/gestionesrealizadas']);
     } else {
@@ -1299,6 +1311,7 @@ export class GestionesComponent implements OnInit {
         this.ListarElementos(1);
       }
     }
+      */
   }
 
   PersonaConsultaForms = new FormGroup({
