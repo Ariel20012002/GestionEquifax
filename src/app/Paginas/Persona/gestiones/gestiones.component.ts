@@ -509,15 +509,23 @@ export class GestionesComponent implements OnInit {
       .subscribe();
   }
 
-SeleccionarServico()
-{
-      let gest_servicioTid = this.GestionLlamadaForms.get('gest_servicioTid')?.value;
-      this.ListaProductos = [];
-    if (gest_servicioTid) {
-      this.ListarProducto(gest_servicioTid);
-    }
+  SeleccionarServico()
+  {
+        let gest_servicioTid = this.GestionLlamadaForms.get('gest_servicioTid')?.value;
+        this.ListaProductos = [];
+        this.ListaPlan = [];
 
-}
+      this.GestionLlamadaForms.patchValue({
+        prodserv_id: 0,
+        planserv_id: 0
+      });
+
+
+      if (gest_servicioTid) {
+        this.ListarProducto(gest_servicioTid);
+      }
+  }
+
   SeleccionarProducto() {
     let prodserv_id = this.GestionLlamadaForms.get('prodserv_id')?.value;
     this.ListaPlan = [];
@@ -531,21 +539,24 @@ SeleccionarServico()
     }
   }
 
+  ListaProductos: any[] = [];
+  ListarProducto(gest_servicioTid: number) {
+    return this.api
+      .GetProductoServicioFracionadoFiltro(gest_servicioTid.toString(), 9)
+      .pipe(map((tracks) => {
+        this.ListaProductos = tracks['data'];
+      }))
+      .subscribe();
+  }
+
+
+
   ListaPlan: any[] = [];
   ListarPlan(prodserv_id: number) {
     return this.api
       .GetPlanServicioFracionadoFiltro(prodserv_id.toString(), 9)
       .pipe(map((tracks) => {
         this.ListaPlan = tracks['data'];
-      }))
-      .subscribe();
-  }
-  ListaProductos: any[] = [];
-  ListarProducto(gest_servicioTid: number) {
-    return this.api
-      .GetProductoServicioFracionadoFiltro(gest_servicioTid.toString(), 10)
-      .pipe(map((tracks) => {
-        this.ListaProductos = tracks['data'];
       }))
       .subscribe();
   }
@@ -1604,19 +1615,32 @@ SeleccionarServico()
     this.ActualizarCorreosSeleccionados();
 
     this.ListarEstado();
-    this.ListarServicioT();
+    this.ListarServicioObjeto(this.InformacionForms.get('idTipoServico')?.value);
+    this.ListarProducto(this.InformacionForms.get('idTipoServico')?.value);
+    
     this.ListarCalificador();
-    this.ListarProductoServicio();
+    //this.ListarProductoServicio();
 
     const califId = datos.calif_id;
     this.ListarScores(califId).add(() => {
       this.ListarScores(califId);
     });
 
+    const servicioId = datos.gest_servicioTid;
+    const prodservId = datos.prodserv_id;
+
+    this.ListarProducto(servicioId).add(() => {
+       this.ListarPlan(prodservId).add(() => {
+          this.ListarPlan(prodservId);
+        });
+    });
+
+    /*
     const prodservId = datos.prodserv_id;
     this.ListarPlan(prodservId).add(() => {
       this.ListarPlan(prodservId);
     });
+    */
 
     this.TituloFormulario = 'Gestionar';
   }
@@ -1639,6 +1663,7 @@ SeleccionarServico()
       tipo_servicio: new FormControl(''),
       servicio: new FormControl(''),
       descripcion: new FormControl(''),
+      idTipoServico: new FormControl(0)
     }
   );
 
@@ -1663,6 +1688,7 @@ SeleccionarServico()
     }
   }
 
+  tipoSe:number=0;
 
   BuscarInfPersona(dato: any, tipo: number) {
     console.log(dato)
@@ -1679,7 +1705,6 @@ SeleccionarServico()
       identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
       servicio: dato.serv_id,
     };
-
 
     this.api
       .GetGestionarFracionadoFiltro(filtro)
@@ -1699,11 +1724,16 @@ SeleccionarServico()
               ges_id: datos.asignacion.ges_idasignado,
               gest_id_gestor_asign: datos.asignacion.ges_idasignado
             });
+            console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));        // como JSON bonito
+            console.log(datos.asignacion.tipo_servicio.idtipo)
             this.InformacionForms.patchValue({
-              tipo_servicio: datos.asignacion.tipo_servicio,
+              tipo_servicio: datos.asignacion.tipo_servicio.nombre,
               servicio: datos.asignacion.servicio,
               descripcion: datos.asignacion.descripcion,
+              idTipoServico:datos.asignacion.tipo_servicio.idtipo
             });
+            this.tipoSe=datos.asignacion.tipo_servicio.idtipo;
+            this.ListarServicioObjeto(datos.asignacion.tipo_servicio.idtipo);
             this.BuscarComplementos(filtro);
             this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
             this.BuscarInfAdicional(5);
@@ -2900,7 +2930,7 @@ SeleccionarServico()
       .subscribe();
   }
   SeleccionarServicio() {
-    let gest_servicioTid = Number(this.GestionLlamadaForms.get('gest_servicioTid')?.value);
+    let gest_servicioTid = this.GestionLlamadaForms.get('gest_servicioTid')?.value;
     this.ListaProducto = [];
     this.ListaPlan = [];
 
