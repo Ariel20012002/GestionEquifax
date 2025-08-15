@@ -86,6 +86,8 @@ export class GestionesComponent implements OnInit {
             this.PersonaInf = v.informacionInterna;
             this.AsignacionInf = v.informacionpsg;
             console.log(this.AsignacionInf.serv_id+'.........................')
+            //this.tipoSe=datos.asignacion.tipo_servicio.idtipo;
+            //this.ListarServicioObjeto(datos.asignacion.tipo_servicio.idtipo);
             this.Persona = this.PersonaInf!.per_nombrecompleto;
             this.consultarServicioR(this.AsignacionInf.serv_id.toString(), (dato) => {
               this.InformacionForms.patchValue({
@@ -118,7 +120,9 @@ export class GestionesComponent implements OnInit {
             this.GestionLlamadaForms.get('gest_id_gestor_asign').patchValue(v.informacionpsg.ges_idasignado);
             this.ServiciosGestor();
             this.GestionLlamadaForms.get('per_id').patchValue(this.PersonaInf.per_id);
-            this.BuscarInfAdicional(5);
+            this.buscarTipoServicio(this.AsignacionInf.serv_id);
+            this.ListarServicioObjeto(this.idtipoServicio)
+            this.BuscarInfAdicional(5); 
           }
         }),
         catchError((error) => {
@@ -1616,7 +1620,7 @@ export class GestionesComponent implements OnInit {
 
     this.ListarEstado();
     this.ListarServicioObjeto(this.InformacionForms.get('idTipoServico')?.value);
-    this.ListarProducto(this.InformacionForms.get('idTipoServico')?.value);
+    
     
     this.ListarCalificador();
     //this.ListarProductoServicio();
@@ -1627,15 +1631,22 @@ export class GestionesComponent implements OnInit {
     });
 
     const servicioId = datos.gest_servicioTid;
+    this.ListarServicioObjeto(this.idtipoServicio);
+
+    this.ListarProducto(servicioId);
     const prodservId = datos.prodserv_id;
+    this.ListarPlan(prodservId)
+    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId)
     this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id)
+    
 
-    this.ListarProducto(servicioId).add(() => {
-      this.ListarPlan(prodservId).add(() => {
-          this.ListarPlan(prodservId);
-        });
-    });
+
+    // this.ListarProducto(servicioId).add(() => {
+    //   this.ListarPlan(prodservId).add(() => {
+    //       this.ListarPlan(prodservId);
+    //     });
+    // });
 
     /*
     const prodservId = datos.prodserv_id;
@@ -2923,7 +2934,7 @@ export class GestionesComponent implements OnInit {
                   this.TodasServicioList = this.TodasServicioList.filter(f=>f.tippserv_id===Number(this.busquedaForms.get('servicio')?.value));
             }else
             {
-              console.log(this.AsignacionInf)
+              //console.log(this.AsignacionInf)
               //this.buscarTipoServicio(this.AsignacionInf.serv_id);
             }
         
@@ -3016,9 +3027,9 @@ export class GestionesComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.idtipoServicio = tracks['data'][0].tippserv_id;
-          this.TodasServicioList = this.TodasServicioList.filter(
-            item => Number(item.tippserv_id) === this.idtipoServicio
-          );
+          // this.TodasServicioList = this.TodasServicioList.filter(
+          //   item => Number(item.tippserv_id) === this.idtipoServicio
+          // );
         }),
         catchError((error) => {
           this.loading = false;
