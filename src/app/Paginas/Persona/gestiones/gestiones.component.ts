@@ -203,7 +203,7 @@ export class GestionesComponent implements OnInit {
               .pipe(
                 map((tracks) => {
                   let datos = tracks['data'];
-                  this.CargarElemento(datos, 0);
+                  this.CargarElementoUltGestion(datos, 0);
                 }),
                 catchError((error) => {
                   this.loading = false;
