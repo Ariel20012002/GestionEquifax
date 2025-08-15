@@ -407,7 +407,7 @@ export class ContratoComponent implements OnInit {
   ContratoForms = new FormGroup({
     cont_id: new FormControl(0, Validators.required),
     per_id: new FormControl(0, Validators.required),
-    tplea_id: new FormControl(0, Validators.required),
+    tplea_id: new FormControl<number|null>(null, Validators.required),
     cont_contactos: new FormControl('', Validators.required),
     cont_correos: new FormControl('', Validators.required),
     cont_direccion: new FormControl('', Validators.required),
@@ -439,7 +439,7 @@ export class ContratoComponent implements OnInit {
     this.ContratoForms.reset({
       cont_id: 0,
       per_id: 0,
-      tplea_id: 0,
+      tplea_id: null,
       cont_contactos: '',
       cont_correos: '',
       cont_direccion: '',

@@ -156,16 +156,13 @@
                                                                         <span title="Tipo Lead">
                                                                             Tipo Lead:
                                                                         </span>
-                                                                        <select style="height: 35px;"
-                                                                            class="form-select"
+                                                                        <select class="form-select"
+                                                                            style="height:35px"
                                                                             formControlName="tplea_id"
-                                                                            (click)="ListaTiposLead.length != 0?null:ListarTipoLead()">
-                                                                            <option value="0" disabled>
-                                                                                Seleccione ...
-                                                                            </option>
-                                                                            <option *ngFor="let s of ListaTiposLead"
-                                                                                [value]="s.tplea_id">
-                                                                                {{s.tplea_descripcion}}
+                                                                            (click)="ListaTiposLead.length != 0 ? null : ListarTipoLead()">
+                                                                            <option [ngValue]="null" disabled>Seleccione ...</option>
+                                                                            <option *ngFor="let s of ListaTiposLead" [ngValue]="s.tplea_id">
+                                                                                {{ s.tplea_descripcion }}
                                                                             </option>
                                                                         </select>
                                                                         <Section>
