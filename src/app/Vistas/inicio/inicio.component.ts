@@ -237,13 +237,11 @@ export class InicioComponent implements OnInit {
       fecha_final: this.fechas.fechaMinDate(),
       ultima_gestion: '1',
     };
-
-
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
     this.loading = true;
     this.api
-      .GetGestionFracionadoFiltro(filtro)
+      .GetGestionFracionadoMensual(filtro)
       .pipe(
         map((tracks) => {
           console.log(tracks['data']);
