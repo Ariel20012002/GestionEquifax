@@ -407,7 +407,7 @@ export class ContratoComponent implements OnInit {
   ContratoForms = new FormGroup({
     cont_id: new FormControl(0, Validators.required),
     per_id: new FormControl(0, Validators.required),
-    tplea_id: new FormControl(0, Validators.required),
+    tplea_id: new FormControl<number|null>(null, Validators.required),
     cont_contactos: new FormControl('', Validators.required),
     cont_correos: new FormControl('', Validators.required),
     cont_direccion: new FormControl('', Validators.required),
@@ -439,7 +439,7 @@ export class ContratoComponent implements OnInit {
     this.ContratoForms.reset({
       cont_id: 0,
       per_id: 0,
-      tplea_id: 0,
+      tplea_id: null,
       cont_contactos: '',
       cont_correos: '',
       cont_direccion: '',
@@ -681,6 +681,7 @@ export class ContratoComponent implements OnInit {
       .subscribe();
     }
   }
+
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: ContratoI) {
     elemento.cont_esactivo = (
@@ -1179,12 +1180,23 @@ export class ContratoComponent implements OnInit {
     this.ContratoForms.get('cont_correos')?.setValue(seleccionados.join(', '));
   }
 
-  ActualizarDireccionesSeleccionados() {
-    const seleccionados = this.ListaDireccionesModal
-      .filter(d => d.selected)
-      .map(d => d.dir_completa);
+  private formatearDireccion = (d: any) => {
+    const partes = [d.pro_nombre, d.cant_nombre, d.parr_nombre, d.dir_completa]
+      .filter(x => !!x && x.toString().trim().length > 0);
+    return partes.join(' / ');
+  };
 
-    this.ContratoForms.get('cont_direccion')?.setValue(seleccionados.join(', '));
+  ActualizarDireccionesSeleccionados() {
+  const seleccionados = this.ListaDireccionesModal.filter(d => d.selected);
+  const textos = seleccionados.map(this.formatearDireccion);
+
+  // Si quieres en una sola línea:
+  const valor = textos.join(', ');
+  // Si prefieres una por línea (usa <textarea>):
+  // const valor = textos.join('\n');
+
+  this.ContratoForms.patchValue({ cont_direccion: valor });
+  this.ContratoForms.get('cont_direccion')?.markAsDirty();
   }
 
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
