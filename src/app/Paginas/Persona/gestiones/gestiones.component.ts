@@ -152,7 +152,6 @@ export class GestionesComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
 
-    this.buscarTipoServicio(Number(serv));
     const currentUrl = this.router.url;
 
     if (currentUrl.includes('nuevaGestion')) {
@@ -186,6 +185,7 @@ export class GestionesComponent implements OnInit {
         this.PaginaEstilo = id;
       } else {
         if (per && serv && ges) {
+          this.buscarTipoServicio(Number(serv));
           let varin = {
             identificacion: per,
             serv_id: Number(serv)
