@@ -102,7 +102,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="tplea_descripcion"
                                                     placeholder="" formControlName="tplea_descripcion">
-                                                <label class="truncate-text" for="tplea_descripcion">Descripcion</label>
+                                                <label class="truncate-text" for="tplea_descripcion"><small>*</small>Descripcion</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="EstadoForms.get('tplea_descripcion')?.hasError('required') 
                                                     && EstadoForms.get('tplea_descripcion')?.touched">

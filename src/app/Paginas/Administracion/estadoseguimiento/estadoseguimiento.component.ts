@@ -7,7 +7,6 @@ import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Mo
 import { EstadoSeguimientoI } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
-
 @Component({
   selector: 'app-estadoseguimiento',
   templateUrl: './estadoseguimiento.component.html',
@@ -72,6 +71,7 @@ export class EstadoseguimientoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaEstadoS: EstadoSeguimientoI[] = [];
   FraccionDatos: number = 0;
@@ -110,7 +110,7 @@ export class EstadoseguimientoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -158,8 +158,9 @@ export class EstadoseguimientoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   EstadoSegForms = new FormGroup({
@@ -211,7 +212,6 @@ export class EstadoseguimientoComponent implements OnInit {
       this.EstadoSegForms.get('ests_descripcion')?.enable()
       this.EstadoSegForms.get('ests_observacion')?.enable()
       this.EstadoSegForms.get('ests_esactivo')?.enable()
-  
     }
   }
 
@@ -260,8 +260,9 @@ export class EstadoseguimientoComponent implements OnInit {
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-           
+          
           }),
+
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
             this.ActDesControles(0);
@@ -298,7 +299,7 @@ export class EstadoseguimientoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 

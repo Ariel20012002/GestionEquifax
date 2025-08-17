@@ -102,7 +102,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="corr_tip_descripcion"
                                                     placeholder="" formControlName="corr_tip_descripcion">
-                                                <label class="truncate-text" for="corr_tip_descripcion">Descripcion</label>
+                                                <label class="truncate-text" for="corr_tip_descripcion"><small>*</small>Descripcion</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="TipoCorreoForms.get('corr_tip_descripcion')?.hasError('required') 
                                                     && TipoCorreoForms.get('corr_tip_descripcion')?.touched">

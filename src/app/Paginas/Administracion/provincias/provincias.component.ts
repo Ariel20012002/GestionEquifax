@@ -15,13 +15,14 @@ import { ApiService } from 'src/app/service/api.service';
 @Injectable({
   providedIn: 'root',
 })
+
 @Component({
   selector: 'app-provincias',
   templateUrl: './provincias.component.html',
   styleUrl: './provincias.component.css'
 })
-export class ProvinciasComponent implements OnInit {
 
+export class ProvinciasComponent implements OnInit {
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -116,7 +117,7 @@ export class ProvinciasComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -169,7 +170,7 @@ export class ProvinciasComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
@@ -183,7 +184,7 @@ export class ProvinciasComponent implements OnInit {
           this.PaisList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** OPERACIONES DE OTROS FORMULARIOS  ******************************************************** */
@@ -222,7 +223,6 @@ export class ProvinciasComponent implements OnInit {
       pais_nombre: resultado.pais_nombre,
       pais_codigo: resultado.pais_codigo,
       pais_esactivo: resultado.pais_esactivo === '1' ? true : false,
-    
     });
   }
     (<HTMLElement>document.getElementById('AgregarPais')).classList.add(
@@ -266,7 +266,7 @@ export class ProvinciasComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -406,7 +406,7 @@ export class ProvinciasComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 

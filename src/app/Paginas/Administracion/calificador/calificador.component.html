@@ -104,7 +104,10 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="calif_calificacion"
                                                     placeholder="" formControlName="calif_calificacion">
-                                                <label class="truncate-text" for="calif_calificacion">Calificador</label>
+                                                <label class="truncate-text" for="calif_calificacion">
+                                                    <small>*</small>
+                                                    Calificador
+                                                </label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="CalificadorForms.get('calif_calificacion')?.hasError('required') 
                                                     && CalificadorForms.get('calif_calificacion')?.touched">

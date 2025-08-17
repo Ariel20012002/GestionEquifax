@@ -13,6 +13,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './tipolead.component.html',
   styleUrl: './tipolead.component.css'
 })
+
 export class TipoleadComponent implements OnInit {
   constructor(
     private api: ApiService, 
@@ -72,6 +73,7 @@ export class TipoleadComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaTipoLead: Tipo_LeadI[] = [];
   FraccionDatos: number = 0;
@@ -111,7 +113,7 @@ export class TipoleadComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -159,31 +161,32 @@ export class TipoleadComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   EstadoForms = new FormGroup({
-     tplea_id: new FormControl( 0, Validators.required),
-     tplea_descripcion: new FormControl('', Validators.required),
-     tplea_observacion: new FormControl('',),
-     tplea_fecha_act: new FormControl(this.Fechas.fecha()),
-     tplea_fecha_desact: new FormControl(this.Fechas.fecha()),
-     tplea_fecha_in: new FormControl(this.Fechas.fecha()),
-     tplea_fecha_mod: new FormControl(this.Fechas.fecha()),
-     tplea_esactivo: new FormControl(true),
+    tplea_id: new FormControl( 0, Validators.required),
+    tplea_descripcion: new FormControl('', Validators.required),
+    tplea_observacion: new FormControl('',),
+    tplea_fecha_act: new FormControl(this.Fechas.fecha()),
+    tplea_fecha_desact: new FormControl(this.Fechas.fecha()),
+    tplea_fecha_in: new FormControl(this.Fechas.fecha()),
+    tplea_fecha_mod: new FormControl(this.Fechas.fecha()),
+    tplea_esactivo: new FormControl(true),
   });
 
   ResetEstadoForms() {
     this.EstadoForms.reset({
-       tplea_id: 0,
-       tplea_descripcion: '',
-       tplea_observacion: '',
-       tplea_fecha_act: this.Fechas.fecha(),
-       tplea_fecha_desact: this.Fechas.fecha(),
-       tplea_fecha_in: this.Fechas.fecha(),
-       tplea_fecha_mod: this.Fechas.fecha(),
-       tplea_esactivo: true,
+      tplea_id: 0,
+      tplea_descripcion: '',
+      tplea_observacion: '',
+      tplea_fecha_act: this.Fechas.fecha(),
+      tplea_fecha_desact: this.Fechas.fecha(),
+      tplea_fecha_in: this.Fechas.fecha(),
+      tplea_fecha_mod: this.Fechas.fecha(),
+      tplea_esactivo: true,
     });
   }
 
@@ -255,7 +258,7 @@ export class TipoleadComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -270,7 +273,7 @@ export class TipoleadComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {      
       this.api
         .PostTipo_Lead(datos)
@@ -284,7 +287,7 @@ export class TipoleadComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -299,11 +302,9 @@ export class TipoleadComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_LeadI) {
@@ -312,6 +313,7 @@ export class TipoleadComponent implements OnInit {
     ).toString();
     this.api.PutTipo_Lead(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: Tipo_LeadI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -323,17 +325,18 @@ export class TipoleadComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     console.log(datos);
     this.EstadoForms.patchValue({
-       tplea_id:datos.tplea_id,
-       tplea_descripcion:datos.tplea_descripcion,
-       tplea_observacion:datos.tplea_observacion,
-       tplea_fecha_act:this.Fechas.fechaFormato(datos.tplea_fecha_act),
-       tplea_fecha_desact:this.Fechas.fechaFormato(datos.tplea_fecha_desact),
-       tplea_fecha_in:this.Fechas.fechaFormato(datos.tplea_fecha_in),
-       tplea_fecha_mod:this.Fechas.fechaFormato(datos.tplea_fecha_mod),
-       tplea_esactivo:datos.tplea_esactivo === '1' ? true : false,
+      tplea_id:datos.tplea_id,
+      tplea_descripcion:datos.tplea_descripcion,
+      tplea_observacion:datos.tplea_observacion,
+      tplea_fecha_act:this.Fechas.fechaFormato(datos.tplea_fecha_act),
+      tplea_fecha_desact:this.Fechas.fechaFormato(datos.tplea_fecha_desact),
+      tplea_fecha_in:this.Fechas.fechaFormato(datos.tplea_fecha_in),
+      tplea_fecha_mod:this.Fechas.fechaFormato(datos.tplea_fecha_mod),
+      tplea_esactivo:datos.tplea_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);
@@ -356,6 +359,7 @@ export class TipoleadComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -413,6 +417,7 @@ export class TipoleadComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -434,6 +439,7 @@ export class TipoleadComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

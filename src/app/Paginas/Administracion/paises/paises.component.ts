@@ -174,7 +174,7 @@ export class PaisesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -251,7 +251,7 @@ export class PaisesComponent implements OnInit {
   }
   
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
   
   GuardarObjeto(datos:any) {
@@ -285,7 +285,7 @@ export class PaisesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {      
       this.api
         .PostPais(datos)
@@ -313,7 +313,7 @@ export class PaisesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
   
@@ -437,7 +437,7 @@ export class PaisesComponent implements OnInit {
     Validators.required,
   ]);
 
-   FiltrarPor(filtro: string) {
+  FiltrarPor(filtro: string) {
     this.FirltroPor = filtro;
     this.TextoFiltro.patchValue('');
     const inputElement = document.getElementById(

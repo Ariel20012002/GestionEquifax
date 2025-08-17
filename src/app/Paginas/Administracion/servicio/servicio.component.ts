@@ -52,6 +52,7 @@ export class ServicioComponent implements OnInit {
     'Nombre Incompleto',
     'Estado',
   ];
+
   ParametrosEstado: any[] = [
     { name: 'Activo', value: 1 },
     { name: 'Inactivo', value: 0 },
@@ -172,7 +173,7 @@ export class ServicioComponent implements OnInit {
           this.TipoServicioList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** OPERACIONES DE OTROS FORMULARIOS  ******************************************************** */
@@ -252,7 +253,7 @@ export class ServicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -366,7 +367,7 @@ export class ServicioComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostServicio(datos)
@@ -392,7 +393,7 @@ export class ServicioComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 

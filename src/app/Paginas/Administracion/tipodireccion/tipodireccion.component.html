@@ -102,7 +102,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="dir_tip_descripcion"
                                                     placeholder="" formControlName="dir_tip_descripcion">
-                                                <label class="truncate-text" for="dir_tip_descripcion">Descripcion</label>
+                                                <label class="truncate-text" for="dir_tip_descripcion"><small>*</small>Descripcion</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="TipoDireccionesForms.get('dir_tip_descripcion')?.hasError('required') 
                                                     && TipoDireccionesForms.get('dir_tip_descripcion')?.touched">

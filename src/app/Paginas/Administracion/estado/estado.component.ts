@@ -72,6 +72,7 @@ export class EstadoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaEstado: EstadoI[] = [];
   FraccionDatos: number = 0;
@@ -159,8 +160,9 @@ export class EstadoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   EstadoForms = new FormGroup({
@@ -232,11 +234,11 @@ export class EstadoComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
+  
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
@@ -255,13 +257,12 @@ export class EstadoComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             }
-            else{
-              
+            else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-           
+          
           }),
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
@@ -284,8 +285,7 @@ export class EstadoComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
-              
+            else {
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
@@ -299,11 +299,9 @@ export class EstadoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: EstadoI) {
@@ -312,6 +310,7 @@ export class EstadoComponent implements OnInit {
     ).toString();
     this.api.PutEstado(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: EstadoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -323,6 +322,7 @@ export class EstadoComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.EstadoForms.patchValue({
       est_id: datos.est_id,
@@ -355,6 +355,7 @@ export class EstadoComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -412,6 +413,7 @@ export class EstadoComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -433,6 +435,7 @@ export class EstadoComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

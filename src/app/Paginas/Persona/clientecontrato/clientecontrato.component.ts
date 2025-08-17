@@ -1261,11 +1261,12 @@ export class ClientecontratoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
+  }
 
-    }
   banderaControldeCC = false;
-  listaClienteContratos: number[] = []
+  listaClienteContratos: number[] = [];
+  
   recuperarClicnotrato(numero: number) {
     this.api
       .GetClienteContratoFracionadoFiltro(numero.toString(), 5)

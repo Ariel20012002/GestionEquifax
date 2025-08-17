@@ -108,7 +108,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="pais_nombre"
                                                     placeholder="" formControlName="pais_nombre">
-                                                <label class="truncate-text" for="pais_nombre">Nombre</label>
+                                                <label class="truncate-text" for="pais_nombre"><small>*</small>Nombre</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="PaisForms.get('pais_nombre')?.hasError('required') 
                                                     && PaisForms.get('pais_nombre')?.touched">
@@ -124,7 +124,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="pais_codigo"
                                                     placeholder="" formControlName="pais_codigo">
-                                                <label class="truncate-text" for="pais_codigo">Codigo</label>
+                                                <label class="truncate-text" for="pais_codigo"><small>*</small>Codigo</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="PaisForms.get('pais_codigo')?.hasError('required') 
                                                     && PaisForms.get('pais_codigo')?.touched">

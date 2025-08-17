@@ -105,7 +105,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="rol_descripcion"
                                                     placeholder="" formControlName="rol_descripcion">
-                                                <label class="truncate-text" for="rol_descripcion">Descripcion</label>
+                                                <label class="truncate-text" for="rol_descripcion"><small>*</small>Descripcion</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="RolesForms.get('rol_descripcion')?.hasError('required') 
                                                     && RolesForms.get('rol_descripcion')?.touched">

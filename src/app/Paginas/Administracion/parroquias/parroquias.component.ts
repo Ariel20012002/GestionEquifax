@@ -15,11 +15,13 @@ import { ApiService } from 'src/app/service/api.service';
 @Injectable({
   providedIn: 'root',
 })
+
 @Component({
   selector: 'app-parroquias',
   templateUrl: './parroquias.component.html',
   styleUrl: './parroquias.component.css'
 })
+
 export class ParroquiasComponent implements OnInit {
 
   constructor(
@@ -116,7 +118,7 @@ export class ParroquiasComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -169,7 +171,7 @@ export class ParroquiasComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
@@ -183,7 +185,7 @@ export class ParroquiasComponent implements OnInit {
           this.CantonList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
   
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -323,7 +325,7 @@ export class ParroquiasComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 

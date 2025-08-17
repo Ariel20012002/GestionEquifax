@@ -17,6 +17,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './tiposervicio.component.html',
   styleUrl: './tiposervicio.component.css'
 })
+
 export class TipoServicioComponent implements OnInit {
   constructor(
     private api: ApiService, 
@@ -76,6 +77,7 @@ export class TipoServicioComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaTipoServicio: Tipo_ServicioI[] = [];
   FraccionDatos: number = 0;
@@ -115,7 +117,7 @@ export class TipoServicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -163,8 +165,9 @@ export class TipoServicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   TipoServicioForms = new FormGroup({
@@ -230,11 +233,11 @@ export class TipoServicioComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
+  
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
@@ -268,7 +271,7 @@ export class TipoServicioComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {      
       this.api
         .PostTipoServicio(datos)
@@ -282,7 +285,7 @@ export class TipoServicioComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -297,11 +300,9 @@ export class TipoServicioComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_ServicioI) {
@@ -310,6 +311,7 @@ export class TipoServicioComponent implements OnInit {
     ).toString();
     this.api.PutTipoServicio(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: Tipo_ServicioI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -321,6 +323,7 @@ export class TipoServicioComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.TipoServicioForms.patchValue({
       tippserv_id: datos.tippserv_id,
@@ -352,6 +355,7 @@ export class TipoServicioComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -409,6 +413,7 @@ export class TipoServicioComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -430,6 +435,7 @@ export class TipoServicioComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

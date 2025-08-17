@@ -3,10 +3,10 @@
 <div class="content-wrapper">
     <div class="container-fluid">
         <h4 class="NombrePage">{{PaginaNombre}}</h4>
-         <section class="content">
-             <div class="container-fluid">
+        <section class="content">
+            <div class="container-fluid">
                 <div class="card card-default">
-                     <!-- BARRA PRINCIPAL -->
+                    <!-- BARRA PRINCIPAL -->
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
@@ -77,7 +77,7 @@
                         </div>
                     </section>
 
-                      <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
+                    <!-- FORMULARIO PARA AGREGAR ELEMENTOS -->
                     <section class="vertical-center" *ngIf="TituloFormulario != ''">
                         <div class="card-body" style="background-color: var(--color-formulario-secundario);">
                             <div class="card-header" style="background-color: var(--color-formulario-primario);">
@@ -179,7 +179,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="usr_usuario" placeholder=""
                                                     formControlName="usr_usuario">
-                                                <label class="truncate-text" for="usr_usuario">Usuario</label>
+                                                <label class="truncate-text" for="usr_usuario"><small>*</small>Usuario</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="UsuarioForms.get('usr_usuario')?.hasError('required') 
                                                     && UsuarioForms.get('usr_usuario')?.touched">
@@ -206,12 +206,12 @@
                                                 <Section>
                                                     <div class="error-message"
                                                         *ngIf="UsuarioForms.get('usr_telefono')?.value != ''
-                                            ? validar.V_LongitudMinMax(UsuarioForms.get('usr_telefono')?.value!,7,13)  === false:null ">
+                                                        ? validar.V_LongitudMinMax(UsuarioForms.get('usr_telefono')?.value!,7,13)  === false:null ">
                                                         <span style="color: brown;">*Caracteres requeridos min 7, max 13</span>
                                                     </div>
                                                     <div class="error-message"
                                                         *ngIf="UsuarioForms.get('usr_telefono')?.value != ''
-                                            ? validar.V_SoloNumeros(UsuarioForms.get('usr_telefono')?.value!)  === false:null ">
+                                                        ? validar.V_SoloNumeros(UsuarioForms.get('usr_telefono')?.value!)  === false:null ">
                                                         <span style="color: brown;">*contiene
                                                             caracteres
                                                             no permitidos en este campo.</span>
@@ -229,12 +229,12 @@
                                                 <Section>
                                                     <div class="error-message"
                                                         *ngIf="UsuarioForms.get('usr_correo')?.value != ''
-                                            ? validar.V_Correo(UsuarioForms.get('usr_correo')?.value!)  === false:null ">
+                                                        ? validar.V_Correo(UsuarioForms.get('usr_correo')?.value!)  === false:null ">
                                                         <span style="color: brown;">* No tiene el formato requerido, ej: ejemplo&#64;dominio.com</span>
 
                                                     </div>
                                                     <div class="error-message" *ngIf="UsuarioForms.get('usr_correo')?.hasError('required') 
-                                            && UsuarioForms.get('usr_correo')?.touched">
+                                                    && UsuarioForms.get('usr_correo')?.touched">
                                                         <span style="color: brown;">*Este campo es
                                                             obligatorio.</span>
                                                     </div>
@@ -254,7 +254,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="number" class="form-control" id="usr_fraccion_datos"
                                                     placeholder="" formControlName="usr_fraccion_datos">
-                                                <label class="truncate-text" for="usr_fraccion_datos">Grupo de datos</label>
+                                                <label class="truncate-text" for="usr_fraccion_datos"><small>*</small>Grupo de datos</label>
                                             </div>
                                         </div>
 
@@ -262,7 +262,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="number" class="form-control" id="usr_rango_datos"
                                                     placeholder="" formControlName="usr_rango_datos">
-                                                <label class="truncate-text" for="usr_rango_datos">Rango de paginación</label>
+                                                <label class="truncate-text" for="usr_rango_datos"><small>*</small>Rango de paginación</label>
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-12" *ngIf="TituloFormulario != 'Agregar'">
@@ -468,8 +468,6 @@
                                                     (click)="FiltrarPor('Usuario',0)">
                                                     <a>Usuario</a>
                                                 </li>
-
-
                                             </ul>
                                         </div>
 
@@ -587,10 +585,10 @@
 
 
                 </div>
-             </div>
-         </section>
+            </div>
+        </section>
 
-         <router-outlet></router-outlet>
+        <router-outlet></router-outlet>
     </div>
 </div>
 <app-footer></app-footer>

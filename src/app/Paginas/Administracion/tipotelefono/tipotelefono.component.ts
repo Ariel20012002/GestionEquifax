@@ -13,6 +13,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './tipotelefono.component.html',
   styleUrl: './tipotelefono.component.css'
 })
+
 export class TipotelefonoComponent implements OnInit {
   constructor(
     private api: ApiService, 
@@ -72,6 +73,7 @@ export class TipotelefonoComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaTipoTelefono: Tipo_TelefonoI[] = [];
   FraccionDatos: number = 0;
@@ -111,7 +113,7 @@ export class TipotelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -159,30 +161,30 @@ export class TipotelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   TipoTForms = new FormGroup({
-     tiptelf_id: new FormControl( 0, Validators.required),
-     tiptelf_descripcion: new FormControl('', Validators.required),
-     tiptelf_observacion: new FormControl(''),
-     tiptelf_fecha_act: new FormControl(this.Fechas.fecha()),
-     tiptelf_fecha_desact: new FormControl(this.Fechas.fecha()),
-     tiptelf_fecha_in: new FormControl(this.Fechas.fecha()),
-     tiptelf_fecha_mod: new FormControl(this.Fechas.fecha()),
-     tiptelf_esactivo: new FormControl(true),
+    tiptelf_id: new FormControl( 0, Validators.required),
+    tiptelf_descripcion: new FormControl('', Validators.required),
+    tiptelf_observacion: new FormControl(''),
+    tiptelf_fecha_act: new FormControl(this.Fechas.fecha()),
+    tiptelf_fecha_desact: new FormControl(this.Fechas.fecha()),
+    tiptelf_fecha_in: new FormControl(this.Fechas.fecha()),
+    tiptelf_fecha_mod: new FormControl(this.Fechas.fecha()),
+    tiptelf_esactivo: new FormControl(true),
   });
 
   ResetTipoTForms() {
     this.TipoTForms.reset({
-       tiptelf_id: 0,
-       tiptelf_descripcion: '',
-       tiptelf_fecha_act: this.Fechas.fecha(),
-       tiptelf_fecha_desact: this.Fechas.fecha(),
-       tiptelf_fecha_in: this.Fechas.fecha(),
-       tiptelf_fecha_mod: this.Fechas.fecha(),
-       tiptelf_esactivo: true,
+      tiptelf_id: 0,
+      tiptelf_descripcion: '',
+      tiptelf_fecha_act: this.Fechas.fecha(),
+      tiptelf_fecha_desact: this.Fechas.fecha(),
+      tiptelf_fecha_in: this.Fechas.fecha(),
+      tiptelf_fecha_mod: this.Fechas.fecha(),
+      tiptelf_esactivo: true,
     });
   }
 
@@ -232,12 +234,12 @@ export class TipotelefonoComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
-    datos. tiptelf_esactivo =
-      datos. tiptelf_esactivo.toString() === 'true' ? '1' : '0';
+    datos.tiptelf_esactivo =
+    datos.tiptelf_esactivo.toString() === 'true' ? '1' : '0';
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutTipo_Telefono(datos)
@@ -251,7 +253,7 @@ export class TipotelefonoComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -266,7 +268,7 @@ export class TipotelefonoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {      
       this.api
         .PostTipo_Telefono(datos)
@@ -280,7 +282,7 @@ export class TipotelefonoComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -295,11 +297,9 @@ export class TipotelefonoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_TelefonoI) {
@@ -308,6 +308,7 @@ export class TipotelefonoComponent implements OnInit {
     ).toString();
     this.api.PutTipo_Telefono(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: Tipo_TelefonoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -319,16 +320,17 @@ export class TipotelefonoComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.TipoTForms.patchValue({
-       tiptelf_id: datos. tiptelf_id,
-       tiptelf_descripcion: datos. tiptelf_descripcion,
-       tiptelf_observacion: datos. tiptelf_observacion,
-       tiptelf_fecha_act: this.Fechas.fechaFormato(datos. tiptelf_fecha_act),
-       tiptelf_fecha_desact: this.Fechas.fechaFormato(datos. tiptelf_fecha_desact),
-       tiptelf_fecha_in: this.Fechas.fechaFormato(datos. tiptelf_fecha_in),
-       tiptelf_fecha_mod: this.Fechas.fechaFormato(datos. tiptelf_fecha_mod),
-       tiptelf_esactivo: datos. tiptelf_esactivo === '1' ? true : false,
+      tiptelf_id: datos. tiptelf_id,
+      tiptelf_descripcion: datos. tiptelf_descripcion,
+      tiptelf_observacion: datos. tiptelf_observacion,
+      tiptelf_fecha_act: this.Fechas.fechaFormato(datos. tiptelf_fecha_act),
+      tiptelf_fecha_desact: this.Fechas.fechaFormato(datos. tiptelf_fecha_desact),
+      tiptelf_fecha_in: this.Fechas.fechaFormato(datos. tiptelf_fecha_in),
+      tiptelf_fecha_mod: this.Fechas.fechaFormato(datos. tiptelf_fecha_mod),
+      tiptelf_esactivo: datos. tiptelf_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);
@@ -351,6 +353,7 @@ export class TipotelefonoComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -408,6 +411,7 @@ export class TipotelefonoComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -429,6 +433,7 @@ export class TipotelefonoComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
