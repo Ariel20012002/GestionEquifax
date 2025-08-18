@@ -155,7 +155,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cor_mail"
                                                     placeholder="" formControlName="cor_mail">
-                                                <label class="truncate-text" for="cor_mail">Mail</label>
+                                                <label class="truncate-text" for="cor_mail"><small>*</small> Mail </label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="CorreoForms.get('cor_mail')?.hasError('required') 
                                                     && CorreoForms.get('cor_mail')?.touched">
@@ -285,8 +285,8 @@
                                             </button>
                                             <ul class="dropdown-menu" x-placement="top-start">
                                                 <li class="dropdown-item" style="cursor: pointer;"
-                                                    (click)="FiltrarPor('Identificacion')">
-                                                    <a>Identificacion</a>
+                                                    (click)="FiltrarPor('Correo')">
+                                                    <a>Correo</a>
                                                 </li>
 
                                             </ul>
@@ -311,7 +311,7 @@
                                         <th id="ThIdentificacion">Identificacion</th>
                                         <th id="ThNombre">Nombre</th>
                                         <th id="ThTipo">Tipo</th>
-                                        <th id="ThMail">Mail</th>
+                                        <th id="ThCorreo">Correo</th>
                                         <th id="ThDescripcion">Descripcion</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>

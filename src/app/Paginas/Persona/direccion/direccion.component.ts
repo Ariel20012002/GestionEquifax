@@ -20,8 +20,7 @@ import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
   styleUrl: './direccion.component.css'
 })
 
-export class DireccionComponent implements OnInit {
-  
+export class DireccionComponent implements OnInit {  
   constructor(
     private router: Router,
     private api: ApiService,
@@ -80,6 +79,7 @@ export class DireccionComponent implements OnInit {
       inputElement.focus();
     }
   }
+
   ConvertirMayusculas() {
     this.txtBusqueda.patchValue(this.txtBusqueda.value!.toUpperCase());
   }
@@ -121,7 +121,7 @@ export class DireccionComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }  
 
   FiltrarElemento() {
@@ -181,7 +181,7 @@ export class DireccionComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -374,7 +374,7 @@ export class DireccionComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostDirecciones(datos)
@@ -510,7 +510,7 @@ export class DireccionComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.ClienteInf.patchValue('');
       this.Persona.patchValue(0);
@@ -658,11 +658,13 @@ export class DireccionComponent implements OnInit {
     { id: 2, name: 'Ruc', value: '2' },
     { id: 3, name: 'Pasaporte', value: '3' },
   ];
+
   Genero: any[] = [
     { id: 1, name: 'Hombre', value: 'M' },
     { id: 2, name: 'Mujer', value: 'F' },
     { id: 3, name: 'No responder', value: '0' },
   ];
+
   EstadoCivil: any[] = [
     { id: 1, name: 'Soltero/a', value: '1' },
     { id: 2, name: 'Casado/a', value: '2' },
@@ -825,7 +827,7 @@ export class DireccionComponent implements OnInit {
           this.TipoDireccionList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   TipoDireccionesForms = new FormGroup({
@@ -889,7 +891,7 @@ export class DireccionComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // ****************************************** ENCERAR COMPONENTES *****************************************************************

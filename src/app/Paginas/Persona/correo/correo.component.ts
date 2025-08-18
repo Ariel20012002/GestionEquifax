@@ -14,6 +14,7 @@ import { CorreoI, PersonaI, Tipo_CorreoI } from 'src/app/Modelos/response.interf
   templateUrl: './correo.component.html',
   styleUrl: './correo.component.css'
 })
+
 export class CorreoComponent implements OnInit {
   constructor(
     private api: ApiService, 
@@ -45,7 +46,7 @@ export class CorreoComponent implements OnInit {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
-   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Identificacion',
@@ -119,13 +120,13 @@ export class CorreoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarTipoCorreos()
   {
-      this.ListaTipos = [];
-      this.api
+    this.ListaTipos = [];
+    this.api
       .GetTipo_CorreoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
       map((tracks) => {
@@ -231,7 +232,7 @@ export class CorreoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -327,7 +328,7 @@ export class CorreoComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
@@ -378,7 +379,7 @@ export class CorreoComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -393,11 +394,9 @@ export class CorreoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: CorreoI) {
@@ -528,11 +527,11 @@ export class CorreoComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThIdentificacion = document.getElementById(
-      'ThIdentificacion'
+    const ThMail = document.getElementById(
+      'ThMail'
     ) as HTMLInputElement;
 
-    ThIdentificacion.style.color = '';
+    ThMail.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -541,22 +540,22 @@ export class CorreoComponent implements OnInit {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
     this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
-    const ThIdentificacion = document.getElementById(
-      'ThIdentificacion'
+    const ThCorreo = document.getElementById(
+      'ThCorreo'
     ) as HTMLInputElement;
-    if (this.FirltroPor === 'Identificacion') {
+    if (this.FirltroPor === 'Correo') {
       let nombre = this.TextoFiltro.value!;
       if (num === 0) {
         const resultado = this. ListaCorreo.filter((elemento) => {
-          return elemento.cor_descripcion.includes(nombre.toUpperCase());
+          return elemento.cor_mail.includes(nombre.toUpperCase());
         });
         this.FraccionarValores(resultado, this.ConstanteFraccion);
       }
 
       if (contador != 0) {
-        ThIdentificacion.style.color = 'red';
+        ThCorreo.style.color = 'red';
       } else {
-        ThIdentificacion.style.color = '';
+        ThCorreo.style.color = '';
       }
     }
   }
@@ -565,10 +564,10 @@ export class CorreoComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThIdentificacion = document.getElementById(
-      'ThIdentificacion'
+    const ThCorreo = document.getElementById(
+      'ThCorreo'
     ) as HTMLInputElement;
-    ThIdentificacion.style.color = '';
+    ThCorreo.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';
     this.TextoFiltro.patchValue('');
