@@ -152,6 +152,7 @@ export class GestionesComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
 
+    this.buscarTipoServicio(Number(serv));
     const currentUrl = this.router.url;
 
     if (currentUrl.includes('nuevaGestion')) {
@@ -207,6 +208,7 @@ export class GestionesComponent implements OnInit {
               .pipe(
                 map((tracks) => {
                   let datos = tracks['data'];
+                  console.log(JSON.stringify(datos, null, 2));
                   this.CargarElementoUltGestion(datos, 0);
                 }),
                 catchError((error) => {
