@@ -204,7 +204,7 @@ export class PersonaComponent implements OnInit {
     per_nombrecompleto: new FormControl('', Validators.required),
     per_fechanacimiento: new FormControl(this.Fechas.fecha()),
     per_genero: new FormControl(''),
-    per_idtipodeidentificacion: new FormControl(''),
+    per_idtipodeidentificacion: new FormControl('', Validators.required),
     per_idestadocivil: new FormControl(''),
     per_esempresa: new FormControl(true),
     per_descripcion: new FormControl(''),
@@ -347,24 +347,7 @@ export class PersonaComponent implements OnInit {
     datos.per_fecha_creacion = datos.per_fecha_creacion == '' ? minDate : datos.per_fecha_creacion;
     datos.per_esactivo = datos.per_esactivo.toString() === 'true' ? '1' : '0';
     datos.per_esempresa = datos.per_esempresa.toString() === 'true' ? '1' : '0';
-    /*
-    datos.per_fechanacimiento = datos.per_fechanacimiento == '' ? minDate : datos.per_fechanacimiento;
-    datos.per_genero = datos.per_genero[0];
-    datos.per_idestadocivil = datos.per_idestadocivil[0];
-    datos.per_idtipodeidentificacion = Number(datos.per_idtipodeidentificacion);
 
-    datos.per_esactivo =
-    datos.per_esactivo.toString() === 'true' ? '1' : '0';
-
-    datos.per_esempresa =
-    datos.per_esempresa.toString() === 'true' ? '1' : '0';
-
-
-    datos.per_fallecido =
-    datos.per_fallecido.toString() === 'true' ? '1' : '0';
-
-    datos.per_fecha_creacion = datos.per_fecha_creacion == '' ? minDate : datos.per_fecha_creacion;
-    */
     if (this.TituloFormulario === 'Editar') {
       this.api
         .PutPersona(datos)
@@ -489,6 +472,7 @@ export class PersonaComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];

@@ -21,7 +21,6 @@ import { PersonaI, InformacionSRII } from 'src/app/Modelos/response.interface';
 })
 
 export class InformacionsriComponent implements OnInit {
-
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -415,7 +414,7 @@ export class InformacionsriComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostInformacionSRI(datos)
@@ -589,11 +588,13 @@ export class InformacionsriComponent implements OnInit {
     { id: 2, name: 'Ruc', value: '2' },
     { id: 3, name: 'Pasaporte', value: '3' },
   ];
+
   Genero: any[] = [
     { id: 1, name: 'Hombre', value: 'M' },
     { id: 2, name: 'Mujer', value: 'F' },
     { id: 3, name: 'No responder', value: '3' },
   ];
+
   EstadoCivil: any[] = [
     { id: 1, name: 'Soltero/a', value: '1' },
     { id: 2, name: 'Casado/a', value: '2' },

@@ -25,6 +25,7 @@ import { SignalrService } from 'src/app/service/signalr.service';
   templateUrl: './telefono.component.html',
   styleUrl: './telefono.component.css'
 })
+
 export class TelefonoComponent implements OnInit {
   public telefonos: TelefonoI[] = [];
   public telefonosNuevos: TelefonoI[] = [];
@@ -89,6 +90,7 @@ export class TelefonoComponent implements OnInit {
     'Telefono',
     'Estado',
   ];
+
   ParametrosEstado: any[] = [
     { name: 'Activo', value: 1 },
     { name: 'Inactivo', value: 0 },
@@ -151,7 +153,7 @@ export class TelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -207,7 +209,7 @@ export class TelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -383,7 +385,7 @@ export class TelefonoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostTelefono(datos)
@@ -409,7 +411,7 @@ export class TelefonoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -490,7 +492,7 @@ export class TelefonoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -521,7 +523,7 @@ export class TelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListarTipoTelefono()
@@ -530,21 +532,21 @@ export class TelefonoComponent implements OnInit {
     this.api
     .GetTipo_TelefonoFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
-        map((tracks) => {
-          this. ListaTipoTelefono = tracks['data'];
-          //this.DatosTemporalesBusqueda = tracks['data'];
-          if (this. ListaTipoTelefono.length === 0) {
-            this.loading = false;
-            this.alerta.NoExistenDatos();
-          } else {
-            // this.loading = false;
-            // this.ContadorDatosGeneral = this. ListaCorreo.length;
-            // this.FraccionarValores(
-            //   this. ListaCorreo,
-            //   this.ConstanteFraccion
-            // );
-          }
-        }),
+      map((tracks) => {
+        this. ListaTipoTelefono = tracks['data'];
+        //this.DatosTemporalesBusqueda = tracks['data'];
+        if (this. ListaTipoTelefono.length === 0) {
+          this.loading = false;
+          this.alerta.NoExistenDatos();
+        } else {
+          // this.loading = false;
+          // this.ContadorDatosGeneral = this. ListaCorreo.length;
+          // this.FraccionarValores(
+          //   this. ListaCorreo,
+          //   this.ConstanteFraccion
+          // );
+        }
+      }),
       catchError((error) => {
         this.loading = false;
         this.alerta.ErrorAlRecuperarElementos();
@@ -552,7 +554,6 @@ export class TelefonoComponent implements OnInit {
       })
     )
     .subscribe();
-
   }
 
   ////////////////////////////////////////  CLIENTE   ////////////////////////////////////////////////
@@ -561,11 +562,13 @@ export class TelefonoComponent implements OnInit {
     { id: 2, name: 'Ruc', value: '2' },
     { id: 3, name: 'Pasaporte', value: '3' },
   ];
+
   Genero: any[] = [
     { id: 1, name: 'Hombre', value: 'M' },
     { id: 2, name: 'Mujer', value: 'F' },
     { id: 3, name: 'No responder', value: '0' },
   ];
+
   EstadoCivil: any[] = [
     { id: 1, name: 'Soltero/a', value: '1' },
     { id: 2, name: 'Casado/a', value: '2' },
@@ -624,17 +627,17 @@ export class TelefonoComponent implements OnInit {
   }
   
   VerPersona() {
-      this.PersonaForms.get('per_id')?.disable()
-      this.PersonaForms.get('per_idtipodeidentificacion')?.disable()
-      this.PersonaForms.get('per_identificacion')?.disable()
-      this.PersonaForms.get('per_nombrecompleto')?.disable()
-      this.PersonaForms.get('per_fechanacimiento')?.disable()
-      this.PersonaForms.get('per_genero')?.disable()
-      this.PersonaForms.get('per_idestadocivil')?.disable()
-      this.PersonaForms.get('per_esempresa')?.disable()
-      this.PersonaForms.get('per_descripcion')?.disable()
-      this.PersonaForms.get('per_esactivo')?.disable()
-      this.PersonaForms.get('per_fallecido')?.disable()
+    this.PersonaForms.get('per_id')?.disable()
+    this.PersonaForms.get('per_idtipodeidentificacion')?.disable()
+    this.PersonaForms.get('per_identificacion')?.disable()
+    this.PersonaForms.get('per_nombrecompleto')?.disable()
+    this.PersonaForms.get('per_fechanacimiento')?.disable()
+    this.PersonaForms.get('per_genero')?.disable()
+    this.PersonaForms.get('per_idestadocivil')?.disable()
+    this.PersonaForms.get('per_esempresa')?.disable()
+    this.PersonaForms.get('per_descripcion')?.disable()
+    this.PersonaForms.get('per_esactivo')?.disable()
+    this.PersonaForms.get('per_fallecido')?.disable()
     this.ModoVistaPersona = true;
     (<HTMLElement>document.getElementById('ModalPersona')).classList.add(
       'modal--show'
@@ -719,7 +722,7 @@ export class TelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   //////////////////////////////////////////  TIPO TELEFONO   /////////////////////////////////////////////////////
@@ -798,7 +801,7 @@ export class TelefonoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
 
