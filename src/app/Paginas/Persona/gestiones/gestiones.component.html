@@ -389,7 +389,7 @@
                                                             <div class="col-12 col-md-5 col-lg-4">
                                                                 <div class="input-group input-group-sm">
                                                                     <span class="input-group-text fw-semibold">
-                                                                        T.Servicio
+                                                                        T. Servicio
                                                                     </span>
                                                                     <select id="selServ" class="form-select flex-grow-1"
                                                                         formControlName="tipoServicio"
@@ -434,7 +434,7 @@
                                                                     <span class="input-group-text fw-semibold">
                                                                         Tipo Identificacion
                                                                     </span>
-                                                                      <select id="seltipo" class="form-select flex-grow-1"
+                                                                    <select id="seltipo" class="form-select flex-grow-1"
                                                                         formControlName="tipo">
                                                                         <option value="0" disabled selected>Seleccione...
                                                                         </option>
@@ -454,12 +454,6 @@
                                                                     Buscar
                                                                 </button>
                                                             </div>
-
-
-
-
-
-
 
                                                         </div>
 
@@ -961,46 +955,6 @@
                                                                                     <div
                                                                                         class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
-                                                                                            <span title="QueServicio">
-                                                                                                <small>*
-                                                                                                </small><strong>Que
-                                                                                                    Servicio:</strong>
-                                                                                            </span>
-                                                                                            <select
-                                                                                                style="height: 35px;"
-                                                                                                class="form-select"
-                                                                                                (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value == 0?null: SeleccionarServicio()"
-                                                                                                (click)="ListaSb.length != 0?null:ListarServicioObjeto(this.idtipoServicio)"
-                                                                                                formControlName="gest_servicioTid">
-                                                                                                <option value="0"
-                                                                                                    disabled>
-                                                                                                    Seleccione ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngIf="ListaSb.length == 0"
-                                                                                                    disabled>Cargando
-                                                                                                    ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngFor="let s of ListaSb"
-                                                                                                    [value]="s.serv_id">
-                                                                                                    {{s.serv_nombre}}
-                                                                                                </option>
-                                                                                            </select>
-                                                                                            <Section>
-                                                                                                <div class="error-message"
-                                                                                                    *ngIf="GestionLlamadaForms.get('gest_servicioTid')?.hasError('required') 
-                                                                                                    && GestionLlamadaForms.get('gest_servicioTid')?.touched">
-                                                                                                    <span
-                                                                                                        style="color: brown;">*Campo
-                                                                                                        obligatorio.</span>
-                                                                                                </div>
-                                                                                            </Section>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div
-                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
-                                                                                        <div class="form-group">
                                                                                             <span title="Califica">
                                                                                                 <small>*
                                                                                                 </small><strong>Califica:</strong>
@@ -1108,34 +1062,6 @@
                                                                                     <div
                                                                                         class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
-                                                                                            <span title="Estado">
-                                                                                                <small>*
-                                                                                                </small><strong>Estado:</strong>
-                                                                                            </span>
-                                                                                            <select
-                                                                                                style="height: 35px;"
-                                                                                                class="form-select"
-                                                                                                formControlName="est_id">
-                                                                                                <option value=""
-                                                                                                    disabled selected>
-                                                                                                    Seleccione ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
-                                                                                                    disabled>Cargando
-                                                                                                    ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
-                                                                                                    [value]="s.est_id">
-                                                                                                    {{s.est_descripcion}}
-                                                                                                </option>
-                                                                                            </select>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div
-                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
-                                                                                        <div class="form-group">
                                                                                             <label for="chkVolverLlamar"
                                                                                                 class="form-label d-block">
                                                                                                 &nbsp;<!-- para mantener altura igual que las otras etiquetas -->
@@ -1175,7 +1101,75 @@
                                                                                         </div>
                                                                                     </div>
                                                                                     <div
+                                                                                        class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                        <div class="form-group">
+                                                                                            <span title="Estado">
+                                                                                                <small>*
+                                                                                                </small><strong>Estado:</strong>
+                                                                                            </span>
+                                                                                            <select
+                                                                                                style="height: 35px;"
+                                                                                                class="form-select"
+                                                                                                formControlName="est_id">
+                                                                                                <option value=""
+                                                                                                    disabled selected>
+                                                                                                    Seleccione ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
+                                                                                                    disabled>Cargando
+                                                                                                    ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
+                                                                                                    [value]="s.est_id">
+                                                                                                    {{s.est_descripcion}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div
                                                                                         class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                        <div class="form-group">
+                                                                                            <span title="QueServicio">
+                                                                                                <small>*
+                                                                                                </small><strong>Que
+                                                                                                    servicio desea:</strong>
+                                                                                            </span>
+                                                                                            <select
+                                                                                                style="height: 35px;"
+                                                                                                class="form-select"
+                                                                                                (ngModelChange)="GestionLlamadaForms.get('gest_servicioTid')?.value == 0?null: SeleccionarServicio()"
+                                                                                                (click)="ListaSb.length != 0?null:ListarServicioObjeto(this.idtipoServicio)"
+                                                                                                formControlName="gest_servicioTid">
+                                                                                                <option value="0"
+                                                                                                    disabled>
+                                                                                                    Seleccione ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngIf="ListaSb.length == 0"
+                                                                                                    disabled>Cargando
+                                                                                                    ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngFor="let s of ListaSb"
+                                                                                                    [value]="s.serv_id">
+                                                                                                    {{s.serv_nombre}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                            <Section>
+                                                                                                <div class="error-message"
+                                                                                                    *ngIf="GestionLlamadaForms.get('gest_servicioTid')?.hasError('required') 
+                                                                                                    && GestionLlamadaForms.get('gest_servicioTid')?.touched">
+                                                                                                    <span
+                                                                                                        style="color: brown;">*Campo
+                                                                                                        obligatorio.</span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Producto">
                                                                                                 <small>*
@@ -1214,7 +1208,7 @@
                                                                                         </div>
                                                                                     </div>
                                                                                     <div
-                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                        class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
                                                                                             <span title="Plan">
                                                                                                 <small>*

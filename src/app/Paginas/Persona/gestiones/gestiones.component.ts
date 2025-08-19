@@ -1370,7 +1370,7 @@ export class GestionesComponent implements OnInit {
               this.alerta.RegistroAgregado();
             } else {
               if (exito === 5) {
-                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion,por que el seleccionado es inferior a la ultima gestion registrada');
+                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
                 this.ActDesControles(1);
               } else {
                 this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
