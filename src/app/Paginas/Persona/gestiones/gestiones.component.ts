@@ -1562,7 +1562,7 @@ export class GestionesComponent implements OnInit {
   }
 
   CargarElementoUltGestion(datos: any, num: number) {
-    this.buscarTipoServicio(datos.serv_id);
+    //this.buscarTipoServicio(datos.serv_id);
     if (this.banderaBotonGuradar === true) {
       this.ActDesControles(0);
 
@@ -1762,7 +1762,7 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
   }
-  
+
   volverALlamarEstados()
   {
     this.Estados.ListarElementos(0, 0)
