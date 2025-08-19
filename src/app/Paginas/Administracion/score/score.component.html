@@ -130,7 +130,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="sco_score"
                                                     placeholder="" formControlName="sco_score">
-                                                <label class="truncate-text" for="sco_score">Nombre del Score</label>
+                                                <label class="truncate-text" for="sco_score"><small>*</small>Nombre del Score</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ScoreForms.get('sco_score')?.hasError('required') 
                                                     && ScoreForms.get('sco_score')?.touched">

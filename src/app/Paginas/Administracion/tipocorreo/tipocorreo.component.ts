@@ -13,6 +13,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './tipocorreo.component.html',
   styleUrl: './tipocorreo.component.css'
 })
+
 export class TipocorreoComponent implements OnInit {
   constructor(
     private api: ApiService, 
@@ -112,7 +113,7 @@ export class TipocorreoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -160,7 +161,7 @@ export class TipocorreoComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -307,6 +308,7 @@ export class TipocorreoComponent implements OnInit {
     ).toString();
     this.api.PutTipo_Correo(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: Tipo_CorreoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -318,6 +320,7 @@ export class TipocorreoComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.TipoCorreoForms.patchValue({
       corr_tip_id: datos.corr_tip_id,
@@ -407,6 +410,7 @@ export class TipocorreoComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -428,6 +432,7 @@ export class TipocorreoComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

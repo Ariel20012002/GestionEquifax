@@ -104,7 +104,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="planserv_nombre"
                                                     placeholder="" formControlName="planserv_nombre">
-                                                <label class="truncate-text" for="planserv_nombre">Nombre del Plan</label>
+                                                <label class="truncate-text" for="planserv_nombre"><small>*</small>Nombre del Plan</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="PlanServicioForms.get('planserv_nombre')?.hasError('required') 
                                                     && PlanServicioForms.get('planserv_nombre')?.touched">

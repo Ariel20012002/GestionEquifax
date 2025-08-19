@@ -14,8 +14,8 @@ import { DiasLaboralesI, GestorI, RolI, UsuariosI } from 'src/app/Modelos/respon
   templateUrl: './usuarios.component.html',
   styleUrl: './usuarios.component.css'
 })
-export class UsuariosComponent implements OnInit {
 
+export class UsuariosComponent implements OnInit {
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -46,6 +46,7 @@ export class UsuariosComponent implements OnInit {
     'Descripción Incompleta',
     'Estado',
   ];
+
   ParametrosEstado: any[] = [
     { name: 'Activo', value: 1 },
     { name: 'Inactivo', value: 0 },
@@ -109,7 +110,7 @@ export class UsuariosComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -158,7 +159,7 @@ export class UsuariosComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -291,7 +292,7 @@ export class UsuariosComponent implements OnInit {
     }
   }
 
-   CerrarAgregarEditarElemento() {
+  CerrarAgregarEditarElemento() {
     this.EncerarComponentes();
   }
 
@@ -349,7 +350,7 @@ export class UsuariosComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -418,6 +419,7 @@ export class UsuariosComponent implements OnInit {
       this.DiasLaborales = this.DiasLaborales.filter((elements) => {
         return !(elements.dlab_dia === dias.dlab_dia);
       });
+
       let DiasLab: any = {
         id_dia: diaCurso.id_dia,
         isCheked: '1',
@@ -586,6 +588,7 @@ export class UsuariosComponent implements OnInit {
       },
     ];
   }
+
   usuario_dias: DiasLaboralesI[] = [];
 
   AgregarDiaLaboral(datos: any) {
@@ -696,8 +699,9 @@ export class UsuariosComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   AbrirModalGestor() {
     this.UsuarioForms.patchValue({ ges_id: '' });
     this.GestoresList = [];
@@ -756,6 +760,7 @@ export class UsuariosComponent implements OnInit {
       ges_esactivo: true,
     });
   }
+
   GuardarObjetoGestor(datos: any) {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
     datos.ges_id = Number(datos.ges_id);
@@ -783,7 +788,7 @@ export class UsuariosComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // /////////////////  ROLES   ///////////////////////
@@ -801,6 +806,7 @@ export class UsuariosComponent implements OnInit {
       )
       .subscribe();
   }
+
   VerRoles(valor: string) {
     this.RolesForms.get('rol_id')?.disable();
     this.RolesForms.get('rol_descripcion')?.disable();
@@ -841,8 +847,9 @@ export class UsuariosComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   AbrirModalRoles() {
     this.UsuarioForms.patchValue({ rol_id: '' });
     this.GestoresList = [];
@@ -850,6 +857,7 @@ export class UsuariosComponent implements OnInit {
       'modal--show'
     );
   }
+
   CerrarModalRoles() {
     this.RolesForms.get('rol_id')?.enable();
     this.RolesForms.get('rol_descripcion')?.enable();
@@ -909,7 +917,7 @@ export class UsuariosComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
@@ -1060,7 +1068,7 @@ export class UsuariosComponent implements OnInit {
         })
       )
 
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarTodos() {
@@ -1143,7 +1151,7 @@ export class UsuariosComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarTodosServicio() {
@@ -1267,6 +1275,7 @@ export class UsuariosComponent implements OnInit {
       this.DatosTemporalesC = [];
     }
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -1288,6 +1297,7 @@ export class UsuariosComponent implements OnInit {
     TxtFiltro.disabled = false;
     TxtFiltro.focus();
   }
+  
   FiltrarLista(num: number, etiqueta: number) {
     const TxtFiltro = document.getElementById(
       'TxtFiltro' + etiqueta

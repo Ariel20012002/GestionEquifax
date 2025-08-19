@@ -110,7 +110,7 @@
                                                 <div class="form-floating mb-3">
                                                     <input type="text" class="form-control" id="ges_nombres"
                                                         placeholder="" formControlName="ges_nombres">
-                                                    <label class="truncate-text" for="ges_nombres">Nombre</label>
+                                                    <label class="truncate-text" for="ges_nombres"><small>*</small>Nombre</label>
                                                     <Section>
                                                         <div class="error-message" *ngIf="GestorForms.get('ges_nombres')?.hasError('required') 
                                                     && GestorForms.get('ges_nombres')?.touched">
@@ -125,7 +125,7 @@
                                                 <div class="form-floating mb-3">
                                                     <input type="text" class="form-control" id="ges_apellidos"
                                                         placeholder="" formControlName="ges_apellidos">
-                                                    <label class="truncate-text" for="ges_apellidos">Apellido</label>
+                                                    <label class="truncate-text" for="ges_apellidos"><small>*</small>Apellido</label>
                                                     <Section>
                                                         <div class="error-message" *ngIf="GestorForms.get('ges_apellidos')?.hasError('required') 
                                                     && GestorForms.get('ges_apellidos')?.touched">
@@ -368,7 +368,7 @@
                                 <thead>
                                     <tr>
                                         <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion">Nombre</th>
+                                        <th id="ThNombre">Nombre</th>
                                         <th id="ThApellido">Apellido</th>
                                         <th class="OcultarMax450px">Ingreso</th>
                                         <th class="OcultarMax450px">Actualización</th>

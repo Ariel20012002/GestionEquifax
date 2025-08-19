@@ -130,7 +130,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="pro_nombre"
                                                     placeholder="" formControlName="pro_nombre">
-                                                <label class="truncate-text" for="pro_nombre">Nombre de la Provincia</label>
+                                                <label class="truncate-text" for="pro_nombre"><small>*</small>Nombre de la Provincia</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ProvinciaForms.get('pro_nombre')?.hasError('required') 
                                                     && ProvinciaForms.get('pro_nombre')?.touched">
@@ -144,7 +144,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="pro_codigo"
                                                     placeholder="" formControlName="pro_codigo">
-                                                <label class="truncate-text" for="pro_codigo">Codigo de la Provincia</label>
+                                                <label class="truncate-text" for="pro_codigo"><small>*</small>Codigo de la Provincia</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ProvinciaForms.get('pro_codigo')?.hasError('required') 
                                                     && ProvinciaForms.get('pro_codigo')?.touched">

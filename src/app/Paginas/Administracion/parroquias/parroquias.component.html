@@ -104,7 +104,7 @@
                                         </div>
                                         <div class="col-md-4 col-12">
                                             <div class="form-group">
-                                                <span><small>*</small> Cod. Pais - Pais - Cod. Prov - Provincia - Cod. Cant - Canton</span>
+                                                <span><small>*</small> Cod. Pais - Pais / Cod. Prov - Provincia / Cod. Cant - Canton</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="CantonList.length != 0?null:ListarCanton()"
                                                 formControlName="cant_id">
@@ -133,7 +133,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="parr_codigo"
                                                     placeholder="" formControlName="parr_codigo">
-                                                <label class="truncate-text" for="parr_codigo">Codigo de la Parroquia</label>
+                                                <label class="truncate-text" for="parr_codigo"><small>*</small>Codigo de la Parroquia</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ParroquiaForms.get('parr_codigo')?.hasError('required') 
                                                     && ParroquiaForms.get('parr_codigo')?.touched">
@@ -147,7 +147,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="parr_nombre"
                                                     placeholder="" formControlName="parr_nombre">
-                                                <label class="truncate-text" for="parr_nombre">Nombre de la Parroquia</label>
+                                                <label class="truncate-text" for="parr_nombre"><small>*</small>Nombre de la Parroquia</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="ParroquiaForms.get('parr_nombre')?.hasError('required') 
                                                     && ParroquiaForms.get('parr_nombre')?.touched">

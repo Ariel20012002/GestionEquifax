@@ -23,7 +23,6 @@ import { ApiService } from 'src/app/service/api.service';
 })
 
 export class ScoreComponent implements OnInit {
-
   constructor(
     private api: ApiService, 
     private alerta: Alertas, 
@@ -121,7 +120,7 @@ export class ScoreComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -297,7 +296,7 @@ export class ScoreComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostScore(datos)

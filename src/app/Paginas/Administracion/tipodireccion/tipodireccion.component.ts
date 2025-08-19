@@ -14,6 +14,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './tipodireccion.component.html',
   styleUrl: './tipodireccion.component.css'
 })
+
 export class TipodireccionComponent implements OnInit {
   constructor(
     private api: ApiService, 
@@ -73,6 +74,7 @@ export class TipodireccionComponent implements OnInit {
       this.txtBusqueda.value!.toUpperCase()
     );
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListaTipoDireccion: Tipo_DireccionI[] = [];
   FraccionDatos: number = 0;
@@ -112,7 +114,7 @@ export class TipodireccionComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -160,8 +162,9 @@ export class TipodireccionComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+  
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   TipoDireccionesForms = new FormGroup({
@@ -228,7 +231,7 @@ export class TipodireccionComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
+  
   }
 
   CerrarAgregarEditarElemento() {
@@ -266,7 +269,7 @@ export class TipodireccionComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {      
       this.api
         .PostTipo_Direccion(datos)
@@ -295,11 +298,9 @@ export class TipodireccionComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
-
-
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: Tipo_DireccionI) {
@@ -308,6 +309,7 @@ export class TipodireccionComponent implements OnInit {
     ).toString();
     this.api.PutTipo_Direccion(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: Tipo_DireccionI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -319,16 +321,17 @@ export class TipodireccionComponent implements OnInit {
       }
     });
   }
+  
   CargarElemento(datos: any, num: number) {
     console.log(datos);
     this.TipoDireccionesForms.patchValue({
-       dir_tip_id:datos.dir_tip_id,
-       dir_tip_descripcion:datos.dir_tip_descripcion,
-       dir_tip_fecha_act:this.Fechas.fechaFormato(datos.dir_tip_fecha_act),
-       dir_tip_fecha_desact:this.Fechas.fechaFormato(datos.dir_tip_fecha_desact),
-       dir_tip_fecha_in:this.Fechas.fechaFormato(datos.dir_tip_fecha_in),
-       dir_tip_fecha_up:this.Fechas.fechaFormato(datos.dir_tip_fecha_up),
-       dir_tip_esactivo:datos.dir_tip_esactivo === '1' ? true : false,
+      dir_tip_id:datos.dir_tip_id,
+      dir_tip_descripcion:datos.dir_tip_descripcion,
+      dir_tip_fecha_act:this.Fechas.fechaFormato(datos.dir_tip_fecha_act),
+      dir_tip_fecha_desact:this.Fechas.fechaFormato(datos.dir_tip_fecha_desact),
+      dir_tip_fecha_in:this.Fechas.fechaFormato(datos.dir_tip_fecha_in),
+      dir_tip_fecha_up:this.Fechas.fechaFormato(datos.dir_tip_fecha_up),
+      dir_tip_esactivo:datos.dir_tip_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);

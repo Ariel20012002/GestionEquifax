@@ -51,6 +51,7 @@ export class PlanservicioComponent implements OnInit {
     'Nombre Incompleto',
     'Estado',
   ];
+  
   ParametrosEstado: any[] = [
     { name: 'Activo', value: 1 },
     { name: 'Inactivo', value: 0 },

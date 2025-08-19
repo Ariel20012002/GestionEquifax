@@ -19,6 +19,7 @@ import { RolI } from 'src/app/Modelos/response.interface';
   templateUrl: './roles.component.html',
   styleUrl: './roles.component.css'
 })
+
 export class RolesComponent implements OnInit {
   constructor(
     private P_Acceso: PermisosAcceso,
@@ -66,6 +67,7 @@ export class RolesComponent implements OnInit {
   ConvertirMayusculas() {
     this.txtBusqueda.patchValue(this.txtBusqueda.value!.toUpperCase());
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListRoles: any[] = [];
 
@@ -100,7 +102,7 @@ export class RolesComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -142,9 +144,10 @@ export class RolesComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
-  // /************************************** AGREGAR ELEMENTO  ******************************************************** */
+
+  /************************************** AGREGAR ELEMENTO  ******************************************************** */
 
   RolesForms = new FormGroup({
     rol_id: new FormControl(0, [Validators.required]),
@@ -263,7 +266,7 @@ export class RolesComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // /************************************** EDITAR ELEMENTO  ******************************************************** */
@@ -352,7 +355,7 @@ export class RolesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ActualizarMenu(datos: any, tipo?: number) {
@@ -466,26 +469,29 @@ export class RolesComponent implements OnInit {
     this.DatosTemporales = [];
   }
 
-  // // ******************************************  FILTRO MODO GENERAL *****************************************************************
-
+  // ******************************************  FILTRO MODO GENERAL *****************************************************************
   DatosTemporalesBusqueda: any[] = [];
   FiltroPor: string = 'Seleccione ...';
   TextoFiltro = new FormControl({ value: '', disabled: true }, [
     Validators.required,
   ]);
+
   ParametrosDeFiltro: any[] = [
     { etiqueta: 'ThF0', texto: 'Rol', valor: '0' },
     { etiqueta: 'ThF1', texto: 'Observación', valor: '1' },
     // { etiqueta: 'ThF2', texto: 'Menu', valor: '2' },
   ];
+
   DatosTemporalesBusquedaM: any[] = [];
   FiltroPorM: string = 'Seleccione ...';
   TextoFiltroM = new FormControl({ value: '', disabled: true }, [
     Validators.required,
   ]);
+
   ParametrosDeFiltroMenu: any[] = [
     { etiqueta: 'ThF2', texto: 'Menu', valor: '2' },
   ];
+
   FiltrarPor(filtro: string, tipo: number) {
     this.VaciarFiltro(tipo);
     const EtqFiltro =
@@ -508,6 +514,7 @@ export class RolesComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(tipo: number) {
     const EtqFiltro = tipo == 0? this.ParametrosDeFiltro.find((elemento) => {
       return elemento.texto ==  this.FiltroPor;

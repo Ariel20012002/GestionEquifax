@@ -16,6 +16,7 @@ import { ApiService } from 'src/app/service/api.service';
   templateUrl: './gestores.component.html',
   styleUrl: './gestores.component.css'
 })
+
 export class GestoresComponent implements OnInit {
   constructor(
     private P_Acceso: PermisosAcceso,
@@ -299,7 +300,7 @@ export class GestoresComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** EDITAR ELEMENTO  ******************************************************** */
@@ -362,7 +363,7 @@ export class GestoresComponent implements OnInit {
           this.ServiciosList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ServiciosSelect: any[] = [];
@@ -435,8 +436,9 @@ export class GestoresComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   CambiarMetaGlobal(datos: any) {
     this.GestorM
       .CambiarMetaGlobal(datos.serv_id, datos.ges_meta)
@@ -451,7 +453,7 @@ export class GestoresComponent implements OnInit {
           } 
         })
       )
-      .subscribe();
+    .subscribe();
   }
   // ****************************************** ENCERAR COMPONENTES *****************************************************************
   EncerarComponentes() {
@@ -545,15 +547,15 @@ export class GestoresComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
     const ThApellido = document.getElementById(
       'ThApellido'
     ) as HTMLInputElement;
 
     ThApellido.style.color = '';
-    ThDescripcion.style.color = '';
+    ThNombre.style.color = '';
     inputElement.disabled = false;
     inputElement.focus();
   }
@@ -562,8 +564,8 @@ export class GestoresComponent implements OnInit {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();
     this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
     const ThApellido = document.getElementById(
       'ThApellido'
@@ -581,9 +583,9 @@ export class GestoresComponent implements OnInit {
       }
 
       if (contador != 0) {
-        ThDescripcion.style.color = 'red';
+        ThNombre.style.color = 'red';
       } else {
-        ThDescripcion.style.color = '';
+        ThNombre.style.color = '';
       }
     }
     if (this.FirltroPor === 'Apellido') {
@@ -610,13 +612,13 @@ export class GestoresComponent implements OnInit {
     const inputElement = document.getElementById(
       'TxtFiltro'
     ) as HTMLInputElement;
-    const ThDescripcion = document.getElementById(
-      'ThDescripcion'
+    const ThNombre = document.getElementById(
+      'ThNombre'
     ) as HTMLInputElement;
     const ThApellido = document.getElementById(
       'ThApellido'
     ) as HTMLInputElement;
-    ThDescripcion.style.color = '';
+    ThNombre.style.color = '';
     ThApellido.style.color = '';
     inputElement.disabled = true;
     this.FirltroPor = '';

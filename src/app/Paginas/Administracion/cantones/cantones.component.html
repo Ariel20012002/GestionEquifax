@@ -104,7 +104,7 @@
                                         </div>
                                         <div class="col-md-4 col-12">
                                             <div class="form-group">
-                                                <span><small>*</small>Cod. Pais - Pais - Cod. Prov - Provincia</span>
+                                                <span><small>*</small>Cod. Pais - Pais / Cod. Prov - Provincia</span>
                                                 <select style="height: 35px;" class="form-select" 
                                                 (click)="ProvinciaList.length != 0?null:ListarProvincia()"
                                                 formControlName="pro_id">
@@ -132,7 +132,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cant_nombre"
                                                     placeholder="" formControlName="cant_nombre">
-                                                <label class="truncate-text" for="cant_nombre">Nombre del Canton</label>
+                                                <label class="truncate-text" for="cant_nombre"><small>*</small>Nombre del Canton</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="CantonForms.get('cant_nombre')?.hasError('required') 
                                                     && CantonForms.get('cant_nombre')?.touched">
@@ -146,7 +146,7 @@
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="cant_codigo"
                                                     placeholder="" formControlName="cant_codigo">
-                                                <label class="truncate-text" for="cant_codigo">Codigo del Canton</label>
+                                                <label class="truncate-text" for="cant_codigo"><small>*</small>Codigo del Canton</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="CantonForms.get('cant_codigo')?.hasError('required') 
                                                     && CantonForms.get('cant_codigo')?.touched">

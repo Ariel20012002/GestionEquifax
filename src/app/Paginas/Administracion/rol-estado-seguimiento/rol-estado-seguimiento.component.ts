@@ -15,6 +15,7 @@ import { EstadoI, RolI } from 'src/app/Modelos/response.interface';
   templateUrl: './rol-estado-seguimiento.component.html',
   styleUrl: './rol-estado-seguimiento.component.css'
 })
+
 export class RolEstadoSeguimientoComponent implements OnInit {
   constructor(
     private P_Acceso: PermisosAcceso,
@@ -60,6 +61,7 @@ export class RolEstadoSeguimientoComponent implements OnInit {
   ConvertirMayusculas() {
     this.txtBusqueda.patchValue(this.txtBusqueda.value!.toUpperCase());
   }
+
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListRoles: any[] = [];
 
@@ -78,23 +80,23 @@ export class RolEstadoSeguimientoComponent implements OnInit {
       this.FraccionDatos,
       Number(this.PaginaActual.Usuario.usr_rango_datos)
     )
-      .pipe(
-        map((datos) => {
-          CargandoLoad.classList.remove('modal--show');
-          if (datos!) {
-            this.ListRoles = datos;
-            this.DatosTemporalesBusqueda = datos;
-            if (this.ListRoles.length > 0) {
-              this.ContadorDatosGeneral = this.ListRoles.length;
-              this.FraccionarValores(
-                this.ListRoles,
-                Number(this.PaginaActual.Usuario.usr_fraccion_datos)
-              );
-            }
+    .pipe(
+      map((datos) => {
+        CargandoLoad.classList.remove('modal--show');
+        if (datos!) {
+          this.ListRoles = datos;
+          this.DatosTemporalesBusqueda = datos;
+          if (this.ListRoles.length > 0) {
+            this.ContadorDatosGeneral = this.ListRoles.length;
+            this.FraccionarValores(
+              this.ListRoles,
+              Number(this.PaginaActual.Usuario.usr_fraccion_datos)
+            );
           }
-        })
-      )
-      .subscribe();
+        }
+      })
+    )
+    .subscribe();
   }
 
   FiltrarElemento() {
@@ -136,10 +138,10 @@ export class RolEstadoSeguimientoComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
-  // /************************************** AGREGAR ELEMENTO  ******************************************************** */
-
+  
+  /************************************** AGREGAR ELEMENTO  ******************************************************** */
   RolesForms = new FormGroup({
     rol_id: new FormControl(0, [Validators.required]),
     rol_descripcion: new FormControl('', [Validators.required]),
@@ -256,10 +258,10 @@ export class RolEstadoSeguimientoComponent implements OnInit {
           }
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
-  // /************************************** EDITAR ELEMENTO  ******************************************************** */
+  /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: RolI) {
     elemento.rol_esactivo = (elemento.rol_esactivo == '1' ? 0 : 1).toString();
     this.Rol_M.GuardarElemento(elemento).subscribe((x) => {
@@ -303,10 +305,10 @@ export class RolEstadoSeguimientoComponent implements OnInit {
     CargandoLoad.classList.remove('modal--show');
   }
 
-  // // ****************************************** COMPLEMENTOS *****************************************************************
+  // ****************************************** COMPLEMENTOS *****************************************************************
 
   ListaEstados: any[] = [];
-ListadoEstados(detalle?: any[]) {
+  ListadoEstados(detalle?: any[]) {
   // 1) Limpia antes de volver a cargar
   this.ListaEstados = [];
   this.DatosTemporalesBusquedaM = [];
@@ -343,31 +345,31 @@ ListadoEstados(detalle?: any[]) {
       })
     )
     .subscribe();
-}
-
-ActualizarMenu(datos: any, tipo?: number) {
-  const i = this.ListaEstados.findIndex(o => o.ests_id === datos.ests_id);
-  if (i === -1) return;
-
-  // si viene del checkbox (tipo === 1) togglea; si no, usa el valor recibido
-  const next = (tipo === 1)
-    ? (this.ListaEstados[i].isCheked === '0' ? '1' : '0')
-    : datos.isCheked;
-
-  // actualiza en ListaEstados
-  this.ListaEstados[i] = { ...this.ListaEstados[i], isCheked: next };
-
-  // refleja también en la lista temporal, si existe
-  const j = this.DatosTemporalesBusquedaM.findIndex(o => o.ests_id === datos.ests_id);
-  if (j > -1) {
-    this.DatosTemporalesBusquedaM[j] = { ...this.DatosTemporalesBusquedaM[j], isCheked: next };
   }
-}
 
-// opcional (mejor rendimiento al renderizar)
-trackByEstId(index: number, item: any) { return item.ests_id; }
+  ActualizarMenu(datos: any, tipo?: number) {
+    const i = this.ListaEstados.findIndex(o => o.ests_id === datos.ests_id);
+    if (i === -1) return;
+
+    // si viene del checkbox (tipo === 1) togglea; si no, usa el valor recibido
+    const next = (tipo === 1)
+      ? (this.ListaEstados[i].isCheked === '0' ? '1' : '0')
+      : datos.isCheked;
+
+    // actualiza en ListaEstados
+    this.ListaEstados[i] = { ...this.ListaEstados[i], isCheked: next };
+
+    // refleja también en la lista temporal, si existe
+    const j = this.DatosTemporalesBusquedaM.findIndex(o => o.ests_id === datos.ests_id);
+    if (j > -1) {
+      this.DatosTemporalesBusquedaM[j] = { ...this.DatosTemporalesBusquedaM[j], isCheked: next };
+    }
+  }
+
+  // opcional (mejor rendimiento al renderizar)
+  trackByEstId(index: number, item: any) { return item.ests_id; }
   
-  // // ****************************************** Encerar  Componentes *****************************************************************
+  // ****************************************** Encerar  Componentes *****************************************************************
 
   EncerarComponentes() {
     this.ResetRolesForms();
@@ -382,7 +384,7 @@ trackByEstId(index: number, item: any) { return item.ests_id; }
     // this.CamposVisibles = '';
   }
 
-  // // ****************************************** PAGINACION *****************************************************************
+  // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
   FraccionDatos: number = 0;
@@ -444,36 +446,39 @@ trackByEstId(index: number, item: any) { return item.ests_id; }
     this.DatosTemporales = [];
   }
 
-  // // ******************************************  FILTRO MODO GENERAL *****************************************************************
-
+  // ******************************************  FILTRO MODO GENERAL *****************************************************************
   DatosTemporalesBusqueda: any[] = [];
   FiltroPor: string = 'Seleccione ...';
   TextoFiltro = new FormControl({ value: '', disabled: true }, [
     Validators.required,
   ]);
+
   ParametrosDeFiltro: any[] = [
     { etiqueta: 'ThF0', texto: 'Rol', valor: '0' },
     { etiqueta: 'ThF1', texto: 'Observación', valor: '1' },
     // { etiqueta: 'ThF2', texto: 'Menu', valor: '2' },
   ];
+
   DatosTemporalesBusquedaM: any[] = [];
   FiltroPorM: string = 'Seleccione ...';
   TextoFiltroM = new FormControl({ value: '', disabled: true }, [
     Validators.required,
   ]);
+
   ParametrosDeFiltroMenu: any[] = [
     { etiqueta: 'ThF2', texto: 'Estado', valor: '2' },
   ];
+
   FiltrarPor(filtro: string, tipo: number) {
     this.VaciarFiltro(tipo);
     const EtqFiltro =
-      tipo == 0
-        ? this.ParametrosDeFiltro.find((elemento) => {
-            return elemento.valor == filtro;
-          })
-        : this.ParametrosDeFiltroMenu.find((elemento) => {
-            return elemento.valor == filtro;
-          });
+    tipo == 0
+      ? this.ParametrosDeFiltro.find((elemento) => {
+          return elemento.valor == filtro;
+        })
+      : this.ParametrosDeFiltroMenu.find((elemento) => {
+          return elemento.valor == filtro;
+        });
     tipo == 0
       ? (this.FiltroPor = EtqFiltro.texto)
       : (this.FiltroPorM = EtqFiltro.texto);
@@ -486,20 +491,23 @@ trackByEstId(index: number, item: any) { return item.ests_id; }
     inputElement.disabled = false;
     inputElement.focus();
   }
+
   FiltrarLista(tipo: number) {
     const EtqFiltro = tipo == 0? this.ParametrosDeFiltro.find((elemento) => {
       return elemento.texto ==  this.FiltroPor;
     }):this.ParametrosDeFiltroMenu.find((elemento) => {
       return elemento.texto ==  this.FiltroPorM;
     });
+
     const contador =
       tipo == 0
         ? this.TextoFiltro.value!.trim().length!
         : this.TextoFiltroM.value!.trim().length!;
-    (tipo == 0 || tipo==null) ?? this.EncerarVariablesPaginacion(); //jkhgcfxdsAzdfghj
-    tipo == 0
-      ? this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase())
-      : this.TextoFiltroM.patchValue(this.TextoFiltroM.value!.toUpperCase());
+      (tipo == 0 || tipo==null) ?? this.EncerarVariablesPaginacion(); //jkhgcfxdsAzdfghj
+      tipo == 0
+        ? this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase())
+        : this.TextoFiltroM.patchValue(this.TextoFiltroM.value!.toUpperCase());
+
     const ThEtiqueta = document.getElementById(
       EtqFiltro.etiqueta
     ) as HTMLInputElement;
@@ -559,6 +567,6 @@ trackByEstId(index: number, item: any) { return item.ests_id; }
       : this.TextoFiltroM.patchValue('');
       tipo == 0?this.FraccionarValores(this.DatosTemporalesBusqueda,
       Number(this.PaginaActual.Usuario.usr_fraccion_datos)):
-      this.ListaEstados = this.DatosTemporalesBusquedaM;
+    this.ListaEstados = this.DatosTemporalesBusquedaM;
   }
 }

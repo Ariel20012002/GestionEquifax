@@ -54,6 +54,7 @@ export class ProductoservicioComponent implements OnInit {
     'Nombre Incompleto',
     'Estado',
   ];
+
   ParametrosEstado: any[] = [
     { name: 'Activo', value: 1 },
     { name: 'Inactivo', value: 0 },
@@ -312,7 +313,7 @@ export class ProductoservicioComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 

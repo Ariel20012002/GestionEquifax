@@ -20,7 +20,6 @@ import { AsignacionFiltroI, Persona_Gestor_ServicioI, FiltroBuscarAsignacionesGe
 })
 
 export class PersonagestorservicioComponent implements OnInit {
-
   constructor(
     private api: ApiService,
     private alerta: Alertas,
@@ -32,20 +31,6 @@ export class PersonagestorservicioComponent implements OnInit {
     this.ListarElementos(1);
   }
 
-  /*
-  ServiciosGestor() {
-    for (let datos of this.Servicio) {
-      let servicio: any = {
-        serv_id: Number(datos.serv_id),
-        serv_descripcion: datos.serv_descripcion,
-        serv_nombre: datos.serv_nombre,
-        tippserv_nombre: datos.tippserv_nombre,
-      };
-      this.ServicioGestor.push(servicio);
-      this.TodasServicioList.push(servicio.serv_id);
-    }
-  }
- */
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Menu: ResultadoMenuI[] = this.permisos.menu;
@@ -60,6 +45,7 @@ export class PersonagestorservicioComponent implements OnInit {
   
   ServicioGestor: any[] = [];
   Servicio: ResultadoServicioI[] = this.permisos.servicio;
+  
   // ****************************************** OTROS ELEMENTOS *****************************************************************
   tipoBusqueda: any[] = [
     { id: 1, name: 'Cedula', value:'1'},
@@ -73,6 +59,7 @@ export class PersonagestorservicioComponent implements OnInit {
     servicio: new FormControl('0', Validators.required),
     gestor: new FormControl('0', Validators.required)
   });
+  
   consultaForm = new FormGroup({
     identificacion: new FormControl('', Validators.required),
     servicio: new FormControl('0', Validators.required),
@@ -95,9 +82,9 @@ export class PersonagestorservicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
-
+    .subscribe();
   }
+
   ResetBuscarForms() {
     this.BuscarForms.reset({
       identificacion: '',
@@ -147,7 +134,7 @@ export class PersonagestorservicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** ELEMENTO DE BUSQUEDA  ******************************************************** */
@@ -234,17 +221,6 @@ export class PersonagestorservicioComponent implements OnInit {
       per_identificacion: '',
     });
   }
-
-  /*
-  PersonaGestorServicioForms = new FormGroup({
-    pgs_id: new FormControl(0, Validators.required),
-    serv_id: new FormControl('', Validators.required),
-    per_id: new FormControl('', Validators.required),
-    ges_idasignado: new FormControl('', Validators.required),
-    pgs_observacion: new FormControl(''),
-    pgs_esactivo: new FormControl(true)
-  });
-  */
 
   PersonaGestorServicioForms = new FormGroup({
     pgs_id: new FormControl(0, Validators.required),
@@ -512,12 +488,7 @@ export class PersonagestorservicioComponent implements OnInit {
           this.loading = false;
           this.alerta.NoExistenDatos();
         } else {
-          // this.loading = false;
-          // this.ContadorDatosGeneral = this. ListaCorreo.length;
-          // this.FraccionarValores(
-          //   this. ListaCorreo,
-          //   this.ConstanteFraccion
-          // );
+
         }
       }),
       catchError((error) => {
@@ -546,7 +517,7 @@ export class PersonagestorservicioComponent implements OnInit {
           this.GestorList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   NoHayDatos() {
