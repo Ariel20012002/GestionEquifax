@@ -1569,11 +1569,13 @@ export class GestionesComponent implements OnInit {
     } else {
       this.ActDesControles(1);
     }
+
     const existe = this.ListaEstadosRecuperados.some(e => e.ests_id ===datos.est_id);
     if (existe) { 
     } else {
       this.volverALlamarEstados();
     }
+
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       ges_id: datos.ges_id,
@@ -1760,6 +1762,7 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
   }
+  
   volverALlamarEstados()
   {
     this.Estados.ListarElementos(0, 0)
