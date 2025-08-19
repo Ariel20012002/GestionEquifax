@@ -1390,8 +1390,13 @@ export class GestionesComponent implements OnInit {
               console.log(this.TodasServicioList)
               this.alerta.RegistroAgregado();
             } else {
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(1);
+              if (exito === 5) {
+                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion,por que el seleccionado es inferior a la ultima gestion registrada');
+                this.ActDesControles(1);
+              } else {
+                this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+                this.ActDesControles(1);
+              }
             }
           }),
           catchError((error) => {
@@ -1644,16 +1649,16 @@ export class GestionesComponent implements OnInit {
     this.ListarScores(califId).add(() => {
       this.ListarScores(califId);
     });
-      const servicioId = datos.gest_servicioTid;
-      this.buscarTipoServicio(servicioId);
-      this.ListarServicioObjeto(this.idtipoServicio);
-      this.ListarProducto(servicioId);
-      const prodservId = datos.prodserv_id;
-      this.ListarPlan(prodservId)
-      this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
-      this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId)
-      this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id)
-    
+    const servicioId = datos.gest_servicioTid;
+    this.buscarTipoServicio(servicioId);
+    this.ListarServicioObjeto(this.idtipoServicio);
+    this.ListarProducto(servicioId);
+    const prodservId = datos.prodserv_id;
+    this.ListarPlan(prodservId)
+    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
+    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId)
+    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id)
+
 
 
 
