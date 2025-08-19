@@ -450,7 +450,10 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').disable();
     this.GestionLlamadaForms.get('calif_id').disable();
     this.GestionLlamadaForms.get('sco_id').disable();
+    /*
+    this.GestionLlamadaForms.get('gest_volverallamar').disable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').disable();
+    */
     this.GestionLlamadaForms.get('prodserv_id').disable();
     this.GestionLlamadaForms.get('planserv_id').disable();
     let estado: EstadoI | undefined = this.ListaEstado.find(
@@ -470,7 +473,10 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').enable();
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
+    /*
+    this.GestionLlamadaForms.get('gest_volverallamar').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+    */
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
     let estado: EstadoI | undefined = this.ListaEstado.find(
