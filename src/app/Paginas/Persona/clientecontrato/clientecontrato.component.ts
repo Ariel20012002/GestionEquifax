@@ -1043,7 +1043,7 @@ export class ClientecontratoComponent implements OnInit {
       this.pdfSrc = ruta;
       this.CabeceraInfoForms.patchValue({
         observacion: datos.observacion || '',
-        //comentario: datos.detalle_documento.comentario || ''
+        //comentario: datos.observacionDocEntregados || ''
       });
       console.log(this.pdfSrc);
       this.AbrirModalPreview(this.pdfSrc, 1);
@@ -1071,7 +1071,7 @@ export class ClientecontratoComponent implements OnInit {
     if (datos) {
       this.CabeceraInfoForms.patchValue({
         observacion: datos.observacion || '',
-        //comentario: datos.detalle_documento.comentario || ''
+        //comentario: datos.comentario || ''
       });
       this.AbrirModalObservacionPreview(1);
     }
