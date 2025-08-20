@@ -19,6 +19,8 @@ import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { EstadoI, FiltroCompuesto, FiltroGestion, GestorI } from '../../Modelos/response.interface';
 import Swal from 'sweetalert2';
+import { Estados } from 'src/app/Clases/Estados';
+
 
 @Injectable({
   providedIn: 'root',
@@ -36,9 +38,15 @@ export class InicioComponent implements OnInit {
     public fechas: Fechas,
     private router: Router,
     private cookeService: CookieService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private Estados: Estados
   ) { }
   PaginaActual: any;
+  permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
+  Usuario: ResultadoGestorI = this.permisos.gestor;
+  valor: any[] = [];
+  ListaEstadosRecuperados: any[] = [];
+  DatosTemporalesBusquedaM: any[] = [];
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
     let val = this.route.snapshot.paramMap.get('val');
@@ -57,11 +65,60 @@ export class InicioComponent implements OnInit {
     this.GetFiltrarElemento(this.BuscarForms.value);
     this.ServiciosGestor();
     this.ListarEstado();
-
-
+     this.cargarEstadosXRol(this.Usuario.ges_rol);
   }
-  permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
-  Usuario: ResultadoGestorI = this.permisos.gestor;
+  cargarEstadosXRol(valor: string) {
+    this.api
+      .GetRolEstadosFracionadoFiltro(valor, 1)
+      .pipe(
+        map((tracks) => {
+          this.valor = tracks['data'][0].detalle;
+          this.ListadoEstados(this.valor);
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+   ListadoEstados(
+    detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
+  ) {
+    // Limpia listas
+    this.ListaEstadosRecuperados = [];
+    this.DatosTemporalesBusquedaM = [];
+    this.Estados.ListarElementos(0, 0)
+      .pipe(
+        map((resp: any) => {
+          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string }> =
+            Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // Indices por ID (numéricos)
+          const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
+          const detById = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
+
+          // SOLO los estados cuyo est_id esté en 'detalle'
+          const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
+
+          // Mapea manteniendo la descripción del catálogo y los datos del detalle
+          this.ListaEstadosRecuperados = base.map(d => {
+            const id = Number(d.est_id);
+            const det = detById.get(id);
+            return {
+              est_id: id,
+              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
+            };
+          });
+          console.log(this.ListaEstadosRecuperados)
+          // (si necesitas la copia temporal)
+          this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
+          return this.ListaEstadosRecuperados;
+        })
+      )
+    .subscribe();
+  }
   // Menu: ResultadoMenuI[] = this.permisos.menu;
   // PaginaActual2: ResultadoMenuI = this.Menu.find((elemento) => {
   //   return elemento.men_url === 'gestionesrealizadas';
@@ -235,7 +292,7 @@ export class InicioComponent implements OnInit {
       estado: 0,
       fecha_inicial: this.fechas.fechaMinDate(),
       fecha_final: this.fechas.fechaMinDate(),
-      ultima_gestion: '1',
+      ultima_gestion: '0',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
@@ -298,7 +355,7 @@ export class InicioComponent implements OnInit {
     }
 
     // 2) Proyecta el catálogo de estados con su cantidad
-    this.estadosConConteo = (this.ListaEstado ?? []).map(e => ({
+    this.estadosConConteo = (this.ListaEstadosRecuperados ?? []).map(e => ({
       ...e,
       cantidad: counts.get(Number(e.est_id)) ?? 0
     }));

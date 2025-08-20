@@ -447,6 +447,25 @@ export interface Plan_ServicioI {
   planserv_fecha_desact: Date;
   planserv_esactivo: string;
 }
+ export interface Contrato_VendidoI
+ {
+     cont_ven_id:number;
+     per_id:number;
+     cont_ven_gestor_id:number;
+     cli_con_id:number;
+     cont_ven_gestor_in:string;
+     cont_ven_gestor_up:string;
+     cont_ven_gestor_rem:string;
+     cont_ven_gestor_act:string;
+     cont_ven_gestor_desact:string;
+     cont_ven_fecha_in :Date;
+     cont_ven_fecha_up:Date;
+     cont_ven_fecha_gestion:Date;
+     cont_ven_fecha_rem:Date;
+     cont_ven_fecha_desact:Date;
+     cont_ven_fecha_act:Date;
+     cont_ven_esactivo:string;
+ }
 
 export interface GestionLlamadasI {
   gest_id: number;
@@ -476,7 +495,6 @@ export interface GestionLlamadasI {
   gest_llam_correos: string;
   gest_esactivo: string;
   cli_con_id:number
-
 }
 /***agrgar uno similar* */
 export interface GestionLlamadasAuxI {
@@ -608,6 +626,7 @@ export interface ContratoAuxI
   cont_esactivo: string;
   generar:string;
 }
+
 
 export interface Cabercera_DocumentosI
 {

@@ -63,7 +63,8 @@ import {
   RolEI,
   RolESI,
   ContratoAuxI,
-  Cabercera_DocumentosI
+  Cabercera_DocumentosI,
+  Contrato_VendidoI
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -2742,6 +2743,43 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+  GetContratoVendidoFracionado(codigo: number, rango: number): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato_Vendido/Todos' + codigo + ',' + rango;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+  GetContratosVendidosGestorFiltro(
+    filtro: FiltroAsignacionesGestoresContratos
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato_Vendido/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
 
   PostContrato(elemento: ContratoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
@@ -2824,7 +2862,50 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
-  
+  /*******************************CONTRATOS VENDIDOS****************************************** */
+  GetContratosGestorVendidosFiltro(
+    filtro: FiltroAsignacionesGestoresContratos
+  ): Observable<ResponseI> {
+    let direccion = this.url + 'Contrato_Vendido/Filtro';
+    const params = new HttpParams({ fromObject: filtro });
+    return this.http.get<any>(direccion, { params }).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+        throw error;
+      })
+    );
+  }
+  PutContratoVendido(elemento:Contrato_VendidoI): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'Contrato_Vendido';
+
+    return this.http.put<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+
   //********************* PARROQUIA *********************** */
   GetParroquiaFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Parroquia/Todos' + codigo + ',' + rango;
