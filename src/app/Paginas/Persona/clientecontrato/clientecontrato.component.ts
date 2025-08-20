@@ -38,7 +38,7 @@ export class ClientecontratoComponent implements OnInit {
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
     
-    if (pnumerico) {
+    if (pnumerico && per && idges) {
       this.ListarCCS(pnumerico, 5);
       this.getContrato(pnumerico);
     }
@@ -377,7 +377,7 @@ export class ClientecontratoComponent implements OnInit {
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
     }
-    else if (pnumerico) {
+    else if (pnumerico && per && idges) {
       this.router.navigate(['/contrato']);
       /*
       this.EncerarComponentes();
@@ -393,7 +393,7 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
-    if (pnumerico) {
+    if (pnumerico && per && idges) {
       this.router.navigate(['/contrato']);
     }
   }
@@ -619,7 +619,7 @@ export class ClientecontratoComponent implements OnInit {
     let idges = this.route.snapshot.paramMap.get('idges');
     let per = this.route.snapshot.paramMap.get('per');
 
-    /*
+    
     if (pnumerico && per && idges) {
       this.ResetClienteCForms();
       this.loading = false;
@@ -629,19 +629,19 @@ export class ClientecontratoComponent implements OnInit {
 
       this.TituloFormulario = '';
     } else {
-  
+      this.ResetClienteCForms();
+      /************ variables de Contenido ********** */
+      this.loading = false;
+
+      this.itemBusqueda.patchValue('');
+      this.txtBusqueda.patchValue('');
+
+      this.TituloFormulario = '';
+
+      this.ActDesControles(0);
     }
-    */
-    this.ResetClienteCForms();
-    /************ variables de Contenido ********** */
-    this.loading = false;
+    
 
-    this.itemBusqueda.patchValue('');
-    this.txtBusqueda.patchValue('');
-
-    this.TituloFormulario = '';
-
-    this.ActDesControles(0);
   }
 
   ResetearModalCabeceraDetalle() {
@@ -1141,7 +1141,7 @@ export class ClientecontratoComponent implements OnInit {
     if (contid && gesidg) {
       this.router.navigate(['/contrato']);
     } 
-    else if (pnumerico) {
+    else if (pnumerico && per && idges) {
       this.router.navigate(['/contrato']);
     } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
@@ -1385,7 +1385,9 @@ export class ClientecontratoComponent implements OnInit {
     console.log(valor)
     this.ListarGestores()
     const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
-    if (pnumerico) {
+    const per = this.route.snapshot.paramMap.get('per');
+    const idges = this.route.snapshot.paramMap.get('idges');
+    if (pnumerico && per && idges) {
       this.getBuscarES(valor.ests_id, 1)
         .subscribe((res) => {
           this.estadoSeguimiento = res['data'];
