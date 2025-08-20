@@ -450,7 +450,10 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').disable();
     this.GestionLlamadaForms.get('calif_id').disable();
     this.GestionLlamadaForms.get('sco_id').disable();
+    /*
+    this.GestionLlamadaForms.get('gest_volverallamar').disable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').disable();
+    */
     this.GestionLlamadaForms.get('prodserv_id').disable();
     this.GestionLlamadaForms.get('planserv_id').disable();
     let estado: EstadoI | undefined = this.ListaEstado.find(
@@ -470,7 +473,10 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').enable();
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
+    /*
+    this.GestionLlamadaForms.get('gest_volverallamar').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+    */
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
     let estado: EstadoI | undefined = this.ListaEstado.find(
@@ -761,6 +767,7 @@ export class GestionesComponent implements OnInit {
       gest_llam_contactos: new FormControl('', Validators.required),
       gest_llam_correos: new FormControl('', Validators.required),
       gest_esactivo: new FormControl(true),
+      cli_con_id: new FormControl(0),
       correos: new FormArray([]),
       telefonos: new FormArray([]),
       editable: new FormControl(0)
@@ -985,7 +992,8 @@ export class GestionesComponent implements OnInit {
       prodserv_id: 0,
       planserv_id: 0,
       gest_cuentaCservicio: '',
-      gest_servicioTid: 0
+      gest_servicioTid: 0,
+      cli_con_id: 0,
     });
     this.CamposVisuales.patchValue(0);
   }
@@ -1164,6 +1172,7 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_califica').disable();
       this.GestionLlamadaForms.get('gest_volverallamar').disable();
       this.GestionLlamadaForms.get('gest_detalle').disable();
+      this.GestionLlamadaForms.get('cli_con_id').disable();
       this.GestionLlamadaForms.get('est_id').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_in').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_up').disable();
@@ -1192,6 +1201,7 @@ export class GestionesComponent implements OnInit {
 
       this.GestionLlamadaForms.get('gest_contesta').enable();
       this.GestionLlamadaForms.get('gest_califica').enable();
+      this.GestionLlamadaForms.get('cli_con_id').enable();
       this.GestionLlamadaForms.get('gest_volverallamar').enable();
       this.GestionLlamadaForms.get('gest_detalle').enable();
       this.GestionLlamadaForms.get('est_id').enable();
@@ -1319,6 +1329,7 @@ export class GestionesComponent implements OnInit {
     datos.planserv_id = Number(datos.planserv_id);
     datos.gest_servicioTid = Number(datos.gest_servicioTid);
     datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente);
+    datos.cli_con_id = Number(datos.cli_con_id);
     datos.per_identificacion = this.PersonaInf.per_identificacion;
     datos.per_id = this.PersonaInf.per_id;
     datos.pgs_id = this.AsignacionInf.pgs_id;
@@ -1370,7 +1381,7 @@ export class GestionesComponent implements OnInit {
               this.alerta.RegistroAgregado();
             } else {
               if (exito === 5) {
-                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion,por que el seleccionado es inferior a la ultima gestion registrada');
+                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
                 this.ActDesControles(1);
               } else {
                 this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
@@ -1605,7 +1616,8 @@ export class GestionesComponent implements OnInit {
       gest_llam_contactos: datos.gest_llam_contactos,
       gest_llam_correos: datos.gest_llam_correos,
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
-      est_id: datos.est_id
+      est_id: datos.est_id,
+      cli_con_id: datos.cli_con_id,
     });
 
     if (datos.gest_llam_contactos) {

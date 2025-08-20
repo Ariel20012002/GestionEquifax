@@ -228,6 +228,7 @@
                                         <th>Id Gestion</th>
                                         <th id="ThIdentificacion">Identificacion</th>
                                         <th id="ThNombre">Nombres y Apellidos</th>  
+                                        <th class="OcultarMax450px">Id. Cliente Contrato</th>
                                         <th id="ThNombreComercial">Nombre Comercial</th>
                                         <th class="OcultarMax450px">Gestor</th>
                                         <th class="OcultarMax450px">Servicio</th>
@@ -237,7 +238,6 @@
                                         <th class="OcultarMax450px">Fecha Volver a llamar</th>
                                         <th class="OcultarMax450px">Fecha Gestion</th>
                                         <th class="OcultarMax450px">Asignado</th>
-                                        <th class="OcultarMax450px">Id. Cliente Contrato</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -253,6 +253,7 @@
                                         <th>{{datos.Gestion.gest_id}}</th>
                                         <th>{{datos.Gestion.Persona.per_identificacion}}</th>
                                         <th>{{datos.Gestion.Persona.per_nombrecompleto}}</th>     
+                                        <th>{{datos.Gestion.cli_con_id===null?'':datos.Gestion.cli_con_id}}</th>
                                         <th>{{datos.Gestion.gest_nombrecomercial}}</th>
                                         <th>{{datos.Gestion.Gestor.ges_nombres+' '+datos.Gestion.Gestor.ges_apellidos}}   
                                         <th>{{datos.Servicio}}</th> 
@@ -264,7 +265,6 @@
                                         </th>
                                         <th>{{datos.Gestion.gest_llam_fecha_gestion==null?null:Fechas.fechaCortaAbt(datos.Gestion.gest_llam_fecha_gestion)}}</th>
                                         <th>{{datos.Asignado}}</th>
-                                        <th>{{datos.Gestion.cli_con_id===null?'':datos.Gestion.cli_con_id}}</th>
                                     </tr>
                                 </tbody>
                             </table>

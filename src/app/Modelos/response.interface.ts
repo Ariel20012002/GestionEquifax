@@ -494,7 +494,7 @@ export interface GestionLlamadasI {
   gest_llam_contactos: string;
   gest_llam_correos: string;
   gest_esactivo: string;
-  cli_con_id:number
+  cli_con_id: number;
 }
 /***agrgar uno similar* */
 export interface GestionLlamadasAuxI {
@@ -531,7 +531,7 @@ export interface GestionLlamadasAuxI {
   gest_llam_contactos: string;
   gest_llam_correos: string;
   gest_esactivo: string;
-  cli_con_id:number
+  cli_con_id: number;
 }
 
 export interface Cliente_ContratoI
