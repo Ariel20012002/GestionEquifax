@@ -401,6 +401,34 @@ export class GestionesComponent implements OnInit {
       )
     .subscribe();
   }
+  estado!:any;
+  v:number=0;
+  buscarEstado(valor:string) {
+    this.ListaEstado = [];
+    this.api
+      .GetEstadoFracionadoFiltro(valor,2)
+      .pipe(
+        map((tracks) => {
+          this.estado=tracks['data'][0];
+          if(this.estado.est_descripcion==='NO CONTESTA')
+            {
+              this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
+              this.desabilitarC();
+
+            }else
+              {
+                this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+                this.habilitarC();
+              }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
 
   ListaCalificador: CalificadorI[] = [];
   ListarCalificador() {
@@ -435,14 +463,18 @@ export class GestionesComponent implements OnInit {
 
   SeleccionarControlesActivar() {
     setTimeout(() => {
-      const respuesta = this.GestionLlamadaForms.get('gest_contesta')?.value;
-      if (respuesta?.toString() === '0') {
-        this.desabilitarC();
-      } else {
-        this.habilitarC();
-      }
+      const respuesta = this.GestionLlamadaForms.get('est_id')?.value;
+      this.buscarEstado(respuesta)
+      // if (this.estado.est_descripcion==="NO CONTESTA") {
+      //   this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0')
+      //   this.desabilitarC();
+      // } else {
+      //   this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1')
+      //   this.habilitarC();
+      // }
     });
   }
+
 
   desabilitarC() {
     this.GestionLlamadaForms.get('gest_cuentaCservicio')?.disable();
@@ -456,18 +488,17 @@ export class GestionesComponent implements OnInit {
     */
     this.GestionLlamadaForms.get('prodserv_id').disable();
     this.GestionLlamadaForms.get('planserv_id').disable();
-    let estado: EstadoI | undefined = this.ListaEstado.find(
-      c => c.est_descripcion === 'NO CONTESTA'
-    );
-    if (estado) {
-      this.GestionLlamadaForms.get('est_id')?.patchValue(estado.est_id.toString());
-    } else {
-      console.warn("Estado 'NO CONTESTA' no encontrado en la Lista (Estado)");
-    }
+    // let estado: EstadoI | undefined = this.ListaEstado.find(
+    //   c => c.est_descripcion === 'NO CONTESTA'
+    // );
+    // if (estado) {
+    //   this.GestionLlamadaForms.get('est_id')?.patchValue(estado.est_id.toString());
+    // } else {
+    //   console.warn("Estado 'NO CONTESTA' no encontrado en la Lista (Estado)");
+    // }
   }
 
   habilitarC() {
-    this.GestionLlamadaForms.get('est_id')?.patchValue('0');
     this.GestionLlamadaForms.get('gest_cuentaCservicio')?.enable();
     this.GestionLlamadaForms.get('gest_servicioTid').enable();
     this.GestionLlamadaForms.get('gest_califica').enable();
@@ -479,14 +510,6 @@ export class GestionesComponent implements OnInit {
     */
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
-    let estado: EstadoI | undefined = this.ListaEstado.find(
-      c => c.est_descripcion === 'CONTESTA'
-    );
-    if (estado) {
-      this.GestionLlamadaForms.get('est_id')?.patchValue(estado.est_id.toString());
-    } else {
-      console.warn("Estado 'CONTESTA' no encontrado en la Lista (Estado)");
-    }
   }
 
   ListaScore: any[] = [];
@@ -1133,12 +1156,14 @@ export class GestionesComponent implements OnInit {
               this.ActDesControles(1);
             }
           } else {
+            console.log(datos)
             this.CargarElementoUltGestion(datos, 0);
           }
         }),
         catchError((error) => {
           this.loading = false;
           this.alerta.ErrorAlRecuperarElementos();
+          
           throw new Error(error);
         })
       )
@@ -1318,9 +1343,7 @@ export class GestionesComponent implements OnInit {
   }
 
   GuardarObjeto(datos: any) {
-    console.log(datos)
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
-
     datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
     datos.calif_id = Number(datos.calif_id);
@@ -1341,6 +1364,7 @@ export class GestionesComponent implements OnInit {
         : datos.gest_llam_fecha_volverallamar;
     datos.gest_llam_fecha_gestion = this.fechas.fechaActualCorta();
     datos.gest_esactivo = datos.gest_esactivo.toString() === 'true' ? '1' : '0';
+    console.log(datos)
 
     if (this.TituloFormulario === 'Editar') {
       this.api
@@ -1573,7 +1597,13 @@ export class GestionesComponent implements OnInit {
   }
 
   CargarElementoUltGestion(datos: any, num: number) {
-    //this.buscarTipoServicio(datos.serv_id);
+    this.buscarTipoServicio(datos.serv_id);
+    this.ListarServicioObjeto(this.idtipoServicio);
+    const servicioId = datos.gest_servicioTid??0;
+    this.ListarProducto(servicioId);
+    const prodservId = datos.prodserv_id ?? 0;
+    this.ListarPlan(prodservId)
+    //this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     if (this.banderaBotonGuradar === true) {
       this.ActDesControles(0);
 
@@ -1586,38 +1616,42 @@ export class GestionesComponent implements OnInit {
     } else {
       this.volverALlamarEstados();
     }
+    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
+    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ??0)
+    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
+
 
     this.GestionLlamadaForms.patchValue({
-      gest_id: 0,
-      ges_id: datos.ges_id,
-      serv_id: datos.serv_id,
-      per_id: datos.per_id,
-      pgs_id: datos.pgs_id,
-      gest_id_gestor_asign: datos.gest_id_gestor_asign,
-      calif_id: datos.calif_id,
-      sco_id: datos.sco_id,
-      prodserv_id: datos.prodserv_id,
-      planserv_id: datos.planserv_id,
-      gest_servicioTid: datos.gest_servicioTid,
-      gest_cuentaCservicio: datos.gest_cuentaCservicio,
-      gest_estadoruc: datos.gest_estadoruc,
-      gest_nombrecomercial: datos.gest_nombrecomercial,
-      gest_nombrereplegal: datos.gest_nombrereplegal,
-      gest_actividadeconomica: datos.gest_actividadeconomica,
-      gest_contesta: datos.gest_contesta,
-      gest_califica: datos.gest_califica,
+      gest_id: 0 ,
+      ges_id: datos.ges_id ??0,
+      serv_id: datos.serv_id ??0,
+      per_id: datos.per_id ??0,
+      pgs_id: datos.pgs_id??0,
+      gest_id_gestor_asign: datos.gest_id_gestor_asign ??0,
+      calif_id: datos.calif_id ??0,
+      sco_id: datos.sco_id ??0,
+      prodserv_id: datos.prodserv_id ??0,
+      planserv_id: datos.planserv_id ??0,
+      gest_servicioTid: datos.gest_servicioTid ??0,
+      gest_cuentaCservicio: datos.gest_cuentaCservicio ??'',
+      gest_estadoruc: datos.gest_estadoruc ??'',
+      gest_nombrecomercial: datos.gest_nombrecomercial??'',
+      gest_nombrereplegal: datos.gest_nombrereplegal??'',
+      gest_actividadeconomica: datos.gest_actividadeconomica ??'',
+      gest_contesta: datos.gest_contesta??'',
+      gest_califica: datos.gest_califica ??'',
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
-      gest_detalle: datos.gest_detalle,
+      gest_detalle: datos.gest_detalle ??'',
       gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
       gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
       gest_llam_fecha_volverallamar: datos.gest_llam_fecha_volverallamar == '0'
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
-      gest_llam_contactos: datos.gest_llam_contactos,
-      gest_llam_correos: datos.gest_llam_correos,
+      gest_llam_contactos: datos.gest_llam_contactos ??'',
+      gest_llam_correos: datos.gest_llam_correos ??'',
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
-      est_id: datos.est_id,
-      cli_con_id: datos.cli_con_id,
+      est_id: datos.est_id ??0,
+      cli_con_id: datos.cli_con_id ??0,
     });
 
     if (datos.gest_llam_contactos) {
@@ -1638,24 +1672,24 @@ export class GestionesComponent implements OnInit {
     this.ActualizarCorreosSeleccionados();
 
     this.ListarEstado();
-    this.ListarServicioObjeto(this.InformacionForms.get('idTipoServico')?.value);
+    //this.ListarServicioObjeto(this.InformacionForms.get('idTipoServico')?.value);
 
     this.ListarCalificador();
     //this.ListarProductoServicio();
 
-    const califId = datos.calif_id;
+    const califId = datos.calif_id ?? 0;
     this.ListarScores(califId).add(() => {
       this.ListarScores(califId);
     });
-    const servicioId = datos.gest_servicioTid;
-    this.buscarTipoServicio(servicioId);
-    this.ListarServicioObjeto(this.idtipoServicio);
-    this.ListarProducto(servicioId);
-    const prodservId = datos.prodserv_id;
-    this.ListarPlan(prodservId)
-    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
-    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId)
-    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id)
+    // const servicioId = datos.gest_servicioTid ??0;
+    // this.buscarTipoServicio(servicioId);
+    // this.ListarServicioObjeto(this.idtipoServicio);
+    // this.ListarProducto(servicioId);
+    // const prodservId = datos.prodserv_id ?? 0;
+    // this.ListarPlan(prodservId)
+    // this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId ??0);
+    // this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ??0)
+    // this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
 
     this.TituloFormulario = 'Gestionar';
   }
@@ -3035,11 +3069,13 @@ export class GestionesComponent implements OnInit {
 
   idtipoServicio = 0;
   buscarTipoServicio(idServicio: number) {
+    console.log(idServicio)
     this.api
       .GetServicioFracionadoFiltro(idServicio.toString(), 5)
       .pipe(
         map((tracks) => {
           this.idtipoServicio = tracks['data'][0].tippserv_id;
+          console.log(this.idtipoServicio);
           // this.TodasServicioList = this.TodasServicioList.filter(
           //   item => Number(item.tippserv_id) === this.idtipoServicio
           // );

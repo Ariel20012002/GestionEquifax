@@ -888,29 +888,34 @@
                                                                                     <div
                                                                                         class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
-                                                                                            <span title="Contesta">
+                                                                                            <span title="Estado">
                                                                                                 <small>*
-                                                                                                </small><strong>Contesta:</strong>
+                                                                                                </small><strong>Estado:</strong>
                                                                                             </span>
                                                                                             <select
                                                                                                 style="height: 35px;"
                                                                                                 class="form-select"
-                                                                                                formControlName="gest_contesta"
+                                                                                                formControlName="est_id"
                                                                                                 (change)="SeleccionarControlesActivar()">
                                                                                                 <option value=""
                                                                                                     disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngFor="let s of ContestaOpc"
-                                                                                                    [value]="s.id">
-                                                                                                    {{s.name}}
+                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
+                                                                                                    disabled>Cargando
+                                                                                                    ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
+                                                                                                    [value]="s.est_id">
+                                                                                                    {{s.est_descripcion}}
                                                                                                 </option>
                                                                                             </select>
                                                                                             <Section>
                                                                                                 <div class="error-message"
-                                                                                                    *ngIf="GestionLlamadaForms.get('gest_contesta')?.hasError('required') 
-                                                                                                && GestionLlamadaForms.get('gest_contesta')?.touched">
+                                                                                                    *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required') 
+                                                                                                && GestionLlamadaForms.get('est_id')?.touched">
                                                                                                     <span
                                                                                                         style="color: brown;">*Campo
                                                                                                         obligatorio.</span>
@@ -1098,34 +1103,6 @@
                                                                                                 formControlName="gest_llam_fecha_volverallamar"
                                                                                                 id="gest_llam_fecha_volverallamar"
                                                                                                 placeholder="">
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div
-                                                                                        class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-6">
-                                                                                        <div class="form-group">
-                                                                                            <span title="Estado">
-                                                                                                <small>*
-                                                                                                </small><strong>Estado:</strong>
-                                                                                            </span>
-                                                                                            <select
-                                                                                                style="height: 35px;"
-                                                                                                class="form-select"
-                                                                                                formControlName="est_id">
-                                                                                                <option value=""
-                                                                                                    disabled selected>
-                                                                                                    Seleccione ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
-                                                                                                    disabled>Cargando
-                                                                                                    ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
-                                                                                                    [value]="s.est_id">
-                                                                                                    {{s.est_descripcion}}
-                                                                                                </option>
-                                                                                            </select>
                                                                                         </div>
                                                                                     </div>
                                                                                     <div
