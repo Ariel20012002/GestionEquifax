@@ -148,7 +148,7 @@ cerrarTodosLosSubmenus() {
           submenus: [
             { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONT. GENERADOS', men_url: 'contratos/contratosgenerados' },
             { men_icono: 'fa-solid fa-file-circle-plus', men_descripcion: 'C. POR GENERAR', men_url: 'contratos/contratosporgenerar'},
-            { men_icono:'fa-solid fa-file-circle-plus', men_descripcion: 'CONT.VENDIDOS', men_url: 'contratos/contratovendido' }
+            { men_icono:'fa-solid fa-dollar-sign', men_descripcion: 'CONT.VENDIDOS', men_url: 'contratos/contratovendido' }
           ]
         });
       }
