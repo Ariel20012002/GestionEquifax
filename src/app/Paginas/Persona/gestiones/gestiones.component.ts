@@ -1303,6 +1303,7 @@ export class GestionesComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
 
+    /*
     if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
       this.router.navigate(['/gestionar/gestiones']);
     } else {
@@ -1312,8 +1313,8 @@ export class GestionesComponent implements OnInit {
         this.EncerarComponentes();
         this.ListarElementos(1);
       }
-    }
-    /*
+    }*/
+    
     if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
       this.router.navigate(['/gestionesrealizadas']);
     } else {
@@ -1327,7 +1328,7 @@ export class GestionesComponent implements OnInit {
         this.ListarElementos(1);
       }
     }
-      */
+      
   }
 
   PersonaConsultaForms = new FormGroup({
@@ -1622,36 +1623,36 @@ export class GestionesComponent implements OnInit {
     }
     //this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     this.GestionLlamadaForms.patchValue({
-      gest_id: 0 ,
-      ges_id: datos.ges_id ??0,
-      serv_id: datos.serv_id ??0,
-      per_id: datos.per_id ??0,
-      pgs_id: datos.pgs_id??0,
-      gest_id_gestor_asign: datos.gest_id_gestor_asign ??0,
-      calif_id: datos.calif_id ??0,
-      sco_id: datos.sco_id ??0,
-      prodserv_id: datos.prodserv_id ??0,
-      planserv_id: datos.planserv_id ??0,
-      gest_servicioTid: datos.gest_servicioTid ??0,
-      gest_cuentaCservicio: datos.gest_cuentaCservicio ??'',
-      gest_estadoruc: datos.gest_estadoruc ??'',
-      gest_nombrecomercial: datos.gest_nombrecomercial??'',
-      gest_nombrereplegal: datos.gest_nombrereplegal??'',
-      gest_actividadeconomica: datos.gest_actividadeconomica ??'',
-      gest_contesta: datos.gest_contesta??'',
-      gest_califica: datos.gest_califica ??'',
+      gest_id: 0,
+      ges_id: datos.ges_id ?? 0,
+      serv_id: datos.serv_id ?? 0,
+      per_id: datos.per_id ?? 0,
+      pgs_id: datos.pgs_id ?? 0,
+      gest_id_gestor_asign: datos.gest_id_gestor_asign ?? 0,
+      calif_id: datos.calif_id ?? 0,
+      sco_id: datos.sco_id ?? 0,
+      prodserv_id: datos.prodserv_id ?? 0,
+      planserv_id: datos.planserv_id ?? 0,
+      gest_servicioTid: datos.gest_servicioTid ?? 0,
+      gest_cuentaCservicio: datos.gest_cuentaCservicio ?? '',
+      gest_estadoruc: datos.gest_estadoruc ?? '',
+      gest_nombrecomercial: datos.gest_nombrecomercial ?? '',
+      gest_nombrereplegal: datos.gest_nombrereplegal ?? '',
+      gest_actividadeconomica: datos.gest_actividadeconomica ?? '',
+      gest_contesta: datos.gest_contesta ?? '',
+      gest_califica: datos.gest_califica ?? '',
       gest_volverallamar: datos.gest_volverallamar == '1' ? true : false,
-      gest_detalle: datos.gest_detalle ??'',
+      gest_detalle: datos.gest_detalle ?? '',
       gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
       gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
       gest_llam_fecha_volverallamar: datos.gest_llam_fecha_volverallamar == '0'
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
-      gest_llam_contactos: datos.gest_llam_contactos ??'',
-      gest_llam_correos: datos.gest_llam_correos ??'',
+      gest_llam_contactos: datos.gest_llam_contactos ?? '',
+      gest_llam_correos: datos.gest_llam_correos ?? '',
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
-      est_id: datos.est_id ??0,
-      cli_con_id: datos.cli_con_id ??0,
+      est_id: datos.est_id ?? 0,
+      cli_con_id: datos.cli_con_id ?? 0,
     });
 
     if (datos.gest_llam_contactos) {
@@ -1687,8 +1688,8 @@ export class GestionesComponent implements OnInit {
     // this.ListarProducto(servicioId);
     // const prodservId = datos.prodserv_id ?? 0;
     // this.ListarPlan(prodservId)
-     this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
-     this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ??0)
+    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
+    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ?? 0)
     this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
 
     this.TituloFormulario = 'Gestionar';
