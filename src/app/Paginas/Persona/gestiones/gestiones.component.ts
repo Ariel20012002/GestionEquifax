@@ -1603,6 +1603,10 @@ export class GestionesComponent implements OnInit {
     this.ListarProducto(servicioId);
     const prodservId = datos.prodserv_id ?? 0;
     this.ListarPlan(prodservId)
+    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
+    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId)
+    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id)
+    console.log(this.InformacionForms.get('idTipoServico')?.value)
     //this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     if (this.banderaBotonGuradar === true) {
       this.ActDesControles(0);
@@ -1616,11 +1620,7 @@ export class GestionesComponent implements OnInit {
     } else {
       this.volverALlamarEstados();
     }
-    this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
-    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ??0)
-    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
-
-
+    //this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     this.GestionLlamadaForms.patchValue({
       gest_id: 0 ,
       ges_id: datos.ges_id ??0,
@@ -1687,9 +1687,9 @@ export class GestionesComponent implements OnInit {
     // this.ListarProducto(servicioId);
     // const prodservId = datos.prodserv_id ?? 0;
     // this.ListarPlan(prodservId)
-    // this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId ??0);
-    // this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ??0)
-    // this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
+     this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
+     this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ??0)
+    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
 
     this.TituloFormulario = 'Gestionar';
   }
@@ -3076,6 +3076,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           this.idtipoServicio = tracks['data'][0].tippserv_id;
           console.log(this.idtipoServicio);
+          this.ListarServicioObjeto(this.idtipoServicio)
           // this.TodasServicioList = this.TodasServicioList.filter(
           //   item => Number(item.tippserv_id) === this.idtipoServicio
           // );
