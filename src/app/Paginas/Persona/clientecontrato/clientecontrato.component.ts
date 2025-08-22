@@ -618,8 +618,7 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let idges = this.route.snapshot.paramMap.get('idges');
     let per = this.route.snapshot.paramMap.get('per');
-
-    
+  
     if (pnumerico && per && idges) {
       this.ResetClienteCForms();
       this.loading = false;
@@ -949,7 +948,7 @@ export class ClientecontratoComponent implements OnInit {
     let cab: CabeceraDocumentos;
     let v: number = 0;
     let id: number = 0;
-    if(this.CabeceraDocInf)
+    if (this.CabeceraDocInf)
     {
       const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
       v = Number(pnumerico);
