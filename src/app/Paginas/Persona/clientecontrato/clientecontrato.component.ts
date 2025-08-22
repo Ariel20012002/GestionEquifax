@@ -375,17 +375,17 @@ export class ClientecontratoComponent implements OnInit {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (pnumerico && per && idges) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
       /*
       this.EncerarComponentes();
       this.ListarCCS(pnumerico, 5);
       */
     }
     else {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
   }
 
@@ -394,7 +394,7 @@ export class ClientecontratoComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
     if (pnumerico && per && idges) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
   }
 
@@ -1139,10 +1139,10 @@ export class ClientecontratoComponent implements OnInit {
     const modalPreview = document.getElementById('ModalPreview');
 
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     } 
     else if (pnumerico && per && idges) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
     }
@@ -1158,7 +1158,7 @@ export class ClientecontratoComponent implements OnInit {
     let gesidg = this.route.snapshot.paramMap.get('gesidg'); 
     const modalPreview = document.getElementById('ModalEditarCabecera');
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
@@ -1175,7 +1175,7 @@ export class ClientecontratoComponent implements OnInit {
     const modalPreview = document.getElementById('ModalPreview');
 
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
