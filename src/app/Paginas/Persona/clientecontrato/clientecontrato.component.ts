@@ -994,7 +994,7 @@ export class ClientecontratoComponent implements OnInit {
       listaParaGuardar = [];
       cab =
       {
-        cab_doc_id:id===0?0:id,
+        cab_doc_id: id === 0 ? 0 : id,
         cli_con_id: this.CabeceraForms.get('cli_con_id').value,
         cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
         cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
