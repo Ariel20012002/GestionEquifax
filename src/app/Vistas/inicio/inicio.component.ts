@@ -396,6 +396,10 @@ export class InicioComponent implements OnInit {
     const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
     return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
   }
+  buscarGestiones(est_id:number)
+  {
+    console.log(est_id);
+  }
 
 
 }

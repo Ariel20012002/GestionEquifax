@@ -466,7 +466,57 @@ export interface Plan_ServicioI {
      cont_ven_fecha_act:Date;
      cont_ven_esactivo:string;
  }
-
+ export interface Tipo_GestionI
+ {
+  tipo_gestion_id:number;
+  tip_gest_nombre:string;
+  tip_gest_descripcion:string;
+  tip_gest_gestor_in:string;
+  tip_gest_gestor_mod:string;
+  tip_gest_gestor_rem:string;
+  tip_gest_gestor_act:string;
+  tip_gest_gestor_desact:string;
+  tip_gest_fecha_in:Date;
+  tip_gest_fecha_mod:Date;
+  tip_gest_fecha_rem:Date;
+  tip_gest_fecha_act:Date;
+  tip_gest_fecha_desact:Date;
+  tip_gest_esactivo:string;
+ }
+ export interface Actividad_ComercialI
+ {
+  actividad_comercial_id:number;
+  ac_nombre:string;
+  ac_descripcion:string;
+  ac_gestor_in:string;
+  ac_gestor_mod:string;
+  ac_gestor_rem:string;
+  ac_gestor_act:string;
+  ac_gestor_desact:string;
+  ac_fecha_in:Date;
+  ac_fecha_mod:Date;
+  ac_fecha_rem:Date;
+  ac_fecha_act:Date;
+  ac_fecha_desact:Date;
+  ac_esactivo:string;
+ }
+ export interface Medio_ContactadoI
+ {
+  medio_contactado_id:number;
+  med_contac_nombre:string;
+  med_contac_descripcion:string;
+  med_contac_gestor_in:string;
+  med_contac_gestor_mod:string;
+  med_contac_rem:string;
+  med_contac_gestor_act:string;
+  med_contac_gestor_desact:string;
+  med_contac_fecha_in:Date;
+  med_contac_fecha_mod:Date;
+  tmed_contac_fecha_rem:Date;
+  med_contac_fecha_act:Date;
+  med_contac_fecha_desact:Date;
+  med_contac_esactivo:string;
+ }
 export interface GestionLlamadasI {
   gest_id: number;
   ges_id: number;
@@ -495,6 +545,11 @@ export interface GestionLlamadasI {
   gest_llam_correos: string;
   gest_esactivo: string;
   cli_con_id: number;
+  tipo_gestion_id:number;
+  medio_contactado_id:number;
+  gest_llam_hora_volverallamar:string;
+  gest_tipoplan:string;
+
 }
 /***agrgar uno similar* */
 export interface GestionLlamadasAuxI {
@@ -532,6 +587,10 @@ export interface GestionLlamadasAuxI {
   gest_llam_correos: string;
   gest_esactivo: string;
   cli_con_id: number;
+  tipo_gestion_id:number;
+  medio_contactado_id:number;
+  gest_llam_hora_volverallamar:string;
+  gest_tipoplan:string;
 }
 
 export interface Cliente_ContratoI

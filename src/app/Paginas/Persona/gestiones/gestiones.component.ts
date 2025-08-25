@@ -39,7 +39,10 @@ import {
   Producto_ServicioI,
   Plan_ServicioI,
   EstadoSeguimientoI,
-  Tipo_ServicioI
+  Tipo_ServicioI,
+  Medio_ContactadoI,
+  Tipo_GestionI,
+  Actividad_ComercialI
 } from 'src/app/Modelos/response.interface';
 import { Estados } from 'src/app/Clases/Estados';
 
@@ -143,10 +146,15 @@ export class GestionesComponent implements OnInit {
 
   esEmpresaSeleccionada: boolean = true;
   ngOnInit(): void {
+    this.horaPorDefecto();
+    this.fechaPorDefecto();
     console.log(this.Usuario.ges_rol);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.ListarEstado();
     this.ListarTipoS();
+    this.ListarTipoGestion();
+    this.ListarMedioContactado();
+    this.ListarActividadComercial();
     let id = this.route.snapshot.paramMap.get('id');
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
@@ -410,15 +418,29 @@ export class GestionesComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.estado=tracks['data'][0];
-          if(this.estado.est_descripcion==='NO CONTESTA')
+          if(this.estado.est_descripcion==='NO CONTESTA'||this.estado.est_descripcion==='ACTUALIZAR DATOS')
             {
               this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
+              this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
               this.desabilitarC();
 
             }else
               {
-                this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
-                this.habilitarC();
+                if(this.estado.est_descripcion==='VOLVER A LLAMAR')
+                  {
+                    this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
+                    this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+                    this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
+                    this.habilitarC();
+
+                  }else
+                    {
+                      this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
+                      this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+                      this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
+                      this.habilitarC();
+                    }
+                
               }
         }),
         catchError((error) => {
@@ -465,13 +487,6 @@ export class GestionesComponent implements OnInit {
     setTimeout(() => {
       const respuesta = this.GestionLlamadaForms.get('est_id')?.value;
       this.buscarEstado(respuesta)
-      // if (this.estado.est_descripcion==="NO CONTESTA") {
-      //   this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0')
-      //   this.desabilitarC();
-      // } else {
-      //   this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1')
-      //   this.habilitarC();
-      // }
     });
   }
 
@@ -482,6 +497,7 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').disable();
     this.GestionLlamadaForms.get('calif_id').disable();
     this.GestionLlamadaForms.get('sco_id').disable();
+    this.GestionLlamadaForms.get('medio_contactado_id')?.disable();
     /*
     this.GestionLlamadaForms.get('gest_volverallamar').disable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').disable();
@@ -504,10 +520,7 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').enable();
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
-    /*
-    this.GestionLlamadaForms.get('gest_volverallamar').enable();
-    this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
-    */
+    this.GestionLlamadaForms.get('medio_contactado_id')?.enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
   }
@@ -742,6 +755,12 @@ export class GestionesComponent implements OnInit {
     { id: 0, name: 'NO', value: '0' },
     { id: 1, name: 'SI', value: '1' }
   ];
+  tipoPlanList: any[] = [
+    { id: 1, name: 'PREPAGO', value: 'PREPAGO' },
+    { id: 2, name: 'POSTPAGO', value: 'POSTPAGO' },
+    { id: 3, name: 'ONETIME', value: 'ONETIME' },
+
+  ];
 
   CalificaOpc: any[] = [
     { id: 0, name: 'NO', value: '0' },
@@ -783,10 +802,14 @@ export class GestionesComponent implements OnInit {
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl('', Validators.required),
       est_id: new FormControl('', Validators.required),
+      gest_tipo_gestion_id: new FormControl(0, Validators.required),
+      gest_medi_cont_id: new FormControl(0, Validators.required),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
+      gest_hora_volver_llamar: new FormControl(''),
+      gest_tipoplan:new FormControl(''),
       gest_llam_contactos: new FormControl('', Validators.required),
       gest_llam_correos: new FormControl('', Validators.required),
       gest_esactivo: new FormControl(true),
@@ -827,6 +850,8 @@ export class GestionesComponent implements OnInit {
       gest_volverallamar: new FormControl(false),
       gest_detalle: new FormControl(''),
       est_id: new FormControl(''),
+      tipo_gestion_id: new FormControl(0),
+      medio_contactado_id:new FormControl(0),
       gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
       gest_llam_fecha_gestion: new FormControl(''),
@@ -869,6 +894,9 @@ export class GestionesComponent implements OnInit {
     )).classList.remove('modal--show');
     this.ResetactividadEconomicaForms();
   }
+  abrirExterno(url: string) {
+  window.open(url, '_blank'); // nueva pestaña
+}
 
   /***********************************MODAL PERSONA********************************************************/
   tipoContribuyente: any[] = [
@@ -1001,10 +1029,14 @@ export class GestionesComponent implements OnInit {
       gest_volverallamar: false,
       gest_detalle: '',
       est_id: '',
+      gest_tipo_gestion_id:0,
+      gest_medi_cont_id:0,
       gest_llam_fecha_in: this.fechas.fecha(),
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
       gest_llam_fecha_volverallamar: '',
+      gest_hora_volver_llamar:'',
+      gest_tipoplan:'',
       gest_llam_contactos: '',
       gest_llam_correos: '',
       gest_esactivo: true,
@@ -1364,6 +1396,11 @@ export class GestionesComponent implements OnInit {
         : datos.gest_llam_fecha_volverallamar;
     datos.gest_llam_fecha_gestion = this.fechas.fechaActualCorta();
     datos.gest_esactivo = datos.gest_esactivo.toString() === 'true' ? '1' : '0';
+    datos.gest_tipo_gestion_id=Number(datos.gest_tipo_gestion_id);
+    datos.gest_medi_cont_id=Number(datos.gest_medi_cont_id);
+    datos.gest_hora_volver_llamar=datos.gest_hora_volver_llamar+':00';
+
+
     console.log(datos)
 
     if (this.TituloFormulario === 'Editar') {
@@ -2044,8 +2081,8 @@ export class GestionesComponent implements OnInit {
   GuardarObjetoCorreo(datos: any) {
     datos.per_id = Number(datos.per_id);
     datos.corr_tip_id = Number(datos.corr_tip_id);
-    datos.cor_predeterminado = datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
-    datos.cor_esactivo = datos.cor_esactivo.toString() === 'true' ? '1' : '0';
+    //datos.cor_predeterminado = datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
+    //datos.cor_esactivo = datos.cor_esactivo.toString() === 'true' ? '1' : '0';
 
     if (this.TituloFormularioAgregarCorreos === 'Editar') {
       datos.cor_origendatos =
@@ -2060,7 +2097,7 @@ export class GestionesComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-              this.CerrarModalAgregarCorreos();
+              //this.CerrarModalAgregarCorreos();
               this.alerta.RegistroActualizado();
               //this.BuscarInfAdicional(2);
               this.MostrarContactos = true;
@@ -2091,7 +2128,7 @@ export class GestionesComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-              this.CerrarModalAgregarCorreos();
+              //this.CerrarModalAgregarCorreos();
               this.alerta.RegistroAgregado();
               //this.BuscarInfAdicional(2);
               this.MostrarContactos = true;
@@ -2265,7 +2302,7 @@ export class GestionesComponent implements OnInit {
     datos.pro_id = Number(datos.pro_id);
     datos.cant_id = Number(datos.cant_id);
     datos.parr_id = Number(datos.parr_id);
-    datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
+    //datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
 
     if (this.TituloFormularioAgregarDirecciones === 'Editar') {
       datos.dir_origendatos =
@@ -2461,8 +2498,8 @@ export class GestionesComponent implements OnInit {
   GuardarObjetoTelefonos(datos: any) {
     datos.per_id = Number(datos.per_id);
     datos.tiptelf_id = Number(datos.tiptelf_id);
-    datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';
-    datos.telf_predeterminado = datos.telf_predeterminado.toString() === 'true' ? '1' : '0';
+    //datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';
+    //datos.telf_predeterminado = datos.telf_predeterminado.toString() === 'true' ? '1' : '0';
     if (this.TituloFormularioAgregarTelefonos === 'Editar') {
       datos.telf_origendatos =
         datos.telf_origendatos +
@@ -2476,7 +2513,7 @@ export class GestionesComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-              this.CerrarModalAgregarTelefonos();
+              //this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroActualizado();
               //this.BuscarInfAdicional(4);
               this.MostrarContactos = true;
@@ -2507,7 +2544,7 @@ export class GestionesComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-              this.CerrarModalAgregarTelefonos();
+              //this.CerrarModalAgregarTelefonos();
               this.alerta.RegistroAgregado();
               //this.BuscarInfAdicional(4);
               this.MostrarContactos = true;
@@ -2665,6 +2702,15 @@ export class GestionesComponent implements OnInit {
       this.ListarProvincia(pais_id!.toString());
     }
   }
+  SeleccionarPais2(paisId: string) {
+  if (!paisId) { 
+    this.ProvinciaList = []; 
+    this.CantonList=[];
+    this.ParroquiaList=[];
+    return;
+   }
+  this.ListarProvincia(paisId);
+}
 
   SeleccionarTipoS() {
     const tips_id = Number(this.busquedaForms.get('tipoServicio')?.value);
@@ -2731,6 +2777,31 @@ export class GestionesComponent implements OnInit {
       this.ListarCanton(pro_id!.toString());
     }
   }
+  onProvinciaChange(proId: string | null) {
+  if (!proId) {
+    this.CantonList = [];
+    return;
+  }
+  this.SeleccionarProvincia2(proId);
+}
+SeleccionarProvincia2(proId: string) {
+  this.CantonList=[];
+  this.ParroquiaList=[];
+  this.ListarCanton(proId);
+}
+
+ onCantonChange(canId: string | null) {
+  if (!canId) {
+    this.CantonList = [];
+    return;
+  }
+  this.SeleccionarProvincia2(canId);
+}
+SeleccionarCanton2(proId: string) {
+  this.ParroquiaList=[];
+  this.ListarParroquia(proId);
+}
+
 
   CantonList: any[] = [];
   ListarCanton(pro_id: string) {
@@ -2760,6 +2831,42 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           let datos = tracks['data'];
           this.ParroquiaList = datos;
+        })
+      )
+    .subscribe();
+  }
+  tipoGestionList: Tipo_GestionI[] = [];
+  ListarTipoGestion() {
+    this.api
+      .GetTipoGestionFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.tipoGestionList = datos;
+        })
+      )
+    .subscribe();
+  }
+  medioContactadoList: Medio_ContactadoI[] = [];
+  ListarMedioContactado() {
+    this.api
+      .GetMedioCFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.medioContactadoList = datos;
+        })
+      )
+    .subscribe();
+  }
+  actividadComercialList: Actividad_ComercialI[] = [];
+  ListarActividadComercial() {
+    this.api
+      .GetACFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.actividadComercialList = datos;
         })
       )
     .subscribe();
@@ -3089,5 +3196,122 @@ export class GestionesComponent implements OnInit {
       )
       .subscribe();
   }
+  NuevosCorreos: any[] = [];
+AgregarFilaNueva() {
+  this.NuevosCorreos.push({
+    cor_mail: '',
+    corr_tip_id: '',
+    cor_descripcion: '',
+    cor_predeterminado: false,
+    contesta: false
+  });
+}
+
+EliminarNuevoCorreo(i: number) {
+  this.NuevosCorreos.splice(i, 1);
+}
+
+GuardarNuevoCorreo(i: number) {
+  const correo = this.NuevosCorreos[i];
+  if (!correo.cor_mail) return; // validación mínima
+  const cSaved:any={
+    per_id:this.PersonaInf.per_id,
+    cor_mail:correo.cor_mail,
+    corr_tip_id:correo.corr_tip_id,
+    cor_predeterminado:correo.cor_predeterminado.toString()==='true'?'1':'0',
+    cor_esactivo:'1',
+    cor_origendatos:'',
+    cor_descripcion:''
+  };
+  this.GuardarObjetoCorreo(cSaved);
+  this.EliminarNuevoCorreo(i);
+   console.log(cSaved)
+}
+NuevosTelefonos: any[] = [];
+AgregarTelefonoFilaNueva() {
+  this.NuevosTelefonos.push({
+    telf_numero: '',
+    tiptelf_id: '',
+    telf_descripcion: '',
+    telf_predeterminado: false,
+    contesta: false
+  });
+}
+
+EliminarTelefonoNuevo(i: number) {
+  this.NuevosTelefonos.splice(i, 1);
+}
+
+GuardarNuevoTelefono(i: number) {
+  const telefono = this.NuevosTelefonos[i];
+  if (!telefono.telf_numero) return; // validación mínima
+  const tSaved:any={
+    per_id:this.PersonaInf.per_id,
+    telf_numero:telefono.telf_numero.toString(),
+    tiptelf_id:telefono.tiptelf_id,
+    telf_predeterminado:telefono.telf_predeterminado.toString()==='true'?'1':'0',
+    telf_esactivo:'1',
+    telf_origendatos:''
+  };
+  console.log(tSaved)
+  this.GuardarObjetoTelefonos(tSaved);
+  this.EliminarTelefonoNuevo(i);
+}
+NuevasDirecciones: any[] = [];
+AgregarFilaNuevaDireccion() {
+  this.NuevasDirecciones.push({
+    dir_completa: '',
+    dir_tip_id: '',
+    dir_observacion: '',
+    pais_id:'',
+    pro_id: '',
+	  cant_id:'',
+	  parr_id:''
+  });
+}
+EliminarNuevaDireccion(i: number) {
+  this.NuevasDirecciones.splice(i, 1);
+}
+GuardarNuevaDireccion(i: number) {
+  const dir = this.NuevasDirecciones[i];
+  if (!dir.dir_completa) return; // validación mínima
+  const dirSaved:any={
+    per_id:this.PersonaInf.per_id,
+    dir_completa:dir.dir_completa,
+    dir_tip_id:dir.dir_tip_id,
+    pais_id:dir.pais_id,
+    pro_id:Number(dir.pro_id),
+    cant_id:Number(dir.cant_id),
+    parr_id:Number(dir.parr_id),
+    dir_esactivo:'1',
+    dir_origendatos:'',
+    dir_observacion:''
+  };
+  this.GuardarObjetoDirecciones(dirSaved);
+  this.EliminarNuevaDireccion(i);
+   console.log(dirSaved)
+}
+public horaPorDefecto()
+{
+  const ahora = new Date();
+  ahora.setMinutes(ahora.getMinutes() + 10); // suma 2 minutos
+  const hh = String(ahora.getHours()).padStart(2, '0');
+  const mm = String(ahora.getMinutes()).padStart(2, '0');
+  const horaFormateada = `${hh}:${mm}`; // ejemplo: "20:39"
+  this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue(horaFormateada);
+}
+public fechaPorDefecto()
+{
+    const hoy = new Date();
+const yyyy = hoy.getFullYear();
+const MM = String(hoy.getMonth() + 1).padStart(2, '0');
+const dd = String(hoy.getDate()).padStart(2, '0');
+const fechaFormateada = `${yyyy}-${MM}-${dd}`; 
+this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue(fechaFormateada);
+
+
+}
+
+
 
 }

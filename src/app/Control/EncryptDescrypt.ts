@@ -40,7 +40,10 @@ import {
     ScoreI,PersonAuxI,GestionLlamadasAuxI,RolEI,RolESI,
     ContratoAuxI,
     Cabercera_DocumentosI,
-    Contrato_VendidoI
+    Contrato_VendidoI,
+    Actividad_ComercialI,
+    Tipo_GestionI,
+    Medio_ContactadoI
 } from '../Modelos/response.interface';
 
 export class Encriptacion { 
@@ -90,6 +93,9 @@ export class Encriptacion {
         |ContratoAuxI
         |Cabercera_DocumentosI
         |Contrato_VendidoI
+        |Actividad_ComercialI
+        |Tipo_GestionI
+        |Medio_ContactadoI
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);
