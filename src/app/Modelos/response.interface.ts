@@ -250,6 +250,8 @@ export interface PersonAuxI {
   per_esactivo: string;
   per_fallecido: string;
   per_fecha_creacion: string;
+  per_est_seguimiento?: string;
+  per_id_contrato?: number;
   infosri_nombrecomercial:string;
   infosri_actividadeconomica:string;
   infosri_cedulareplegal:string;
