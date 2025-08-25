@@ -989,11 +989,12 @@
                                     <tr>
                                         <th style="width: 10px">#</th>
                                         <th>Generar</th>
-                                        <th id="ThIdentificacion">Identificacion</th>
+                                        <th id="ThIdentificacion">Identificación</th>
                                         <th id="ThNombreRazonSocial">Nombre / Razon Social</th>
                                         <th id="ThGCGenerado">Gestor Cont. Generado</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
+                                        <th>Est. Gestión</th>
+                                        <th>Est. Seguimiento</th>
+                                        <th class="OcultarMax450px">Fec. Cont. Generado</th>
                                         <!-- <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th> -->
                                         <th *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
@@ -1016,10 +1017,10 @@
                                         <th>{{datos.identificacion}}</th>
                                         <th>{{datos.nombres_per}}</th>
                                         <th>{{datos.gestor}}</th>
+                                        <th>{{datos.estado_gestion}}</th>
+                                        <th>{{datos.estado_seg}}</th>
                                         <th class="OcultarMax450px">{{datos.fecha_ingreso ==
                                             null?'':Fechas.fechaCortaAbt(datos.fecha_ingreso)}}</th>
-                                        <th class="OcultarMax450px">{{datos.fecha_actualizacion ==
-                                            null?'':Fechas.fechaCortaAbt(datos.fecha_actualizacion)}}</th>
                                         <!-- <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"

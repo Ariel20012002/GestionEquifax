@@ -375,17 +375,17 @@ export class ClientecontratoComponent implements OnInit {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (pnumerico && per && idges) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
       /*
       this.EncerarComponentes();
       this.ListarCCS(pnumerico, 5);
       */
     }
     else {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
   }
 
@@ -394,7 +394,7 @@ export class ClientecontratoComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
     if (pnumerico && per && idges) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
   }
 
@@ -618,8 +618,7 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let idges = this.route.snapshot.paramMap.get('idges');
     let per = this.route.snapshot.paramMap.get('per');
-
-    
+  
     if (pnumerico && per && idges) {
       this.ResetClienteCForms();
       this.loading = false;
@@ -949,7 +948,7 @@ export class ClientecontratoComponent implements OnInit {
     let cab: CabeceraDocumentos;
     let v: number = 0;
     let id: number = 0;
-    if(this.CabeceraDocInf)
+    if (this.CabeceraDocInf)
     {
       const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
       v = Number(pnumerico);
@@ -994,7 +993,7 @@ export class ClientecontratoComponent implements OnInit {
       listaParaGuardar = [];
       cab =
       {
-        cab_doc_id:id===0?0:id,
+        cab_doc_id: id === 0 ? 0 : id,
         cli_con_id: this.CabeceraForms.get('cli_con_id').value,
         cab_doc_gestorsubeid: this.CabeceraForms.get('cab_doc_gestorsubeid').value,
         cab_doc_aprobado: this.CabeceraForms.get('cab_doc_aprobado').value === true ? '1' : '0',
@@ -1139,10 +1138,10 @@ export class ClientecontratoComponent implements OnInit {
     const modalPreview = document.getElementById('ModalPreview');
 
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     } 
     else if (pnumerico && per && idges) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
     }
@@ -1158,7 +1157,7 @@ export class ClientecontratoComponent implements OnInit {
     let gesidg = this.route.snapshot.paramMap.get('gesidg'); 
     const modalPreview = document.getElementById('ModalEditarCabecera');
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
@@ -1175,7 +1174,7 @@ export class ClientecontratoComponent implements OnInit {
     const modalPreview = document.getElementById('ModalPreview');
 
     if (contid && gesidg) {
-      this.router.navigate(['/contrato']);
+      this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (modalPreview) {
       modalPreview.classList.remove('modal--show');

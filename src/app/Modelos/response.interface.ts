@@ -223,6 +223,8 @@ export interface PersonaI {
   per_esactivo: string;
   per_fallecido: string;
   per_fecha_creacion: string;
+  per_est_seguimiento?: string;
+  per_id_contrato?: number;
 }
 export interface PersonAuxI {
   per_id: number;
@@ -447,25 +449,26 @@ export interface Plan_ServicioI {
   planserv_fecha_desact: Date;
   planserv_esactivo: string;
 }
- export interface Contrato_VendidoI
- {
-     cont_ven_id:number;
-     per_id:number;
-     cont_ven_gestor_id:number;
-     cli_con_id:number;
-     cont_ven_gestor_in:string;
-     cont_ven_gestor_up:string;
-     cont_ven_gestor_rem:string;
-     cont_ven_gestor_act:string;
-     cont_ven_gestor_desact:string;
-     cont_ven_fecha_in :Date;
-     cont_ven_fecha_up:Date;
-     cont_ven_fecha_gestion:Date;
-     cont_ven_fecha_rem:Date;
-     cont_ven_fecha_desact:Date;
-     cont_ven_fecha_act:Date;
-     cont_ven_esactivo:string;
- }
+ 
+export interface Contrato_VendidoI
+{
+    cont_ven_id:number;
+    per_id:number;
+    cont_ven_gestor_id:number;
+    cli_con_id:number;
+    cont_ven_gestor_in:string;
+    cont_ven_gestor_up:string;
+    cont_ven_gestor_rem:string;
+    cont_ven_gestor_act:string;
+    cont_ven_gestor_desact:string;
+    cont_ven_fecha_in :Date;
+    cont_ven_fecha_up:Date;
+    cont_ven_fecha_gestion:Date;
+    cont_ven_fecha_rem:Date;
+    cont_ven_fecha_desact:Date;
+    cont_ven_fecha_act:Date;
+    cont_ven_esactivo:string;
+}
  export interface Tipo_GestionI
  {
   tipo_gestion_id:number;
