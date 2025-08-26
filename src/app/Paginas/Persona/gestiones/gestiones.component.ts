@@ -419,7 +419,7 @@ export class GestionesComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.estado=tracks['data'][0];
-          if(this.estado.est_descripcion==='NO CONTESTA'||this.estado.est_descripcion==='ACTUALIZAR DATOS')
+          if(this.estado.est_descripcion==='NO CONTESTA' || this.estado.est_descripcion==='ACTUALIZAR DATOS')
           {
             this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
             this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');

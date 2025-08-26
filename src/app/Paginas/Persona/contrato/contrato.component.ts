@@ -414,7 +414,7 @@ export class ContratoComponent implements OnInit {
     cont_direccion: new FormControl('', Validators.required),
     serv_id: new FormControl(0, Validators.required),
     calif_id: new FormControl(0, Validators.required),
-    sco_id: new FormControl(0, Validators.required),
+    //sco_id: new FormControl(0, Validators.required),
     prodserv_id: new FormControl(0, Validators.required),
     planserv_id: new FormControl(0, Validators.required),
     cont_actividadcomercial: new FormControl(''),
@@ -446,7 +446,7 @@ export class ContratoComponent implements OnInit {
       cont_direccion: '',
       serv_id: 0,
       calif_id: 0,
-      sco_id: 0,
+      //sco_id: 0,
       prodserv_id: 0,
       planserv_id: 0,
       cont_actividadcomercial: '',
@@ -497,7 +497,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('prodserv_id')?.disable();
       this.ContratoForms.get('planserv_id')?.disable();
       this.ContratoForms.get('calif_id')?.disable();
-      this.ContratoForms.get('sco_id')?.disable();
+      //this.ContratoForms.get('sco_id')?.disable();
       this.ContratoForms.get('cont_actividadcomercial')?.disable();
       this.ContratoForms.get('cont_formapago')?.disable();
       this.ContratoForms.get('cont_gestorquegenera')?.disable();
@@ -531,7 +531,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('prodserv_id')?.enable();
       this.ContratoForms.get('planserv_id')?.enable();
       this.ContratoForms.get('calif_id')?.enable();
-      this.ContratoForms.get('sco_id')?.enable();
+      //this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
       this.ContratoForms.get('cont_gestorquegenera')?.enable();
@@ -561,7 +561,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('prodserv_id')?.enable();
       this.ContratoForms.get('planserv_id')?.enable();
       this.ContratoForms.get('calif_id')?.enable();
-      this.ContratoForms.get('sco_id')?.enable();
+      //this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
       this.ContratoForms.get('cont_gestorquegenera')?.enable();
@@ -618,7 +618,7 @@ export class ContratoComponent implements OnInit {
     datos.prodserv_id = Number(datos.prodserv_id);
     datos.planserv_id = Number(datos.planserv_id);
     datos.calif_id = Number(datos.calif_id);
-    datos.sco_id = Number(datos.sco_id);
+    //datos.sco_id = Number(datos.sco_id);
     datos.cont_gestorquegenera = Number(datos.cont_gestorquegenera);
     datos.cont_formapago = Number(datos.cont_formapago);
     datos.cont_esactivo = datos.cont_esactivo.toString() === 'true' ? '1' : '0';
@@ -717,7 +717,7 @@ export class ContratoComponent implements OnInit {
       prodserv_id: datos.prodserv_id,
       planserv_id: datos.planserv_id,
       calif_id: datos.calif_id,
-      sco_id: datos.sco_id,
+      //sco_id: datos.sco_id,
       cont_formapago: datos.cont_formapago,
       cont_gestorquegenera: datos.cont_gestorquegenera,
       cont_monto: datos.cont_monto,
@@ -824,12 +824,13 @@ export class ContratoComponent implements OnInit {
             scores: this.api.GetScoreFracionadoFiltro(datos.gestion.calif_id.toString(), 9),
             planes: this.api.GetPlanServicioFracionadoFiltro(datos.gestion.prodserv_id.toString(), 9),
           }).subscribe({
-            next: ({ calificadores, productos, scores, planes }) => {
+            //next: ({ calificadores, productos, scores, planes }) => {
+            next: ({ calificadores, productos, planes }) => {
               this.ListaCalificador = calificadores.data;
               this.ListaProducto = productos.data.filter(
                 (x: any) => x.serv_id == this.GestionLlamadaInf?.serv_id
               );
-              this.ListaScore = scores.data;
+              //this.ListaScore = scores.data;
               this.ListaPlan = planes.data;
 
               // patchValue cuando ya están listas cargadas
@@ -837,7 +838,7 @@ export class ContratoComponent implements OnInit {
                 per_id: datos.persona.per_id,
                 serv_id: datos.gestion.serv_id,
                 calif_id: datos.gestion.calif_id,
-                sco_id: datos.gestion.sco_id,
+                //sco_id: datos.gestion.sco_id,
                 prodserv_id: datos.gestion.prodserv_id,
                 planserv_id: datos.gestion.planserv_id,
                 cont_ruc: datos.persona.per_identificacion,
@@ -904,15 +905,16 @@ export class ContratoComponent implements OnInit {
           forkJoin({
             calificadores: this.api.GetCalificadorFracionado(0, 0),
             productos: this.api.GetProductoServicioFracionado(0, 0),
-            scores: this.api.GetScoreFracionadoFiltro(datos.contrato.calif_id.toString(), 9),
+            //scores: this.api.GetScoreFracionadoFiltro(datos.contrato.calif_id.toString(), 9),
             planes: this.api.GetPlanServicioFracionadoFiltro(datos.contrato.prodserv_id.toString(), 9),
           }).subscribe({
-            next: ({ calificadores, productos, scores, planes }) => {
+            next: ({ calificadores, productos, planes }) => {
+            //next: ({ calificadores, productos, scores, planes }) => {
               this.ListaCalificador = calificadores.data;
               this.ListaProducto = productos.data.filter(
                 (x: any) => x.serv_id == this.ContratoInf?.serv_id
               );
-              this.ListaScore = scores.data;
+              //this.ListaScore = scores.data;
               this.ListaPlan = planes.data;
 
               // patchValue cuando ya están listas cargadas
@@ -920,7 +922,7 @@ export class ContratoComponent implements OnInit {
                 per_id: datos.persona.per_id,
                 serv_id: datos.contrato.serv_id,
                 calif_id: datos.contrato.calif_id,
-                sco_id: datos.contrato.sco_id,
+                //sco_id: datos.contrato.sco_id,
                 prodserv_id: datos.contrato.prodserv_id,
                 planserv_id: datos.contrato.planserv_id,
                 cont_ruc: datos.persona.per_identificacion,
@@ -1208,7 +1210,7 @@ export class ContratoComponent implements OnInit {
     this.ResetContratoFormsObj();
     this.ListaTiposLead = [];
     this.ListaCalificador = [];
-    this.ListaScore = [];
+    //this.ListaScore = [];
     this.ListaProducto = [];
     this.ListaPlan = [];
     this.ResetInformacionForms();
@@ -2219,6 +2221,7 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
+  /*
   SeleccionarCalificador() {
     let calif_id = this.ContratoForms.get('calif_id')?.value;
     this.ListaScore = [];
@@ -2241,7 +2244,7 @@ export class ContratoComponent implements OnInit {
       }))
     .subscribe();
   }
-
+  */
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - SERVICIO   ////////////////////////////////////////////////
   ListaProducto: Producto_ServicioI[] = [];
   ListarProductoServicio() {

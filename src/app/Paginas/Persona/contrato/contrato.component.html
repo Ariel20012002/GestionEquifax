@@ -366,8 +366,6 @@
                                                                         </span>
                                                                         <select style="height: 35px;"
                                                                             class="form-select"
-                                                                            (ngModelChange)="ContratoForms.get('calif_id')?.value == 0?null: SeleccionarCalificador()"
-                                                                            (click)="ListaCalificador.length != 0?null:ListarCalificador()"
                                                                             formControlName="calif_id">
                                                                             <option value="0" disabled selected>
                                                                                 Seleccione ...
@@ -390,7 +388,7 @@
                                                                     </div>
                                                                 </div>
 
-                                                                <div class="col-sm-3">
+                                                                <!-- <div class="col-sm-3">
                                                                     <div class="form-group">
                                                                         <span title="Score">
                                                                             <small>*</small> Score:
@@ -418,7 +416,7 @@
                                                                             </div>
                                                                         </section>
                                                                     </div>
-                                                                </div>
+                                                                </div> -->
                                                             </div>
 
                                                             <div class="row">
