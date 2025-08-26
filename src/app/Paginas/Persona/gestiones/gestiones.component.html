@@ -1794,7 +1794,7 @@
                                                             <small>
                                                                 <button class="btnAceptar ml-2"
                                                                     *ngIf="TituloFormulario != 'Editar'"
-                                                                    [disabled]="GestionLlamadaForms.invalid ||banderaBotonGuradar"
+                                                                    [disabled]="GestionLlamadaForms.invalid || banderaBotonGuradar"
                                                                     (click)="GuardarObjeto(GestionLlamadaForms.value)">
                                                                     Guardar
                                                                 </button>

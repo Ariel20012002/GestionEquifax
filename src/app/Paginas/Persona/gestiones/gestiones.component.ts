@@ -811,7 +811,7 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
       gest_hora_volver_llamar: new FormControl(''),
-      gest_tipoplan:new FormControl(''),
+      gest_tipoplan: new FormControl(''),
       gest_llam_contactos: new FormControl('', Validators.required),
       gest_llam_correos: new FormControl('', Validators.required),
       gest_esactivo: new FormControl(true),
@@ -1107,6 +1107,9 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+    this.GestionLlamadaForms.get('gest_tipo_gestion_id').enable();
+    this.GestionLlamadaForms.get('gest_medi_cont_id').enable();
+    this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
     this.GestionLlamadaForms.patchValue({
@@ -1122,6 +1125,9 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
+      gest_tipo_gestion_id: 0,
+      gest_medi_cont_id: 0,
+      gest_tipoplan: '',
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
@@ -1628,7 +1634,7 @@ export class GestionesComponent implements OnInit {
   CargarElementoUltGestion(datos: any, num: number) {
     this.buscarTipoServicio(datos.serv_id);
     this.ListarServicioObjeto(this.idtipoServicio);
-    const servicioId = datos.gest_servicioTid??0;
+    const servicioId = datos.gest_servicioTid ?? 0;
     this.ListarProducto(servicioId);
     const prodservId = datos.prodserv_id ?? 0;
     this.ListarPlan(prodservId)
@@ -1644,7 +1650,7 @@ export class GestionesComponent implements OnInit {
       this.ActDesControles(1);
     }
 
-    const existe = this.ListaEstadosRecuperados.some(e => e.ests_id ===datos.est_id);
+    const existe = this.ListaEstadosRecuperados.some(e => e.ests_id === datos.est_id);
     if (existe) { 
     } else {
       this.volverALlamarEstados();
@@ -1681,6 +1687,9 @@ export class GestionesComponent implements OnInit {
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
       est_id: datos.est_id ?? 0,
       cli_con_id: datos.cli_con_id ?? 0,
+      gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
+      gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
+      gest_tipoplan: datos.gest_tipoplan ?? '',
     });
 
     if (datos.gest_llam_contactos) {
