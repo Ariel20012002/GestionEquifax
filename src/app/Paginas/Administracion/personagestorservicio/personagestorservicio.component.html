@@ -28,7 +28,7 @@
                                                 class="fa-solid fa-trash-can"></i></button>
                                     </div>
                                     <div class="col">
-                                        <div class="row  justify-content-end">
+                                        <div class="row justify-content-end">
                                             <div class="col">
                                                 <div class="btn-group float-right" role="group">
 
@@ -39,9 +39,8 @@
                                                         <i class="bi bi-funnel"></i>
                                                     </button>
 
-
                                                     <button *ngIf="LecturaEscritura != 0" type="button"
-                                                        class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)">
+                                                        class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Asignación">
                                                         <i class="bi bi-plus-circle-dotted"></i>
                                                     </button>
                                                 </div>
@@ -410,10 +409,10 @@
                                         <th>
                                             <div class="btn-group" role="group">
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
-                                                    (click)="CargarElemento(datos,2)">
+                                                    (click)="CargarElemento(datos,2)" ngbTooltip="Editar Asignación">
                                                     <i class="bi bi-pencil-fill"></i></button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
-                                                    (click)="EliminarElemento(datos)">
+                                                    (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Asignación">
                                                     <i class="bi bi-trash">
                                                     </i>
                                                 </button>

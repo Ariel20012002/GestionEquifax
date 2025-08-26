@@ -64,7 +64,6 @@ export class ContratosporgenerarComponent implements OnInit {
 
     if (this.Rol == 'ADMINISTRADOR') {
 
-      
       this.BuscarForms.patchValue({
         servicio: this.TodasServicios[this.TodasServicios.length - 3],
       });

@@ -25,7 +25,7 @@
                                                     class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
 
                                             <button type="button" class="btnLimpiar ml-2"
-                                                (click)="ResetBuscarForms()"><i class="fa-solid fa-trash-can"></i>
+                                                (click)="ResetBuscarForms()" ngbTooltip="Limpiar"><i class="fa-solid fa-trash-can"></i>
                                             </button>
 
                                             <!-- <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
@@ -706,7 +706,7 @@
                                                                                         <small>
                                                                                             <button
                                                                                                 class="btnEditar small"
-                                                                                                (click)="CargarElementoAgregarCorreos(datos)">
+                                                                                                (click)="CargarElementoAgregarCorreos(datos)" ngbTooltip="Editar Correo">
                                                                                                 <i
                                                                                                     class="bi bi-pencil-fill"></i>
                                                                                             </button>
@@ -714,7 +714,7 @@
                                                                                         <small>
                                                                                             <button
                                                                                                 class="btnEliminar small"
-                                                                                                (click)="EliminarElementoCorreos(datos)">
+                                                                                                (click)="EliminarElementoCorreos(datos)" ngbTooltip="Eliminar Correo">
                                                                                                 <i
                                                                                                     class="bi bi-trash"></i>
                                                                                             </button>
@@ -783,7 +783,7 @@
                                                                                         <small>
                                                                                             <button
                                                                                                 class="btnEditar small"
-                                                                                                (click)="CargarElementoAgregarDirecciones(datos, 1)">
+                                                                                                (click)="CargarElementoAgregarDirecciones(datos, 1)" ngbTooltip="Editar Dirección">
                                                                                                 <i
                                                                                                     class="bi bi-pencil-fill"></i>
                                                                                             </button>
@@ -791,7 +791,7 @@
                                                                                         <small>
                                                                                             <button
                                                                                                 class="btnEliminar small"
-                                                                                                (click)="EliminarElementoDirecciones(datos)">
+                                                                                                (click)="EliminarElementoDirecciones(datos)" ngbTooltip="Eliminar Dirección">
                                                                                                 <i
                                                                                                     class="bi bi-trash"></i>
                                                                                             </button>
@@ -856,7 +856,7 @@
                                                                                 <td *ngIf="TipoVistaInfPersona == 0">
                                                                                     <small>
                                                                                         <button class="btnEditar small"
-                                                                                            (click)="CargarElementoAgregarTelefonos(datos)">
+                                                                                            (click)="CargarElementoAgregarTelefonos(datos)" ngbTooltip="Editar Teléfono">
                                                                                             <i
                                                                                                 class="bi bi-pencil-fill"></i>
                                                                                         </button>
@@ -864,7 +864,7 @@
                                                                                     <small>
                                                                                         <button
                                                                                             class="btnEliminar small"
-                                                                                            (click)="EliminarElementoTelefonos(datos)">
+                                                                                            (click)="EliminarElementoTelefonos(datos)" ngbTooltip="Eliminar Teléfono">
                                                                                             <i class="bi bi-trash"></i>
                                                                                         </button>
                                                                                     </small>
@@ -1034,16 +1034,16 @@
                                         <th>
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer"
-                                                    (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,3)">
+                                                    (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,3)" ngbTooltip="Ver Contrato">
                                                     <i class="fa-regular fa-eye"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
-                                                    (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,2)">
+                                                    (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,2)" ngbTooltip="Editar Contrato">
                                                     <i class="bi bi-pencil-fill"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 && this.Rol == 'COORDINADOR' 
                                                 || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'"
-                                                    class="ml-2 btnEliminar" (click)="EliminarElemento(datos)">
+                                                    class="ml-2 btnEliminar" (click)="EliminarElemento(datos)" ngbTooltip="Dar de Baja">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>

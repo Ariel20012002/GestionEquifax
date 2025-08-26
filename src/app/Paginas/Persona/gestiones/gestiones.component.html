@@ -29,7 +29,7 @@
                                                     class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
 
                                             <button type="button" class="btnLimpiar ml-2"
-                                                (click)="ResetBuscarForms()"><i class="fa-solid fa-trash-can"></i>
+                                                (click)="ResetBuscarForms()" ngbTooltip="Limpiar"><i class="fa-solid fa-trash-can"></i>
                                             </button>
                                         </div>
                                         <div class="col">
@@ -131,10 +131,7 @@
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary w-100">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title"><strong>{{PersonaInf===null?'Datos
-                                                        Busqueda':PersonaInf.per_esempresa==='0'?'Datos
-                                                        Personales':PersonaInf.per_esempresa==='1'?'Datos de la
-                                                        Empresa':''}}</strong></h3>
+                                                <h3 class="card-title"><strong>{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</strong></h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -573,7 +570,7 @@
                                                                                 <td *ngIf="TipoVistaInfPersona == 0">
                                                                                     <small>
                                                                                         <button class="btnEditar small"
-                                                                                            (click)="CargarElementoAgregarCorreos(datos)">
+                                                                                            (click)="CargarElementoAgregarCorreos(datos)" ngbTooltip="Editar Correo">
                                                                                             <i
                                                                                                 class="bi bi-pencil-fill"></i>
                                                                                         </button>
@@ -581,7 +578,7 @@
                                                                                     <small>
                                                                                         <button
                                                                                             class="btnEliminar small"
-                                                                                            (click)="EliminarElementoCorreos(datos)">
+                                                                                            (click)="EliminarElementoCorreos(datos)" ngbTooltip="Borrar Correo">
                                                                                             <i class="bi bi-trash"></i>
                                                                                         </button>
                                                                                     </small>
@@ -599,9 +596,7 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado ==
-                                                                                        '1' ? 'Predeterminado' : 'No
-                                                                                        Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -704,7 +699,7 @@
                                                                                 <td *ngIf="TipoVistaInfPersona == 0">
                                                                                     <small>
                                                                                         <button class="btnEditar small"
-                                                                                            (click)="CargarElementoAgregarDirecciones(datos, 1)">
+                                                                                            (click)="CargarElementoAgregarDirecciones(datos, 1)" ngbTooltip="Editar Dirección">
                                                                                             <i
                                                                                                 class="bi bi-pencil-fill"></i>
                                                                                         </button>
@@ -712,7 +707,7 @@
                                                                                     <small>
                                                                                         <button
                                                                                             class="btnEliminar small"
-                                                                                            (click)="EliminarElementoDirecciones(datos)">
+                                                                                            (click)="EliminarElementoDirecciones(datos)" ngbTooltip="Eliminar Dirección">
                                                                                             <i class="bi bi-trash"></i>
                                                                                         </button>
                                                                                     </small>
@@ -878,18 +873,6 @@
                                                                                 </td>
                                                                             </tr>
 
-
-
-
-
-
-
-
-
-
-
-
-
                                                                         </tbody>
                                                                     </small>
                                                                 </table>
@@ -927,14 +910,14 @@
                                                                             <td *ngIf="TipoVistaInfPersona == 0">
                                                                                 <small>
                                                                                     <button class="btnEditar small"
-                                                                                        (click)="CargarElementoAgregarTelefonos(datos)">
+                                                                                        (click)="CargarElementoAgregarTelefonos(datos)" ngbTooltip="Editar Teléfono">
                                                                                         <i
                                                                                             class="bi bi-pencil-fill"></i>
                                                                                     </button>
                                                                                 </small>
                                                                                 <small>
                                                                                     <button class="btnEliminar small"
-                                                                                        (click)="EliminarElementoTelefonos(datos)">
+                                                                                        (click)="EliminarElementoTelefonos(datos)" ngbTooltip="Eliminar Teléfono">
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </small>
@@ -2167,7 +2150,7 @@
                                 </select>
                                 <Section>
                                     <div class="error-message" *ngIf="PersonaForms.get('per_idtipodeidentificacion')?.hasError('required') 
-                                                    && PersonaForms.get('per_idtipodeidentificacion')?.touched">
+                                        && PersonaForms.get('per_idtipodeidentificacion')?.touched">
                                         <span style="color: brown;">*Campo obligatorio.</span>
                                     </div>
                                 </Section>
@@ -2182,13 +2165,13 @@
                                 Pasaporte</label>
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('per_identificacion')?.hasError('required') 
-                                                    && PersonaForms.get('per_identificacion')?.touched">
+                                    && PersonaForms.get('per_identificacion')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
                                 <div class="error-message"
                                     *ngIf="PersonaForms.get('per_identificacion')?.value != ''
-                                                        ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_idtipodeidentificacion')?.value.toString())  === false:null ">
+                                        ? validar.Tipo_Identificacion(PersonaForms.get('per_identificacion')?.value!,PersonaForms.get('per_idtipodeidentificacion')?.value.toString())  === false:null ">
                                     <span style="color: brown;">*Digitos incorrectos</span>
                                 </div>
                             </Section>
@@ -2201,7 +2184,7 @@
                             <label class="truncate-text" for="per_nombrecompleto"><small>*</small>Nombre</label>
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('per_nombrecompleto')?.hasError('required') 
-                                                    && PersonaForms.get('per_nombrecompleto')?.touched">
+                                        && PersonaForms.get('per_nombrecompleto')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
@@ -2295,7 +2278,7 @@
                             <label class="truncate-text" for="per_descripcion">Descripcion</label>
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('per_descripcion')?.hasError('required') 
-                                                    && PersonaForms.get('per_descripcion')?.touched">
+                                    && PersonaForms.get('per_descripcion')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
@@ -2363,7 +2346,7 @@
                                 Comercial</label>
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('infosri_nombrecomercial')?.hasError('required') 
-                                                    && PersonaForms.get('infosri_nombrecomercial')?.touched">
+                                    && PersonaForms.get('infosri_nombrecomercial')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
@@ -2380,7 +2363,7 @@
                                 Nombre</label>
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('infosri_nombrereplegal')?.hasError('required') 
-                                                    && PersonaForms.get('infosri_nombrereplegal')?.touched">
+                                    && PersonaForms.get('infosri_nombrereplegal')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
@@ -2397,7 +2380,7 @@
                                 Cedula</label>
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('infosri_cedulareplegal')?.hasError('required') 
-                                                    && PersonaForms.get('infosri_cedulareplegal')?.touched">
+                                    && PersonaForms.get('infosri_cedulareplegal')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
@@ -2419,7 +2402,7 @@
                                 </select>
                                 <Section>
                                     <div class="error-message" *ngIf="PersonaForms.get('infosri_tipocontribuyente')?.hasError('required') 
-                                                    && PersonaForms.get('infosri_tipocontribuyente')?.touched">
+                                        && PersonaForms.get('infosri_tipocontribuyente')?.touched">
                                         <span style="color: brown;">*Campo obligatorio.</span>
                                     </div>
                                 </Section>
@@ -2442,7 +2425,7 @@
 
                             <Section>
                                 <div class="error-message" *ngIf="PersonaForms.get('infosri_actividadeconomica')?.hasError('required') 
-                                                    && PersonaForms.get('infosri_actividadeconomica')?.touched">
+                                    && PersonaForms.get('infosri_actividadeconomica')?.touched">
                                     <span style="color: brown;">*Este campo es
                                         obligatorio.</span>
                                 </div>
@@ -2463,7 +2446,7 @@
                                 </select>
                                 <Section>
                                     <div class="error-message" *ngIf="PersonaForms.get('infosri_estadoruc')?.hasError('required') 
-                                                    && PersonaForms.get('infosri_estadoruc')?.touched">
+                                        && PersonaForms.get('infosri_estadoruc')?.touched">
                                         <span style="color: brown;">*Campo obligatorio.</span>
                                     </div>
                                 </Section>

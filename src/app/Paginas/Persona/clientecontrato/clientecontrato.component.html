@@ -16,7 +16,7 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="CerrarListaElemento()" ngbTooltip="Volver">
+                                <button class="btnHome" (click)="CerrarListaElemento()" ngbTooltip="Listar Contratos">
                                     <i class="fa-solid fa-house"></i>
                                 </button>
                             </div>
@@ -382,7 +382,7 @@
                                         </td>
                                         <td *ngIf="datos.ests_descripcion==='SIN GENERAR'||datos.ests_descripcion==='DOCUMENTOS ENVIADOS'||datos.ests_descripcion==='APRUEBA EQUIFAX'||datos.ests_descripcion==='CAPACITACIÓN'||datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" >
                                             <button class="btnEditar small"
-                                                (click)="LlamarCabeceraDocumento(datos)">
+                                                (click)="LlamarCabeceraDocumento(datos)" ngbTooltip="Editar Seguimiento">
                                                 <i class="bi bi-pencil-fill"></i>
                                             </button>
                                         </td>
@@ -478,12 +478,12 @@
                                 </select>
                                 <input type="file" (change)="LeerArchivos($event)" multiple class="form-control"
                                     style="width: 600px;" />
-                                <button type="button" class="btnAceptar" (click)="subirArchivos()">
+                                <button type="button" class="btnAceptar" (click)="subirArchivos()" ngbTooltip="Subir Archivos">
                                     <i class="bi bi-upload"></i>
                                 </button>
-                                <button type="button" class="btnCancelar" (click)="limpiarArchivos()">
+                                <!-- <button type="button" class="btnCancelar" (click)="limpiarArchivos()">
                                     <i class="bi bi-trash"></i>
-                                </button>
+                                </button> -->
                             </div>
                         </div>
                     </div>
@@ -634,7 +634,7 @@
                             </td>
                             <td>
                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
-                                    (click)="EliminarElemento(archivo.url)">
+                                    (click)="EliminarElemento(archivo.url)" ngbTooltip="Eliminar Archivo">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </td>

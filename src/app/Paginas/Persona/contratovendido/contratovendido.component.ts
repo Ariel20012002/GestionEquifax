@@ -14,15 +14,16 @@ import { Contrato_VendidoI, FiltroAsignacionesGestoresContratos, GestorI } from 
   templateUrl: './contratovendido.component.html',
   styleUrl: './contratovendido.component.css'
 })
+
 export class ContratovendidoComponent implements OnInit {
   constructor(
-      private api: ApiService,
-      private alerta: Alertas,
-      public Fechas: Fechas,
-      private route: ActivatedRoute,
-      public validar: TipoDeTexto,
-      private router: Router
-    ) { }
+    private api: ApiService,
+    private alerta: Alertas,
+    public Fechas: Fechas,
+    private route: ActivatedRoute,
+    public validar: TipoDeTexto,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     
@@ -44,7 +45,8 @@ export class ContratovendidoComponent implements OnInit {
   FraccionDatos: number = 0;
   loading: boolean = false;
   ListaContrato: any[] = [];
-    // ****************************************** CONTROLES *****************************************************************
+  
+  // ****************************************** CONTROLES *****************************************************************
   BuscarForms = new FormGroup({
     identificacion: new FormControl('', Validators.required),
     nombres_persona: new FormControl('', Validators.required),
@@ -58,110 +60,112 @@ export class ContratovendidoComponent implements OnInit {
       gestor: 0
     });
   }
+
   ListarElementos(num:number){
     const CargandoLoad = document.getElementById(
-          'Cargando'
-        ) as HTMLInputElement;
-        CargandoLoad.classList.add('modal--show');
-        if (num === 1) {
-          this.FraccionDatos = 0;
-        }
-        let datos = this.BuscarForms.value;
-    
-        let filtro: FiltroAsignacionesGestoresContratos = {
-          identificacion: (datos.identificacion == ''
-            ? '0'
-            : datos.identificacion)!,
-          nombres_persona: (datos.nombres_persona == ''
-            ? '0'
-            : datos.nombres_persona)!,
-          // cartera: [7,10],
-          gestor: datos.gestor!,
-          tipo: 0,
-        }
-        this.loading = true;
-        this.ListaContrato = [];
-        this.api
-          .GetContratosVendidosGestorFiltro(filtro)
-          .pipe(
-            map((tracks) => {
-              this.ListaContrato = tracks['data'];
-              console.log(this.ListaContrato);
-              this.DatosTemporalesBusqueda = tracks['data'];
-              if (this.ListaContrato.length === 0) {
-                this.loading = false;
-                this.alerta.NoExistenDatos();
-                this.ContadorDatosGeneral = 0;
-                this.ContadorDatos = 0;
-              } else {
-                this.loading = false;
-                this.ContadorDatosGeneral = this.ListaContrato.length;
-                this.FraccionarValores(this.ListaContrato, this.ConstanteFraccion);
-              }
-              CargandoLoad.classList.remove('modal--show');
-            }),
-            catchError((error) => {
-              this.loading = false;
-              CargandoLoad.classList.remove('modal--show');
-              this.alerta.ErrorAlRecuperarElementos();
-              throw new Error(error);
-            })
-          )
-        .subscribe();
-
-
-  }
-  ListaGestores: GestorI[] = [];
-    ListarGestoresObj() {
-      this.ListaGestores = [];
-      this.api
-        .GetGestoresFracionadoFiltro('g', 20)
-        .pipe(
-          map((tracks) => {
-            this.ListaGestores = tracks['data'];
-          }),
-          catchError((error) => {
-            this.loading = false;
-            this.alerta.ErrorAlRecuperarElementos();
-            throw new Error(error);
-          })
-        )
-      .subscribe();
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    if (num === 1) {
+      this.FraccionDatos = 0;
     }
-  
-    ListarGestores() {
-      this.ListaGestor = [];
-      this.api
-        .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
-        .pipe(
-          map((tracks) => {
-            this.ListaGestor = tracks['data'];
-            if (this.ListaGestor.length === 0) {
-              this.loading = false;
-              this.alerta.NoExistenDatos();
-            } else {
-            }
-          }),
-          catchError((error) => {
-            this.loading = false;
-            this.alerta.ErrorAlRecuperarElementos();
-            throw new Error(error);
-          })
-        )
-      .subscribe();
+    let datos = this.BuscarForms.value;
+
+    let filtro: FiltroAsignacionesGestoresContratos = {
+      identificacion: (datos.identificacion == ''
+        ? '0'
+        : datos.identificacion)!,
+      nombres_persona: (datos.nombres_persona == ''
+        ? '0'
+        : datos.nombres_persona)!,
+      // cartera: [7,10],
+      gestor: datos.gestor!,
+      tipo: 0,
     }
-    EliminarElemento(elemento: Contrato_VendidoI) {
-        this.alerta.EliminarRegistro().then((confirmado) => {
-          if (confirmado) {
-            elemento.cont_ven_esactivo = '3';
-            this.api.PutContratoVendido(elemento).subscribe((x) => {
-              this.ListarElementos(1);
-              this.alerta.RegistroEliminado();
-            });
+    this.loading = true;
+    this.ListaContrato = [];
+    this.api
+      .GetContratosVendidosGestorFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaContrato = tracks['data'];
+          console.log(this.ListaContrato);
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaContrato.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+            this.ContadorDatosGeneral = 0;
+            this.ContadorDatos = 0;
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaContrato.length;
+            this.FraccionarValores(this.ListaContrato, this.ConstanteFraccion);
           }
+          CargandoLoad.classList.remove('modal--show');
+        }),
+        catchError((error) => {
+          this.loading = false;
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  ListaGestores: GestorI[] = [];
+  ListarGestoresObj() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+  
+  ListarGestores() {
+    this.ListaGestor = [];
+    this.api
+      .GetGestoresFracionado2(this.FraccionDatos, this.RangoDatos)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestor = tracks['data'];
+          if (this.ListaGestor.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  EliminarElemento(elemento: Contrato_VendidoI) {
+    this.alerta.EliminarRegistro().then((confirmado) => {
+      if (confirmado) {
+        elemento.cont_ven_esactivo = '3';
+        this.api.PutContratoVendido(elemento).subscribe((x) => {
+          this.ListarElementos(1);
+          this.alerta.RegistroEliminado();
         });
       }
-    /*********************  FILTRO MODO GENERAL *********************** */
+    });
+  }
+
+  /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
 
   FirltroPor: string = '';
@@ -194,13 +198,15 @@ export class ContratovendidoComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
-// ****************************************** PAGINACION *****************************************************************
+
+  // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
   ContadorDatos: number = 0;
   RangoPaginacion: number = 0;
   InicioPaginacion: number = 0;
   FinalPaginacion: number = 0;
+
   EncerarVariablesPaginacion() {
     this.ContadorDatos = 0;
     this.RangoPaginacion = 0;
@@ -208,7 +214,8 @@ export class ContratovendidoComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
-   FraccionarValores(datos?: any, rango?: number) {
+
+  FraccionarValores(datos?: any, rango?: number) {
     if (rango != null && datos != null) {
       this.EncerarVariablesPaginacion();
       this.ContadorDatos = datos.length;
@@ -226,7 +233,8 @@ export class ContratovendidoComponent implements OnInit {
       );
     }
   }
- // ****************************************** LISTAR ELEMENTOS *****************************************************************
+
+  // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ContadorDatosGeneral: number = 0;
   BtnPreviousUser(rango?: number) {
     if (rango != null) {
@@ -240,7 +248,8 @@ export class ContratovendidoComponent implements OnInit {
       this.FraccionarValores();
     }
   }
-    BtnNextUser(rango?: number) {
+  
+  BtnNextUser(rango?: number) {
     if (rango != null) {
       this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
       //this.ListarElementos(2);

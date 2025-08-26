@@ -649,6 +649,7 @@ export class UsuariosComponent implements OnInit {
       )
       .subscribe();
   }
+
   VerGestor(valor: string) {
     this.GestorForms.get('ges_id')?.disable();
     this.GestorForms.get('ges_nombres')?.disable();
@@ -804,7 +805,7 @@ export class UsuariosComponent implements OnInit {
           this.RolesList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   VerRoles(valor: string) {

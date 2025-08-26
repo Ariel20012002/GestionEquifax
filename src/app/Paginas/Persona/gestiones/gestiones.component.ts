@@ -409,6 +409,7 @@ export class GestionesComponent implements OnInit {
       )
     .subscribe();
   }
+
   estado!:any;
   v:number=0;
   buscarEstado(valor:string) {
@@ -419,29 +420,30 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           this.estado=tracks['data'][0];
           if(this.estado.est_descripcion==='NO CONTESTA'||this.estado.est_descripcion==='ACTUALIZAR DATOS')
+          {
+            this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
+            this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
+            this.desabilitarC();
+
+          }
+          else
+          {
+            if(this.estado.est_descripcion==='VOLVER A LLAMAR')
             {
-              this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
-              this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
-              this.desabilitarC();
+              this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
+              this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+              this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
+              this.habilitarC();
 
-            }else
-              {
-                if(this.estado.est_descripcion==='VOLVER A LLAMAR')
-                  {
-                    this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
-                    this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
-                    this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
-                    this.habilitarC();
-
-                  }else
-                    {
-                      this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
-                      this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
-                      this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
-                      this.habilitarC();
-                    }
-                
-              }
+            }
+            else
+            {
+              this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
+              this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+              this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
+              this.habilitarC();
+            }    
+          }
         }),
         catchError((error) => {
           this.loading = false;
@@ -621,7 +623,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GetFiltrarElemento(datos: any) {
@@ -755,11 +757,11 @@ export class GestionesComponent implements OnInit {
     { id: 0, name: 'NO', value: '0' },
     { id: 1, name: 'SI', value: '1' }
   ];
+
   tipoPlanList: any[] = [
     { id: 1, name: 'PREPAGO', value: 'PREPAGO' },
     { id: 2, name: 'POSTPAGO', value: 'POSTPAGO' },
     { id: 3, name: 'ONETIME', value: 'ONETIME' },
-
   ];
 
   CalificaOpc: any[] = [
@@ -889,14 +891,14 @@ export class GestionesComponent implements OnInit {
   }
 
   CerrarModalActividadEconomica() {
-    (<HTMLElement>(
-      document.getElementById('ModalActividadEconomica')
-    )).classList.remove('modal--show');
-    this.ResetactividadEconomicaForms();
+      (<HTMLElement>(
+        document.getElementById('ModalActividadEconomica')
+      )).classList.remove('modal--show');
+      this.ResetactividadEconomicaForms();
+    }
+    abrirExterno(url: string) {
+    window.open(url, '_blank'); // nueva pestaña
   }
-  abrirExterno(url: string) {
-  window.open(url, '_blank'); // nueva pestaña
-}
 
   /***********************************MODAL PERSONA********************************************************/
   tipoContribuyente: any[] = [
@@ -910,6 +912,7 @@ export class GestionesComponent implements OnInit {
     { id: 2, name: 'Mujer', value: 'F' },
     { id: 3, name: 'No responder', value: '3' },
   ];
+
   EstadoCivil: any[] = [
     { id: 1, name: 'Soltero/a', value: '1' },
     { id: 2, name: 'Casado/a', value: '2' },
@@ -1334,18 +1337,6 @@ export class GestionesComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
-
-    /*
-    if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
-      this.router.navigate(['/gestionar/gestiones']);
-    } else {
-      if (this.PaginaEstilo.trim() != '') {
-        this.EncerarComponentes();
-      } else {
-        this.EncerarComponentes();
-        this.ListarElementos(1);
-      }
-    }*/
     
     if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
       this.router.navigate(['/gestionesrealizadas']);
@@ -1406,30 +1397,30 @@ export class GestionesComponent implements OnInit {
 
     if (this.TituloFormulario === 'Editar') {
       this.api
-        .PutGestionarLlamada(datos)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if (exito == 1) {
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroActualizado();
-            } else {
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(0);
-              this.ActDesControles(2);
-            }
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
+      .PutGestionarLlamada(datos)
+      .pipe(
+        map((tracks) => {
+          const exito = tracks['exito'];
+          if (exito == 1) {
+            this.ListarElementos(1);
+            this.CerrarAgregarEditarElemento();
+            this.EncerarComponentes();
+            this.TextoFiltro.patchValue('');
+            this.alerta.RegistroActualizado();
+          } else {
+            this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
             this.ActDesControles(0);
             this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
+          }
+        }),
+        catchError((error) => {
+          this.alerta.ErrorEnLaOperacion();
+          this.ActDesControles(0);
+          this.ActDesControles(2);
+          throw new Error(error);
+        })
+      )
+      .subscribe();
     } else {
       this.api
         .PostGestionarLlamada(datos)
@@ -1796,55 +1787,55 @@ export class GestionesComponent implements OnInit {
     this.api
       .GetGestionarFracionadoFiltro(filtro)
       .pipe(
-        map((tracks) => {
-          const datos = tracks['data'];
-          if (!datos) {
-            this.alerta.NoExistenDatos();
+      map((tracks) => {
+        const datos = tracks['data'];
+        if (!datos) {
+          this.alerta.NoExistenDatos();
+        } else {
+          this.PersonaInf = datos.persona;
+          this.Persona = this.PersonaInf!.per_nombrecompleto;
+          this.AsignacionInf = datos.asignacion;
+          this.GestionLlamadaForms.patchValue({
+            per_id: datos.persona.per_id,
+            serv_id: datos.asignacion.serv_id,
+            pgs_id: datos.asignacion.pgs_id,
+            ges_id: datos.asignacion.ges_idasignado,
+            gest_id_gestor_asign: datos.asignacion.ges_idasignado
+          });
+          console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));        // como JSON bonito
+          console.log(datos.asignacion.tipo_servicio.idtipo)
+          this.InformacionForms.patchValue({
+            tipo_servicio: datos.asignacion.tipo_servicio.nombre,
+            servicio: datos.asignacion.servicio,
+            descripcion: datos.asignacion.descripcion,
+            idTipoServico: datos.asignacion.tipo_servicio.idtipo
+          });
+          this.tipoSe = datos.asignacion.tipo_servicio.idtipo;
+          this.ListarServicioObjeto(this.tipoSe);
+          this.BuscarComplementos(filtro);
+          this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
+          this.BuscarInfAdicional(5);
+          this.obtenerTipoServicio(this.AsignacionInf.serv_id);
+          if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado || this.Usuario.ges_rol === "SUPERVISOR") {
+            this.banderaBotonGuradar = false;
+            this.ActDesControles(1);
+
           } else {
-            this.PersonaInf = datos.persona;
-            this.Persona = this.PersonaInf!.per_nombrecompleto;
-            this.AsignacionInf = datos.asignacion;
-            this.GestionLlamadaForms.patchValue({
-              per_id: datos.persona.per_id,
-              serv_id: datos.asignacion.serv_id,
-              pgs_id: datos.asignacion.pgs_id,
-              ges_id: datos.asignacion.ges_idasignado,
-              gest_id_gestor_asign: datos.asignacion.ges_idasignado
-            });
-            console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));        // como JSON bonito
-            console.log(datos.asignacion.tipo_servicio.idtipo)
-            this.InformacionForms.patchValue({
-              tipo_servicio: datos.asignacion.tipo_servicio.nombre,
-              servicio: datos.asignacion.servicio,
-              descripcion: datos.asignacion.descripcion,
-              idTipoServico: datos.asignacion.tipo_servicio.idtipo
-            });
-            this.tipoSe = datos.asignacion.tipo_servicio.idtipo;
-            this.ListarServicioObjeto(this.tipoSe);
-            this.BuscarComplementos(filtro);
-            this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
-            this.BuscarInfAdicional(5);
-            this.obtenerTipoServicio(this.AsignacionInf.serv_id);
-            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado || this.Usuario.ges_rol === "SUPERVISOR") {
-              this.banderaBotonGuradar = false;
-              this.ActDesControles(1);
-
-            } else {
-              this.banderaBotonGuradar = true;
-              this.ActDesControles(0);
-            }
-
+            this.banderaBotonGuradar = true;
+            this.ActDesControles(0);
           }
 
-          CargandoLoad.classList.remove('modal--show');
-        }),
-        catchError((error) => {
-          CargandoLoad.classList.remove('modal--show');
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-      .subscribe();
+        }
+
+        CargandoLoad.classList.remove('modal--show');
+      }),
+      catchError((error) => {
+        CargandoLoad.classList.remove('modal--show');
+        this.alerta.ErrorAlRecuperarElementos();
+        throw new Error(error);
+      })
+    )
+    .subscribe();
   }
 
   volverALlamarEstados()
@@ -2258,13 +2249,13 @@ export class GestionesComponent implements OnInit {
 
   ListarTipoDirecciones() {
     this.api
-      .GetTipo_DireccionFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          this.TipoDireccionList = tracks['data'];
-        })
-      )
-      .subscribe();
+    .GetTipo_DireccionFracionado(0, 0)
+    .pipe(
+      map((tracks) => {
+        this.TipoDireccionList = tracks['data'];
+      })
+    )
+    .subscribe();
   }
 
   AbrirModalAgregarDirecciones(num: number) {
@@ -2467,7 +2458,7 @@ export class GestionesComponent implements OnInit {
           this.TipoTelefonoList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   Operadora: any[] = [
@@ -2703,15 +2694,16 @@ export class GestionesComponent implements OnInit {
       this.ListarProvincia(pais_id!.toString());
     }
   }
+
   SeleccionarPais2(paisId: string) {
-  if (!paisId) { 
-    this.ProvinciaList = []; 
-    this.CantonList=[];
-    this.ParroquiaList=[];
-    return;
-   }
-  this.ListarProvincia(paisId);
-}
+    if (!paisId) { 
+      this.ProvinciaList = []; 
+      this.CantonList=[];
+      this.ParroquiaList=[];
+      return;
+    }
+    this.ListarProvincia(paisId);
+  }
 
   SeleccionarTipoS() {
     const tips_id = Number(this.busquedaForms.get('tipoServicio')?.value);
@@ -2769,7 +2761,7 @@ export class GestionesComponent implements OnInit {
           this.ProvinciaList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarProvincia() {
@@ -2778,30 +2770,33 @@ export class GestionesComponent implements OnInit {
       this.ListarCanton(pro_id!.toString());
     }
   }
-  onProvinciaChange(proId: string | null) {
-  if (!proId) {
-    this.CantonList = [];
-    return;
-  }
-  this.SeleccionarProvincia2(proId);
-}
-SeleccionarProvincia2(proId: string) {
-  this.CantonList=[];
-  this.ParroquiaList=[];
-  this.ListarCanton(proId);
-}
 
- onCantonChange(canId: string | null) {
-  if (!canId) {
-    this.CantonList = [];
-    return;
+  onProvinciaChange(proId: string | null) {
+    if (!proId) {
+      this.CantonList = [];
+      return;
+    }
+    this.SeleccionarProvincia2(proId);
   }
-  this.SeleccionarProvincia2(canId);
-}
-SeleccionarCanton2(proId: string) {
-  this.ParroquiaList=[];
-  this.ListarParroquia(proId);
-}
+
+  SeleccionarProvincia2(proId: string) {
+    this.CantonList=[];
+    this.ParroquiaList=[];
+    this.ListarCanton(proId);
+  }
+
+  onCantonChange(canId: string | null) {
+    if (!canId) {
+      this.CantonList = [];
+      return;
+    }
+    this.SeleccionarProvincia2(canId);
+  }
+
+  SeleccionarCanton2(proId: string) {
+    this.ParroquiaList=[];
+    this.ListarParroquia(proId);
+  }
 
 
   CantonList: any[] = [];
@@ -2836,6 +2831,7 @@ SeleccionarCanton2(proId: string) {
       )
     .subscribe();
   }
+
   tipoGestionList: Tipo_GestionI[] = [];
   ListarTipoGestion() {
     this.api
@@ -2848,6 +2844,7 @@ SeleccionarCanton2(proId: string) {
       )
     .subscribe();
   }
+
   medioContactadoList: Medio_ContactadoI[] = [];
   ListarMedioContactado() {
     this.api
@@ -2860,6 +2857,7 @@ SeleccionarCanton2(proId: string) {
       )
     .subscribe();
   }
+
   actividadComercialList: Actividad_ComercialI[] = [];
   ListarActividadComercial() {
     this.api
@@ -3079,21 +3077,21 @@ SeleccionarCanton2(proId: string) {
   TodasServicioList: any[] = [];
   ListarServicioT() {
     this.api
-      .GetServicioFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.TodasServicioList = datos;
-          if (this.busquedaForms.get('servicio')?.value != 0) {
-            this.TodasServicioList = this.TodasServicioList.filter(f => f.tippserv_id === Number(this.busquedaForms.get('servicio')?.value));
-          } else {
-            //console.log(this.AsignacionInf)
-            //this.buscarTipoServicio(this.AsignacionInf.serv_id);
-          }
+    .GetServicioFracionado(0, 0)
+    .pipe(
+      map((tracks) => {
+        let datos = tracks['data'];
+        this.TodasServicioList = datos;
+        if (this.busquedaForms.get('servicio')?.value != 0) {
+          this.TodasServicioList = this.TodasServicioList.filter(f => f.tippserv_id === Number(this.busquedaForms.get('servicio')?.value));
+        } else {
+          //console.log(this.AsignacionInf)
+          //this.buscarTipoServicio(this.AsignacionInf.serv_id);
+        }
 
-        })
-      )
-      .subscribe();
+      })
+    )
+    .subscribe();
   }
 
   SeleccionarServicio() {
@@ -3114,12 +3112,12 @@ SeleccionarCanton2(proId: string) {
   servicioRecuperado: any;
   consultarServicioR(servicio: string, callback: (dato: any) => void) {
     this.api
-      .GetServicioFracionadoFiltro(servicio, 5)
-      .pipe(map((tracks) => tracks['data'][0]))
-      .subscribe((dato) => {
-        this.servicioRecuperado = dato;
-        callback(dato);
-      });
+    .GetServicioFracionadoFiltro(servicio, 5)
+    .pipe(map((tracks) => tracks['data'][0]))
+    .subscribe((dato) => {
+      this.servicioRecuperado = dato;
+      callback(dato);
+    });
   }
 
   ListarGDNG(num: number) {
@@ -3172,7 +3170,7 @@ SeleccionarCanton2(proId: string) {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   idtipoServicio = 0;
@@ -3195,124 +3193,127 @@ SeleccionarCanton2(proId: string) {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   NuevosCorreos: any[] = [];
-AgregarFilaNueva() {
-  this.NuevosCorreos.push({
-    cor_mail: '',
-    corr_tip_id: '',
-    cor_descripcion: '',
-    cor_predeterminado: false,
-    contesta: false
-  });
-}
+  AgregarFilaNueva() {
+    this.NuevosCorreos.push({
+      cor_mail: '',
+      corr_tip_id: '',
+      cor_descripcion: '',
+      cor_predeterminado: false,
+      contesta: false
+    });
+  }
 
-EliminarNuevoCorreo(i: number) {
-  this.NuevosCorreos.splice(i, 1);
-}
+  EliminarNuevoCorreo(i: number) {
+    this.NuevosCorreos.splice(i, 1);
+  }
 
-GuardarNuevoCorreo(i: number) {
-  const correo = this.NuevosCorreos[i];
-  if (!correo.cor_mail) return; // validación mínima
-  const cSaved:any={
-    per_id:this.PersonaInf.per_id,
-    cor_mail:correo.cor_mail,
-    corr_tip_id:correo.corr_tip_id,
-    cor_predeterminado:correo.cor_predeterminado.toString()==='true'?'1':'0',
-    cor_esactivo:'1',
-    cor_origendatos:'',
-    cor_descripcion:''
-  };
-  this.GuardarObjetoCorreo(cSaved);
-  this.EliminarNuevoCorreo(i);
-   console.log(cSaved)
-}
-NuevosTelefonos: any[] = [];
-AgregarTelefonoFilaNueva() {
-  this.NuevosTelefonos.push({
-    telf_numero: '',
-    tiptelf_id: '',
-    telf_descripcion: '',
-    telf_predeterminado: false,
-    contesta: false
-  });
-}
+  GuardarNuevoCorreo(i: number) {
+    const correo = this.NuevosCorreos[i];
+    if (!correo.cor_mail) return; // validación mínima
+    const cSaved:any={
+      per_id:this.PersonaInf.per_id,
+      cor_mail:correo.cor_mail,
+      corr_tip_id:correo.corr_tip_id,
+      cor_predeterminado:correo.cor_predeterminado.toString()==='true'?'1':'0',
+      cor_esactivo:'1',
+      cor_origendatos:'',
+      cor_descripcion:''
+    };
+    this.GuardarObjetoCorreo(cSaved);
+    this.EliminarNuevoCorreo(i);
+    console.log(cSaved)
+  }
 
-EliminarTelefonoNuevo(i: number) {
-  this.NuevosTelefonos.splice(i, 1);
-}
+  NuevosTelefonos: any[] = [];
+  AgregarTelefonoFilaNueva() {
+    this.NuevosTelefonos.push({
+      telf_numero: '',
+      tiptelf_id: '',
+      telf_descripcion: '',
+      telf_predeterminado: false,
+      contesta: false
+    });
+  }
 
-GuardarNuevoTelefono(i: number) {
-  const telefono = this.NuevosTelefonos[i];
-  if (!telefono.telf_numero) return; // validación mínima
-  const tSaved:any={
-    per_id:this.PersonaInf.per_id,
-    telf_numero:telefono.telf_numero.toString(),
-    tiptelf_id:telefono.tiptelf_id,
-    telf_predeterminado:telefono.telf_predeterminado.toString()==='true'?'1':'0',
-    telf_esactivo:'1',
-    telf_origendatos:''
-  };
-  console.log(tSaved)
-  this.GuardarObjetoTelefonos(tSaved);
-  this.EliminarTelefonoNuevo(i);
-}
-NuevasDirecciones: any[] = [];
-AgregarFilaNuevaDireccion() {
-  this.NuevasDirecciones.push({
-    dir_completa: '',
-    dir_tip_id: '',
-    dir_observacion: '',
-    pais_id:'',
-    pro_id: '',
-	  cant_id:'',
-	  parr_id:''
-  });
-}
-EliminarNuevaDireccion(i: number) {
-  this.NuevasDirecciones.splice(i, 1);
-}
-GuardarNuevaDireccion(i: number) {
-  const dir = this.NuevasDirecciones[i];
-  if (!dir.dir_completa) return; // validación mínima
-  const dirSaved:any={
-    per_id:this.PersonaInf.per_id,
-    dir_completa:dir.dir_completa,
-    dir_tip_id:dir.dir_tip_id,
-    pais_id:dir.pais_id,
-    pro_id:Number(dir.pro_id),
-    cant_id:Number(dir.cant_id),
-    parr_id:Number(dir.parr_id),
-    dir_esactivo:'1',
-    dir_origendatos:'',
-    dir_observacion:''
-  };
-  this.GuardarObjetoDirecciones(dirSaved);
-  this.EliminarNuevaDireccion(i);
-   console.log(dirSaved)
-}
-public horaPorDefecto()
-{
-  const ahora = new Date();
-  ahora.setMinutes(ahora.getMinutes() + 10); // suma 2 minutos
-  const hh = String(ahora.getHours()).padStart(2, '0');
-  const mm = String(ahora.getMinutes()).padStart(2, '0');
-  const horaFormateada = `${hh}:${mm}`; // ejemplo: "20:39"
-  this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue(horaFormateada);
-}
-public fechaPorDefecto()
-{
+  EliminarTelefonoNuevo(i: number) {
+    this.NuevosTelefonos.splice(i, 1);
+  }
+
+  GuardarNuevoTelefono(i: number) {
+    const telefono = this.NuevosTelefonos[i];
+    if (!telefono.telf_numero) return; // validación mínima
+    const tSaved:any={
+      per_id:this.PersonaInf.per_id,
+      telf_numero:telefono.telf_numero.toString(),
+      tiptelf_id:telefono.tiptelf_id,
+      telf_predeterminado:telefono.telf_predeterminado.toString()==='true'?'1':'0',
+      telf_esactivo:'1',
+      telf_origendatos:''
+    };
+    console.log(tSaved)
+    this.GuardarObjetoTelefonos(tSaved);
+    this.EliminarTelefonoNuevo(i);
+  }
+
+  NuevasDirecciones: any[] = [];
+  AgregarFilaNuevaDireccion() {
+    this.NuevasDirecciones.push({
+      dir_completa: '',
+      dir_tip_id: '',
+      dir_observacion: '',
+      pais_id:'',
+      pro_id: '',
+      cant_id:'',
+      parr_id:''
+    });
+  }
+
+  EliminarNuevaDireccion(i: number) {
+    this.NuevasDirecciones.splice(i, 1);
+  }
+
+  GuardarNuevaDireccion(i: number) {
+    const dir = this.NuevasDirecciones[i];
+    if (!dir.dir_completa) return; // validación mínima
+    const dirSaved:any={
+      per_id:this.PersonaInf.per_id,
+      dir_completa:dir.dir_completa,
+      dir_tip_id:dir.dir_tip_id,
+      pais_id:dir.pais_id,
+      pro_id:Number(dir.pro_id),
+      cant_id:Number(dir.cant_id),
+      parr_id:Number(dir.parr_id),
+      dir_esactivo:'1',
+      dir_origendatos:'',
+      dir_observacion:''
+    };
+    this.GuardarObjetoDirecciones(dirSaved);
+    this.EliminarNuevaDireccion(i);
+    console.log(dirSaved)
+  }
+
+  public horaPorDefecto()
+  {
+    const ahora = new Date();
+    ahora.setMinutes(ahora.getMinutes() + 10); // suma 2 minutos
+    const hh = String(ahora.getHours()).padStart(2, '0');
+    const mm = String(ahora.getMinutes()).padStart(2, '0');
+    const horaFormateada = `${hh}:${mm}`; // ejemplo: "20:39"
+    this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue(horaFormateada);
+  }
+
+  public fechaPorDefecto()
+  {
     const hoy = new Date();
-const yyyy = hoy.getFullYear();
-const MM = String(hoy.getMonth() + 1).padStart(2, '0');
-const dd = String(hoy.getDate()).padStart(2, '0');
-const fechaFormateada = `${yyyy}-${MM}-${dd}`; 
-this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue(fechaFormateada);
-
-
-}
-
-
+    const yyyy = hoy.getFullYear();
+    const MM = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dd = String(hoy.getDate()).padStart(2, '0');
+    const fechaFormateada = `${yyyy}-${MM}-${dd}`; 
+    this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue(fechaFormateada);
+  }
 
 }

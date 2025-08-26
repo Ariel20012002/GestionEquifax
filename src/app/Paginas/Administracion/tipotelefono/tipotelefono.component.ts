@@ -163,6 +163,7 @@ export class TipotelefonoComponent implements OnInit {
       )
     .subscribe();
   }
+  
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
   TipoTForms = new FormGroup({

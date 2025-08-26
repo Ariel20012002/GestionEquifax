@@ -477,8 +477,8 @@ export class PersonagestorservicioComponent implements OnInit {
   ServicioList: any[] = [];
   ListarServicio()
   {
-      this.ServicioList = [];
-      this.api
+    this.ServicioList = [];
+    this.api
       .GetServicioFracionado(this.FraccionDatos, this.RangoDatos)
       .pipe(
       map((tracks) => {

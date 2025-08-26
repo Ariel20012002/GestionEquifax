@@ -12,8 +12,8 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)"><i
-                                        class="fa-solid fa-house"></i>
+                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Gestores"><i
+                                    class="fa-solid fa-house"></i>
                                 </button>
                             </div>
                             <div class="btn-group float-right" role="group">
@@ -47,11 +47,11 @@
                                 </div>
 
                                 <button *ngIf="PaginaActual.Menu_Act.men_lectura != 0" type="button"
-                                    class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)"><i
+                                    class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Gestor"><i
                                         class="bi bi-plus-circle-dotted"></i></button>
 
                                 <button *ngIf="PaginaActual.Menu_Act.men_lectura != 0" type="button"
-                                    class="btnConfiguracion ml-2" (click)="AgregarEditarElemento(4)"><i
+                                    class="btnConfiguracion ml-2" (click)="AgregarEditarElemento(4)" ngbTooltip="Ver Configuración"><i
                                         class="fa-solid fa-gear"></i></button>
 
                                 <div class="dropdown-menu" role="menu">
@@ -399,13 +399,13 @@
                                         </th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer" (click)="CargarElemento(datos,3)">
+                                                <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Gestor">
                                                     <i class="fa-regular fa-eye"></i></button>
                                                 <button *ngIf="PaginaActual.Menu_Act.men_lectura != 0"
-                                                    class="ml-2 btnEditar" (click)="CargarElemento(datos,2)">
+                                                    class="ml-2 btnEditar" (click)="CargarElemento(datos,2)" ngbTooltip="Editar Gestor">
                                                     <i class="bi bi-pencil-fill"></i></button>
                                                 <button *ngIf="PaginaActual.Menu_Act.men_lectura != 0"
-                                                    class="ml-2 btnEliminar" (click)="EliminarElemento(datos)">
+                                                    class="ml-2 btnEliminar" (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Gestor">
                                                     <i class="bi bi-trash"></i></button>
 
                                             </div>
@@ -497,7 +497,7 @@
                                                 </select>
                                                 <Section>
                                                     <div class="error-message" *ngIf="GestorMetaForms.get('serv_id')?.touched 
-                                && GestorMetaForms.get('serv_id')?.value == 0">
+                                                    && GestorMetaForms.get('serv_id')?.value == 0">
                                                         <span style="color: brown;">*Campo obligatorio.</span>
                                                     </div>
                                                 </Section>
@@ -511,11 +511,11 @@
                                                 <label class="truncate-text" for="ges_meta">Meta</label>
                                                 <Section>
                                                     <div class="error-message" *ngIf="GestorMetaForms.get('ges_meta')?.touched 
-                                && GestorMetaForms.get('ges_meta')?.value == ''">
+                                                    && GestorMetaForms.get('ges_meta')?.value == ''">
                                                         <span style="color: brown;">*Campo obligatorio.</span>
                                                     </div>
                                                     <div class="error-message" *ngIf="GestorMetaForms.get('ges_meta')?.value != ''
-                        ? validar.V_NumerosDesimales(GestorMetaForms.get('ges_meta')?.value!)  === false:null ">
+                                                    ? validar.V_NumerosDesimales(GestorMetaForms.get('ges_meta')?.value!)  === false:null ">
                                                         <span style="color: brown;">*contiene caracteres
                                                             no permitidos en este campo.</span>
                                                     </div>
@@ -547,9 +547,9 @@
                     </section>
                 </div>
             </div>      
-         </section>
+        </section>
 
-         <router-outlet></router-outlet>
+        <router-outlet></router-outlet>
     </div>
 </div>
 

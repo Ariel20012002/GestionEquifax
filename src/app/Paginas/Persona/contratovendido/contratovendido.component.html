@@ -3,7 +3,7 @@
 <div class="content-wrapper">
     <div class="container-fluid">
         <h4 class="NombrePage">{{PaginaNombre}}</h4>
-         <!-- BARRA CON FILTRO PARA MIS CLIENTES -->
+        <!-- BARRA CON FILTRO PARA MIS CLIENTES -->
         <section class="content" *ngIf="TituloFormulario == ''">
             <div class="container-fluid">
                 <form [formGroup]="BuscarForms">
@@ -25,7 +25,7 @@
                                                     class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
 
                                             <button type="button" class="btnLimpiar ml-2"
-                                                (click)="ResetBuscarForms()"><i class="fa-solid fa-trash-can"></i>
+                                                (click)="ResetBuscarForms()" ngbTooltip="Limpiar"><i class="fa-solid fa-trash-can"></i>
                                             </button>
 
                                             <!-- <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
@@ -166,7 +166,7 @@
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 && this.Rol == 'COORDINADOR' 
                                                 || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'"
-                                                    class="ml-2 btnEliminar" (click)="EliminarElemento(datos)">
+                                                    class="ml-2 btnEliminar" (click)="EliminarElemento(datos)" ngbTooltip="Dar de Baja">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>

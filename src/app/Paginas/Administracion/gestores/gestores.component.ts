@@ -28,6 +28,7 @@ export class GestoresComponent implements OnInit {
     private cookeService: CookieService,
     public validar: TipoDeTexto
   ) {}
+
   PaginaActual: any;
   ngOnInit(): void {
     this.PaginaActual = this.P_Acceso.checkLocal('gestores');
@@ -474,7 +475,7 @@ export class GestoresComponent implements OnInit {
     this.ServiciosSelect = [];
   }
 
-   // ****************************************** PAGINACION *****************************************************************
+  // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
   ContadorDatos: number = 0;

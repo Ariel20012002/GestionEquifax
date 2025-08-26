@@ -214,8 +214,7 @@ export class TipoleadComponent implements OnInit {
     if(num === 2){ //edicion
       this.EstadoForms.get('tplea_descripcion')?.enable()
       this.EstadoForms.get('tplea_observacion')?.enable()
-      this.EstadoForms.get('tplea_esactivo')?.enable()
-  
+      this.EstadoForms.get('tplea_esactivo')?.enable()  
     }
   }
 
@@ -239,7 +238,7 @@ export class TipoleadComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {

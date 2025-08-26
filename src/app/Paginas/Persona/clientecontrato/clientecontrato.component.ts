@@ -360,7 +360,6 @@ export class ClientecontratoComponent implements OnInit {
       this.ActDesControles(0);
       this.TituloFormulario = 'Editar';
       this.ActDesControles(2)
-
     }
     if (num === 3) {
       this.TituloFormulario = 'Visualizar';
@@ -530,7 +529,6 @@ export class ClientecontratoComponent implements OnInit {
       //comentario: ''
     })
   }
-
 
   evitarCambioCheckBox(event: Event) {
     event.preventDefault();

@@ -10,7 +10,7 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)"><i
+                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Parroquias"><i
                                         class="fa-solid fa-house"></i></button>
 
                             </div>
@@ -48,7 +48,7 @@
 
 
                                 <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
-                                    (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
+                                    (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Parroquia"><i class="bi bi-plus-circle-dotted"></i></button>
 
                                 <div class="dropdown-menu" role="menu">
                                     <a class="dropdown-item" (click)="GetBusquedaPor(item)"
@@ -293,15 +293,14 @@
                                         </th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer" (click)="CargarElemento(datos,3)">
+                                                <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Parroquia">
                                                     <i class="fa-regular fa-eye"></i></button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
-                                                    (click)="CargarElemento(datos,2)">
+                                                    (click)="CargarElemento(datos,2)" ngbTooltip="Editar Parroquia">
                                                     <i class="bi bi-pencil-fill"></i></button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
-                                                    (click)="EliminarElemento(datos)">
+                                                    (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Parroquia">
                                                     <i class="bi bi-trash"></i></button>
-
                                             </div>
                                         </th>
 

@@ -10,7 +10,7 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)"><i
+                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Scores"><i
                                         class="fa-solid fa-house"></i></button>
 
                             </div>
@@ -48,7 +48,7 @@
 
 
                                 <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
-                                    (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
+                                    (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Score"><i class="bi bi-plus-circle-dotted"></i></button>
 
                                 <div class="dropdown-menu" role="menu">
                                     <a class="dropdown-item" (click)="GetBusquedaPor(item)"
@@ -277,15 +277,17 @@
                                         </th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer" (click)="CargarElemento(datos,3)">
-                                                    <i class="fa-regular fa-eye"></i></button>
+                                                <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Score">
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
-                                                    (click)="CargarElemento(datos,2)">
-                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                    (click)="CargarElemento(datos,2)" ngbTooltip="Editar Score">
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
-                                                    (click)="EliminarElemento(datos)">
-                                                    <i class="bi bi-trash"></i></button>
-
+                                                    (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Score">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </th>
 

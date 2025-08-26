@@ -9,9 +9,9 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)"><i
-                                        class="fa-solid fa-house"></i></button>
-
+                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Servicios">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
                             </div>
                             <div class="btn-group float-right" role="group">
 
@@ -23,7 +23,7 @@
 
                                 <div class="OcultarMax450px" style="width: 50%;">
                                     <input
-                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Nombre' ||itemBusqueda.value === 'Nombre Incompleto')"
+                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Nombre' || itemBusqueda.value === 'Nombre Incompleto')"
                                         id="txtValorBusqueda" [formControl]="txtBusqueda"
                                         (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                         class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -45,7 +45,7 @@
 
 
                                 <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
-                                    (click)="AgregarEditarElemento(1)"><i class="bi bi-plus-circle-dotted"></i></button>
+                                    (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Servicio"><i class="bi bi-plus-circle-dotted"></i></button>
 
                                 <div class="dropdown-menu" role="menu">
                                     <a class="dropdown-item" (click)="GetBusquedaPor(item)"
@@ -58,7 +58,7 @@
 
                             <div class="btn-group float-right" role="group">
                                 <input
-                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Nombre' ||itemBusqueda.value === 'Nombre Incompleto')"
+                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Nombre' || itemBusqueda.value === 'Nombre Incompleto')"
                                     id="txtValorBusqueda" style="width: 80%;" [formControl]="txtBusqueda"
                                     (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                     class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -303,13 +303,13 @@
                                         </th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer" (click)="CargarElemento(datos,3)">
+                                                <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Servicio">
                                                     <i class="fa-regular fa-eye"></i></button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
-                                                    (click)="CargarElemento(datos,2)">
+                                                    (click)="CargarElemento(datos,2)" ngbTooltip="Editar Servicio">
                                                     <i class="bi bi-pencil-fill"></i></button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
-                                                    (click)="EliminarElemento(datos)">
+                                                    (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Servicio">
                                                     <i class="bi bi-trash"></i></button>
 
                                             </div>

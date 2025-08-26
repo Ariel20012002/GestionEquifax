@@ -8,7 +8,6 @@ import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Mo
 import { MenuI } from 'src/app/Modelos/response.interface';
 import { ApiService } from 'src/app/service/api.service';
 
-
 @Component({
   selector: 'app-menus',
   templateUrl: './menus.component.html',
@@ -64,9 +63,9 @@ export class MenusComponent implements OnInit {
   }
 
   ConvertirMayusculas() {
-      this.txtBusqueda.patchValue(
-        this.txtBusqueda.value!.toUpperCase()
-      );
+    this.txtBusqueda.patchValue(
+      this.txtBusqueda.value!.toUpperCase()
+    );
   }
 
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
@@ -108,7 +107,7 @@ export class MenusComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   FiltrarElemento() {
     const valor: any = this.txtBusqueda.value?.toString();
@@ -155,7 +154,7 @@ export class MenusComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   TituloFormulario = '';
@@ -213,12 +212,10 @@ export class MenusComponent implements OnInit {
       this.MenuForms.get('men_url')?.enable()
       this.MenuForms.get('men_icono')?.enable()
       this.MenuForms.get('men_esactivo')?.enable()
-  
     }
   }
 
   AgregarEditarElemento(num: number) {
-    
     if (num === 1) {
       this.ActDesControles(0);
       this.TituloFormulario = 'Agregar';
@@ -234,11 +231,10 @@ export class MenusComponent implements OnInit {
       this.TituloFormulario = 'Visualizar';
       this.ActDesControles(0)
     }
-   
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {    
@@ -285,7 +281,7 @@ export class MenusComponent implements OnInit {
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
+            else {
               
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
@@ -300,7 +296,7 @@ export class MenusComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -311,6 +307,7 @@ export class MenusComponent implements OnInit {
     ).toString();
     this.api.PutMenu(elemento).subscribe((x) => this.ListarElementos(1));
   }
+
   EliminarElemento(elemento: MenuI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {
@@ -322,6 +319,7 @@ export class MenusComponent implements OnInit {
       }
     });
   }
+
   CargarElemento(datos: any, num: number) {
     this.MenuForms.patchValue({
       men_id: datos.men_id,
@@ -434,6 +432,7 @@ export class MenusComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+  
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

@@ -650,7 +650,7 @@ export class ContratoComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostContrato(datos)

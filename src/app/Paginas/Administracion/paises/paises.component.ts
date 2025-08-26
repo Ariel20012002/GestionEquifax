@@ -16,6 +16,7 @@ import { PaisI } from 'src/app/Modelos/response.interface';
   templateUrl: './paises.component.html',
   styleUrl: './paises.component.css'
 })
+
 export class PaisesComponent implements OnInit {
 
   constructor(
@@ -316,9 +317,7 @@ export class PaisesComponent implements OnInit {
       .subscribe();
     }
   }
-  
-  
-  
+    
   /************************************** EDITAR ELEMENTO  ******************************************************** */
   ActualizaEstado(elemento: PaisI) {
     elemento.pais_esactivo = (

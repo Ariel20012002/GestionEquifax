@@ -15,11 +15,13 @@ import { ApiService } from 'src/app/service/api.service';
 @Injectable({
   providedIn: 'root',
 })
+
 @Component({
   selector: 'app-servicio',
   templateUrl: './servicio.component.html',
   styleUrl: './servicio.component.css'
 })
+
 export class ServicioComponent implements OnInit {
 
   constructor(

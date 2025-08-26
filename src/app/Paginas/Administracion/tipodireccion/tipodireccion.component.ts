@@ -40,7 +40,7 @@ export class TipodireccionComponent implements OnInit {
   PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
-   // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
+  // ****************************************** CONTROLES DE BUSQUEDA *****************************************************************
   ParametrosDeBusqueda: Array<string> = [
     '',
     'Descripción',
@@ -210,8 +210,7 @@ export class TipodireccionComponent implements OnInit {
     }
     if(num === 2){ //edicion
       this.TipoDireccionesForms.get('dir_tip_descripcion')?.enable()
-      this.TipoDireccionesForms.get('dir_tip_esactivo')?.enable()
-  
+      this.TipoDireccionesForms.get('dir_tip_esactivo')?.enable()  
     }
   }
 
@@ -235,7 +234,7 @@ export class TipodireccionComponent implements OnInit {
   }
 
   CerrarAgregarEditarElemento() {
-      this.EncerarComponentes();
+    this.EncerarComponentes();
   }
 
   GuardarObjeto(datos:any) {
@@ -247,20 +246,18 @@ export class TipodireccionComponent implements OnInit {
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
-            if(exito == 1){
+            if(exito == 1) {
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroActualizado();
             }
-            else{
-              
+            else {    
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
             }
-           
           }),
           catchError((error) => {
             this.alerta.ErrorEnLaOperacion();
@@ -276,15 +273,14 @@ export class TipodireccionComponent implements OnInit {
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
-            if(exito == 1){
+            if(exito == 1) {
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
               this.TextoFiltro.patchValue('');
               this.alerta.RegistroAgregado();
             }
-            else{
-              
+            else {              
               this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
               this.ActDesControles(0);
               this.ActDesControles(2);
@@ -325,13 +321,13 @@ export class TipodireccionComponent implements OnInit {
   CargarElemento(datos: any, num: number) {
     console.log(datos);
     this.TipoDireccionesForms.patchValue({
-      dir_tip_id:datos.dir_tip_id,
-      dir_tip_descripcion:datos.dir_tip_descripcion,
-      dir_tip_fecha_act:this.Fechas.fechaFormato(datos.dir_tip_fecha_act),
-      dir_tip_fecha_desact:this.Fechas.fechaFormato(datos.dir_tip_fecha_desact),
-      dir_tip_fecha_in:this.Fechas.fechaFormato(datos.dir_tip_fecha_in),
-      dir_tip_fecha_up:this.Fechas.fechaFormato(datos.dir_tip_fecha_up),
-      dir_tip_esactivo:datos.dir_tip_esactivo === '1' ? true : false,
+      dir_tip_id: datos.dir_tip_id,
+      dir_tip_descripcion: datos.dir_tip_descripcion,
+      dir_tip_fecha_act: this.Fechas.fechaFormato(datos.dir_tip_fecha_act),
+      dir_tip_fecha_desact: this.Fechas.fechaFormato(datos.dir_tip_fecha_desact),
+      dir_tip_fecha_in: this.Fechas.fechaFormato(datos.dir_tip_fecha_in),
+      dir_tip_fecha_up: this.Fechas.fechaFormato(datos.dir_tip_fecha_up),
+      dir_tip_esactivo: datos.dir_tip_esactivo === '1' ? true : false,
     });
 
     this.AgregarEditarElemento(num);
@@ -354,6 +350,7 @@ export class TipodireccionComponent implements OnInit {
 
     this.ActDesControles(0);
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -411,6 +408,7 @@ export class TipodireccionComponent implements OnInit {
     this.FinalPaginacion = 0;
     this.DatosTemporales = [];
   }
+
   /*********************  FILTRO MODO GENERAL *********************** */
   DatosTemporalesBusqueda: any[] = [];
   FirltroPor: string = '';
@@ -432,6 +430,7 @@ export class TipodireccionComponent implements OnInit {
     inputElement.disabled = false;
     inputElement.focus();
   }
+
   FiltrarLista(num: number) {
     const contador = this.TextoFiltro.value!.trim().length!;
     this.EncerarVariablesPaginacion();

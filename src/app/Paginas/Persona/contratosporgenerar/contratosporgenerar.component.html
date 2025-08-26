@@ -20,16 +20,16 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-3 col-md-5 col-sm-6 col-12 mt-2">
-                                            <button type="button" class="btnBuscar  ml-2"
+                                            <button type="button" class="btnBuscar ml-2"
                                                 (click)="ListarElementos(1)"><i
                                                     class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
 
                                             <button type="button" class="btnLimpiar ml-2"
-                                                (click)="ResetBuscarForms()"><i class="fa-solid fa-trash-can"></i>
+                                                (click)="ResetBuscarForms()" ngbTooltip="Limpiar"><i class="fa-solid fa-trash-can"></i>
                                             </button>
                                         </div>
                                         <div class="col">
-                                            <div class="row  justify-content-end">
+                                            <div class="row justify-content-end">
                                                 <div class="col">
                                                     <div class="float-right clearfix">
                                                         <button class="accordion-button collapsed" type="button"
@@ -162,7 +162,7 @@
                                             <div class="btn-group" role="group">
                                                 <button
                                                     *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 'NO CALIFICA'].includes(datos.estado_per)"
+                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 'NO CALIFICA', 'VOLVER A LLAMAR'].includes(datos.estado_per)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>
