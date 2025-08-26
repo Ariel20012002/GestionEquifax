@@ -35,12 +35,13 @@
                                                     <button class="btnFilter collapsed" type="button"
                                                         data-bs-toggle="collapse"
                                                         data-bs-target="#MasParametrosBusqueda" aria-expanded="false"
-                                                        aria-controls="MasParametrosBusqueda">
+                                                        aria-controls="MasParametrosBusqueda" ngbTooltip="Filtro de Búsqueda">
                                                         <i class="bi bi-funnel"></i>
                                                     </button>
 
                                                     <button *ngIf="LecturaEscritura != 0" type="button"
-                                                        class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Asignación">
+                                                        class="btnAgregar ml-2" (click)="AgregarEditarElemento(1)" 
+                                                            ngbTooltip="Agregar Asignación">
                                                         <i class="bi bi-plus-circle-dotted"></i>
                                                     </button>
                                                 </div>

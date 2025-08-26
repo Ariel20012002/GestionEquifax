@@ -21,12 +21,14 @@
                                 <label type="text-info" class="formControl CenterItemColorSecundario center ml-1"
                                     style="width: 50%;" *ngIf="itemBusqueda.value !== ''">{{itemBusqueda.value}}</label>
 
-                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"><i
-                                        class="bi bi-funnel"></i></button>
+                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"
+                                    ngbTooltip="Filtro de Búsqueda">
+                                    <i class="bi bi-funnel"></i>
+                                </button>
 
                                 <div class="OcultarMax450px" style="width: 50%;">
                                     <input
-                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' ||itemBusqueda.value === 'Descripción Incompleta')"
+                                        *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' || itemBusqueda.value === 'Descripción Incompleta')"
                                         id="txtValorBusqueda" [formControl]="txtBusqueda"
                                         (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                         class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -42,8 +44,9 @@
                                 </div>
                                 <div>
                                     <button type="button" class="btnBuscar ml-2 OcultarMax450px"
-                                        *ngIf="txtBusqueda.value !== ''" (click)="FiltrarElemento()"><i
-                                            class="bi bi-search"></i></button>
+                                        *ngIf="txtBusqueda.value !== ''" (click)="FiltrarElemento()">
+                                        <i class="bi bi-search"></i>
+                                    </button>
                                 </div>
 
                                 <button *ngIf="PaginaActual.Menu_Act.men_lectura != 0" type="button"

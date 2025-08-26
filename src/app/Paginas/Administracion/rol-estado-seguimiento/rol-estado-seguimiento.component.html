@@ -10,7 +10,8 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Rol Estado Seguimiento">
+                                <button class="btnHome" (click)="ListarElementos(1)" 
+                                    ngbTooltip="Listar Rol Estado Seguimiento">
                                     <i class="fa-solid fa-house"></i>
                                 </button>
                             </div>
@@ -20,8 +21,9 @@
                                     class="formControl d-flex justify-content-center align-items-center"
                                     style="width: 50%;" *ngIf="itemBusqueda.value !== ''">{{itemBusqueda.value}}</label>
 
-                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"><i
-                                        class="bi bi-funnel"></i></button>
+                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown" ngbTooltip="Filtro de Búsqueda">
+                                    <i class="bi bi-funnel"></i>
+                                </button>
 
                                 <div class="OcultarMax450px" style="width: 50%;">
                                     <input *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value != 'Estado')"

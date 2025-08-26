@@ -18,8 +18,9 @@
                                 <label type="text-info" class="formControl CenterItemColorSecundario center ml-1"
                                     style="width: 50%;" *ngIf="itemBusqueda.value !== ''">{{itemBusqueda.value}}</label>
 
-                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown"><i
-                                        class="bi bi-funnel"></i></button>
+                                <button type="button" class="btnFilter ml-1" data-toggle="dropdown" ngbTooltip="Filtro de Búsqueda">
+                                    <i class="bi bi-funnel"></i>
+                                </button>
 
                                 <div class="OcultarMax450px" style="width: 50%;">
                                     <input
@@ -45,7 +46,9 @@
 
 
                                 <button *ngIf="LecturaEscritura != 0" type="button" class="btnAgregar ml-2"
-                                    (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Servicio"><i class="bi bi-plus-circle-dotted"></i></button>
+                                    (click)="AgregarEditarElemento(1)" ngbTooltip="Agregar Servicio">
+                                    <i class="bi bi-plus-circle-dotted"></i>
+                                </button>
 
                                 <div class="dropdown-menu" role="menu">
                                     <a class="dropdown-item" (click)="GetBusquedaPor(item)"
