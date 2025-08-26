@@ -2142,6 +2142,47 @@ export class GestionesComponent implements OnInit {
     }
   }
 
+  GuardarObjetoCorreoEditar(datos: any) {
+    datos.per_id = Number(datos.per_id);
+    datos.corr_tip_id = Number(datos.corr_tip_id);
+    datos.cor_predeterminado = datos.cor_predeterminado.toString() === 'true' ? '1' : '0';
+    datos.cor_esactivo = datos.cor_esactivo.toString() === 'true' ? '1' : '0';
+
+    if (this.TituloFormularioAgregarCorreos === 'Editar') {
+      datos.cor_origendatos =
+      datos.cor_origendatos +
+      ' UP/' +
+      this.Usuario.ges_nombres +
+      ' ' +
+      this.Usuario.ges_apellidos;
+      this.api
+      .PutCorreo(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.CerrarModalAgregarCorreos();
+              this.alerta.RegistroActualizado();
+              //this.BuscarInfAdicional(2);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            throw new Error(error);
+          })
+        )
+      .subscribe();
+    } 
+  }
+
   AbrirModalAgregarCorreos(num: number) {
     if (num == 0) {
       this.TituloFormularioAgregarCorreos = 'Agregar';
@@ -2362,6 +2403,50 @@ export class GestionesComponent implements OnInit {
     }
   }
 
+  GuardarObjetoDireccionesEditar(datos: any) {
+    datos.dir_tip_id = Number(datos.dir_tip_id);
+    datos.per_id = Number(datos.per_id);
+    datos.pais_id = Number(datos.pais_id);
+    datos.pro_id = Number(datos.pro_id);
+    datos.cant_id = Number(datos.cant_id);
+    datos.parr_id = Number(datos.parr_id);
+    datos.dir_esactivo = datos.dir_esactivo.toString() === 'true' ? '1' : '0';
+
+    if (this.TituloFormularioAgregarDirecciones === 'Editar') {
+      datos.dir_origendatos =
+        datos.dir_origendatos +
+        ' UP/' +
+        this.Usuario.ges_nombres +
+        ' ' +
+        this.Usuario.ges_apellidos;
+      this.api
+        .PutDirecciones(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.CerrarModalAgregarDirecciones();
+              this.alerta.RegistroActualizado();
+              //this.BuscarInfAdicional(3);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            throw new Error(error);
+          })
+        )
+      .subscribe();
+    }
+  }
+
   CargarElementoAgregarDirecciones(datos: any, num: number) {
     this.DireccionesForms.patchValue({
       dir_id: datos.dir_id,
@@ -2420,7 +2505,8 @@ export class GestionesComponent implements OnInit {
     idoperadoratelefonica: new FormControl(''),
     telf_detalleplanoperadoratelefonica: new FormControl(''),
     */
-    telf_numero: new FormControl('', [Validators.required, this.validar.validarLongitudMinMax(7, 13), this.validar.VFN_SoloNumeros()]),
+    telf_numero: new FormControl('', 
+      [Validators.required, this.validar.validarLongitudMinMax(7, 13), this.validar.VFN_SoloNumeros()]),
     telf_predeterminado: new FormControl(true),
     telf_estado: new FormControl(''),
     telf_descripcion: new FormControl(''),
@@ -2556,6 +2642,46 @@ export class GestionesComponent implements OnInit {
         )
       .subscribe();
     }
+  }
+
+  GuardarObjetoTelefonosEditar(datos: any) {
+    datos.per_id = Number(datos.per_id);
+    datos.tiptelf_id = Number(datos.tiptelf_id);
+    datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';
+    datos.telf_predeterminado = datos.telf_predeterminado.toString() === 'true' ? '1' : '0';
+    if (this.TituloFormularioAgregarTelefonos === 'Editar') {
+      datos.telf_origendatos =
+        datos.telf_origendatos +
+        ' UP/' +
+        this.Usuario.ges_nombres +
+        ' ' +
+        this.Usuario.ges_apellidos;
+      this.api
+        .PutTelefono(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.CerrarModalAgregarTelefonos();
+              this.alerta.RegistroActualizado();
+              //this.BuscarInfAdicional(4);
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            throw new Error(error);
+          })
+        )
+      .subscribe();
+    } 
   }
 
   AbrirModalAgregarTelefono(num: number) {
@@ -3214,14 +3340,14 @@ export class GestionesComponent implements OnInit {
   GuardarNuevoCorreo(i: number) {
     const correo = this.NuevosCorreos[i];
     if (!correo.cor_mail) return; // validación mínima
-    const cSaved:any={
-      per_id:this.PersonaInf.per_id,
-      cor_mail:correo.cor_mail,
-      corr_tip_id:correo.corr_tip_id,
-      cor_predeterminado:correo.cor_predeterminado.toString()==='true'?'1':'0',
-      cor_esactivo:'1',
-      cor_origendatos:'',
-      cor_descripcion:''
+    const cSaved:any = {
+      per_id: this.PersonaInf.per_id,
+      cor_mail: correo.cor_mail,
+      corr_tip_id: correo.corr_tip_id,
+      cor_predeterminado: correo.cor_predeterminado.toString() === 'true' ? '1' : '0',
+      cor_esactivo: '1',
+      cor_origendatos: '',
+      cor_descripcion: ''
     };
     this.GuardarObjetoCorreo(cSaved);
     this.EliminarNuevoCorreo(i);
@@ -3279,17 +3405,17 @@ export class GestionesComponent implements OnInit {
   GuardarNuevaDireccion(i: number) {
     const dir = this.NuevasDirecciones[i];
     if (!dir.dir_completa) return; // validación mínima
-    const dirSaved:any={
-      per_id:this.PersonaInf.per_id,
-      dir_completa:dir.dir_completa,
-      dir_tip_id:dir.dir_tip_id,
-      pais_id:dir.pais_id,
-      pro_id:Number(dir.pro_id),
-      cant_id:Number(dir.cant_id),
-      parr_id:Number(dir.parr_id),
-      dir_esactivo:'1',
-      dir_origendatos:'',
-      dir_observacion:''
+    const dirSaved: any = {
+      per_id: this.PersonaInf.per_id,
+      dir_completa: dir.dir_completa,
+      dir_tip_id: dir.dir_tip_id,
+      pais_id: dir.pais_id,
+      pro_id: Number(dir.pro_id),
+      cant_id: Number(dir.cant_id),
+      parr_id: Number(dir.parr_id),
+      dir_esactivo: '1',
+      dir_origendatos: '',
+      dir_observacion: ''
     };
     this.GuardarObjetoDirecciones(dirSaved);
     this.EliminarNuevaDireccion(i);
