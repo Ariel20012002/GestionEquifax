@@ -83,5 +83,41 @@ to  {transform: rotate3d(0, 0, 1, 0deg);}
   min-height: 2.2rem;                  /* reservar alto para 2 líneas */
   line-height: 1.1rem;
 }
+/* Evita que cualquier overlay/loader intercepte los clics */
+.loaderLine { pointer-events: none; }
 
+/* Asegura que la zona interactiva quede por encima */
+.card-body { position: relative; z-index: 2; }
+.table { position: relative; z-index: 2; }
 
+.btnGestionar2 { pointer-events: auto !important; position: relative; z-index: 3;
+  text-decoration: none;
+  color: black;
+  background-color:rgb(66, 208, 255);
+  padding: 0.5em 1em;
+  border: 1px solid;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 300;
+  transition: background-color 0.3s;
+ }
+ .btnGestionar2:hover {
+  color: rgb(66, 208, 255);
+  background-color:  #fff;
+}
+.btn-group     { pointer-events: auto !important; }
+.table *       { pointer-events: auto; }
+.table i       { pointer-events: none; }  /* el icono no debe capturar eventos */
+
+td { position: relative; z-index: 1; }
+.loader6:before,
+.loader6:after {
+  grid-area: 1/1;
+  mask:linear-gradient(90deg,#000 50%,#0000 0) 0 50%/2ch 100%;
+  animation: l11 1s infinite cubic-bezier(0,0,0,0);
+}
+.loader6:after {
+  mask-position:1ch 50%;
+  --s:-1;
+}
+@keyframes l11 {100%{transform: translateY(calc(var(--s,1)*0.1%));}}

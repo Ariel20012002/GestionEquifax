@@ -643,7 +643,7 @@ export class GestionesComponent implements OnInit {
     this.ListaGestionar = [];
     this.loading = true;
     this.api
-      .GetAsignacionGestorFiltro(filtro)
+      .GetAsignacionGestorFiltroGestion(filtro)
       .pipe(
         map((tracks) => {
           console.log(tracks['data']);
@@ -711,7 +711,7 @@ export class GestionesComponent implements OnInit {
     this.loading = true;
     this.ListaGestionar = [];
     this.api
-      .GetAsignacionGestorFiltro(filtro)
+      .GetAsignacionGestorFiltroGestion(filtro)
       .pipe(
         map((tracks) => {
           this.ListaGestionar = tracks['data'];
@@ -3272,7 +3272,7 @@ export class GestionesComponent implements OnInit {
     this.loading = true;
     this.ListaGestionar = [];
     this.api
-      .GetAsignacionGestorFiltro(filtro)
+      .GetAsignacionGestorFiltroGestion(filtro)
       .pipe(
         map((tracks) => {
           this.ListaGestionar = tracks['data'];

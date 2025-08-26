@@ -16,38 +16,138 @@
     </section>
     <section>
       <div class="row">
-          <div class="cards-wrap">
-            <div class="row mt-3 g-2 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5"
-              *ngIf="estadosConConteo?.length; else sinEstados">
+        <div class="cards-wrap">
+          <div class="row mt-3 g-2 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5"
+            *ngIf="estadosConConteo?.length; else sinEstados">
 
-              <div class="col" *ngFor="let e of estadosConConteo">
-                <div class="card card-estado shadow-sm h-100" [style.--stripe]="getCfg(e).color" (click)="buscarGestiones(e.est_id)"  >
-                  <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                      <span class="small text-muted text-nowrap">Estado</span>
-                      <span class="icon-dot"><i class="bi" [ngClass]="getCfg(e).icon"></i></span>
-                    </div>
-
-                    <div class="fw-semibold estado-nombre" [attr.title]="e.est_descripcion">
-                      {{ e.est_descripcion }}
-                    </div>
-
-                    <div class="fs-1 fw-bold">{{ e.cantidad }}</div>
+            <div class="col" *ngFor="let e of estadosConConteo">
+              <div class="card card-estado shadow-sm h-100" [style.--stripe]="getCfg(e).color"
+                (click)="buscarGestiones(e.est_id)">
+                <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small text-muted text-nowrap">Estado</span>
+                    <span class="icon-dot"><i class="bi" [ngClass]="getCfg(e).icon"></i></span>
                   </div>
+
+                  <div class="fw-semibold estado-nombre" [attr.title]="e.est_descripcion">
+                    {{ e.est_descripcion }}
+                  </div>
+
+                  <div class="fs-1 fw-bold">{{ e.cantidad }}</div>
                 </div>
               </div>
             </div>
-
-            <ng-template #sinEstados>
-              <small class="text-muted">Sin estados para mostrar</small>
-            </ng-template>
           </div>
 
+          <ng-template #sinEstados>
+            <small class="text-muted">Sin estados para mostrar</small>
+          </ng-template>
         </div>
-    </section>
+      </div>
+      <div class="loaderLine"></div>
+      <div>
 
+      </div>
+
+    </section>
+      <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+        *ngIf="!loading ;else loadingOrError">
+        <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionXEstados.length != 0">
+          <thead>
+            <tr>
+              <th style="width: 10px">#</th>
+              <th>Acciones</th>
+              <th id="ThRUC">RUC</th>
+              <th id="ThAC">ACTIVIDAD COMERCIAL</th>
+              <th>NUMERO CONTACTDO UG</th>
+              <th>Gestor</th>
+              <th>Servicio</th>
+              <th>Ultima Gestión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+              <td>{{ InicioPaginacion + i + 1 }}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button type="button" class="ml-2 btnGestionar2" ngbTooltip="Gestionar"
+                    (click)="onGestionar(datos, $event)">
+                    <i class="fa-solid fa-people-carry-box"></i>
+                  </button>
+
+                </div>
+              </td>
+              <td (click)="clickRuc(datos.Gestion.Persona.per_identificacion, $event)" style="cursor: pointer;">
+                {{ datos.Gestion.Persona.per_identificacion }}
+              </td>
+              <td>{{ datos.Gestion.gest_actividadeconomica }}</td>
+              <td>{{ datos.Gestion.gest_llam_contactos }}</td>
+              <td>{{ datos.Asignado }}</td>
+              <td>{{ datos.Servicio }}</td>
+              <td>
+                {{ datos.Gestion.Persona.per_fecha_ultima_gest
+                ? fechas.fechaCortaAbt(datos.Gestion.Persona.per_fecha_ultima_gest)
+                : '' }}
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+        <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+          *ngIf="ListaGestionXEstados.length != 0 ">
+          <div class="row">
+            <div class="col-lg-2 col-6">
+              <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
+            </div>
+            <div class="col-lg-2 col-6">
+              <div *ngIf="ContadorDatosGeneral != ContadorDatos">
+                <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
+              </div>
+
+            </div>
+            <div class="col-lg-2 col-6">
+              <div>
+                <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                    + RangoPaginacion}}</strong></p>
+              </div>
+            </div>
+            <div class="col-lg-2 col-6">
+              <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
+
+            </div>
+            <div class="col-lg-4 col-12">
+              <div class="form-group">
+                <div class="float-right">
+                  <small>
+                    <button (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
+                      *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button" class="BtnNextPrevious"
+                      aria-label="" style="display: inline-block;"><i class="bi bi-arrow-left-circle"></i>
+                      Anterior</button>
+
+                    <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                      (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
+                      type="button" class="BtnNextPrevious ml-2 " aria-label="" style="display: inline-block;">Siguiente
+                      <i class="bi bi-arrow-right-circle"></i>
+                    </button>
+                  </small>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+    <ng-template #loadingOrError>
+      <section>
+        <div class="ContenidoCentrado">
+          <div class="loader"></div>
+        </div>
+      </section>
+    </ng-template>
     <router-outlet></router-outlet>
   </div>
 </div>
-
 <app-footer></app-footer>

@@ -44,6 +44,8 @@ export class InicioComponent implements OnInit {
   PaginaActual: any;
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
+  
+  
   valor: any[] = [];
   ListaEstadosRecuperados: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
@@ -279,6 +281,7 @@ export class InicioComponent implements OnInit {
     }
   }
   ListaGestion: any[] = [];
+  ListaGestionXEstados:any[]=[];
   DatosTemporalesBusqueda: any[] = [];
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
@@ -388,6 +391,8 @@ export class InicioComponent implements OnInit {
     'CONTRATO INGRESADO': { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },
     'CAPACITACIÓN': { color: '#ffc107', icon: 'bi-mortarboard' },
     'VENDIDO': { color: '#198754', icon: 'bi-bag-check' },
+    'VOLVER A LLAMAR': { color: '#c61d06ff', icon: 'bi-telephone-inbound' },
+    'SIN GESTIONAR': { color: '#630702ff', icon: 'bi-telephone-outbound' },
   };
 
   getCfg(e: any): IconCfg {
@@ -399,7 +404,88 @@ export class InicioComponent implements OnInit {
   buscarGestiones(est_id:number)
   {
     console.log(est_id);
+    this.BuscarForms.get('estado')!.patchValue(est_id.toString());
+    console.log(this.BuscarForms.value)
+    this.GetFiltrarElemento2(this.BuscarForms.value);
   }
+  GetFiltrarElemento2(datos: any) {
+    let filtro: FiltroGestion = {
+      tipo: 1,
+      identificacion: ('0')!,
+      nombres_persona: ('0'),
+      servicio: this.TodasServicios,
+      gestor: datos.gestor,
+      estado: datos.estado,
+      fecha_inicial: this.fechas.fechaMinDate(),
+      fecha_final: this.fechas.fechaMinDate(),
+      ultima_gestion: '0',
+    };
+    datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
+    this.ListaGestionXEstados = [];
+    this.loading = true;
+    this.DatosTemporalesBusqueda=[];
+    this.api
+      .GetGestionFracionadoMensual(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestionXEstados = tracks['data'];
+          console.log(this.ListaGestionXEstados)
+          //this.buildEstadosConConteo();
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaGestion.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestionXEstados.length;
+            this.FraccionarValores(this.ListaGestionXEstados, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  BtnNextUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
+      //this.ListarElementos(2);
+    }
+    this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
+    this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
+    this.FraccionarValores();
+  }
+
+  BtnPreviousUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
+      //this.ListarElementos(2);
+    }
+
+    if (this.InicioPaginacion >= this.RangoPaginacion) {
+      this.InicioPaginacion = this.InicioPaginacion - this.RangoPaginacion;
+      this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
+      this.FraccionarValores();
+    }
+  }
+  onGestionar(row: any, event?: MouseEvent) {
+  event?.stopPropagation();
+  console.log(row);
+  this.router.navigate([
+      '/gestiones',
+      row.Gestion.Persona.per_identificacion,
+      row.Gestion.serv_id,
+      row.Gestion.gest_id,
+    ]);
+}
+
+clickRuc(ruc: string, event?: MouseEvent) {
+  event?.stopPropagation();
+  console.log('hola'+ruc);
+}
 
 
 }
