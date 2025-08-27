@@ -17,7 +17,7 @@ import { auto } from '@popperjs/core';
 import { PermisosAcceso } from '../../Control/Permisos';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { EstadoI, FiltroCompuesto, FiltroGestion, GestorI } from '../../Modelos/response.interface';
+import { EstadoI, FiltroAsignacionesGestoresGestion, FiltroCompuesto, FiltroGestion, GestorI } from '../../Modelos/response.interface';
 import Swal from 'sweetalert2';
 import { Estados } from 'src/app/Clases/Estados';
 
@@ -44,8 +44,8 @@ export class InicioComponent implements OnInit {
   PaginaActual: any;
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
-  
-  
+
+
   valor: any[] = [];
   ListaEstadosRecuperados: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
@@ -67,7 +67,8 @@ export class InicioComponent implements OnInit {
     this.GetFiltrarElemento(this.BuscarForms.value);
     this.ServiciosGestor();
     this.ListarEstado();
-     this.cargarEstadosXRol(this.Usuario.ges_rol);
+    this.cargarEstadosXRol(this.Usuario.ges_rol);
+    this.llamarSinGestionar2();
   }
   cargarEstadosXRol(valor: string) {
     this.api
@@ -83,9 +84,9 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
-   ListadoEstados(
+  ListadoEstados(
     detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
   ) {
     // Limpia listas
@@ -119,7 +120,7 @@ export class InicioComponent implements OnInit {
           return this.ListaEstadosRecuperados;
         })
       )
-    .subscribe();
+      .subscribe();
   }
   // Menu: ResultadoMenuI[] = this.permisos.menu;
   // PaginaActual2: ResultadoMenuI = this.Menu.find((elemento) => {
@@ -281,7 +282,7 @@ export class InicioComponent implements OnInit {
     }
   }
   ListaGestion: any[] = [];
-  ListaGestionXEstados:any[]=[];
+  ListaGestionXEstados: any[] = [];
   DatosTemporalesBusqueda: any[] = [];
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
@@ -358,10 +359,19 @@ export class InicioComponent implements OnInit {
     }
 
     // 2) Proyecta el catálogo de estados con su cantidad
-    this.estadosConConteo = (this.ListaEstadosRecuperados ?? []).map(e => ({
-      ...e,
-      cantidad: counts.get(Number(e.est_id)) ?? 0
-    }));
+    this.estadosConConteo = (this.ListaEstadosRecuperados ?? []).map(e => {
+      let cantidad = counts.get(Number(e.est_id)) ?? 0;
+
+      // 👇 Validar si es "SIN GESTIONAR"
+      if (e.est_descripcion === 'SIN GESTIONAR') {
+        cantidad = this.listaGestionarinit?.length ?? 0;
+      }
+
+      return {
+        ...e,
+        cantidad
+      };
+    });
   }
 
   colorIconById: Record<number, IconCfg> = {
@@ -401,13 +411,56 @@ export class InicioComponent implements OnInit {
     const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
     return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
   }
-  buscarGestiones(est_id:number)
-  {
+  buscarGestiones(est_id: number) {
     console.log(est_id);
     this.BuscarForms.get('estado')!.patchValue(est_id.toString());
-    console.log(this.BuscarForms.value)
-    this.GetFiltrarElemento2(this.BuscarForms.value);
+    this.buscarEstado(est_id.toString());
   }
+  estado!: EstadoI;
+  buscarEstado(valor: string) {
+    this.ListaEstado = [];
+    this.api
+      .GetEstadoFracionadoFiltro(valor, 2)
+      .pipe(
+        map((tracks) => {
+          this.estado = tracks['data'][0];
+          if (this.estado.est_descripcion === 'SIN GESTIONAR') {
+            this.banderaSinGestion = 'S';
+            let buscar: any = {
+              identificacion: '0',
+              nombres_persona: '0',
+              servicio: 0,
+              gestor: this.Usuario.ges_id,
+            };
+            this.llamarSinGestionar(buscar);
+          }
+          else {
+            this.banderaSinGestion = 'N';
+            this.BuscarForms.get('estado')!.patchValue(this.estado.est_id.toString());
+            this.GetFiltrarElemento2(this.BuscarForms.value);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  BuscarInfPersona(dato: any, valor: number) {
+    console.log(dato.identificacion + ' ' + valor)
+    this.router.navigate([
+      '/gestiones',
+      dato.per_id,
+      dato.serv_id,
+      dato.ges_id,
+      dato.identificacion
+    ]);
+  }
+
+
+
   GetFiltrarElemento2(datos: any) {
     let filtro: FiltroGestion = {
       tipo: 1,
@@ -423,7 +476,7 @@ export class InicioComponent implements OnInit {
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestionXEstados = [];
     this.loading = true;
-    this.DatosTemporalesBusqueda=[];
+    this.DatosTemporalesBusqueda = [];
     this.api
       .GetGestionFracionadoMensual(filtro)
       .pipe(
@@ -472,20 +525,93 @@ export class InicioComponent implements OnInit {
     }
   }
   onGestionar(row: any, event?: MouseEvent) {
-  event?.stopPropagation();
-  console.log(row);
-  this.router.navigate([
+    event?.stopPropagation();
+    console.log(row);
+    this.router.navigate([
       '/gestiones',
       row.Gestion.Persona.per_identificacion,
       row.Gestion.serv_id,
       row.Gestion.gest_id,
     ]);
-}
+  }
 
-clickRuc(ruc: string, event?: MouseEvent) {
-  event?.stopPropagation();
-  console.log('hola'+ruc);
-}
+  clickRuc(ruc: string, event?: MouseEvent) {
+    event?.stopPropagation();
+    console.log('hola' + ruc);
+  }
+  ListaGestionar: any[] = [];
+  banderaSinGestion: string = '';
+  llamarSinGestionar(datos: any) {
+    let filtro: FiltroAsignacionesGestoresGestion = {
+      identificacion: (datos.identificacion == ''
+        ? '0'
+        : datos.identificacion)!,
+      nombres_persona: (datos.nombres_persona == ''
+        ? '0'
+        : datos.nombres_persona)!,
+      servicio:
+        datos.servicio == 0 ? this.TodasServicios : [Number(datos.servicio)],
+      gestor: datos.gestor!,
+      tipo: 0,
+    }
+    //this.loading = true;
+    this.ListaGestionar = [];
+    this.api
+      .GetAsignacionGestorFiltroSinGestion(filtro)
+      .pipe(
+        map((tracks) => {
+          console.log(tracks['data']);
+          this.ListaGestionar = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaGestionar.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestionar.length;
+            this.FraccionarValores(this.ListaGestionar, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          console.error('Error capturado:', error);
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  listaGestionarinit: any[] = [];
+  llamarSinGestionar2() {
+    let filtro: FiltroAsignacionesGestoresGestion = {
+      identificacion: '0',
+      nombres_persona: '0',
+      servicio: this.TodasServicios,
+      gestor: Number(this.Usuario.ges_id.toString()),
+      tipo: 0,
+    }
+    this.listaGestionarinit = [];
+    this.api
+      .GetAsignacionGestorFiltroSinGestion(filtro)
+      .pipe(
+        map((tracks) => {
+          this.listaGestionarinit = tracks['data'];
+          if (this.listaGestionarinit.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+          } else {
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          console.error('Error capturado:', error);
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+
 
 
 }

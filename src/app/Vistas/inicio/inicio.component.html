@@ -52,7 +52,7 @@
     </section>
       <div class="card-body" style="background-color: var(--color-formulario-secundario);"
         *ngIf="!loading ;else loadingOrError">
-        <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionXEstados.length != 0">
+        <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionXEstados.length != 0 && banderaSinGestion==='N'">
           <thead>
             <tr>
               <th style="width: 10px">#</th>
@@ -93,6 +93,48 @@
 
           </tbody>
         </table>
+        <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionar.length != 0 && banderaSinGestion==='S'">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10px">#</th>
+                                        <th>Acciones</th>
+                                        <th id="ThIdentificacion">Identificacion</th>
+                                        <th id="ThNombre">Nombres y Apellidos</th>
+                                        <th>Estado</th>
+                                        <th>Gestor</th>
+                                        <th>Servicio</th>
+                                        <th>Fec. Asignación</th>
+                                        <th>Ultima Gestión</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                                        <td>{{InicioPaginacion + i + 1}}</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <button class="ml-2 btnGestionar"
+                                                    ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
+                                                    <i class="fa-solid fa-people-carry-box"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td>{{datos.identificacion}}</td>
+                                        <td>{{datos.nombres_per}}</td>
+                                        <td>{{datos.estado_per}}</td>
+                                        <td>{{datos.gestor}}</td>
+                                        <td>{{datos.servicio}}</td>
+                                        <td>
+                                            {{datos.pgs_fecha_in == null || datos.pgs_fecha_in ==
+                                            ''?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
+                                        </td>
+                                        <td>
+                                            {{datos.ultima_gestion == null || datos.ultima_gestion ==
+                                            ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
         <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
           *ngIf="ListaGestionXEstados.length != 0 ">
           <div class="row">
