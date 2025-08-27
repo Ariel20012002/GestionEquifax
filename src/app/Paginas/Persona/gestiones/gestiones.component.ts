@@ -160,6 +160,8 @@ export class GestionesComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ruc = this.route.snapshot.paramMap.get('ruc');
+    this.GestionLlamadaForms.get('gest_cuentaCservicio').setValue(this.CuentaServicioOpc[0].id);
+    
     if(ruc!=null)
       {
         this.bnadera='4'
@@ -2872,6 +2874,8 @@ export class GestionesComponent implements OnInit {
       .pipe(
         map(tracks => {
           this.ListaSb = tracks['data'];
+          this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
+
           console.log(this.ListaSb);
         }),
         catchError(error => {
