@@ -435,8 +435,9 @@ export class GestionesComponent implements OnInit {
       .GetEstadoFracionadoFiltro(valor, 2)
       .pipe(
         map((tracks) => {
-          this.estado = tracks['data'][0];
-          if (this.estado.est_descripcion === 'NO CONTESTA' || this.estado.est_descripcion === 'ACTUALIZAR DATOS') {
+          this.estado=tracks['data'][0];
+          if(this.estado.est_descripcion==='NO CONTESTA' || this.estado.est_descripcion==='ACTUALIZAR DATOS')
+          {
             this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
             this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
             this.desabilitarC();
@@ -1120,6 +1121,9 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+    this.GestionLlamadaForms.get('gest_tipo_gestion_id').enable();
+    this.GestionLlamadaForms.get('gest_medi_cont_id').enable();
+    this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
     this.GestionLlamadaForms.patchValue({
@@ -1135,6 +1139,9 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
+      gest_tipo_gestion_id: 0,
+      gest_medi_cont_id: 0,
+      gest_tipoplan: '',
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
@@ -1658,7 +1665,7 @@ export class GestionesComponent implements OnInit {
     }
 
     const existe = this.ListaEstadosRecuperados.some(e => e.ests_id === datos.est_id);
-    if (existe) {
+    if (existe) { 
     } else {
       this.volverALlamarEstados();
     }
@@ -1694,6 +1701,9 @@ export class GestionesComponent implements OnInit {
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
       est_id: datos.est_id ?? 0,
       cli_con_id: datos.cli_con_id ?? 0,
+      gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
+      gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
+      gest_tipoplan: datos.gest_tipoplan ?? '',
     });
 
     if (datos.gest_llam_contactos) {

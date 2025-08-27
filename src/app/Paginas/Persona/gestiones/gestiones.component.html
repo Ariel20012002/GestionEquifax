@@ -1049,7 +1049,7 @@
                                     <section class="col-lg-12 connectedSortable ui-sortable">
                                         <div *ngIf="AsignacionInf as asg">
                                             <section>
-                                                <div class="card direct-chat">
+                                                <div class="card direct-chat" style="max-height: 300px;">
                                                     <div class="card-header card-info card-outline">
                                                         <h3 class="card-title"><strong>GESTIÓN</strong></h3>
                                                         <div class="card-tools">
@@ -1060,7 +1060,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="card-body p-0 flex-grow-1 overflow-auto">
+                                                    <div class="card-body p-0 flex-grow-1" style="overflow-y: auto;">
                                                         <div class="p-3">
                                                             <!-- INFORMACION DEL REGISTRO DE GESTIÓN -->
                                                             <div class="row">
@@ -1261,7 +1261,7 @@
                                                                                     <div
                                                                                         class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
-                                                                                            <span title="Estado">
+                                                                                            <span title="Medio Contactado">
                                                                                                 <small>*
                                                                                                 </small><strong>Medio
                                                                                                     Contactado:</strong>
@@ -1794,7 +1794,7 @@
                                                             <small>
                                                                 <button class="btnAceptar ml-2"
                                                                     *ngIf="TituloFormulario != 'Editar'"
-                                                                    [disabled]="GestionLlamadaForms.invalid ||banderaBotonGuradar"
+                                                                    [disabled]="GestionLlamadaForms.invalid || banderaBotonGuradar"
                                                                     (click)="GuardarObjeto(GestionLlamadaForms.value)">
                                                                     Guardar
                                                                 </button>
