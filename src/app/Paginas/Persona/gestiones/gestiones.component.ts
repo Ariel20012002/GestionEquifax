@@ -1995,7 +1995,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           const datos = tracks['data'];
           if (!datos || datos.length == 0) {
-            this.alerta.MensajePersonalizado('Gestiones Anteriores', 'No tiene gestiones Anteriores', 2);
+            this.alerta.MensajePersonalizado('Gestiones Anteriores', 'No tiene gestiones anteriores', 2);
             if (tipo == 5) {
               (<HTMLElement>(
                 document.getElementById('ModalGestionesAnteriores')
@@ -2206,7 +2206,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -2815,7 +2815,7 @@ export class GestionesComponent implements OnInit {
 
   // ****************************************** OTROS ELEMENTOS *****************************************************************
 
-  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION   ////////////////////////////////////////////////
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION - EDITAR  ////////////////////////////////////////////////
   PaisList: any[] = [];
   ListarPais() {
     this.PaisList = [];
@@ -2838,7 +2838,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarPais() {
@@ -2848,14 +2848,199 @@ export class GestionesComponent implements OnInit {
     }
   }
 
-  SeleccionarPais2(paisId: string) {
-    if (!paisId) {
-      this.ProvinciaList = [];
-      this.CantonList = [];
-      this.ParroquiaList = [];
-      return;
+  ProvinciaList: any[] = [];
+  ListarProvincia(pais_id: string) {
+    this.api
+      .GetProvinciaFracionadoFiltro(pais_id, 9)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.ProvinciaList = datos;
+        })
+      )
+    .subscribe();
+  }
+
+  SeleccionarProvincia() {
+    let pro_id = this.DireccionesForms.get('pro_id')?.value;
+    if (pro_id != null) {
+      this.ListarCanton(pro_id!.toString());
     }
-    this.ListarProvincia(paisId);
+  }
+
+  CantonList: any[] = [];
+  ListarCanton(pro_id: string) {
+    this.api
+      .GetCantonFracionadoFiltro(pro_id, 9)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.CantonList = datos;
+        })
+      )
+    .subscribe();
+  }
+
+  SeleccionarCanton() {
+    let cant_id = this.DireccionesForms.get('cant_id')?.value;
+    if (cant_id != null) {
+      this.ListarParroquia(cant_id!.toString());
+    }
+  }
+
+  ParroquiaList: any[] = [];
+  ListarParroquia(cant_id: string) {
+    this.api
+      .GetParroquiaFracionadoFiltro(cant_id, 9)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.ParroquiaList = datos;
+        })
+      )
+    .subscribe();
+  }
+
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION - AGREGAR  ////////////////////////////////////////////////
+// Flags de carga simples (si quieres por-fila, puedes moverlos dentro del objeto nc)
+paisLoading = false;
+provLoading = false;
+cantLoading = false;
+parrLoading = false;
+
+// Listas (ya las tienes; las dejo aquí por claridad)
+PaisList2: any[] = [];
+ProvinciaList2: any[] = [];
+CantonList2: any[] = [];
+ParroquiaList2: any[] = [];
+
+// Util: normaliza a string si la API lo necesita
+private toStr(id: any): string {
+  return id != null ? String(id) : '';
+}
+
+// Carga Países (igual a tu ListarPais2, solo con flag)
+ListarPais2() {
+  this.paisLoading = true;
+  this.PaisList2 = [];
+  this.api.GetPaisFracionado(this.FraccionDatos, this.RangoDatos)
+    .pipe(
+      map(tracks => {
+        this.PaisList2 = tracks['data'] || [];
+      }),
+      catchError(err => {
+        this.alerta.ErrorAlRecuperarElementos();
+        throw err;
+      })
+    )
+    .subscribe({
+      complete: () => this.paisLoading = false
+    });
+}
+
+// Carga Provincias por país
+private cargarProvincias(pais_id: string) {
+  this.provLoading = true;
+  this.ProvinciaList2 = [];
+  this.api.GetProvinciaFracionadoFiltro(this.toStr(pais_id), 9)
+    .pipe(map(tracks => this.ProvinciaList2 = tracks['data'] || []))
+    .subscribe({
+      complete: () => this.provLoading = false
+    });
+}
+
+// Carga Cantones por provincia
+private cargarCantones(pro_id: string) {
+  this.cantLoading = true;
+  this.CantonList2 = [];
+  this.api.GetCantonFracionadoFiltro(this.toStr(pro_id), 9)
+    .pipe(map(tracks => this.CantonList2 = tracks['data'] || []))
+    .subscribe({
+      complete: () => this.cantLoading = false
+    });
+}
+
+// Carga Parroquias por cantón
+private cargarParroquias(cant_id: string) {
+  this.parrLoading = true;
+  this.ParroquiaList2 = [];
+  this.api.GetParroquiaFracionadoFiltro(this.toStr(cant_id), 9)
+    .pipe(map(tracks => this.ParroquiaList2 = tracks['data'] || []))
+    .subscribe({
+      complete: () => this.parrLoading = false
+    });
+}
+
+// Encadenadores (se llaman desde (ngModelChange))
+onPaisChange(nc: any) {
+  // limpiar descendientes
+  nc.pro_id = null;
+  nc.cant_id = null;
+  nc.parr_id = null;
+  this.ProvinciaList2 = [];
+  this.CantonList2 = [];
+  this.ParroquiaList2 = [];
+  if (nc.pais_id) {
+    this.cargarProvincias(nc.pais_id);
+  }
+}
+
+onProvinciaChange(nc: any) {
+  nc.cant_id = null;
+  nc.parr_id = null;
+  this.CantonList2 = [];
+  this.ParroquiaList2 = [];
+  if (nc.pro_id) {
+    this.cargarCantones(nc.pro_id);
+  }
+}
+
+onCantonChange(nc: any) {
+  nc.parr_id = null;
+  this.ParroquiaList2 = [];
+  if (nc.cant_id) {
+    this.cargarParroquias(nc.cant_id);
+  }
+}
+
+  ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - COMBOBOX DE GESTIÓN  ////////////////////////////////////////////////
+  tipoGestionList: Tipo_GestionI[] = [];
+  ListarTipoGestion() {
+    this.api
+      .GetTipoGestionFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.tipoGestionList = datos;
+        })
+      )
+    .subscribe();
+  }
+
+  medioContactadoList: Medio_ContactadoI[] = [];
+  ListarMedioContactado() {
+    this.api
+      .GetMedioCFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.medioContactadoList = datos;
+        })
+      )
+      .subscribe();
+  }
+
+  actividadComercialList: Actividad_ComercialI[] = [];
+  ListarActividadComercial() {
+    this.api
+      .GetACFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          let datos = tracks['data'];
+          this.actividadComercialList = datos;
+        })
+      )
+    .subscribe();
   }
 
   SeleccionarTipoS() {
@@ -2877,15 +3062,7 @@ export class GestionesComponent implements OnInit {
       this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
         .pipe(
           map(tracks => {
-              this.ListaSb = tracks['data'];
-            /*
-            if (this.UltimaGestion) {
-              
-            } else {
-              this.ListaSb = tracks['data'];
-              this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
-            }
-            */
+            this.ListaSb = tracks['data'];
             console.log(this.ListaSb);
           }),
           catchError(error => {
@@ -2898,16 +3075,9 @@ export class GestionesComponent implements OnInit {
       this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
         .pipe(
           map(tracks => {
-              this.ListaSb = tracks['data'];
-              this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
-            /*
-            if (this.UltimaGestion) {
-              
-            } else {
-              this.ListaSb = tracks['data'];
-              
-            }
-            */
+            this.ListaSb = tracks['data'];
+            this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
+
             console.log(this.ListaSb);
           }),
           catchError(error => {
@@ -2934,127 +3104,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
-  }
-
-  ProvinciaList: any[] = [];
-  ListarProvincia(pais_id: string) {
-    this.api
-      .GetProvinciaFracionadoFiltro(pais_id, 9)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.ProvinciaList = datos;
-        })
-      )
-      .subscribe();
-  }
-
-  SeleccionarProvincia() {
-    let pro_id = this.DireccionesForms.get('pro_id')?.value;
-    if (pro_id != null) {
-      this.ListarCanton(pro_id!.toString());
-    }
-  }
-
-  onProvinciaChange(proId: string | null) {
-    if (!proId) {
-      this.CantonList = [];
-      return;
-    }
-    this.SeleccionarProvincia2(proId);
-  }
-
-  SeleccionarProvincia2(proId: string) {
-    this.CantonList = [];
-    this.ParroquiaList = [];
-    this.ListarCanton(proId);
-  }
-
-  onCantonChange(canId: string | null) {
-    if (!canId) {
-      this.CantonList = [];
-      return;
-    }
-    this.SeleccionarProvincia2(canId);
-  }
-
-  SeleccionarCanton2(proId: string) {
-    this.ParroquiaList = [];
-    this.ListarParroquia(proId);
-  }
-
-
-  CantonList: any[] = [];
-  ListarCanton(pro_id: string) {
-    this.api
-      .GetCantonFracionadoFiltro(pro_id, 9)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.CantonList = datos;
-        })
-      )
-      .subscribe();
-  }
-
-  SeleccionarCanton() {
-    let cant_id = this.DireccionesForms.get('cant_id')?.value;
-    if (cant_id != null) {
-      this.ListarParroquia(cant_id!.toString());
-    }
-  }
-
-  ParroquiaList: any[] = [];
-  ListarParroquia(cant_id: string) {
-    this.api
-      .GetParroquiaFracionadoFiltro(cant_id, 9)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.ParroquiaList = datos;
-        })
-      )
-      .subscribe();
-  }
-
-  tipoGestionList: Tipo_GestionI[] = [];
-  ListarTipoGestion() {
-    this.api
-      .GetTipoGestionFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.tipoGestionList = datos;
-        })
-      )
-      .subscribe();
-  }
-
-  medioContactadoList: Medio_ContactadoI[] = [];
-  ListarMedioContactado() {
-    this.api
-      .GetMedioCFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.medioContactadoList = datos;
-        })
-      )
-      .subscribe();
-  }
-
-  actividadComercialList: Actividad_ComercialI[] = [];
-  ListarActividadComercial() {
-    this.api
-      .GetACFracionado(0, 0)
-      .pipe(
-        map((tracks) => {
-          let datos = tracks['data'];
-          this.actividadComercialList = datos;
-        })
-      )
-      .subscribe();
+    .subscribe();
   }
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS, CORREOS y DIRECCION PARA CHECKS *****************************************************************
@@ -3383,7 +3433,7 @@ export class GestionesComponent implements OnInit {
   AgregarFilaNueva() {
     this.NuevosCorreos.push({
       cor_mail: '',
-      corr_tip_id: '',
+      corr_tip_id: null,
       cor_descripcion: '',
       cor_predeterminado: false,
       contesta: false
@@ -3415,7 +3465,7 @@ export class GestionesComponent implements OnInit {
   AgregarTelefonoFilaNueva() {
     this.NuevosTelefonos.push({
       telf_numero: '',
-      tiptelf_id: '',
+      tiptelf_id: null,
       telf_descripcion: '',
       telf_predeterminado: false,
       contesta: false
@@ -3446,12 +3496,12 @@ export class GestionesComponent implements OnInit {
   AgregarFilaNuevaDireccion() {
     this.NuevasDirecciones.push({
       dir_completa: '',
-      dir_tip_id: '',
+      dir_tip_id: null,
       dir_observacion: '',
-      pais_id: '',
-      pro_id: '',
-      cant_id: '',
-      parr_id: ''
+      pais_id: null,
+      pro_id: null,
+      cant_id: null,
+      parr_id: null
     });
   }
 

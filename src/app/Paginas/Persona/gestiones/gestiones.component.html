@@ -549,7 +549,7 @@
                                                         id="custom-tabs-three-correos" role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-correos-tab">
                                                         <div class="table table-sm table-responsive table-hover"
-                                                            style="max-height: 160px">
+                                                            style="max-height: 300px">
                                                             <div>
                                                                 <table class="table-auto small">
                                                                     <small>
@@ -558,9 +558,9 @@
                                                                                 <th style="width: 10px">#</th>
                                                                                 <th style="width: 10px">Acciones</th>
                                                                                 <th>Contesta</th>
-                                                                                <th style="width: 50px">Email</th>
-                                                                                <th>Tipo</th>
-                                                                                <th>Descripcion</th>
+                                                                                <th style="width: 150px">Email</th>
+                                                                                <th style="width: 180px">Tipo</th>
+                                                                                <th style="width: 180px">Descripcion</th>
                                                                                 <th>Predeterminado</th>
                                                                             </tr>
                                                                         </thead>
@@ -589,11 +589,11 @@
                                                                                         [(ngModel)]="datos.selected"
                                                                                         (change)="ActualizarCorreosSeleccionados()" />
                                                                                 </td>
-                                                                                <td style="width: 50px"><small>{{datos.cor_mail}}</small>
+                                                                                <td style="width: 150px"><small>{{datos.cor_mail}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.cor_tipo_correo}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.cor_tipo_correo}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.cor_descripcion}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.cor_descripcion}}</small>
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
@@ -616,18 +616,20 @@
                                                                                 </td>
                                                                                 <td><input type="checkbox"
                                                                                         [(ngModel)]="nc.contesta"></td>
-                                                                                <td><input type="email"
+                                                                                <td style="width: 150px">
+                                                                                    <input type="email"
                                                                                         [(ngModel)]="nc.cor_mail"
-                                                                                        class="form-control form-control-lg">
+                                                                                        class="form-control form-control-sm" style="width: 150px">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.corr_tip_id"
-                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()">
-                                                                                        <option [ngValue]=0 disabled
-                                                                                            selected>Seleccione
-                                                                                            ...</option>
+                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
+                                                                                        style="width: 180px">
+                                                                                        <option [ngValue]="null" disabled>Seleccione
+                                                                                            ...
+                                                                                        </option>
                                                                                         <option
                                                                                             *ngIf="TipoCorreoList.length == 0"
                                                                                             disabled>Cargando ...
@@ -639,9 +641,9 @@
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
-                                                                                <td><input type="text"
+                                                                                <td style="width: 180px"><input type="text"
                                                                                         [(ngModel)]="nc.cor_descripcion"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm" style="width: 180px">
                                                                                 </td>
                                                                                 <td><input type="checkbox"
                                                                                         [(ngModel)]="nc.cor_predeterminado">
@@ -683,12 +685,12 @@
                                                                                 </th>
                                                                                 <th *ngIf="TipoVistaInfPersona == 0">
                                                                                     Acción</th>
-                                                                                <th>Dirección</th>
-                                                                                <th>Tipo</th>
-                                                                                <th>Pais</th>
-                                                                                <th>Provincia</th>
-                                                                                <th>Canton</th>
-                                                                                <th>Parroquia</th>
+                                                                                <th style="width: 180px">Dirección</th>
+                                                                                <th style="width: 180px">Tipo</th>
+                                                                                <th style="width: 180px">Pais</th>
+                                                                                <th style="width: 180px">Provincia</th>
+                                                                                <th style="width: 180px">Canton</th>
+                                                                                <th style="width: 180px">Parroquia</th>
                                                                                 <th>Referencia</th>
                                                                                 <th>Observacion</th>
                                                                             </tr>
@@ -713,17 +715,17 @@
                                                                                         </button>
                                                                                     </small>
                                                                                 </td>
-                                                                                <td><small>{{datos.dir_completa}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.dir_completa}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.dir_tipo_direccion}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.dir_tipo_direccion}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.pais_nombre}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.pais_nombre}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.pro_nombre}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.pro_nombre}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.cant_nombre}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.cant_nombre}}</small>
                                                                                 </td>
-                                                                                <td><small>{{datos.parr_nombre}}</small>
+                                                                                <td style="width: 180px"><small>{{datos.parr_nombre}}</small>
                                                                                 </td>
                                                                                 <td><small>{{datos.dir_referencia}}</small>
                                                                                 </td>
@@ -743,15 +745,16 @@
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </td>
-                                                                                <td><input type="text"
+                                                                                <td style="width: 180px"><input type="text"
                                                                                         [(ngModel)]="nc.dir_completa"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm" style="width: 180px">
                                                                                 </td>
-                                                                                <td>
+                                                                                <td style="width: 180px">
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.dir_tip_id"
-                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
+                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()"
+                                                                                        style="width: 180px">
                                                                                         <option [ngValue]="null"
                                                                                             disabled selected>Seleccione
                                                                                             ...</option>
@@ -768,23 +771,17 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
-                                                                                        class="form-select form-select-sm"
-                                                                                        [(ngModel)]="nc.pais_id"
-                                                                                        (focus)="PaisList.length ? null : ListarPais()"
-                                                                                        (ngModelChange)="nc.pais_id ? SeleccionarPais2(nc.pais_id) : null">
+                                                                                    class="form-select form-select-sm"
+                                                                                    [(ngModel)]="nc.pais_id"
+                                                                                    (ngModelChange)="onPaisChange(nc)"
+                                                                                    (focus)="PaisList2.length ? null : ListarPais2()"
+                                                                                    [disabled]="paisLoading"
+                                                                                    style="width: 180px">
 
-                                                                                        <option [ngValue]="null"
-                                                                                            disabled>Seleccione ...
-                                                                                        </option>
-                                                                                        <option
-                                                                                            *ngIf="PaisList.length === 0"
-                                                                                            disabled>Cargando ...
-                                                                                        </option>
-                                                                                        <option
-                                                                                            *ngFor="let s of PaisList"
-                                                                                            [ngValue]="s.pais_id">
-                                                                                            {{ s.pais_nombre + ' - ' +
-                                                                                            s.pais_codigo }}
+                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
+                                                                                        <option *ngIf="paisLoading" disabled>Cargando ...</option>
+                                                                                        <option *ngFor="let s of PaisList2" [ngValue]="s.pais_id?.toString()">
+                                                                                            {{ s.pais_nombre }} - {{ s.pais_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -792,23 +789,14 @@
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.pro_id"
-                                                                                        (focus)="ProvinciaList.length ? null : (nc.pais_id ? ListarProvincia(nc.pais_id) : null)"
-                                                                                        (ngModelChange)="onProvinciaChange($event)">
+                                                                                        (ngModelChange)="onProvinciaChange(nc)"
+                                                                                        [disabled]="!nc.pais_id || provLoading"
+                                                                                        style="width: 180px">
 
-                                                                                        <option [ngValue]="null"
-                                                                                            disabled>Seleccione ...
-                                                                                        </option>
-                                                                                        <option
-                                                                                            *ngIf="ProvinciaList.length === 0"
-                                                                                            disabled>Cargando ...
-                                                                                        </option>
-
-                                                                                        <!-- si tu API espera string, envía string -->
-                                                                                        <option
-                                                                                            *ngFor="let s of ProvinciaList"
-                                                                                            [ngValue]="s.pro_id?.toString()">
-                                                                                            {{ s.pro_nombre + ' - ' +
-                                                                                            s.pro_codigo }}
+                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
+                                                                                        <option *ngIf="provLoading" disabled>Cargando ...</option>
+                                                                                        <option *ngFor="let s of ProvinciaList2" [ngValue]="s.pro_id?.toString()">
+                                                                                            {{ s.pro_nombre }} - {{ s.pro_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -816,23 +804,14 @@
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.cant_id"
-                                                                                        (focus)="CantonList.length ? null : (nc.pro_id ? ListarCanton(nc.pro_id.toString()) : null)"
-                                                                                        (ngModelChange)="onCantonChange($event)">
+                                                                                        (ngModelChange)="onCantonChange(nc)"
+                                                                                        [disabled]="!nc.pro_id || cantLoading"
+                                                                                        style="width: 180px">
 
-                                                                                        <option [ngValue]="null"
-                                                                                            disabled>Seleccione ...
-                                                                                        </option>
-                                                                                        <option
-                                                                                            *ngIf="CantonList.length === 0"
-                                                                                            disabled>Cargando ...
-                                                                                        </option>
-
-                                                                                        <!-- Si tu API usa string, forzamos toString() -->
-                                                                                        <option
-                                                                                            *ngFor="let s of CantonList"
-                                                                                            [ngValue]="s.cant_id?.toString()">
-                                                                                            {{ s.cant_nombre + ' - ' +
-                                                                                            s.cant_codigo }}
+                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
+                                                                                        <option *ngIf="cantLoading" disabled>Cargando ...</option>
+                                                                                        <option *ngFor="let s of CantonList2" [ngValue]="s.cant_id?.toString()">
+                                                                                            {{ s.cant_nombre }} - {{ s.cant_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -840,21 +819,13 @@
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.parr_id"
-                                                                                        (focus)="ParroquiaList.length ? null : (nc.cant_id ? ListarParroquia(nc.cant_id.toString()) : null)">
+                                                                                        [disabled]="!nc.cant_id || parrLoading"
+                                                                                        style="width: 180px">
 
-                                                                                        <option [ngValue]="null"
-                                                                                            disabled>Seleccione ...
-                                                                                        </option>
-                                                                                        <option
-                                                                                            *ngIf="ParroquiaList.length === 0"
-                                                                                            disabled>Cargando ...
-                                                                                        </option>
-
-                                                                                        <option
-                                                                                            *ngFor="let s of ParroquiaList"
-                                                                                            [ngValue]="s.parr_id?.toString()">
-                                                                                            {{ s.parr_nombre + ' - ' +
-                                                                                            s.parr_codigo }}
+                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
+                                                                                        <option *ngIf="parrLoading" disabled>Cargando ...</option>
+                                                                                        <option *ngFor="let s of ParroquiaList2" [ngValue]="s.parr_id?.toString()">
+                                                                                            {{ s.parr_nombre }} - {{ s.parr_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -899,9 +870,9 @@
                                                                             <th *ngIf="TipoVistaInfPersona == 0">
                                                                                 Acciones</th>
                                                                             <th>Contesta</th>
-                                                                            <th>Tipo</th>
-                                                                            <th>Numero</th>
-                                                                            <th>Descripcion</th>
+                                                                            <th style="width: 180px">Tipo</th>
+                                                                            <th style="width: 150px">Numero</th>
+                                                                            <th style="width: 180px">Descripcion</th>
                                                                             <th>Predeterminado</th>
                                                                             <th>Estado</th>
                                                                         </tr>
@@ -930,11 +901,11 @@
                                                                                     [(ngModel)]="datos.selected"
                                                                                     (change)="ActualizarTelefonosSeleccionados()" />
                                                                             </td>
-                                                                            <td><small>{{datos.telf_tipo_telefono}}</small>
+                                                                            <td style="width: 180px"><small>{{datos.telf_tipo_telefono}}</small>
                                                                             </td>
-                                                                            <td><small>{{datos.telf_numero}}</small>
+                                                                            <td style="width: 150px"><small>{{datos.telf_numero}}</small>
                                                                             </td>
-                                                                            <td><small>{{datos.telf_descripcion}}</small>
+                                                                            <td style="width: 180px"><small>{{datos.telf_descripcion}}</small>
                                                                             </td>
                                                                             <td>
                                                                                 <small>
@@ -962,11 +933,12 @@
                                                                             </td>
                                                                             <td><input type="checkbox"
                                                                                     [(ngModel)]="nc.contesta"></td>
-                                                                            <td>
+                                                                            <td style="width: 180px">
                                                                                 <select
                                                                                     class="form-select form-select-sm"
                                                                                     [(ngModel)]="nc.tiptelf_id"
-                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
+                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()"
+                                                                                    style="width: 180px">
                                                                                     <option [ngValue]="null" disabled
                                                                                         selected>Seleccione
                                                                                         ...</option>
@@ -981,13 +953,13 @@
                                                                                     </option>
                                                                                 </select>
                                                                             </td>
-                                                                            <td><input type="text"
+                                                                            <td style="width: 150px"><input type="text"
                                                                                     [(ngModel)]="nc.telf_numero"
-                                                                                    class="form-control form-control-sm">
+                                                                                    class="form-control form-control-sm" style="width: 150px">
                                                                             </td>
                                                                             <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_descripcion"
-                                                                                    class="form-control form-control-sm">
+                                                                                    class="form-control form-control-sm" style="width: 180px">
                                                                             </td>
                                                                             <td><input type="checkbox"
                                                                                     [(ngModel)]="nc.telf_predeterminado">
