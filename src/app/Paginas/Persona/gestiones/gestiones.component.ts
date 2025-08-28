@@ -1152,6 +1152,7 @@ export class GestionesComponent implements OnInit {
       gest_califica: '',
       gest_llam_fecha_volverallamar: '',
       editable: 0,
+      gest_hora_volver_llamar: '',
     });
   }
 
@@ -1238,6 +1239,10 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('serv_id').disable();
       this.GestionLlamadaForms.get('per_id').disable();
       this.GestionLlamadaForms.get('pgs_id').disable();
+      this.GestionLlamadaForms.get('calif_id').disable();
+      this.GestionLlamadaForms.get('sco_id').disable();
+      this.GestionLlamadaForms.get('prodserv_id').disable();
+      this.GestionLlamadaForms.get('planserv_id').disable();
       this.GestionLlamadaForms.get('gest_id_gestor_asign').disable();
       this.GestionLlamadaForms.get('gest_estadoruc').disable();
       this.GestionLlamadaForms.get('gest_nombrecomercial').disable();
@@ -1248,25 +1253,23 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_contesta').disable();
       this.GestionLlamadaForms.get('gest_cuentaCservicio').disable();
       this.GestionLlamadaForms.get('gest_servicioTid').disable();
-      this.GestionLlamadaForms.get('calif_id').disable();
-      this.GestionLlamadaForms.get('sco_id').disable();
-      this.GestionLlamadaForms.get('prodserv_id').disable();
-      this.GestionLlamadaForms.get('planserv_id').disable();
-      this.GestionLlamadaForms.get('gest_tipoContribuyente').disable();
-
       this.GestionLlamadaForms.get('gest_califica').disable();
       this.GestionLlamadaForms.get('gest_volverallamar').disable();
       this.GestionLlamadaForms.get('gest_detalle').disable();
-      this.GestionLlamadaForms.get('cli_con_id').disable();
+      this.GestionLlamadaForms.get('gest_tipoContribuyente').disable();
       this.GestionLlamadaForms.get('est_id').disable();
+      this.GestionLlamadaForms.get('gest_tipo_gestion_id').disable();
+      this.GestionLlamadaForms.get('gest_medi_cont_id').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_in').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_up').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_gestion').disable();
       this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').disable();
+      this.GestionLlamadaForms.get('gest_hora_volver_llamar').disable();
       //this.GestionLlamadaForms.get('gest_llam_contactado').disable();
       this.GestionLlamadaForms.get('gest_llam_contactos').disable();
       this.GestionLlamadaForms.get('gest_llam_correos').disable();
       this.GestionLlamadaForms.get('gest_esactivo').disable();
+      this.GestionLlamadaForms.get('cli_con_id').disable();
       //this.banderaBotonGuradar=true;
     }
     if (num === 1) {
@@ -1290,10 +1293,13 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_volverallamar').enable();
       this.GestionLlamadaForms.get('gest_detalle').enable();
       this.GestionLlamadaForms.get('est_id').enable();
+      this.GestionLlamadaForms.get('gest_tipo_gestion_id').enable();
+      this.GestionLlamadaForms.get('gest_medi_cont_id').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_in').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_up').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_gestion').enable();
       this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
+      this.GestionLlamadaForms.get('gest_hora_volver_llamar').enable();
       this.GestionLlamadaForms.get('gest_contesta').enable();
       this.GestionLlamadaForms.get('gest_cuentaCservicio').enable();
       this.GestionLlamadaForms.get('gest_servicioTid').enable();
@@ -1416,7 +1422,6 @@ export class GestionesComponent implements OnInit {
     datos.gest_tipo_gestion_id = Number(datos.gest_tipo_gestion_id);
     datos.gest_medi_cont_id = Number(datos.gest_medi_cont_id);
     datos.gest_hora_volver_llamar = datos.gest_hora_volver_llamar + ':00';
-
 
     console.log(datos)
 
@@ -1687,7 +1692,7 @@ export class GestionesComponent implements OnInit {
       prodserv_id: datos.prodserv_id ?? 0,
       planserv_id: datos.planserv_id ?? 0,
       gest_servicioTid: datos.gest_servicioTid ?? 0,
-      gest_cuentaCservicio: datos.gest_cuentaCservicio ?? '',
+      gest_cuentaCservicio: datos.gest_cuentaCservicio ?? 0,
       gest_estadoruc: datos.gest_estadoruc ?? '',
       gest_nombrecomercial: datos.gest_nombrecomercial ?? '',
       gest_nombrereplegal: datos.gest_nombrereplegal ?? '',
@@ -1699,6 +1704,7 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_in: this.fechas.fechaFormato(datos.gest_llam_fecha_in),
       gest_llam_fecha_up: this.fechas.fechaFormato(datos.gest_llam_fecha_up),
       gest_llam_fecha_gestion: datos.gest_llam_fecha_gestion == null ? '' : '',
+
       gest_llam_fecha_volverallamar: datos.gest_llam_fecha_volverallamar == '0'
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
       gest_llam_contactos: datos.gest_llam_contactos ?? '',
@@ -1709,6 +1715,10 @@ export class GestionesComponent implements OnInit {
       gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
       gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
       gest_tipoplan: datos.gest_tipoplan ?? '',
+      gest_hora_volver_llamar:
+        datos.gest_volver_llamar == '0'
+          ? ''
+          : datos.gest_hora_volver_llamar.substring(0, 5),
     });
 
     if (datos.gest_llam_contactos) {
