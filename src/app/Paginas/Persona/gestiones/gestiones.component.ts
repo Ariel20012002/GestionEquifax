@@ -1421,7 +1421,10 @@ export class GestionesComponent implements OnInit {
     datos.gest_esactivo = datos.gest_esactivo.toString() === 'true' ? '1' : '0';
     datos.gest_tipo_gestion_id = Number(datos.gest_tipo_gestion_id);
     datos.gest_medi_cont_id = Number(datos.gest_medi_cont_id);
-    datos.gest_hora_volver_llamar = datos.gest_hora_volver_llamar + ':00';
+    datos.gest_hora_volver_llamar =
+      datos.gest_hora_volver_llamar == ''
+        ? '00:00:00'
+        : datos.gest_hora_volver_llamar + ':00';
 
     console.log(datos)
 
@@ -3551,7 +3554,7 @@ onCantonChange(nc: any) {
     const MM = String(hoy.getMonth() + 1).padStart(2, '0');
     const dd = String(hoy.getDate()).padStart(2, '0');
     const fechaFormateada = `${yyyy}-${MM}-${dd}`;
-    this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue(fechaFormateada);
+    this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue(fechaFormateada);
   }
 
 }
