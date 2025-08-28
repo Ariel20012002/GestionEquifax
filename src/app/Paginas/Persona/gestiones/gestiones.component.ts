@@ -1715,10 +1715,7 @@ export class GestionesComponent implements OnInit {
       gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
       gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
       gest_tipoplan: datos.gest_tipoplan ?? '',
-      gest_hora_volver_llamar:
-        datos.gest_volver_llamar == '0'
-          ? ''
-          : datos.gest_hora_volver_llamar.substring(0, 5),
+      gest_hora_volver_llamar: datos.est_id == '14' ? '' : datos.gest_hora_volver_llamar.substring(0, 5),
     });
 
     if (datos.gest_llam_contactos) {
