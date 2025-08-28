@@ -129,7 +129,7 @@
                                     <!-- informacion de cliente -->
                                     <section class="col-12 col-sm-12 col-md-8 col-lg-7 connectedSortable ui-sortable"
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
-                                        <div class="card direct-chat direct-chat-primary w-100">
+                                        <div class="card direct-chat direct-chat-primary w-100" style="max-height: 300px;">
                                             <div class="card-header card-info card-outline">
                                                 <h3 class="card-title"><strong>{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</strong></h3>
                                                 <div class="card-tools">
@@ -139,7 +139,7 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                            <div class="card-body small">
+                                            <div class="card-body small" style="overflow-y: auto;">
                                                 <div class="row" *ngIf="PersonaInf as per; else sinPersona">
                                                     <div class="col-md-3 col-lg-4 col-xl-3">
                                                         <div class="">
@@ -286,14 +286,14 @@
                                                                 <h6>Estado: {{ PersonaInf?.per_estado &&
                                                                     PersonaInf?.per_estado.trim() !== ""
                                                                     ? PersonaInf.per_estado
-                                                                    : 'No seleccionado' }}
+                                                                    : '-' }}
                                                                 </h6>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Activiad Economica:
+                                                                <h5>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
@@ -359,46 +359,22 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h6>Estado: {{PersonaInf?.per_estado}}</h6>
+                                                                <h6>Estado: {{ PersonaInf?.per_estado &&
+                                                                    PersonaInf?.per_estado.trim() !== ""
+                                                                    ? PersonaInf.per_estado
+                                                                    : '-' }}
+                                                                </h6>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Activiad Economica:
+                                                                <h5>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div
-                                                        class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2">
-                                                        <a class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://www.facebook.com')">
-                                                            <i class="fa-solid fa-question"></i>
-                                                            Calificador
-                                                        </a>
-
-                                                        <a *ngIf="ListaGestionesAnt?.length > 0"
-                                                            class="btn btn-sm btn-info mb-2"
-                                                            (click)="AbrirModalGestionesAnteriores()">
-                                                            <i class="fa-solid fa-clock-rotate-left"></i>
-                                                            Gestiones Anteriores
-                                                        </a>
-                                                        <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
-                                                            class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
-                                                            <i class="fa-solid fa-file-lines"></i>
-                                                            SRI
-                                                        </a>
-                                                        <a class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
-                                                            <i class="fa-solid fa-calendar-plus"></i>
-                                                            SUPERCIAS
-                                                        </a>
-                                                    </div>
-
-
                                                 </div>
                                                 <ng-template #sinPersona>
                                                     <form [formGroup]="busquedaForms">
@@ -489,6 +465,31 @@
                                                     </form>
                                                 </ng-template>
                                             </div>
+                                            <div class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2">
+                                                <a class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://www.facebook.com')">
+                                                    <i class="fa-solid fa-question"></i>
+                                                    Calificador
+                                                </a>
+
+                                                <a *ngIf="ListaGestionesAnt?.length > 0"
+                                                    class="btn btn-sm btn-info mb-2"
+                                                    (click)="AbrirModalGestionesAnteriores()">
+                                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                                    Gestiones Anteriores
+                                                </a>
+                                                <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
+                                                    class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
+                                                    <i class="fa-solid fa-file-lines"></i>
+                                                    SRI
+                                                </a>
+                                                <a class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
+                                                    <i class="fa-solid fa-calendar-plus"></i>
+                                                    SUPERCIAS
+                                                </a>
+                                            </div>
                                         </div>
                                     </section>
                                     <!-- Informacion del Contactos -->
@@ -557,7 +558,7 @@
                                                                                 <th style="width: 10px">#</th>
                                                                                 <th style="width: 10px">Acciones</th>
                                                                                 <th>Contesta</th>
-                                                                                <th style="width: 30px">Email</th>
+                                                                                <th style="width: 50px">Email</th>
                                                                                 <th>Tipo</th>
                                                                                 <th>Descripcion</th>
                                                                                 <th>Predeterminado</th>
@@ -588,7 +589,7 @@
                                                                                         [(ngModel)]="datos.selected"
                                                                                         (change)="ActualizarCorreosSeleccionados()" />
                                                                                 </td>
-                                                                                <td><small>{{datos.cor_mail}}</small>
+                                                                                <td style="width: 50px"><small>{{datos.cor_mail}}</small>
                                                                                 </td>
                                                                                 <td><small>{{datos.cor_tipo_correo}}</small>
                                                                                 </td>
@@ -617,7 +618,7 @@
                                                                                         [(ngModel)]="nc.contesta"></td>
                                                                                 <td><input type="email"
                                                                                         [(ngModel)]="nc.cor_mail"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-lg">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
@@ -1764,9 +1765,9 @@
                                                                                         class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                                                                         <div class="form-group">
                                                                                             <span
-                                                                                                title="Actividad Economica">
+                                                                                                title="Actividad Económica">
                                                                                                 <strong>Actividad
-                                                                                                    Economica:</strong>
+                                                                                                    Económica:</strong>
                                                                                             </span>
                                                                                             <textarea type="text"
                                                                                                 class="form-control"
@@ -2101,7 +2102,7 @@
                             <div class="row">
                                 <div class="col-lg-11">
                                     <div class="form-group">
-                                        <span><strong>Actividad Economica:</strong>&nbsp;</span>
+                                        <span><strong>Actividad Económica:</strong>&nbsp;</span>
                                         <span>&nbsp;{{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}&nbsp;</span>
                                     </div>
                                 </div>
@@ -3047,8 +3048,8 @@
                                 formControlName="gest_nombrereplegal">
                         </div>
                         <div class="col-md-6">
-                            <span title="Actividad Economica">
-                                Actividad Economica:
+                            <span title="Actividad Económica">
+                                Actividad Económica:
                             </span>
                             <textarea type="text" class="form-control" id="gest_actividadeconomica" placeholder=""
                                 formControlName="gest_actividadeconomica"></textarea>

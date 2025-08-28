@@ -117,6 +117,7 @@ export class GestionesComponent implements OnInit {
               this.banderaBotonGuradar = true;
               this.ActDesControles(0);
             }
+
             this.GestionLlamadaForms.get('serv_id').patchValue(this.AsignacionInf.serv_id);
             //this.GestionLlamadaForms.get('gest_servicioTid').patchValue(this.AsignacionInf.serv_id);
             this.GestionLlamadaForms.get('pgs_id').patchValue(this.AsignacionInf.pgs_id);
@@ -135,7 +136,7 @@ export class GestionesComponent implements OnInit {
           console.log(error)
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   tipoBusqueda: any[] = [
@@ -143,8 +144,10 @@ export class GestionesComponent implements OnInit {
     { id: 2, name: 'Ruc', value: '2' },
     { id: 3, name: 'Pasaporte', value: '3' },
   ];
+
   bnadera!:string;
   esEmpresaSeleccionada: boolean = true;
+  
   ngOnInit(): void {
     this.horaPorDefecto();
     this.fechaPorDefecto();
@@ -160,14 +163,14 @@ export class GestionesComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ruc = this.route.snapshot.paramMap.get('ruc');
-    this.GestionLlamadaForms.get('gest_cuentaCservicio').setValue(this.CuentaServicioOpc[0].id);
+    //this.GestionLlamadaForms.get('gest_cuentaCservicio').setValue(this.CuentaServicioOpc[0].id);
     
-    if(ruc!=null)
-      {
-        this.bnadera='4'
-      }else{
-        this.bnadera='3'
-      }
+    if(ruc != null)
+    {
+      this.bnadera = '4'
+    }else{
+      this.bnadera = '3'
+    }
 
     const currentUrl = this.router.url;
 
@@ -201,7 +204,7 @@ export class GestionesComponent implements OnInit {
       if (id == 'O') {
         this.PaginaEstilo = id;
       } else {
-        if (this.bnadera==='4') {
+        if (this.bnadera === '4') {
           console.log('4');
           this.buscarTipoServicio(Number(serv));
           let varin = {
@@ -210,7 +213,7 @@ export class GestionesComponent implements OnInit {
           };
           this.BuscarInfPersona(varin, 0);
         }
-        if (per && serv && ges&&this.bnadera==='3') {
+        if (per && serv && ges && this.bnadera==='3') {
           console.log('3');
           this.buscarTipoServicio(Number(serv));
           let varin = {
@@ -289,7 +292,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListaEstadosRecuperados: any[] = [];
@@ -814,7 +817,7 @@ export class GestionesComponent implements OnInit {
       gest_actividadeconomica: new FormControl(''),
       gest_tipoContribuyente: new FormControl(0),
       gest_contesta: new FormControl('', Validators.required),
-      gest_cuentaCservicio: new FormControl('', Validators.required),
+      gest_cuentaCservicio: new FormControl('0', Validators.required),
       gest_servicioTid: new FormControl(0, Validators.required),
       gest_califica: new FormControl('', Validators.required),
       gest_volverallamar: new FormControl(false),
@@ -1891,7 +1894,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BuscarComplementos(dato: any) {
@@ -1967,7 +1970,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // ****************************************** INFORMACION ADICIONAL DEL CLIENTE (PERSONA)  *****************************************************************
@@ -2870,20 +2873,51 @@ export class GestionesComponent implements OnInit {
   ListaSb: ServicioI[] = [];
   ListarServicioObjeto(valor: number) {
     this.loading = true;
-    this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
-      .pipe(
-        map(tracks => {
-          this.ListaSb = tracks['data'];
-          this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
-
-          console.log(this.ListaSb);
-        }),
-        catchError(error => {
-          this.alerta.ErrorAlRecuperarElementos();
-          throw error;
-        }),
-      )
+    if (this.UltimaGestion) {
+      this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
+        .pipe(
+          map(tracks => {
+              this.ListaSb = tracks['data'];
+            /*
+            if (this.UltimaGestion) {
+              
+            } else {
+              this.ListaSb = tracks['data'];
+              this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
+            }
+            */
+            console.log(this.ListaSb);
+          }),
+          catchError(error => {
+            this.alerta.ErrorAlRecuperarElementos();
+            throw error;
+          }),
+        )
       .subscribe();
+    } else {
+      this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
+        .pipe(
+          map(tracks => {
+              this.ListaSb = tracks['data'];
+              this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
+            /*
+            if (this.UltimaGestion) {
+              
+            } else {
+              this.ListaSb = tracks['data'];
+              
+            }
+            */
+            console.log(this.ListaSb);
+          }),
+          catchError(error => {
+            this.alerta.ErrorAlRecuperarElementos();
+            throw error;
+          }),
+        )
+      .subscribe();
+    }
+    
   }
 
   ListarTipoS() {

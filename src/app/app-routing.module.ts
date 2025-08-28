@@ -100,10 +100,6 @@ const routes: Routes = [
   { path: 'contrato-vendido', component: ContratovendidoComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratovendido', component: ContratovendidoComponent, canActivate: [TokenGuard] },
 
-
-
-
-  
 ];
 
 @NgModule({
