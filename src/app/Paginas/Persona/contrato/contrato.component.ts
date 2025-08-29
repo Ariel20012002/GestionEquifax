@@ -2396,25 +2396,25 @@ export class ContratoComponent implements OnInit {
             const contactos = this.contratoRecuperado.cont_contactos;
             const email = this.contratoRecuperado.cont_correos;
             const tipoPlan = this.contratoRecuperado.planserv_descripcion;
-            const plan = this.contratoRecuperado.planserv_nombre + '' + this.contratoRecuperado.planserv_numconsultas + 'al mes $' + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
+            const plan = this.contratoRecuperado.planserv_nombre + '' + this.contratoRecuperado.planserv_numconsultas + ' al mes $' + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
             const formaPago = this.contratoRecuperado.formaPago;
             const lead = this.contratoRecuperado.lead;
             const direccion = this.contratoRecuperado.cont_direccion;
             const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
 
-              Experto con calificación: ${calificacion}
-              Ruc: ${ruc}
-              Razón social: ${razonSocial}
-              Representante legal: ${representante}
-              Cédula representante legal: ${cedulaRep}
-              Actividad Comercial: ${actividad}
-              Contactos: ${contactos}
-              Email: ${email}
-              Tipo de Plan: ${tipoPlan}
-              Plan a contratar: ${plan}
-              Forma de Pago: ${formaPago}
-              Dirección: ${direccion}
-              Lead: ${lead}`;
+            Experto con calificación: ${calificacion}
+            Ruc: ${ruc}
+            Razón social: ${razonSocial}
+            Representante legal: ${representante}
+            Cédula representante legal: ${cedulaRep}
+            Actividad Comercial: ${actividad}
+            Contactos: ${contactos}
+            Email: ${email}
+            Tipo de Plan: ${tipoPlan}
+            Plan a contratar: ${plan}
+            Forma de Pago: ${formaPago}
+            Dirección: ${direccion}
+            Lead: ${lead}`;
             const aux2 = this.contratoRecuperado.cont_id;
             // const aux12 = this.contratoRecuperado.gestorquegenera;
             // const aux22 = this.contratoRecuperado.cont_gestorquegenera;

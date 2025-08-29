@@ -552,7 +552,7 @@ export interface GestionLlamadasI {
   cli_con_id: number;
   tipo_gestion_id:number;
   medio_contactado_id:number;
-  gest_llam_hora_volverallamar:string;
+  gest_hora_volver_llamar:string;
   gest_tipoplan:string;
 
 }
@@ -594,7 +594,7 @@ export interface GestionLlamadasAuxI {
   cli_con_id: number;
   tipo_gestion_id:number;
   medio_contactado_id:number;
-  gest_llam_hora_volverallamar:string;
+  gest_hora_volver_llamar:string;
   gest_tipoplan:string;
 }
 

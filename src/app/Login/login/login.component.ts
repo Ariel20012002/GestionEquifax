@@ -128,7 +128,7 @@ export class LoginComponent implements OnInit {
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: '¡Si, Remplazar!',
+      confirmButtonText: 'Continuar',
     }).then((result) => {
       if (result.isConfirmed) {
         this.loginForm.value.cambio = 1;
