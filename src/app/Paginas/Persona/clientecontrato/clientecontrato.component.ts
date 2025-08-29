@@ -1067,11 +1067,21 @@ export class ClientecontratoComponent implements OnInit {
 
   abrirObservacion(datos: any) {
     if (datos) {
-      this.CabeceraInfoForms.patchValue({
-        observacion: datos.observacion || '',
-        //comentario: datos.comentario || ''
-      });
-      this.AbrirModalObservacionPreview(1);
+
+      if (datos.ests_descripcion === "CORREGIR INFORMACIÓN") {
+        this.CabeceraInfoForms.patchValue({
+          observacion: datos.observacion || '',
+          //comentario: datos.comentario || ''
+        });
+        this.AbrirModalObservacionPreview2(1);
+      } else {
+        this.CabeceraInfoForms.patchValue({
+          observacion: datos.observacion || '',
+          //comentario: datos.comentario || ''
+        });
+        this.AbrirModalObservacionPreview(1);
+      }
+
     }
   }
 
@@ -1084,6 +1094,21 @@ export class ClientecontratoComponent implements OnInit {
 
     setTimeout(() => {
       const modal = document.getElementById('ModalPreviewObsInfo');
+      if (modal) {
+        modal.classList.add('modal--show');
+      }
+    }, 0);
+  }
+
+  AbrirModalObservacionPreview2(num: number) {
+    if (num == 0) {
+      this.TituloFormularioAgregarCabecera = 'Agregar';
+    } else {
+      this.TituloFormularioAgregarCabecera = 'Editar';
+    }
+
+    setTimeout(() => {
+      const modal = document.getElementById('ModalPreviewObsInfo2');
       if (modal) {
         modal.classList.add('modal--show');
       }
