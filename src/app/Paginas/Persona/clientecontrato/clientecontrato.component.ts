@@ -447,6 +447,7 @@ export class ClientecontratoComponent implements OnInit {
                   if
                     (
                     this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
+                    || this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN'
                     || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
                     || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
                     || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'
@@ -1391,6 +1392,7 @@ export class ClientecontratoComponent implements OnInit {
           if
             (
             this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
+            || this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN'
             || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
             || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
             || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'

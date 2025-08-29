@@ -371,7 +371,11 @@
                                             </ng-container>
                                             <span
                                                 *ngIf="!datos.documentosCargados?.archivos || datos.documentosCargados.archivos.length == 0">
-                                                <p (click)="abrirObservacion(datos)">{{datos.ests_descripcion==="SIN GENERAR"?'':''}}</p>
+                                                <p (click)="abrirObservacion(datos)">
+                                                    {{ datos.ests_descripcion === "SIN GENERAR" 
+                                                        ? "MENSAJE" 
+                                                        : (datos.ests_descripcion === "CORREGIR INFORMACIÓN" ? "OBSERVACIÓN" : "") }}
+                                                </p>
                                             </span>
                                         </td>
                                         <!-- <td>{{datos.observacion}}</td> -->
@@ -380,7 +384,7 @@
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
                                         </td>
-                                        <td *ngIf="datos.ests_descripcion==='SIN GENERAR'||datos.ests_descripcion==='DOCUMENTOS ENVIADOS'||datos.ests_descripcion==='APRUEBA EQUIFAX'||datos.ests_descripcion==='CAPACITACIÓN'||datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" >
+                                        <td *ngIf="datos.ests_descripcion==='SIN GENERAR' || datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" >
                                             <button class="btnEditar small"
                                                 (click)="LlamarCabeceraDocumento(datos)" ngbTooltip="Editar Seguimiento">
                                                 <i class="bi bi-pencil-fill"></i>
@@ -450,8 +454,6 @@
 
             </div>
         </section>
-
-        
 
         <router-outlet></router-outlet>
     </div>
