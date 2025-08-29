@@ -14,34 +14,169 @@
         </div>
       </div>
     </section>
-    <section>
-      <div class="row">
-        <div class="cards-wrap">
-          <div class="row mt-3 g-2 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5"
-            *ngIf="estadosConConteo?.length; else sinEstados">
+    <section class="horizontal-center">
+      <form [formGroup]="BuscarForms">
+        <div class="card-header" style="background-color: var(--color-formulario-primario);">
+          <!-- <div class="btn-group" role="group">
+                                <button class="btnHome" (click)="GetFiltrarElemento(BuscarForms.value)">
+                                    <i class="fa-solid fa-house"></i></button>
 
-            <div class="col" *ngFor="let e of estadosConConteo">
-              <div class="card card-estado shadow-sm h-100" [style.--stripe]="getCfg(e).color"
-                (click)="buscarGestiones(e.est_id)">
-                <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small text-muted text-nowrap">Estado</span>
-                    <span class="icon-dot"><i class="bi" [ngClass]="getCfg(e).icon"></i></span>
+                            </div> -->
+          <div class="row">
+            <div class="col">
+              <div class="row  justify-content-end">
+                <div class="col">
+                  <div class="btn-group float-right" role="group">
+
+                    <button class="btnFilter collapsed" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#MasParametrosBusqueda" aria-expanded="false"
+                      aria-controls="MasParametrosBusqueda" ngbTooltip="Filtro de Búsqueda">
+                      <i class="bi bi-funnel"></i>
+                    </button>
+                    <button class="btnHome ml-2" type="button" (click)="ListarElementos(1)"
+                      ngbTooltip="Listar Gestiones">
+                      <i class="fa-solid fa-house"></i>
+                    </button>
                   </div>
-
-                  <div class="fw-semibold estado-nombre" [attr.title]="e.est_descripcion">
-                    {{ e.est_descripcion }}
-                  </div>
-
-                  <div class="fs-1 fw-bold">{{ e.cantidad }}</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <ng-template #sinEstados>
-            <small class="text-muted">Sin estados para mostrar</small>
-          </ng-template>
+        </div>
+      </form>
+
+    </section>
+
+    <section class="horizontal-center">
+      <form [formGroup]="BuscarForms">
+        <div class="row">
+          <div class="accordion" id="AcordionParametrosBus">
+            <div class="accordion-item">
+
+              <div id="MasParametrosBusqueda" class="accordion-collapse collapse"
+                data-bs-parent="#AcordionParametrosBus">
+                <div class="accordion-body">
+                  <div class="row">
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                      <div class="form-group">
+                        <span title="Cantidad de meses sin gestión">Servicio</span>
+
+                        <select style="height: 35px;" class="form-select" formControlName="servicio">
+                          <option *ngIf="ServicioGestor.length == 0" disabled>
+                            Cargando
+                            ...
+                          </option>
+                          <option [value]="0">Todas</option>
+                          <option *ngFor="let s of ServicioGestor" [value]="s.serv_id">
+                            {{s.serv_nombre+' - '+s.tippserv_nombre}}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                      <div class="form-group">
+                        <span title="Cantidad de meses sin gestión">Gestor</span>
+
+                        <select style="height: 35px;" class="form-select"
+                          (click)="ListaGestores.length == 0?ListarGestores():null" formControlName="gestor">
+                          <option *ngIf="ListaGestores.length == 0" disabled>
+                            Cargando...
+                          </option>
+                          <option [value]="0">Todos</option>
+                          <option *ngFor="let s of ListaGestores" [value]="s.ges_id">
+                            {{s.ges_nombres+' '+s.ges_apellidos}}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                      <div class="form-group">
+                        <span title="Cantidad de meses sin gestión">Estado</span>
+
+                        <select style="height: 35px;" class="form-select"
+                          (click)="ListaEstado.length == 0?ListarEstado():null" formControlName="estado">
+                          <option *ngIf="ListaEstado.length == 0" disabled>
+                            Cargando...
+                          </option>
+                          <option [value]="0">Todas</option>
+                          <option *ngFor="let s of ListaEstado" [value]="s.est_id">
+                            {{s.est_descripcion}}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                      <div class="form-floating mb-2">
+                        <input type="date" class="form-control small" id="fecha_inicial" placeholder=""
+                          formControlName="fecha_inicial">
+                        <label class="truncate-text" for="fecha_inicial">Fecha
+                          Inicial</label>
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                      <div class="form-floating mb-2">
+                        <input type="date" class="form-control small" id="fecha_final" placeholder=""
+                          formControlName="fecha_final">
+                        <label class="truncate-text" for="fecha_final">Fecha
+                          Final</label>
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                      <div class="form-floating mb-3">
+                         <button type="button" class="btnBuscar  ml-2" (click)="GetFiltrarElemento(BuscarForms.value)"><i
+                          class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
+                          <button type="button" class="btnLimpiar ml-2" (click)="ResetBuscarForms()"><i
+                          class="fa-solid fa-trash-can"></i></button>
+                      </div>
+                    </div>
+                  
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+
+        </div>
+      </form>
+
+    </section>
+
+    <section>
+      <div class="row">
+        <div class="cards-wrap">
+          <div class="card-body" style="background-color: var(--color-formulario-secundario);">
+
+
+
+            <div class="row mt-3 g-2 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5"
+              *ngIf="estadosConConteo?.length; else sinEstados">
+              <div class="col" *ngFor="let e of estadosConConteo">
+                <div class="card card-estado shadow-sm h-100" [style.--stripe]="getCfg(e).color"
+                  (click)="e.cantidad > 0 && buscarGestiones(e.est_id)">
+                  <div class="card-body p-3 text-center d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="small text-muted text-nowrap">Estado</span>
+                      <span class="icon-dot"><i class="bi" [ngClass]="getCfg(e).icon"></i></span>
+                    </div>
+
+                    <div class="fw-semibold estado-nombre" [attr.title]="e.est_descripcion">
+                      {{ e.est_descripcion }}
+                    </div>
+
+                    <div class="fs-1 fw-bold">{{ e.cantidad }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ng-template #sinEstados>
+              <small class="text-muted">Sin estados para mostrar</small>
+            </ng-template>
+          </div>
+
         </div>
       </div>
       <div class="loaderLine"></div>
@@ -50,138 +185,139 @@
       </div>
 
     </section>
-      <div class="card-body" style="background-color: var(--color-formulario-secundario);"
-        *ngIf="!loading ;else loadingOrError">
-        <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionXEstados.length != 0 && banderaSinGestion==='N'">
-          <thead>
-            <tr>
-              <th style="width: 10px">#</th>
-              <th>Acciones</th>
-              <th id="ThRUC">RUC</th>
-              <th id="ThAC">ACTIVIDAD COMERCIAL</th>
-              <th>NUMERO CONTACTDO UG</th>
-              <th>Gestor</th>
-              <th>Servicio</th>
-              <th>Ultima Gestión</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-              <td>{{ InicioPaginacion + i + 1 }}</td>
-              <td>
-                <div class="btn-group" role="group">
-                  <button type="button" class="ml-2 btnGestionar2" ngbTooltip="Gestionar"
-                    (click)="onGestionar(datos, $event)">
-                    <i class="fa-solid fa-people-carry-box"></i>
+    <div class="card-body" style="background-color: var(--color-formulario-secundario);"
+      *ngIf="!loading ;else loadingOrError">
+      <table class="table table-bordered table-responsive-md"
+        *ngIf="ListaGestionXEstados.length != 0 && banderaSinGestion==='N'">
+        <thead>
+          <tr>
+            <th style="width: 10px">#</th>
+            <th>Acciones</th>
+            <th id="ThRUC">RUC</th>
+            <th id="ThAC">ACTIVIDAD COMERCIAL</th>
+            <th>NUMERO CONTACTDO UG</th>
+            <th>Gestor</th>
+            <th>Servicio</th>
+            <th>Ultima Gestión</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+            <td>{{ InicioPaginacion + i + 1 }}</td>
+            <td>
+              <div class="btn-group" role="group">
+                <button type="button" class="ml-2 btnGestionar2" ngbTooltip="Gestionar"
+                  (click)="onGestionar(datos, $event)">
+                  <i class="fa-solid fa-people-carry-box"></i>
+                </button>
+
+              </div>
+            </td>
+            <td (click)="clickRuc(datos.Gestion.Persona.per_identificacion, $event)" style="cursor: pointer;">
+              {{ datos.Gestion.Persona.per_identificacion }}
+            </td>
+            <td>{{ datos.Gestion.gest_actividadeconomica }}</td>
+            <td>{{ datos.Gestion.gest_llam_contactos }}</td>
+            <td>{{ datos.Asignado }}</td>
+            <td>{{ datos.Servicio }}</td>
+            <td>
+              {{ datos.Gestion.Persona.per_fecha_ultima_gest
+              ? fechas.fechaCortaAbt(datos.Gestion.Persona.per_fecha_ultima_gest)
+              : '' }}
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+      <table class="table table-bordered table-responsive-md"
+        *ngIf="ListaGestionar.length != 0 && banderaSinGestion==='S'">
+        <thead>
+          <tr>
+            <th style="width: 10px">#</th>
+            <th>Acciones</th>
+            <th id="ThIdentificacion">Identificacion</th>
+            <th id="ThNombre">Nombres y Apellidos</th>
+            <th>Estado</th>
+            <th>Gestor</th>
+            <th>Servicio</th>
+            <th>Fec. Asignación</th>
+            <th>Ultima Gestión</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+            <td>{{InicioPaginacion + i + 1}}</td>
+            <td>
+              <div class="btn-group" role="group">
+                <button class="ml-2 btnGestionar" ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
+                  <i class="fa-solid fa-people-carry-box"></i>
+                </button>
+              </div>
+            </td>
+            <td>{{datos.identificacion}}</td>
+            <td>{{datos.nombres_per}}</td>
+            <td>{{datos.estado_per}}</td>
+            <td>{{datos.gestor}}</td>
+            <td>{{datos.servicio}}</td>
+            <td>
+              {{datos.pgs_fecha_in == null || datos.pgs_fecha_in ==
+              ''?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
+            </td>
+            <td>
+              {{datos.ultima_gestion == null || datos.ultima_gestion ==
+              ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+        *ngIf="ListaGestionXEstados.length != 0 ">
+        <div class="row">
+          <div class="col-lg-2 col-6">
+            <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
+          </div>
+          <div class="col-lg-2 col-6">
+            <div *ngIf="ContadorDatosGeneral != ContadorDatos">
+              <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
+            </div>
+
+          </div>
+          <div class="col-lg-2 col-6">
+            <div>
+              <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                  + RangoPaginacion}}</strong></p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6">
+            <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
+
+          </div>
+          <div class="col-lg-4 col-12">
+            <div class="form-group">
+              <div class="float-right">
+                <small>
+                  <button (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
+                    *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button" class="BtnNextPrevious"
+                    aria-label="" style="display: inline-block;"><i class="bi bi-arrow-left-circle"></i>
+                    Anterior</button>
+
+                  <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
+                    type="button" class="BtnNextPrevious ml-2 " aria-label="" style="display: inline-block;">Siguiente
+                    <i class="bi bi-arrow-right-circle"></i>
                   </button>
+                </small>
 
-                </div>
-              </td>
-              <td (click)="clickRuc(datos.Gestion.Persona.per_identificacion, $event)" style="cursor: pointer;">
-                {{ datos.Gestion.Persona.per_identificacion }}
-              </td>
-              <td>{{ datos.Gestion.gest_actividadeconomica }}</td>
-              <td>{{ datos.Gestion.gest_llam_contactos }}</td>
-              <td>{{ datos.Asignado }}</td>
-              <td>{{ datos.Servicio }}</td>
-              <td>
-                {{ datos.Gestion.Persona.per_fecha_ultima_gest
-                ? fechas.fechaCortaAbt(datos.Gestion.Persona.per_fecha_ultima_gest)
-                : '' }}
-              </td>
-            </tr>
-
-          </tbody>
-        </table>
-        <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionar.length != 0 && banderaSinGestion==='S'">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th>Acciones</th>
-                                        <th id="ThIdentificacion">Identificacion</th>
-                                        <th id="ThNombre">Nombres y Apellidos</th>
-                                        <th>Estado</th>
-                                        <th>Gestor</th>
-                                        <th>Servicio</th>
-                                        <th>Fec. Asignación</th>
-                                        <th>Ultima Gestión</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <td>{{InicioPaginacion + i + 1}}</td>
-                                        <td>
-                                            <div class="btn-group" role="group">
-                                                <button class="ml-2 btnGestionar"
-                                                    ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
-                                                    <i class="fa-solid fa-people-carry-box"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                        <td>{{datos.identificacion}}</td>
-                                        <td>{{datos.nombres_per}}</td>
-                                        <td>{{datos.estado_per}}</td>
-                                        <td>{{datos.gestor}}</td>
-                                        <td>{{datos.servicio}}</td>
-                                        <td>
-                                            {{datos.pgs_fecha_in == null || datos.pgs_fecha_in ==
-                                            ''?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
-                                        </td>
-                                        <td>
-                                            {{datos.ultima_gestion == null || datos.ultima_gestion ==
-                                            ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-
-        <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
-          *ngIf="ListaGestionXEstados.length != 0 ">
-          <div class="row">
-            <div class="col-lg-2 col-6">
-              <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
-            </div>
-            <div class="col-lg-2 col-6">
-              <div *ngIf="ContadorDatosGeneral != ContadorDatos">
-                <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
-              </div>
-
-            </div>
-            <div class="col-lg-2 col-6">
-              <div>
-                <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
-                    + RangoPaginacion}}</strong></p>
               </div>
             </div>
-            <div class="col-lg-2 col-6">
-              <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
 
-            </div>
-            <div class="col-lg-4 col-12">
-              <div class="form-group">
-                <div class="float-right">
-                  <small>
-                    <button (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
-                      *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button" class="BtnNextPrevious"
-                      aria-label="" style="display: inline-block;"><i class="bi bi-arrow-left-circle"></i>
-                      Anterior</button>
-
-                    <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
-                      (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
-                      type="button" class="BtnNextPrevious ml-2 " aria-label="" style="display: inline-block;">Siguiente
-                      <i class="bi bi-arrow-right-circle"></i>
-                    </button>
-                  </small>
-
-                </div>
-              </div>
-
-            </div>
           </div>
         </div>
       </div>
+    </div>
 
-    
+
     <ng-template #loadingOrError>
       <section>
         <div class="ContenidoCentrado">

@@ -163,11 +163,14 @@ export class GestionesComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ruc = this.route.snapshot.paramMap.get('ruc');
-    //this.GestionLlamadaForms.get('gest_cuentaCservicio').setValue(this.CuentaServicioOpc[0].id);
+    this.GestionLlamadaForms.get('gest_cuentaCservicio').setValue(this.CuentaServicioOpc[0].id);
+    //this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
     
     if(ruc != null)
     {
       this.bnadera = '4'
+
+      //this.ListarServicioObjeto()
     }else{
       this.bnadera = '3'
     }
@@ -211,7 +214,7 @@ export class GestionesComponent implements OnInit {
             identificacion:ruc,
             serv_id: Number(serv)
           };
-          this.BuscarInfPersona(varin, 0);
+          this.BuscarInfPersona2(varin, 0);
         }
         if (per && serv && ges && this.bnadera==='3') {
           console.log('3');
@@ -1411,6 +1414,7 @@ export class GestionesComponent implements OnInit {
     datos.per_identificacion = this.PersonaInf.per_identificacion;
     datos.per_id = this.PersonaInf.per_id;
     datos.pgs_id = this.AsignacionInf.pgs_id;
+    datos.gest_cuentaCservicio=String(datos.gest_cuentaCservicio)
     this.BuscarForms.get('servicio').patchValue(0);
 
     datos.gest_llam_fecha_volverallamar =
@@ -1425,61 +1429,61 @@ export class GestionesComponent implements OnInit {
 
     console.log(datos)
 
-    if (this.TituloFormulario === 'Editar') {
-      this.api
-        .PutGestionarLlamada(datos)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if (exito == 1) {
-              this.ListarElementos(1);
-              this.CerrarAgregarEditarElemento();
-              this.EncerarComponentes();
-              this.TextoFiltro.patchValue('');
-              this.alerta.RegistroActualizado();
-            } else {
-              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              this.ActDesControles(0);
-              this.ActDesControles(2);
-            }
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
-            this.ActDesControles(0);
-            this.ActDesControles(2);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
-    } else {
-      this.api
-        .PostGestionarLlamada(datos)
-        .pipe(
-          map((tracks) => {
-            const exito = tracks['exito'];
-            if (exito == 1) {
-              this.CerrarAgregarEditarElemento();
-              this.TextoFiltro.patchValue('');
-              console.log(this.TodasServicioList)
-              this.alerta.RegistroAgregado();
-            } else {
-              if (exito === 5) {
-                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
-                this.ActDesControles(1);
-              } else {
-                this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-                this.ActDesControles(1);
-              }
-            }
-          }),
-          catchError((error) => {
-            this.alerta.ErrorEnLaOperacion();
-            this.ActDesControles(1);
-            throw new Error(error);
-          })
-        )
-        .subscribe();
-    }
+    // if (this.TituloFormulario === 'Editar') {
+    //   this.api
+    //     .PutGestionarLlamada(datos)
+    //     .pipe(
+    //       map((tracks) => {
+    //         const exito = tracks['exito'];
+    //         if (exito == 1) {
+    //           this.ListarElementos(1);
+    //           this.CerrarAgregarEditarElemento();
+    //           this.EncerarComponentes();
+    //           this.TextoFiltro.patchValue('');
+    //           this.alerta.RegistroActualizado();
+    //         } else {
+    //           this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+    //           this.ActDesControles(0);
+    //           this.ActDesControles(2);
+    //         }
+    //       }),
+    //       catchError((error) => {
+    //         this.alerta.ErrorEnLaOperacion();
+    //         this.ActDesControles(0);
+    //         this.ActDesControles(2);
+    //         throw new Error(error);
+    //       })
+    //     )
+    //     .subscribe();
+    // } else {
+    //   this.api
+    //     .PostGestionarLlamada(datos)
+    //     .pipe(
+    //       map((tracks) => {
+    //         const exito = tracks['exito'];
+    //         if (exito == 1) {
+    //           this.CerrarAgregarEditarElemento();
+    //           this.TextoFiltro.patchValue('');
+    //           console.log(this.TodasServicioList)
+    //           this.alerta.RegistroAgregado();
+    //         } else {
+    //           if (exito === 5) {
+    //             this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
+    //             this.ActDesControles(1);
+    //           } else {
+    //             this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+    //             this.ActDesControles(1);
+    //           }
+    //         }
+    //       }),
+    //       catchError((error) => {
+    //         this.alerta.ErrorEnLaOperacion();
+    //         this.ActDesControles(1);
+    //         throw new Error(error);
+    //       })
+    //     )
+    //     .subscribe();
+    // }
   }
 
   GuardarObjetoPersona(datos: any) {
@@ -1715,8 +1719,9 @@ export class GestionesComponent implements OnInit {
       gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
       gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
       gest_tipoplan: datos.gest_tipoplan ?? '',
-      gest_hora_volver_llamar: datos.est_id == '14' ? '' : datos.gest_hora_volver_llamar.substring(0, 5),
+      gest_hora_volver_llamar:datos.gest_hora_volver_llamar,
     });
+     console.log(this.GestionLlamadaForms.value);
 
     if (datos.gest_llam_contactos) {
       const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
@@ -1847,6 +1852,75 @@ export class GestionesComponent implements OnInit {
             });
             this.tipoSe = datos.asignacion.tipo_servicio.idtipo;
             this.ListarServicioObjeto(this.tipoSe);
+            this.BuscarComplementos(filtro);
+            this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
+            this.BuscarInfAdicional(5);
+            this.obtenerTipoServicio(this.AsignacionInf.serv_id);
+            if (this.Usuario.ges_id === this.AsignacionInf.ges_idasignado || this.Usuario.ges_rol === "SUPERVISOR") {
+              this.banderaBotonGuradar = false;
+              this.ActDesControles(1);
+
+            } else {
+              this.banderaBotonGuradar = true;
+              this.ActDesControles(0);
+            }
+
+          }
+
+          CargandoLoad.classList.remove('modal--show');
+        }),
+        catchError((error) => {
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  BuscarInfPersona2(dato: any, tipo: number) {
+    console.log(dato)
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    this.TipoVistaInfPersona = tipo;
+    this.TituloFormulario = 'Gestionar';
+
+    this.ActDesControles(1);
+    let filtro: GestionarPropio = {
+      tipo: 0,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      servicio: dato.serv_id,
+    };
+
+    this.api
+      .GetGestionarFracionadoFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+          } else {
+            this.PersonaInf = datos.persona;
+            this.Persona = this.PersonaInf!.per_nombrecompleto;
+            this.AsignacionInf = datos.asignacion;
+            this.GestionLlamadaForms.patchValue({
+              per_id: datos.persona.per_id,
+              serv_id: datos.asignacion.serv_id,
+              pgs_id: datos.asignacion.pgs_id,
+              ges_id: datos.asignacion.ges_idasignado,
+              gest_id_gestor_asign: datos.asignacion.ges_idasignado
+            });
+            console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));        // como JSON bonito
+            console.log(datos.asignacion.tipo_servicio.idtipo)
+            this.InformacionForms.patchValue({
+              tipo_servicio: datos.asignacion.tipo_servicio.nombre,
+              servicio: datos.asignacion.servicio,
+              descripcion: datos.asignacion.descripcion,
+              idTipoServico: datos.asignacion.tipo_servicio.idtipo
+            });
+            this.tipoSe = datos.asignacion.tipo_servicio.idtipo;
+            this.ListarServicioObjeto2(this.tipoSe);
             this.BuscarComplementos(filtro);
             this.buscarSriInformacion(this.PersonaInf!.per_identificacion, 1);
             this.BuscarInfAdicional(5);
@@ -3095,7 +3169,9 @@ onCantonChange(nc: any) {
       .subscribe();
     }
     
+    
   }
+  
 
   ListarTipoS() {
     this.ListaEstado = [];
@@ -3113,6 +3189,25 @@ onCantonChange(nc: any) {
       )
     .subscribe();
   }
+ListarServicioObjeto2(valor: number) {
+      this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
+        .pipe(
+          map(tracks => {
+            this.ListaSb = tracks['data'];
+            this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
+            console.log(this.ListaSb);
+          }),
+          catchError(error => {
+            this.alerta.ErrorAlRecuperarElementos();
+            throw error;
+          }),
+        )
+      .subscribe();  
+  }
+
+
+
+
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS, CORREOS y DIRECCION PARA CHECKS *****************************************************************
   ActualizarTelefonosSeleccionados() {

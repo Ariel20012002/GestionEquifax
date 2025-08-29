@@ -64,10 +64,11 @@ export class InicioComponent implements OnInit {
         Servicio: val,
       };
     }
-    this.GetFiltrarElemento(this.BuscarForms.value);
+    
     this.ServiciosGestor();
     this.ListarEstado();
     this.cargarEstadosXRol(this.Usuario.ges_rol);
+    this.ListarElementos(1);
     this.llamarSinGestionar2();
   }
   cargarEstadosXRol(valor: string) {
@@ -114,7 +115,6 @@ export class InicioComponent implements OnInit {
               est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
             };
           });
-          console.log(this.ListaEstadosRecuperados)
           // (si necesitas la copia temporal)
           this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
           return this.ListaEstadosRecuperados;
@@ -203,7 +203,7 @@ export class InicioComponent implements OnInit {
   BuscarForms = new FormGroup({
     gestor: new FormControl('0', Validators.required),
     estado: new FormControl('0', Validators.required),
-    servicio: new FormControl('', Validators.required),
+    servicio: new FormControl(0, Validators.required),
     fecha_inicial: new FormControl('', Validators.required),
     fecha_final: new FormControl('', Validators.required),
     todas: new FormControl(false, Validators.required),
@@ -212,11 +212,15 @@ export class InicioComponent implements OnInit {
     this.BuscarForms.reset({
       gestor: '0',
       estado: '0',
-      servicio: '',
+      servicio:0,
       fecha_inicial: '',
       fecha_final: '',
       todas: false,
     });
+    this.ListaGestionXEstados=[];
+    this.ListaGestion = [];
+    this.GetFiltrarElemento(this.BuscarForms.value);
+
   }
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
@@ -291,11 +295,11 @@ export class InicioComponent implements OnInit {
       tipo: 1,
       identificacion: ('0')!,
       nombres_persona: ('0'),
-      servicio: this.TodasServicios,
+      servicio: datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
       gestor: datos.gestor,
-      estado: 0,
-      fecha_inicial: this.fechas.fechaMinDate(),
-      fecha_final: this.fechas.fechaMinDate(),
+      estado: (datos.nombres_persona == '0'? 0: Number(datos.estado)),
+      fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
+      fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
       ultima_gestion: '0',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
@@ -305,13 +309,12 @@ export class InicioComponent implements OnInit {
       .GetGestionFracionadoMensual(filtro)
       .pipe(
         map((tracks) => {
-          console.log(tracks['data']);
           this.ListaGestion = tracks['data'];
-          this.buildEstadosConConteo();
           this.DatosTemporalesBusqueda = tracks['data'];
+          this.buildEstadosConConteo();
           if (this.ListaGestion.length === 0) {
             this.loading = false;
-            this.alerta.NoExistenDatos();
+            //this.alerta.NoExistenDatos();
           } else {
             this.loading = false;
             this.ContadorDatosGeneral = this.ListaGestion.length;
@@ -336,7 +339,6 @@ export class InicioComponent implements OnInit {
         map((tracks) => {
           this.ListaEstado = tracks['data'];
           this.buildEstadosConConteo();
-          console.log(this.ListaEstado)
         }),
         catchError((error) => {
           this.loading = false;
@@ -413,11 +415,13 @@ export class InicioComponent implements OnInit {
   }
   buscarGestiones(est_id: number) {
     console.log(est_id);
-    this.BuscarForms.get('estado')!.patchValue(est_id.toString());
-    this.buscarEstado(est_id.toString());
+    this.buscarXEstado(String(est_id));
+
   }
   estado!: EstadoI;
-  buscarEstado(valor: string) {
+  buscarXEstado(valor: string) {
+    this.ListarEstado();
+    this.BuscarForms.get('estado')!.setValue(valor)
     this.ListaEstado = [];
     this.api
       .GetEstadoFracionadoFiltro(valor, 2)
@@ -436,9 +440,30 @@ export class InicioComponent implements OnInit {
           }
           else {
             this.banderaSinGestion = 'N';
-            this.BuscarForms.get('estado')!.patchValue(this.estado.est_id.toString());
+            console.log(this.BuscarForms.value)
             this.GetFiltrarElemento2(this.BuscarForms.value);
           }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  ListarElementos(valor:number)
+  {
+    this.GetFiltrarElemento(this.BuscarForms.value);
+  }
+    ListaGestores: GestorI[] = [];
+  ListarGestores() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
         }),
         catchError((error) => {
           this.loading = false;
@@ -458,9 +483,6 @@ export class InicioComponent implements OnInit {
       dato.identificacion
     ]);
   }
-
-
-
   GetFiltrarElemento2(datos: any) {
     let filtro: FiltroGestion = {
       tipo: 1,
@@ -469,8 +491,8 @@ export class InicioComponent implements OnInit {
       servicio: this.TodasServicios,
       gestor: datos.gestor,
       estado: datos.estado,
-      fecha_inicial: this.fechas.fechaMinDate(),
-      fecha_final: this.fechas.fechaMinDate(),
+     fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
+      fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
       ultima_gestion: '0',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
@@ -482,10 +504,9 @@ export class InicioComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.ListaGestionXEstados = tracks['data'];
-          console.log(this.ListaGestionXEstados)
-          //this.buildEstadosConConteo();
+          this.BuscarForms.get('estado')!.patchValue(datos.estado);
           this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaGestion.length === 0) {
+          if (this.ListaGestionXEstados .length === 0) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {

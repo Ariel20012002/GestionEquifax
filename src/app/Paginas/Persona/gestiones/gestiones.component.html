@@ -129,7 +129,7 @@
                                     <!-- informacion de cliente -->
                                     <section class="col-12 col-sm-12 col-md-8 col-lg-7 connectedSortable ui-sortable"
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
-                                        <div class="card direct-chat direct-chat-primary w-100" style="max-height: 300px;">
+                                        <div class="card direct-chat direct-chat-primary w-100">
                                             <div class="card-header card-info card-outline">
                                                 <h3 class="card-title"><strong>{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</strong></h3>
                                                 <div class="card-tools">
@@ -139,7 +139,7 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                            <div class="card-body small" style="overflow-y: auto;">
+                                            <div class="card-body small">
                                                 <div class="row" *ngIf="PersonaInf as per; else sinPersona">
                                                     <div class="col-md-3 col-lg-4 col-xl-3">
                                                         <div class="">
@@ -286,14 +286,14 @@
                                                                 <h6>Estado: {{ PersonaInf?.per_estado &&
                                                                     PersonaInf?.per_estado.trim() !== ""
                                                                     ? PersonaInf.per_estado
-                                                                    : '-' }}
+                                                                    : 'No seleccionado' }}
                                                                 </h6>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Actividad Económica:
+                                                                <h5>Activiad Economica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
@@ -359,22 +359,46 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h6>Estado: {{ PersonaInf?.per_estado &&
-                                                                    PersonaInf?.per_estado.trim() !== ""
-                                                                    ? PersonaInf.per_estado
-                                                                    : '-' }}
-                                                                </h6>
+                                                                <h6>Estado: {{PersonaInf?.per_estado}}</h6>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Actividad Económica:
+                                                                <h5>Activiad Economica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div
+                                                        class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2">
+                                                        <a class="btn btn-sm btn-info mb-2"
+                                                            (click)="abrirExterno('https://www.facebook.com')">
+                                                            <i class="fa-solid fa-question"></i>
+                                                            Calificador
+                                                        </a>
+
+                                                        <a *ngIf="ListaGestionesAnt?.length > 0"
+                                                            class="btn btn-sm btn-info mb-2"
+                                                            (click)="AbrirModalGestionesAnteriores()">
+                                                            <i class="fa-solid fa-clock-rotate-left"></i>
+                                                            Gestiones Anteriores
+                                                        </a>
+                                                        <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
+                                                            class="btn btn-sm btn-info mb-2"
+                                                            (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
+                                                            <i class="fa-solid fa-file-lines"></i>
+                                                            SRI
+                                                        </a>
+                                                        <a class="btn btn-sm btn-info mb-2"
+                                                            (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
+                                                            <i class="fa-solid fa-calendar-plus"></i>
+                                                            SUPERCIAS
+                                                        </a>
+                                                    </div>
+
+
                                                 </div>
                                                 <ng-template #sinPersona>
                                                     <form [formGroup]="busquedaForms">
@@ -465,31 +489,6 @@
                                                     </form>
                                                 </ng-template>
                                             </div>
-                                            <div class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2">
-                                                <a class="btn btn-sm btn-info mb-2"
-                                                    (click)="abrirExterno('https://www.facebook.com')">
-                                                    <i class="fa-solid fa-question"></i>
-                                                    Calificador
-                                                </a>
-
-                                                <a *ngIf="ListaGestionesAnt?.length > 0"
-                                                    class="btn btn-sm btn-info mb-2"
-                                                    (click)="AbrirModalGestionesAnteriores()">
-                                                    <i class="fa-solid fa-clock-rotate-left"></i>
-                                                    Gestiones Anteriores
-                                                </a>
-                                                <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
-                                                    class="btn btn-sm btn-info mb-2"
-                                                    (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
-                                                    <i class="fa-solid fa-file-lines"></i>
-                                                    SRI
-                                                </a>
-                                                <a class="btn btn-sm btn-info mb-2"
-                                                    (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
-                                                    <i class="fa-solid fa-calendar-plus"></i>
-                                                    SUPERCIAS
-                                                </a>
-                                            </div>
                                         </div>
                                     </section>
                                     <!-- Informacion del Contactos -->
@@ -549,7 +548,7 @@
                                                         id="custom-tabs-three-correos" role="tabpanel"
                                                         aria-labelledby="custom-tabs-three-correos-tab">
                                                         <div class="table table-sm table-responsive table-hover"
-                                                            style="max-height: 300px">
+                                                            style="max-height: 160px">
                                                             <div>
                                                                 <table class="table-auto small">
                                                                     <small>
@@ -558,9 +557,9 @@
                                                                                 <th style="width: 10px">#</th>
                                                                                 <th style="width: 10px">Acciones</th>
                                                                                 <th>Contesta</th>
-                                                                                <th style="width: 150px">Email</th>
-                                                                                <th style="width: 180px">Tipo</th>
-                                                                                <th style="width: 180px">Descripcion</th>
+                                                                                <th style="width: 30px">Email</th>
+                                                                                <th>Tipo</th>
+                                                                                <th>Descripcion</th>
                                                                                 <th>Predeterminado</th>
                                                                             </tr>
                                                                         </thead>
@@ -589,11 +588,11 @@
                                                                                         [(ngModel)]="datos.selected"
                                                                                         (change)="ActualizarCorreosSeleccionados()" />
                                                                                 </td>
-                                                                                <td style="width: 150px"><small>{{datos.cor_mail}}</small>
+                                                                                <td><small>{{datos.cor_mail}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.cor_tipo_correo}}</small>
+                                                                                <td><small>{{datos.cor_tipo_correo}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.cor_descripcion}}</small>
+                                                                                <td><small>{{datos.cor_descripcion}}</small>
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
@@ -616,20 +615,18 @@
                                                                                 </td>
                                                                                 <td><input type="checkbox"
                                                                                         [(ngModel)]="nc.contesta"></td>
-                                                                                <td style="width: 150px">
-                                                                                    <input type="email"
+                                                                                <td><input type="email"
                                                                                         [(ngModel)]="nc.cor_mail"
-                                                                                        class="form-control form-control-sm" style="width: 150px">
+                                                                                        class="form-control form-control-sm">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.corr_tip_id"
-                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
-                                                                                        style="width: 180px">
-                                                                                        <option [ngValue]="null" disabled>Seleccione
-                                                                                            ...
-                                                                                        </option>
+                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()">
+                                                                                        <option [ngValue]=0 disabled
+                                                                                            selected>Seleccione
+                                                                                            ...</option>
                                                                                         <option
                                                                                             *ngIf="TipoCorreoList.length == 0"
                                                                                             disabled>Cargando ...
@@ -641,9 +638,9 @@
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
-                                                                                <td style="width: 180px"><input type="text"
+                                                                                <td><input type="text"
                                                                                         [(ngModel)]="nc.cor_descripcion"
-                                                                                        class="form-control form-control-sm" style="width: 180px">
+                                                                                        class="form-control form-control-sm">
                                                                                 </td>
                                                                                 <td><input type="checkbox"
                                                                                         [(ngModel)]="nc.cor_predeterminado">
@@ -685,12 +682,12 @@
                                                                                 </th>
                                                                                 <th *ngIf="TipoVistaInfPersona == 0">
                                                                                     Acción</th>
-                                                                                <th style="width: 180px">Dirección</th>
-                                                                                <th style="width: 180px">Tipo</th>
-                                                                                <th style="width: 180px">Pais</th>
-                                                                                <th style="width: 180px">Provincia</th>
-                                                                                <th style="width: 180px">Canton</th>
-                                                                                <th style="width: 180px">Parroquia</th>
+                                                                                <th>Dirección</th>
+                                                                                <th>Tipo</th>
+                                                                                <th>Pais</th>
+                                                                                <th>Provincia</th>
+                                                                                <th>Canton</th>
+                                                                                <th>Parroquia</th>
                                                                                 <th>Referencia</th>
                                                                                 <th>Observacion</th>
                                                                             </tr>
@@ -715,17 +712,17 @@
                                                                                         </button>
                                                                                     </small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.dir_completa}}</small>
+                                                                                <td><small>{{datos.dir_completa}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.dir_tipo_direccion}}</small>
+                                                                                <td><small>{{datos.dir_tipo_direccion}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.pais_nombre}}</small>
+                                                                                <td><small>{{datos.pais_nombre}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.pro_nombre}}</small>
+                                                                                <td><small>{{datos.pro_nombre}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.cant_nombre}}</small>
+                                                                                <td><small>{{datos.cant_nombre}}</small>
                                                                                 </td>
-                                                                                <td style="width: 180px"><small>{{datos.parr_nombre}}</small>
+                                                                                <td><small>{{datos.parr_nombre}}</small>
                                                                                 </td>
                                                                                 <td><small>{{datos.dir_referencia}}</small>
                                                                                 </td>
@@ -745,16 +742,15 @@
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </td>
-                                                                                <td style="width: 180px"><input type="text"
+                                                                                <td><input type="text"
                                                                                         [(ngModel)]="nc.dir_completa"
-                                                                                        class="form-control form-control-sm" style="width: 180px">
+                                                                                        class="form-control form-control-sm">
                                                                                 </td>
-                                                                                <td style="width: 180px">
+                                                                                <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.dir_tip_id"
-                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()"
-                                                                                        style="width: 180px">
+                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
                                                                                         <option [ngValue]="null"
                                                                                             disabled selected>Seleccione
                                                                                             ...</option>
@@ -828,7 +824,7 @@
                                                                                             {{ s.parr_nombre }} - {{ s.parr_codigo }}
                                                                                         </option>
                                                                                     </select>
-                                                                                </td>
+                                                                                </td>
                                                                                 <td><input type="text"
                                                                                         [(ngModel)]="nc.dir_observacion"
                                                                                         class="form-control form-control-sm">
@@ -870,9 +866,9 @@
                                                                             <th *ngIf="TipoVistaInfPersona == 0">
                                                                                 Acciones</th>
                                                                             <th>Contesta</th>
-                                                                            <th style="width: 180px">Tipo</th>
-                                                                            <th style="width: 150px">Numero</th>
-                                                                            <th style="width: 180px">Descripcion</th>
+                                                                            <th>Tipo</th>
+                                                                            <th>Numero</th>
+                                                                            <th>Descripcion</th>
                                                                             <th>Predeterminado</th>
                                                                             <th>Estado</th>
                                                                         </tr>
@@ -901,11 +897,11 @@
                                                                                     [(ngModel)]="datos.selected"
                                                                                     (change)="ActualizarTelefonosSeleccionados()" />
                                                                             </td>
-                                                                            <td style="width: 180px"><small>{{datos.telf_tipo_telefono}}</small>
+                                                                            <td><small>{{datos.telf_tipo_telefono}}</small>
                                                                             </td>
-                                                                            <td style="width: 150px"><small>{{datos.telf_numero}}</small>
+                                                                            <td><small>{{datos.telf_numero}}</small>
                                                                             </td>
-                                                                            <td style="width: 180px"><small>{{datos.telf_descripcion}}</small>
+                                                                            <td><small>{{datos.telf_descripcion}}</small>
                                                                             </td>
                                                                             <td>
                                                                                 <small>
@@ -933,12 +929,11 @@
                                                                             </td>
                                                                             <td><input type="checkbox"
                                                                                     [(ngModel)]="nc.contesta"></td>
-                                                                            <td style="width: 180px">
+                                                                            <td>
                                                                                 <select
                                                                                     class="form-select form-select-sm"
                                                                                     [(ngModel)]="nc.tiptelf_id"
-                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()"
-                                                                                    style="width: 180px">
+                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
                                                                                     <option [ngValue]="null" disabled
                                                                                         selected>Seleccione
                                                                                         ...</option>
@@ -953,13 +948,13 @@
                                                                                     </option>
                                                                                 </select>
                                                                             </td>
-                                                                            <td style="width: 150px"><input type="text"
+                                                                            <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_numero"
-                                                                                    class="form-control form-control-sm" style="width: 150px">
+                                                                                    class="form-control form-control-sm">
                                                                             </td>
                                                                             <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_descripcion"
-                                                                                    class="form-control form-control-sm" style="width: 180px">
+                                                                                    class="form-control form-control-sm">
                                                                             </td>
                                                                             <td><input type="checkbox"
                                                                                     [(ngModel)]="nc.telf_predeterminado">
@@ -1737,9 +1732,9 @@
                                                                                         class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                                                                                         <div class="form-group">
                                                                                             <span
-                                                                                                title="Actividad Económica">
+                                                                                                title="Actividad Economica">
                                                                                                 <strong>Actividad
-                                                                                                    Económica:</strong>
+                                                                                                    Economica:</strong>
                                                                                             </span>
                                                                                             <textarea type="text"
                                                                                                 class="form-control"
@@ -1859,7 +1854,7 @@
                                         <td>
                                             <div class="btn-group" role="group">
                                                 <button class="ml-2 btnGestionar" *ngIf="LecturaEscritura != 0"
-                                                    ngbTooltip="Gestionar" (click)="BuscarInfPersona(datos,0)">
+                                                    ngbTooltip="Gestionar" (click)="BuscarInfPersona2(datos,0)">
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 
@@ -2074,7 +2069,7 @@
                             <div class="row">
                                 <div class="col-lg-11">
                                     <div class="form-group">
-                                        <span><strong>Actividad Económica:</strong>&nbsp;</span>
+                                        <span><strong>Actividad Economica:</strong>&nbsp;</span>
                                         <span>&nbsp;{{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}&nbsp;</span>
                                     </div>
                                 </div>
@@ -3020,8 +3015,8 @@
                                 formControlName="gest_nombrereplegal">
                         </div>
                         <div class="col-md-6">
-                            <span title="Actividad Económica">
-                                Actividad Económica:
+                            <span title="Actividad Economica">
+                                Actividad Economica:
                             </span>
                             <textarea type="text" class="form-control" id="gest_actividadeconomica" placeholder=""
                                 formControlName="gest_actividadeconomica"></textarea>
