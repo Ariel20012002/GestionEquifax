@@ -603,7 +603,7 @@
                                                     <div class="row Centrar ">
                                                         <small>
                                                             <button class="btnAceptar"
-                                                                [disabled]="ContratoForms.invalid"
+                                                                [disabled]="ContratoForms.invalid &&['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
                                                                 *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Editar'"
                                                                 id="btnAgregar"
                                                                 (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Generar</button>
