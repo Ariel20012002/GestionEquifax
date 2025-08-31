@@ -48,6 +48,7 @@ import { CalificadorComponent } from './Paginas/Administracion/calificador/calif
 import { ScoreComponent } from './Paginas/Administracion/score/score.component';
 import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-estado.component';
 import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
+import { CargaComponent } from './Paginas/Independientes/carga/carga.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -90,7 +91,8 @@ registerLocaleData(localeEs);
     CalificadorComponent,
     ScoreComponent,
     RolEstadoComponent,
-    RolEstadoSeguimientoComponent
+    RolEstadoSeguimientoComponent,
+    CargaComponent
   ],
   imports: [
     BrowserModule,

@@ -13,6 +13,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { catchError, map } from 'rxjs';
 import { PersonaI, DireccionI, Tipo_DireccionI, Tipo_TelefonoI } from 'src/app/Modelos/response.interface';
 import { TipoDeTexto } from 'src/app/Control/TipoDeTexto';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-direccion',

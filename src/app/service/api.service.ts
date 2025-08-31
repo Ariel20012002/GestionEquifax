@@ -67,7 +67,8 @@ import {
   Contrato_VendidoI,
   Tipo_GestionI,
   Medio_ContactadoI,
-  Actividad_ComercialI
+  Actividad_ComercialI,
+  cargaMasiva
 } from '../Modelos/response.interface';
 
 @Injectable({
@@ -4585,5 +4586,27 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
   //********************* EXTRAS *********************** */
   GetEnvioMensaje(message: string, user: string, tipo: number) {
     return this.http.get(`${this.url}/notificacion?message=${message}&user=${user}&tipo=${tipo}`);
+  }
+  //********************* CargaMasiva *********************** */
+   PostCargaMasiva(elemento: cargaMasiva): Observable<any> {
+    let Encryptado: EntidadEncriptado = {
+      valor: this.objeto.encriptarAES(elemento),
+    };
+    let direccion = this.url + 'cargaMasiva';
+    return this.http.post<any>(direccion, Encryptado).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
   }
 }

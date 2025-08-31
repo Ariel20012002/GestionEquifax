@@ -42,6 +42,7 @@ import { ScoreComponent } from './Paginas/Administracion/score/score.component';
 import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-estado.component';
 import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
 import { ContratovendidoComponent } from './Paginas/Persona/contratovendido/contratovendido.component';
+import { CargaComponent } from './Paginas/Independientes/carga/carga.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -99,6 +100,7 @@ const routes: Routes = [
   { path: 'rol-estado-seguimiento', component: RolEstadoSeguimientoComponent, canActivate: [TokenGuard] },
   { path: 'contrato-vendido', component: ContratovendidoComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratovendido', component: ContratovendidoComponent, canActivate: [TokenGuard] },
+  { path: 'cargar', component: CargaComponent, canActivate: [TokenGuard] }
 
 ];
 
@@ -144,5 +146,5 @@ export const routingComponent = [
   ProductoservicioComponent,
   InformacionsriComponent,
   RolEstadoComponent,
-  RolEstadoSeguimientoComponent,ContratovendidoComponent
+  RolEstadoSeguimientoComponent,ContratovendidoComponent,CargaComponent
 ];
