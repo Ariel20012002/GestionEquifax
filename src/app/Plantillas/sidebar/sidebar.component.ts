@@ -78,7 +78,8 @@ cerrarTodosLosSubmenus() {
     let MenuAdministracion = this.Menus.filter((elemento: any, index: any) => {
       return (
         elemento.men_url === 'cantones' ||
-        elemento.men_url === 'calificador' ||
+        elemento.men_url === 'calificador'||
+        elemento.men_url === 'cargar'||
         elemento.men_url === 'estado' ||
         elemento.men_url === 'estadoseguimiento' ||
         elemento.men_url === 'gestores' ||
@@ -98,6 +99,7 @@ cerrarTodosLosSubmenus() {
         elemento.men_url === 'score' ||
         elemento.men_url === 'servicio' ||
         elemento.men_url === 'usuarios'
+
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
@@ -109,7 +111,9 @@ cerrarTodosLosSubmenus() {
         elemento.men_url === 'persona' ||
         elemento.men_url === 'telefono' ||
         elemento.men_url === 'contrato' ||
-        elemento.men_url === 'informacionsri' 
+        elemento.men_url === 'informacionsri'||
+        elemento.men_url === 'cargar'
+
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
@@ -134,7 +138,8 @@ cerrarTodosLosSubmenus() {
     this.Menus2 = this.Menus.filter((elemento: any, index: any) => {
       return (
         //elemento.men_url === 'contratogenerado' ||
-        elemento.men_url === 'gestionesrealizadas' 
+        elemento.men_url === 'gestionesrealizadas'||
+        elemento.men_url==='cargar'
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
     

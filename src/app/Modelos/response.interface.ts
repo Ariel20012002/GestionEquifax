@@ -913,4 +913,68 @@ export interface ArchivoEliminar
 {
   url:string
 }
+export interface cargarMasivaPersonaI
+{
+    per_identificacion:string
+    per_nombrecompleto:string
+    per_fechanacimiento:Date
+    per_genero:string
+    per_idestadocivil:string
+    per_fallecido:string
+    per_esempresa:string
+    serv_id:number
+}
+export interface cargaMasiva {
+  entidad: string;
+  listado:
+    | cargarMasivaPersonaI[]
+    
+}
+/*****************************INTERFACES PARA EL PROCESO DE CARGA DE DATOS************************************************ */
+export interface PersonaICU {
+  per_identificacion: string;
+  per_nombrecompleto: string;
+  per_fechanacimiento: string;
+  per_genero: string;
+  per_idestadocivil: string;
+  per_fallecido: string;
+  per_esempresa: string;
+}
+export interface TelefonoICU {
+per_identificacion:string;
+tiptelf_id:number;
+telf_numero:string;
+}
+export interface CorreoICU {
+per_identificacion:string;
+corr_tip_id:number;
+cor_mail:string
+}
+export interface AsignacionICU {
+per_identificacion:string;
+serv_id:number;
+ges_idasignado:number;
+pgs_observacion:string;
+}
+/********************************************CLASS************************************************************************ */
+export class clsPersona implements PersonaICU
+{
+  per_identificacion: string;
+  per_nombrecompleto: string;
+  per_fechanacimiento: string;
+  per_genero: string;
+  per_idestadocivil: string;
+  per_fallecido: string;
+  per_esempresa: string;
+  constructor()
+  {
+    this.per_identificacion='';
+    this.per_nombrecompleto='';
+    this.per_fechanacimiento='';
+    this.per_genero='1',
+    this.per_idestadocivil='1';
+    this.per_fallecido='0';
+    this.per_esempresa='';
+  }
+}
 

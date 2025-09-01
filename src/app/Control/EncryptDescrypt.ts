@@ -43,7 +43,8 @@ import {
     Contrato_VendidoI,
     Actividad_ComercialI,
     Tipo_GestionI,
-    Medio_ContactadoI
+    Medio_ContactadoI,
+    cargaMasiva
 } from '../Modelos/response.interface';
 
 export class Encriptacion { 
@@ -96,6 +97,7 @@ export class Encriptacion {
         |Actividad_ComercialI
         |Tipo_GestionI
         |Medio_ContactadoI
+        |cargaMasiva
     ): string {
         let jsonResponse: string = JSON.stringify(objeto);
         const textoBytes = CryptoJS.enc.Utf8.parse(jsonResponse);
