@@ -107,6 +107,32 @@ export class ContratoComponent implements OnInit {
         cont_id: Number(pnumerico)
       };
       this.BuscarInfPersonaEditar(varin, 0);
+
+      if (ges != '0') {
+        let filtro: FiltroAsignacionesGestoresContratos = {
+          identificacion: '0',
+          nombres_persona: '0',
+          // cartera: [7,10],
+          gestor: Number(ges),
+          tipo: 10,
+        }
+
+        this.api
+          .GetContratosGestorFiltro(filtro)
+          .pipe(
+            map((tracks) => {
+              let datos = tracks['data'];
+              console.log(JSON.stringify(datos, null, 2));
+              this.CargarElemento(datos, 2);
+            }),
+            catchError((error) => {
+              this.loading = false;
+              this.alerta.ErrorAlRecuperarElementos();
+              throw new Error(error);
+            })
+          )
+        .subscribe();        
+      }
     }
 
     if (per && serv && ges && ultges) {
@@ -607,9 +633,14 @@ export class ContratoComponent implements OnInit {
 
   CerrarAgregarEditarElemento() {
     let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ultges = this.route.snapshot.paramMap.get('ultges');
-    if (per && ges && ultges) {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+
+    if (per && serv && ges && ultges && pnumerico) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (per && ges && ultges) {
       this.router.navigate(['/gestiones']);
     } else {
       this.EncerarComponentes();
@@ -861,6 +892,90 @@ export class ContratoComponent implements OnInit {
               this.InformacionForms.patchValue({
                 tipo_servicio: datos.gestion.tipo_servicio,
                 servicio: datos.gestion.servicio,
+              });
+
+              this.BuscarComplementos(filtro);
+            },
+            error: (err) => {
+              this.alerta.ErrorAlRecuperarElementos();
+              console.error(err);
+            },
+            complete: () => CargandoLoad.classList.remove('modal--show'),
+          });
+        }),
+        catchError((error) => {
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  BuscarInfPersonaEditar2(dato: any, tipo: number) {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    this.TipoVistaInfPersona = tipo;
+    this.TituloFormulario = 'Editar';
+    this.ActDesControles(1);
+
+    let filtro: ContratoEditarPropio = {
+      tipo: 0,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion),
+      servicio: dato.serv_id,
+      contrato: dato.cont_id
+    };
+
+    this.api
+      .GetContratoEditarFracionadoFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+            CargandoLoad.classList.remove('modal--show');
+            return;
+          }
+
+          this.PersonaInf = datos.persona;
+          this.InformacionRUCInf = datos.ruc;
+          this.AsignacionInf = datos.asignacion;
+          this.ContratoInf = datos.contrato;
+
+          // Cargar listas antes del patchValue
+          forkJoin({
+            calificadores: this.api.GetCalificadorFracionado(0, 0),
+            productos: this.api.GetProductoServicioFracionado(0, 0),
+            //scores: this.api.GetScoreFracionadoFiltro(datos.contrato.calif_id.toString(), 9),
+            planes: this.api.GetPlanServicioFracionadoFiltro(datos.contrato.prodserv_id.toString(), 9),
+          }).subscribe({
+            next: ({ calificadores, productos, planes }) => {
+            //next: ({ calificadores, productos, scores, planes }) => {
+              this.ListaCalificador = calificadores.data;
+              this.ListaProducto = productos.data.filter(
+                (x: any) => x.serv_id == this.ContratoInf?.serv_id
+              );
+              //this.ListaScore = scores.data;
+              this.ListaPlan = planes.data;
+
+              // patchValue cuando ya están listas cargadas
+              this.ContratoForms.patchValue({
+                per_id: datos.persona.per_id,
+                serv_id: datos.contrato.serv_id,
+                calif_id: datos.contrato.calif_id,
+                //sco_id: datos.contrato.sco_id,
+                prodserv_id: datos.contrato.prodserv_id,
+                planserv_id: datos.contrato.planserv_id,
+                cont_ruc: datos.persona.per_identificacion,
+                cont_razonsocial: datos.persona.per_nombrecompleto,
+                cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
+              });
+
+              this.InformacionForms.patchValue({
+                tipo_servicio: datos.contrato.tipo_servicio,
+                servicio: datos.contrato.servicio,
               });
 
               this.BuscarComplementos(filtro);
