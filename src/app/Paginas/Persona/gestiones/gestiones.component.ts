@@ -250,7 +250,7 @@ export class GestionesComponent implements OnInit {
                   throw new Error(error);
                 })
               )
-              .subscribe();
+            .subscribe();
           }
 
         } else {

@@ -384,12 +384,26 @@
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
                                         </td>
-                                        <td *ngIf="datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" >
-                                        <!-- <td *ngIf="datos.ests_descripcion==='SIN GENERAR' || datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" > -->
+                                        <!-- <td *ngIf="datos.ests_descripcion==='CORREGIR INFORMACIÓN' || datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" > -->
+                                            <!-- <td *ngIf="datos.ests_descripcion==='SIN GENERAR' || datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" > -->
+                                        <td>
                                             <button class="btnEditar small"
-                                                (click)="LlamarCabeceraDocumento(datos)" ngbTooltip="Editar Seguimiento">
+                                                *ngIf="datos.ests_descripcion==='DOCUMENTOS ENVIADOS' 
+                                                    || datos.ests_descripcion==='APRUEBA EQUIFAX' 
+                                                    || datos.ests_descripcion==='CAPACITACIÓN' 
+                                                    || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'"
+                                                    (click)="LlamarCabeceraDocumento(datos)" 
+                                                    ngbTooltip="Editar Seguimiento">
                                                 <i class="bi bi-pencil-fill"></i>
                                             </button>
+
+                                            <!-- Botón Editar Contrato -->
+                                            <button class="btnEditar small"
+                                                    *ngIf="datos.ests_descripcion==='CORREGIR INFORMACIÓN'"
+                                                    (click)="EditarContrato(datos)" 
+                                                    ngbTooltip="Editar Contrato">
+                                                <i class="bi bi-file-earmark-text"></i>
+                                            </button>                                          
                                         </td>
                                     </tr>
                                 </tbody>
@@ -425,7 +439,7 @@
                                             <small>
                                                 <button
                                                     (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
-                                                    *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
+                                                    *ngIf="FraccionDatos !== 0 || InicioPaginacion !==0" type="button"
                                                     class="BtnNextPrevious" aria-label=""
                                                     style="display: inline-block;">
                                                     <i class="bi bi-arrow-left-circle"></i>

@@ -51,6 +51,7 @@ export class ContratoComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ultges = this.route.snapshot.paramMap.get('ultges');
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
 
     this.ListarPersonas()
     this.ListarTipoLead();
@@ -98,8 +99,18 @@ export class ContratoComponent implements OnInit {
       if (cant_id) this.ListarParroquia(cant_id);
     });
 
+    if(pnumerico && per && serv && ges && ultges) {
+      this.TituloFormulario = 'Editar';
+      let varin = {
+        identificacion: per,
+        serv_id: Number(serv),
+        cont_id: Number(pnumerico)
+      };
+      this.BuscarInfPersonaEditar(varin, 0);
+    }
+
     if (per && serv && ges && ultges) {
-      this.TituloFormulario = 'Generar'
+      this.TituloFormulario = 'Generar';
       this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
       this.ContratoForms.get('cont_idgestion')?.patchValue(Number(ultges));
 
@@ -110,7 +121,8 @@ export class ContratoComponent implements OnInit {
         per_id_ultima_gestion: Number(ultges)
       };
       this.BuscarInfPersona(varin, 0);
-    } else {
+    } 
+    else {
       this.TituloFormulario = '';
       this.ListarElementos(1);
     }
@@ -880,7 +892,7 @@ export class ContratoComponent implements OnInit {
 
     let filtro: ContratoEditarPropio = {
       tipo: 0,
-      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion),
       servicio: dato.serv_id,
       contrato: dato.cont_id
     };
@@ -2387,7 +2399,7 @@ export class ContratoComponent implements OnInit {
               ges_id_interactua: Number(this.Usuario.ges_id),
               clicon_esactivo: '1'
             };
-            const calificacion = this.contratoRecuperado.calif_descripcion;
+            const calificacion = this.contratoRecuperado.calif_calificacion;
             const ruc = this.contratoRecuperado.cont_ruc;
             const razonSocial = this.contratoRecuperado.cont_razonsocial;
             const representante = this.contratoRecuperado.infosri_nombrereplegal;

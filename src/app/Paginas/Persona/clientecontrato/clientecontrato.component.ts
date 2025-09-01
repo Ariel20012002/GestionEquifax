@@ -1067,7 +1067,6 @@ export class ClientecontratoComponent implements OnInit {
 
   abrirObservacion(datos: any) {
     if (datos) {
-
       if (datos.ests_descripcion === "CORREGIR INFORMACIÓN") {
         this.CabeceraInfoForms.patchValue({
           observacion: datos.observacion || '',
@@ -1121,6 +1120,20 @@ export class ClientecontratoComponent implements OnInit {
     );
   }
 
+  // ****************************************** CONTROLES - MODAL *****************************************************************  
+  EditarContrato(datos: any) {
+    console.log(datos.cont_id);
+    this.router.navigate([
+      '/contratos/contratosgenerados',
+      datos.cont_id,
+      datos.per_identificacion,
+      datos.contrato.serv_id,
+      datos.contrato.cont_gestorquegenera,
+      datos.contrato.cont_idgestion
+    ]);
+  }
+
+  // ****************************************** CONTROLES *****************************************************************
   CambiarEstado() {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');  
     let per = this.route.snapshot.paramMap.get('per');
@@ -1312,9 +1325,13 @@ export class ClientecontratoComponent implements OnInit {
 
   CerrarModalesInfo() {
     const modalPreviewObsInfo = document.getElementById('ModalPreviewObsInfo');
-
+    const modalPreviewObsInfo2 = document.getElementById('ModalPreviewObsInfo2');
     if (modalPreviewObsInfo) {
       modalPreviewObsInfo.classList.remove('modal--show');
+    }
+
+    if (modalPreviewObsInfo2) {
+      modalPreviewObsInfo2.classList.remove('modal--show');
     }
   }
 
