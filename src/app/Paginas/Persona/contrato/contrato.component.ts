@@ -673,6 +673,8 @@ export class ContratoComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
+              datos.cont_id = Number(datos.cont_id);
+              this.buscarInformacionContrato(datos.cont_id, 2);
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
@@ -701,7 +703,6 @@ export class ContratoComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-
               const id = tracks['data'];
               this.buscarInformacionContrato(id.toString(), 2);
               this.ListarElementos(1);
@@ -2429,7 +2430,7 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  registrarClienteContrato(dato: Cliente_ContratoI,c:number,mensaje:string) {
+  registrarClienteContrato(dato: Cliente_ContratoI, c:number, mensaje:string) {
     this.api
       .PostClienteContrato(dato)
       .pipe(
@@ -2439,7 +2440,7 @@ export class ContratoComponent implements OnInit {
             const id = tracks['data'];
             const objeto: CabeceraDocumentos =
             {
-              cab_doc_id:0,
+              cab_doc_id: 0,
               cli_con_id: id,
               cab_doc_gestorsubeid: Number(this.Usuario.ges_id),
               cab_doc_aprobado: '1',
@@ -2514,19 +2515,19 @@ export class ContratoComponent implements OnInit {
               ges_id_interactua: Number(this.Usuario.ges_id),
               clicon_esactivo: '1'
             };
-            const calificacion = this.contratoRecuperado.calif_calificacion;
-            const ruc = this.contratoRecuperado.cont_ruc;
-            const razonSocial = this.contratoRecuperado.cont_razonsocial;
-            const representante = this.contratoRecuperado.infosri_nombrereplegal;
-            const cedulaRep = this.contratoRecuperado.infosri_cedulareplegal;
-            const actividad = this.contratoRecuperado.cont_actividadcomercial;
-            const contactos = this.contratoRecuperado.cont_contactos;
-            const email = this.contratoRecuperado.cont_correos;
-            const tipoPlan = this.contratoRecuperado.planserv_descripcion;
+            const calificacion = this.contratoRecuperado.calif_calificacion ?? '-';
+            const ruc = this.contratoRecuperado.cont_ruc ?? '-';
+            const razonSocial = this.contratoRecuperado.cont_razonsocial ?? '-';
+            const representante = this.contratoRecuperado.infosri_nombrereplegal ?? '-';
+            const cedulaRep = this.contratoRecuperado.infosri_cedulareplegal ?? '-';
+            const actividad = this.contratoRecuperado.cont_actividadcomercial ?? '-';
+            const contactos = this.contratoRecuperado.cont_contactos ?? '-';
+            const email = this.contratoRecuperado.cont_correos ?? '-';
+            const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
             const plan = this.contratoRecuperado.planserv_nombre + '' + this.contratoRecuperado.planserv_numconsultas + ' al mes $' + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
-            const formaPago = this.contratoRecuperado.formaPago;
-            const lead = this.contratoRecuperado.lead;
-            const direccion = this.contratoRecuperado.cont_direccion;
+            const formaPago = this.contratoRecuperado.formaPago ?? '-';
+            const lead = this.contratoRecuperado.lead ?? '-';
+            const direccion = this.contratoRecuperado.cont_direccion ?? '-';
             const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
 
             Experto con calificación: ${calificacion}
