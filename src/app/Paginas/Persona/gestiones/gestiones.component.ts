@@ -149,8 +149,6 @@ export class GestionesComponent implements OnInit {
   esEmpresaSeleccionada: boolean = true;
   
   ngOnInit(): void {
-    this.horaPorDefecto();
-    this.fechaPorDefecto();
     console.log(this.Usuario.ges_rol);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.ListarEstado();
@@ -453,7 +451,9 @@ export class GestionesComponent implements OnInit {
           }
           else {
             if (this.estado.est_descripcion === 'VOLVER A LLAMAR') {
-              this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
+                this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
+                this.horaPorDefecto();
+               this.fechaPorDefecto();
               this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
               this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
               this.habilitarC();
@@ -461,6 +461,8 @@ export class GestionesComponent implements OnInit {
             }
             else {
               this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
+              this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue('');
+              this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue('');
               this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
               this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
               this.habilitarC();
@@ -1432,61 +1434,61 @@ export class GestionesComponent implements OnInit {
 
     console.log(datos)
 
-    // if (this.TituloFormulario === 'Editar') {
-    //   this.api
-    //     .PutGestionarLlamada(datos)
-    //     .pipe(
-    //       map((tracks) => {
-    //         const exito = tracks['exito'];
-    //         if (exito == 1) {
-    //           this.ListarElementos(1);
-    //           this.CerrarAgregarEditarElemento();
-    //           this.EncerarComponentes();
-    //           this.TextoFiltro.patchValue('');
-    //           this.alerta.RegistroActualizado();
-    //         } else {
-    //           this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-    //           this.ActDesControles(0);
-    //           this.ActDesControles(2);
-    //         }
-    //       }),
-    //       catchError((error) => {
-    //         this.alerta.ErrorEnLaOperacion();
-    //         this.ActDesControles(0);
-    //         this.ActDesControles(2);
-    //         throw new Error(error);
-    //       })
-    //     )
-    //     .subscribe();
-    // } else {
-    //   this.api
-    //     .PostGestionarLlamada(datos)
-    //     .pipe(
-    //       map((tracks) => {
-    //         const exito = tracks['exito'];
-    //         if (exito == 1) {
-    //           this.CerrarAgregarEditarElemento();
-    //           this.TextoFiltro.patchValue('');
-    //           console.log(this.TodasServicioList)
-    //           this.alerta.RegistroAgregado();
-    //         } else {
-    //           if (exito === 5) {
-    //             this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
-    //             this.ActDesControles(1);
-    //           } else {
-    //             this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-    //             this.ActDesControles(1);
-    //           }
-    //         }
-    //       }),
-    //       catchError((error) => {
-    //         this.alerta.ErrorEnLaOperacion();
-    //         this.ActDesControles(1);
-    //         throw new Error(error);
-    //       })
-    //     )
-    //     .subscribe();
-    // }
+    if (this.TituloFormulario === 'Editar') {
+      this.api
+        .PutGestionarLlamada(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.ListarElementos(1);
+              this.CerrarAgregarEditarElemento();
+              this.EncerarComponentes();
+              this.TextoFiltro.patchValue('');
+              this.alerta.RegistroActualizado();
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+              this.ActDesControles(0);
+              this.ActDesControles(2);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            this.ActDesControles(0);
+            this.ActDesControles(2);
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    } else {
+      this.api
+        .PostGestionarLlamada(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.CerrarAgregarEditarElemento();
+              this.TextoFiltro.patchValue('');
+              console.log(this.TodasServicioList)
+              this.alerta.RegistroAgregado();
+            } else {
+              if (exito === 5) {
+                this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
+                this.ActDesControles(1);
+              } else {
+                this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+                this.ActDesControles(1);
+              }
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            this.ActDesControles(1);
+            throw new Error(error);
+          })
+        )
+        .subscribe();
+    }
   }
 
   GuardarObjetoPersona(datos: any) {
@@ -3649,7 +3651,7 @@ ListarServicioObjeto2(valor: number) {
     const MM = String(hoy.getMonth() + 1).padStart(2, '0');
     const dd = String(hoy.getDate()).padStart(2, '0');
     const fechaFormateada = `${yyyy}-${MM}-${dd}`;
-    this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue(fechaFormateada);
+    this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue(fechaFormateada);
   }
 
 }

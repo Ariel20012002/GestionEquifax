@@ -64,11 +64,10 @@ export class InicioComponent implements OnInit {
         Servicio: val,
       };
     }
-    
-    this.ServiciosGestor();
     this.ListarEstado();
+    this.ServiciosGestor();
+     this.ListarElementos(1);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
-    this.ListarElementos(1);
     this.llamarSinGestionar2();
   }
   cargarEstadosXRol(valor: string) {
@@ -300,7 +299,7 @@ export class InicioComponent implements OnInit {
       estado: (datos.nombres_persona == '0'? 0: Number(datos.estado)),
       fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
       fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
-      ultima_gestion: '0',
+      ultima_gestion: '1',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
@@ -454,7 +453,11 @@ export class InicioComponent implements OnInit {
   }
   ListarElementos(valor:number)
   {
-    this.GetFiltrarElemento(this.BuscarForms.value);
+    if(valor>0)
+      {
+        this.GetFiltrarElemento(this.BuscarForms.value);
+      }
+    
   }
     ListaGestores: GestorI[] = [];
   ListarGestores() {
@@ -493,7 +496,7 @@ export class InicioComponent implements OnInit {
       estado: datos.estado,
      fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
       fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
-      ultima_gestion: '0',
+      ultima_gestion: '1',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestionXEstados = [];
