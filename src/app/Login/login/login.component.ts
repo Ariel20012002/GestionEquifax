@@ -86,7 +86,7 @@ export class LoginComponent implements OnInit {
           }
           if (exito == '2') {
             LoginModal.classList.remove('modal--show');
-            this.showModal('usuario en sesión');
+            this.showModal('Usuario en sesión');
           } else {
             LoginModal.classList.remove('modal--show');
             this.errorStatus = true;

@@ -232,7 +232,7 @@ export class GestionesrealizadasComponent implements OnInit {
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
   AgregarGestion() {
-    this.router.navigate(['/gestiones']);
+    this.router.navigate(['/gestionar/gestiones']);
   }
 
   Gestionar(datos: any) {

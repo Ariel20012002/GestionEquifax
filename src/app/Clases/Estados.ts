@@ -10,9 +10,9 @@ import { ApiService } from '../service/api.service';
 })
 export class Estados {
     constructor(
-        private api: ApiService,
-        private alerta: Alertas,
-        public fechas: Fechas
+      private api: ApiService,
+      private alerta: Alertas,
+      public fechas: Fechas
     ) {}
 
     ListarElementos(fraccion: number, rango: number) {
