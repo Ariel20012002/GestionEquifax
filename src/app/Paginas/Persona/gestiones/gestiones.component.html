@@ -139,7 +139,7 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                            <div class="card-body small">
+                                            <div class="card-body small" style="overflow-y: auto; max-height: 200px;">
                                                 <div class="row" *ngIf="PersonaInf as per; else sinPersona">
                                                     <div class="col-md-3 col-lg-4 col-xl-3">
                                                         <div class="">
@@ -293,7 +293,7 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Activiad Economica:
+                                                                <h5>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
@@ -365,39 +365,12 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Activiad Economica:
+                                                                <h5>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div
-                                                        class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2">
-                                                        <a class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://www.facebook.com')">
-                                                            <i class="fa-solid fa-question"></i>
-                                                            Calificador
-                                                        </a>
-
-                                                        <a *ngIf="ListaGestionesAnt?.length > 0"
-                                                            class="btn btn-sm btn-info mb-2"
-                                                            (click)="AbrirModalGestionesAnteriores()">
-                                                            <i class="fa-solid fa-clock-rotate-left"></i>
-                                                            Gestiones Anteriores
-                                                        </a>
-                                                        <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
-                                                            class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
-                                                            <i class="fa-solid fa-file-lines"></i>
-                                                            SRI
-                                                        </a>
-                                                        <a class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
-                                                            <i class="fa-solid fa-calendar-plus"></i>
-                                                            SUPERCIAS
-                                                        </a>
-                                                    </div>
-
 
                                                 </div>
                                                 <ng-template #sinPersona>
@@ -488,6 +461,31 @@
 
                                                     </form>
                                                 </ng-template>
+                                            </div>
+                                            <div class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2" *ngIf="PersonaInf as per;">
+                                                <a class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://www.facebook.com')">
+                                                    <i class="fa-solid fa-question"></i>
+                                                    Calificador
+                                                </a>
+
+                                                <a *ngIf="ListaGestionesAnt?.length > 0"
+                                                    class="btn btn-sm btn-info mb-2"
+                                                    (click)="AbrirModalGestionesAnteriores()">
+                                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                                    Gestiones Anteriores
+                                                </a>
+                                                <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
+                                                    class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
+                                                    <i class="fa-solid fa-file-lines"></i>
+                                                    SRI
+                                                </a>
+                                                <a class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
+                                                    <i class="fa-solid fa-calendar-plus"></i>
+                                                    SUPERCIAS
+                                                </a>
                                             </div>
                                         </div>
                                     </section>
