@@ -248,7 +248,7 @@ export class GestionesComponent implements OnInit {
                   throw new Error(error);
                 })
               )
-              .subscribe();
+            .subscribe();
           }
 
         } else {
@@ -1726,7 +1726,7 @@ export class GestionesComponent implements OnInit {
       gest_tipoplan: datos.gest_tipoplan ?? '',
       gest_hora_volver_llamar:datos.gest_hora_volver_llamar,
     });
-     console.log(this.GestionLlamadaForms.value);
+    console.log(this.GestionLlamadaForms.value);
 
     if (datos.gest_llam_contactos) {
       const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());

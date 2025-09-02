@@ -51,6 +51,7 @@ export class ContratoComponent implements OnInit {
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ultges = this.route.snapshot.paramMap.get('ultges');
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
 
     this.ListarPersonas()
     this.ListarTipoLead();
@@ -98,8 +99,44 @@ export class ContratoComponent implements OnInit {
       if (cant_id) this.ListarParroquia(cant_id);
     });
 
+    if(pnumerico && per && serv && ges && ultges) {
+      this.TituloFormulario = 'Editar';
+      let varin = {
+        identificacion: per,
+        serv_id: Number(serv),
+        cont_id: Number(pnumerico)
+      };
+      this.BuscarInfPersonaEditar(varin, 0);
+
+      if (ges != '0') {
+        let filtro: FiltroAsignacionesGestoresContratos = {
+          identificacion: '0',
+          nombres_persona: '0',
+          // cartera: [7,10],
+          gestor: Number(ges),
+          tipo: 10,
+        }
+
+        this.api
+          .GetContratosGestorFiltro(filtro)
+          .pipe(
+            map((tracks) => {
+              let datos = tracks['data'];
+              console.log(JSON.stringify(datos, null, 2));
+              this.CargarElemento(datos, 2);
+            }),
+            catchError((error) => {
+              this.loading = false;
+              this.alerta.ErrorAlRecuperarElementos();
+              throw new Error(error);
+            })
+          )
+        .subscribe();        
+      }
+    }
+
     if (per && serv && ges && ultges) {
-      this.TituloFormulario = 'Generar'
+      this.TituloFormulario = 'Generar';
       this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
       this.ContratoForms.get('cont_idgestion')?.patchValue(Number(ultges));
 
@@ -110,7 +147,8 @@ export class ContratoComponent implements OnInit {
         per_id_ultima_gestion: Number(ultges)
       };
       this.BuscarInfPersona(varin, 0);
-    } else {
+    } 
+    else {
       this.TituloFormulario = '';
       this.ListarElementos(1);
     }
@@ -595,9 +633,14 @@ export class ContratoComponent implements OnInit {
 
   CerrarAgregarEditarElemento() {
     let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
     let ultges = this.route.snapshot.paramMap.get('ultges');
-    if (per && ges && ultges) {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+
+    if (per && serv && ges && ultges && pnumerico) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (per && ges && ultges) {
       this.router.navigate(['/gestiones']);
     } else {
       this.EncerarComponentes();
@@ -630,6 +673,8 @@ export class ContratoComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
+              datos.cont_id = Number(datos.cont_id);
+              this.buscarInformacionContrato(datos.cont_id, 2);
               this.ListarElementos(1);
               this.CerrarAgregarEditarElemento();
               this.EncerarComponentes();
@@ -658,7 +703,6 @@ export class ContratoComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
-
               const id = tracks['data'];
               this.buscarInformacionContrato(id.toString(), 2);
               this.ListarElementos(1);
@@ -869,6 +913,90 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
+  BuscarInfPersonaEditar2(dato: any, tipo: number) {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    this.TipoVistaInfPersona = tipo;
+    this.TituloFormulario = 'Editar';
+    this.ActDesControles(1);
+
+    let filtro: ContratoEditarPropio = {
+      tipo: 0,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion),
+      servicio: dato.serv_id,
+      contrato: dato.cont_id
+    };
+
+    this.api
+      .GetContratoEditarFracionadoFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          const datos = tracks['data'];
+          if (!datos) {
+            this.alerta.NoExistenDatos();
+            CargandoLoad.classList.remove('modal--show');
+            return;
+          }
+
+          this.PersonaInf = datos.persona;
+          this.InformacionRUCInf = datos.ruc;
+          this.AsignacionInf = datos.asignacion;
+          this.ContratoInf = datos.contrato;
+
+          // Cargar listas antes del patchValue
+          forkJoin({
+            calificadores: this.api.GetCalificadorFracionado(0, 0),
+            productos: this.api.GetProductoServicioFracionado(0, 0),
+            //scores: this.api.GetScoreFracionadoFiltro(datos.contrato.calif_id.toString(), 9),
+            planes: this.api.GetPlanServicioFracionadoFiltro(datos.contrato.prodserv_id.toString(), 9),
+          }).subscribe({
+            next: ({ calificadores, productos, planes }) => {
+            //next: ({ calificadores, productos, scores, planes }) => {
+              this.ListaCalificador = calificadores.data;
+              this.ListaProducto = productos.data.filter(
+                (x: any) => x.serv_id == this.ContratoInf?.serv_id
+              );
+              //this.ListaScore = scores.data;
+              this.ListaPlan = planes.data;
+
+              // patchValue cuando ya están listas cargadas
+              this.ContratoForms.patchValue({
+                per_id: datos.persona.per_id,
+                serv_id: datos.contrato.serv_id,
+                calif_id: datos.contrato.calif_id,
+                //sco_id: datos.contrato.sco_id,
+                prodserv_id: datos.contrato.prodserv_id,
+                planserv_id: datos.contrato.planserv_id,
+                cont_ruc: datos.persona.per_identificacion,
+                cont_razonsocial: datos.persona.per_nombrecompleto,
+                cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
+              });
+
+              this.InformacionForms.patchValue({
+                tipo_servicio: datos.contrato.tipo_servicio,
+                servicio: datos.contrato.servicio,
+              });
+
+              this.BuscarComplementos(filtro);
+            },
+            error: (err) => {
+              this.alerta.ErrorAlRecuperarElementos();
+              console.error(err);
+            },
+            complete: () => CargandoLoad.classList.remove('modal--show'),
+          });
+        }),
+        catchError((error) => {
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
   BuscarInfPersonaEditar(dato: any, tipo: number) {
     const CargandoLoad = document.getElementById(
       'Cargando'
@@ -880,7 +1008,7 @@ export class ContratoComponent implements OnInit {
 
     let filtro: ContratoEditarPropio = {
       tipo: 0,
-      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion)!,
+      identificacion: (dato.identificacion == '' ? '0' : dato.identificacion),
       servicio: dato.serv_id,
       contrato: dato.cont_id
     };
@@ -2302,7 +2430,7 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  registrarClienteContrato(dato: Cliente_ContratoI,c:number,mensaje:string) {
+  registrarClienteContrato(dato: Cliente_ContratoI, c:number, mensaje:string) {
     this.api
       .PostClienteContrato(dato)
       .pipe(
@@ -2312,7 +2440,7 @@ export class ContratoComponent implements OnInit {
             const id = tracks['data'];
             const objeto: CabeceraDocumentos =
             {
-              cab_doc_id:0,
+              cab_doc_id: 0,
               cli_con_id: id,
               cab_doc_gestorsubeid: Number(this.Usuario.ges_id),
               cab_doc_aprobado: '1',
@@ -2387,19 +2515,19 @@ export class ContratoComponent implements OnInit {
               ges_id_interactua: Number(this.Usuario.ges_id),
               clicon_esactivo: '1'
             };
-            const calificacion = this.contratoRecuperado.calif_descripcion;
-            const ruc = this.contratoRecuperado.cont_ruc;
-            const razonSocial = this.contratoRecuperado.cont_razonsocial;
-            const representante = this.contratoRecuperado.infosri_nombrereplegal;
-            const cedulaRep = this.contratoRecuperado.infosri_cedulareplegal;
-            const actividad = this.contratoRecuperado.cont_actividadcomercial;
-            const contactos = this.contratoRecuperado.cont_contactos;
-            const email = this.contratoRecuperado.cont_correos;
-            const tipoPlan = this.contratoRecuperado.planserv_descripcion;
+            const calificacion = this.contratoRecuperado.calif_calificacion ?? '-';
+            const ruc = this.contratoRecuperado.cont_ruc ?? '-';
+            const razonSocial = this.contratoRecuperado.cont_razonsocial ?? '-';
+            const representante = this.contratoRecuperado.infosri_nombrereplegal ?? '-';
+            const cedulaRep = this.contratoRecuperado.infosri_cedulareplegal ?? '-';
+            const actividad = this.contratoRecuperado.cont_actividadcomercial ?? '-';
+            const contactos = this.contratoRecuperado.cont_contactos ?? '-';
+            const email = this.contratoRecuperado.cont_correos ?? '-';
+            const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
             const plan = this.contratoRecuperado.planserv_nombre + '' + this.contratoRecuperado.planserv_numconsultas + ' al mes $' + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
-            const formaPago = this.contratoRecuperado.formaPago;
-            const lead = this.contratoRecuperado.lead;
-            const direccion = this.contratoRecuperado.cont_direccion;
+            const formaPago = this.contratoRecuperado.formaPago ?? '-';
+            const lead = this.contratoRecuperado.lead ?? '-';
+            const direccion = this.contratoRecuperado.cont_direccion ?? '-';
             const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
 
             Experto con calificación: ${calificacion}
