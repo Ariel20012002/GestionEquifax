@@ -2,17 +2,20 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormControl, Validators, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import{PersonaICU,clsPersona,cargaMasiva,ServicioI}from 'src/app/Modelos/response.interface';
+import{PersonaICU,clsPersona,cargaMasiva,ServicioI, clsTelefono, clsCorreo, clsAsignacion}from 'src/app/Modelos/response.interface';
 import * as XLSX from 'xlsx';
 import { ApiService } from 'src/app/service/api.service';
 import {
+  EMPTY,
   Observable,
   catchError,
   concatMap,
+  finalize,
   forkJoin,
   map,
   mergeMap,
   of,
+  tap,
   throwError,
 } from 'rxjs';
 import { Alertas } from 'src/app/Control/Alerts';
@@ -119,7 +122,10 @@ export class CargaComponent implements OnInit{
   ListaErroresXRow: any[] = [];
   headers!: any;
   entidad!:
-    | clsPersona;
+    | clsPersona
+    |clsCorreo
+    |clsTelefono
+    |clsAsignacion;
      LeerArchivo(event: any): void {
     //const file = event.target.files[0];
     const files = (event.target as HTMLInputElement).files;
@@ -297,6 +303,23 @@ export class CargaComponent implements OnInit{
             this.entidad = new clsPersona();
             this.banderaCartera = true;
           }
+          if ( valor=== '2') {
+            this.entidad = new clsTelefono();
+            //this.banderaCartera = true;
+          }
+           if ( valor=== '3') {
+            this.entidad = new clsCorreo();
+            //this.banderaCartera = true;
+          }
+          //  if ( valor=== '4') {
+          //   this.entidad = new clsPersona();
+          //   //this.banderaCartera = true;
+          // }
+           if ( valor=== '5') {
+            this.entidad = new clsAsignacion();
+            this.banderaCartera = true;
+          }
+          
           
     }
     async onCleanSelect()
@@ -447,6 +470,122 @@ export class CargaComponent implements OnInit{
         if ([2].includes(indiceInf)) {
           const esFechas = this.contieneSoloFecha(objeto);
           resultado[indiceInf] = esFechas;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        this.dataGood.push(row);
+      } else if (aux == 'Comprobar') {
+        this.banderaMenajeError = true;
+        this.dataBad.push(row);
+        const valuesArray = Object.values(resultado);
+        let messageBad = '';
+        for (let i = 0; i < valuesArray.length; i++) {
+          if (valuesArray[i] === false) {
+            messageBad += this.headers[i] + ' ' + i + ', ';
+          }
+        }
+        let message: string = 'Revise estas columnas: ' + messageBad;
+        const ultimaComaIndex = message.lastIndexOf(',');
+        if (ultimaComaIndex !== -1) {
+          message =
+            message.substring(0, ultimaComaIndex) +
+            '.' +
+            message.substring(ultimaComaIndex + 1);
+        }
+        let obj: any = { cedula: row[0], estado: false, mensaje: message };
+        this.ListaErroresXRow.push(obj);
+      }
+    }
+    if (this.itemFiles.value === '2') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([1,2].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        this.dataGood.push(row);
+      } else if (aux == 'Comprobar') {
+        this.banderaMenajeError = true;
+        this.dataBad.push(row);
+        const valuesArray = Object.values(resultado);
+        let messageBad = '';
+        for (let i = 0; i < valuesArray.length; i++) {
+          if (valuesArray[i] === false) {
+            messageBad += this.headers[i] + ' ' + i + ', ';
+          }
+        }
+        let message: string = 'Revise estas columnas: ' + messageBad;
+        const ultimaComaIndex = message.lastIndexOf(',');
+        if (ultimaComaIndex !== -1) {
+          message =
+            message.substring(0, ultimaComaIndex) +
+            '.' +
+            message.substring(ultimaComaIndex + 1);
+        }
+        let obj: any = { cedula: row[0], estado: false, mensaje: message };
+        this.ListaErroresXRow.push(obj);
+      }
+    }
+    if (this.itemFiles.value === '3') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([1].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+         if ([2].includes(indiceInf)) {
+          const esCorreo = this.contieneSoloCorreo(objeto);
+          resultado[indiceInf] = esCorreo;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        this.dataGood.push(row);
+      } else if (aux == 'Comprobar') {
+        this.banderaMenajeError = true;
+        this.dataBad.push(row);
+        const valuesArray = Object.values(resultado);
+        let messageBad = '';
+        for (let i = 0; i < valuesArray.length; i++) {
+          if (valuesArray[i] === false) {
+            messageBad += this.headers[i] + ' ' + i + ', ';
+          }
+        }
+        let message: string = 'Revise estas columnas: ' + messageBad;
+        const ultimaComaIndex = message.lastIndexOf(',');
+        if (ultimaComaIndex !== -1) {
+          message =
+            message.substring(0, ultimaComaIndex) +
+            '.' +
+            message.substring(ultimaComaIndex + 1);
+        }
+        let obj: any = { cedula: row[0], estado: false, mensaje: message };
+        this.ListaErroresXRow.push(obj);
+      }
+    }
+    if (this.itemFiles.value === '5') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([1].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+         if ([2].includes(indiceInf)) {
+          const esCorreo = this.contieneSoloLetras(objeto);
+          resultado[indiceInf] = esCorreo;
         }
       }
       let aux = this.todoCorrecto(resultado);
@@ -644,6 +783,37 @@ contieneSoloCelularesCorreo(valor: string | null): boolean {
         res = this.contieneSoloFecha(valor);
       }
     } //Para ClienteCartera
+    if (this.itemFiles.value === '2') {
+      if ([1,2].includes(posicion)) {
+        res = this.contieneSoloNumeros(valor);
+      }
+      if ([0].includes(posicion)) {
+        res = this.contieneSoloIdentificacion(valor);
+      }
+    } //Para ClienteCartera
+    if (this.itemFiles.value === '3') {
+      if ([1,].includes(posicion)) {
+        res = this.contieneSoloNumeros(valor);
+      }
+      if ([0].includes(posicion)) {
+        res = this.contieneSoloIdentificacion(valor);
+      }
+      if ([2].includes(posicion)) {
+        res = this.contieneSoloCorreo(valor);
+      }
+    } //Para ClienteCartera
+     if (this.itemFiles.value === '5') {
+      if ([1].includes(posicion)) {
+        res = this.contieneSoloNumeros(valor);
+      }
+      if ([0].includes(posicion)) {
+        res = this.contieneSoloIdentificacion(valor);
+      }
+      if ([2].includes(posicion)) {
+        res = this.contieneSoloLetras(valor);
+      }
+    } //Para ClienteCartera
+
     return res;
   }
 
@@ -1113,6 +1283,68 @@ async onLimpiar3() {
         resDesabilitarBoton = true;
       }
     }
+    if (this.itemFiles.value === '2') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([1,2].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        resDesabilitarBoton = false;
+      } else if (aux == 'Comprobar') {
+        resDesabilitarBoton = true;
+      }
+    }
+    if (this.itemFiles.value === '3') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([1].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+        if ([2].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloCorreo(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        resDesabilitarBoton = false;
+      } else if (aux == 'Comprobar') {
+        resDesabilitarBoton = true;
+      }
+    }
+    if (this.itemFiles.value === '5') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([1].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+        if ([2].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloLetras(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        resDesabilitarBoton = false;
+      } else if (aux == 'Comprobar') {
+        resDesabilitarBoton = true;
+      }
+    }
     return resDesabilitarBoton;
   }
   busquedaXFiltro() {
@@ -1189,6 +1421,7 @@ guardarMasiva()
 {
    this.CargaMasivaPost=[];
    let listaMantienen:any[]=[];
+   let listaDNoInsertados:any[]=[];
   /*****Agregar un for que recorra  la lista y aplicar esto */
   if(this.valorSelecEntidad==='1')
     {
@@ -1202,8 +1435,7 @@ guardarMasiva()
         per_idestadocivil: rowf[4] === '' ? null : rowf[4].toString(),
         per_fallecido: (rowf[5] === '' || rowf[5] === 'VACIO'||rowf[5] === 'vacio'||rowf[5] === ' ') ? null : rowf[5].toString(),
         per_esempresa:(rowf[6] === '' || rowf[6] === 'VACIO'||rowf[6] === 'vacio'||rowf[6] === ' ') ? null : rowf[6].toString(),
-        id_cartera: Number(this.filtroCartera.value),
-        id_gestor:this.Usuario.ges_id
+        serv_id: Number(this.filtroCartera.value)
       };
 
       this.CargaMasivaPost.push(ocD);
@@ -1211,74 +1443,328 @@ guardarMasiva()
     let om: cargaMasiva = {
       entidad: 'persona', listado: this.CargaMasivaPost
     };
-    let datosinsertados:number=0;
-    let datosactualizados:number=0;
-    let datosnoinsertados:number=0;
+    this.isLoading = true;
+      let datosinsertados:number=0;
+      let datosactualizados:number=0;
+      let datosnoinsertados:number=0;
     this.alerta.AlertaProcesadosBien('!Esperar por lo menos 1min , luego de este tiempo se podra apreciar las otras alertas informativas que saben aparecer cuando este proceso de carga finalice!!').then((result) => {
-      if (result) {
-        this.isLoading=true;
-        let listaDNoInsertados:any[]=[];
-        const start = performance.now();
-        this.api
-          .PostCargaMasiva(om)
-          .pipe(
-            map((tracks) => {
-              let cont: number = 0;
-              const exito = tracks['exito'];
-              if (exito == 1) {
-                for (const row of tracks['data']) {
-                  if (row['exito'] === 4) {
-                    listaMantienen.push(row);
-                  }
-                  if (row['exito'] === 3) {
-                    listaDNoInsertados=row['data'];
-                    datosnoinsertados=row['data'].length;
-                  }
-                  if (row['exito'] === 2) {
-                    datosactualizados=row['data'].length;
-                  }
-                  if (row['exito'] === 1) {
-                    datosinsertados=row['data'].length;
-                  }
-                  cont += 1;
-                }//fin del for
-                const end = performance.now();
-                const inSeconds = (end - start) / 1000;
-                const rounded = Number(inSeconds).toFixed(3);
-                console.log(rounded + ' en segundos');
-                /******************************************************************************/
-                const msg1M = 'Se han Mantenido  ' + listaMantienen.length + ' ' + 'datos';
-                const msg2M = 'Se han Actualizado ' + datosactualizados + ' ' + 'datos';
-                const msg3M = 'Se han Registrado ' + datosinsertados + ' ' + 'datos';
-                const msg4M = 'No se han Registrado ' + datosnoinsertados + ' ' + 'datos';
-                this.mostrar4Alertas(msg1M, msg2M, msg3M, msg4M);
-                if(listaDNoInsertados.length>0)
-                  {
-                    const wb = XLSX.utils.book_new();
-                    const wsTelefono = XLSX.utils.json_to_sheet(listaDNoInsertados);
-                    XLSX.utils.book_append_sheet(wb, wsTelefono, 'DatosInexistentes');
-                    XLSX.writeFile(wb, 'informeDatosInexistentes.xlsx');
-                  }
-                this.data.filter((elemento): any => {
-                  if (elemento[0] === tracks['data']['data']) {
-                    this.eliminarObjeto(elemento);
-                  }
-                });
-              } else {
-                this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-              }
-              this.isLoading = false;
+      if(result)
+        {
+                this.api.PostCargaMasiva(om).pipe(tap((res: CargaMasivaResponse) => {
+              if(res.exito===1)
+                {
+                  for (const row of res.data) 
+                    {
+                      if(row['exito']===4)
+                        {
+                          listaMantienen.push(row)
+                        }
+                        if(row['exito']===3)
+                        {
+                          listaDNoInsertados=row['data'];
+                          datosnoinsertados=row['data']; 
+                        }
+                        if(row['exito']===2)
+                        {
+                          datosactualizados=row['data'];
+                        }
+                        if(row['exito']===1)
+                        {
+                          datosinsertados=row['data'];
+                        }
+                    }//fin del for
+                       const msg1M = 'Se han Mantenido  ' + listaMantienen.length + ' ' + 'datos';
+                        const msg2M = 'Se han Actualizado ' + datosactualizados + ' ' + 'datos';
+                        const msg3M = 'Se han Registrado ' + datosinsertados + ' ' + 'datos';
+                        const msg4M = 'No se han Registrado ' + datosnoinsertados + ' ' + 'datos';
+                        this.mostrar4Alertas(msg1M, msg2M, msg3M, msg4M);
+                        if(listaDNoInsertados.length>0)
+                          {
+                            const wb = XLSX.utils.book_new();
+                            const wsTelefono = XLSX.utils.json_to_sheet(listaDNoInsertados);
+                            XLSX.utils.book_append_sheet(wb, wsTelefono, 'DatosInexistentes');
+                            XLSX.writeFile(wb, 'informeDatosInexistentes.xlsx');
+                          }      
+                }
+
+
+
+
+              
+              // aquí tu lógica de éxito
             }),
-            catchError((error) => {
-              this.alerta.ErrorEnLaOperacion();
-              throw new Error(error);
-            })
-          )
-          .subscribe();
-      }
+            catchError(err => {
+              // Evita propagar al interceptor si no quieres alerta global
+              console.error('PostCargaMasiva error:', err);
+              // Si quieres mostrar tu propia alerta, hazlo aquí:
+              // this.alerta.ErrorEnLaOperacion();
+              return EMPTY; // <- corta el stream sin reventar globalmente
+            }),
+            finalize(() => this.isLoading = false)
+          ).subscribe();
+          
+
+
+
+
+
+        }// fin del if
+
+
+
+
+
+
+
+
+
+
+    });
+
+
+    
+
+    // let datosinsertados:number=0;
+    // let datosactualizados:number=0;
+    // let datosnoinsertados:number=0;
+    
+ 
+   
+
+    }
+  if(this.valorSelecEntidad==='2')
+    {
+    for (const rowf of this.data) {
+      //const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+      let ocD: any = {
+        per_identificacion: rowf[0].toString(),
+        tiptelf_id:(rowf[1] === '' || rowf[1] === 'VACIO'||rowf[1] === 'vacio'||rowf[1] === ' ') ? null : Number(rowf[1].toString()),
+        telf_numero: rowf[2] === '' ? null : rowf[2].toString()
+      };
+
+      this.CargaMasivaPost.push(ocD);
+    }
+    let om: cargaMasiva = {
+      entidad: 'telefono', listado: this.CargaMasivaPost
+    };
+    this.isLoading = true;
+      let datosinsertados:number=0;
+      let datosactualizados:number=0;
+      let datosnoinsertados:number=0;
+    this.alerta.AlertaProcesadosBien('!Esperar por lo menos 1min , luego de este tiempo se podra apreciar las otras alertas informativas que saben aparecer cuando este proceso de carga finalice!!').then((result) => {
+      if(result)
+        {
+                this.api.PostCargaMasiva(om).pipe(tap((res: CargaMasivaResponse) => {
+              if(res.exito===1)
+                {
+                  for (const row of res.data) 
+                    {
+                      if(row['exito']===4)
+                        {
+                          listaMantienen.push(row)
+                        }
+                        if(row['exito']===3)
+                        {
+                          listaDNoInsertados=row['data'];
+                          datosnoinsertados=row['data']; 
+                        }
+                        if(row['exito']===2)
+                        {
+                          datosactualizados=row['data'];
+                        }
+                        if(row['exito']===1)
+                        {
+                          datosinsertados=row['data'];
+                        }
+                    }//fin del for
+                       const msg1M = 'Se han Mantenido  ' + listaMantienen.length + ' ' + 'datos';
+                        const msg2M = 'Se han Actualizado ' + datosactualizados + ' ' + 'datos';
+                        const msg3M = 'Se han Registrado ' + datosinsertados + ' ' + 'datos';
+                        const msg4M = 'No se han Registrado ' + datosnoinsertados + ' ' + 'datos';
+                        this.mostrar4Alertas(msg1M, msg2M, msg3M, msg4M);
+                        if(listaDNoInsertados.length>0)
+                          {
+                            const wb = XLSX.utils.book_new();
+                            const wsTelefono = XLSX.utils.json_to_sheet(listaDNoInsertados);
+                            XLSX.utils.book_append_sheet(wb, wsTelefono, 'DatosInexistentes');
+                            XLSX.writeFile(wb, 'informeDatosInexistentes.xlsx');
+                          }      
+                }
+
+
+
+
+              
+              // aquí tu lógica de éxito
+            }),
+            catchError(err => {
+              // Evita propagar al interceptor si no quieres alerta global
+              console.error('PostCargaMasiva error:', err);
+              // Si quieres mostrar tu propia alerta, hazlo aquí:
+              // this.alerta.ErrorEnLaOperacion();
+              return EMPTY; // <- corta el stream sin reventar globalmente
+            }),
+            finalize(() => this.isLoading = false)
+          ).subscribe();
+        }// fin del if
     });
     }
-  }
+    if(this.valorSelecEntidad==='3')
+    {
+    for (const rowf of this.data) {
+      //const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+      let ocD: any = {
+        per_identificacion: rowf[0].toString(),
+        corr_tip_id:(rowf[1] === '' || rowf[1] === 'VACIO'||rowf[1] === 'vacio'||rowf[1] === ' ') ? null : Number(rowf[1].toString()),
+        cor_mail: rowf[2] === '' ? null : rowf[2].toString()
+      };
+
+      this.CargaMasivaPost.push(ocD);
+    }
+    let om: cargaMasiva = {
+      entidad: 'correo', listado: this.CargaMasivaPost
+    };
+    this.isLoading = true;
+      let datosinsertados:number=0;
+      let datosactualizados:number=0;
+      let datosnoinsertados:number=0;
+    this.alerta.AlertaProcesadosBien('!Esperar por lo menos 1min , luego de este tiempo se podra apreciar las otras alertas informativas que saben aparecer cuando este proceso de carga finalice!!').then((result) => {
+      if(result)
+        {
+                this.api.PostCargaMasiva(om).pipe(tap((res: CargaMasivaResponse) => {
+              if(res.exito===1)
+                {
+                  for (const row of res.data) 
+                    {
+                      if(row['exito']===4)
+                        {
+                          listaMantienen.push(row)
+                        }
+                        if(row['exito']===3)
+                        {
+                          listaDNoInsertados=row['data'];
+                          datosnoinsertados=row['data']; 
+                        }
+                        if(row['exito']===2)
+                        {
+                          datosactualizados=row['data'];
+                        }
+                        if(row['exito']===1)
+                        {
+                          datosinsertados=row['data'];
+                        }
+                    }//fin del for
+                       const msg1M = 'Se han Mantenido  ' + listaMantienen.length + ' ' + 'datos';
+                        const msg2M = 'Se han Actualizado ' + datosactualizados + ' ' + 'datos';
+                        const msg3M = 'Se han Registrado ' + datosinsertados + ' ' + 'datos';
+                        const msg4M = 'No se han Registrado ' + datosnoinsertados + ' ' + 'datos';
+                        this.mostrar4Alertas(msg1M, msg2M, msg3M, msg4M);
+                        if(listaDNoInsertados.length>0)
+                          {
+                            const wb = XLSX.utils.book_new();
+                            const wsTelefono = XLSX.utils.json_to_sheet(listaDNoInsertados);
+                            XLSX.utils.book_append_sheet(wb, wsTelefono, 'DatosInexistentes');
+                            XLSX.writeFile(wb, 'informeDatosInexistentes.xlsx');
+                          }      
+                }
+
+
+
+
+              
+              // aquí tu lógica de éxito
+            }),
+            catchError(err => {
+              // Evita propagar al interceptor si no quieres alerta global
+              console.error('PostCargaMasiva error:', err);
+              // Si quieres mostrar tu propia alerta, hazlo aquí:
+              // this.alerta.ErrorEnLaOperacion();
+              return EMPTY; // <- corta el stream sin reventar globalmente
+            }),
+            finalize(() => this.isLoading = false)
+          ).subscribe();
+        }// fin del if
+    });
+    }
+    if(this.valorSelecEntidad==='5')
+    {
+    for (const rowf of this.data) {
+      //const minDate = new Date('1969-12-31').toISOString().split('T')[0];
+      let ocD: any = {
+        per_identificacion: rowf[0].toString(),
+        ges_idasignado:(rowf[1] === '' || rowf[1] === 'VACIO'||rowf[1] === 'vacio'||rowf[1] === ' ') ? this.Usuario.ges_id : Number(rowf[1].toString()),
+        serv_id: Number(this.filtroCartera.value),
+        pgs_observacion: rowf[2] === '' ? null : rowf[2].toString()
+      };
+
+      this.CargaMasivaPost.push(ocD);
+    }
+    let om: cargaMasiva = {
+      entidad: 'asignacion', listado: this.CargaMasivaPost
+    };
+    this.isLoading = true;
+      let datosinsertados:number=0;
+      let datosactualizados:number=0;
+      let datosnoinsertados:number=0;
+    this.alerta.AlertaProcesadosBien('!Esperar por lo menos 1min , luego de este tiempo se podra apreciar las otras alertas informativas que saben aparecer cuando este proceso de carga finalice!!').then((result) => {
+      if(result)
+        {
+                this.api.PostCargaMasiva(om).pipe(tap((res: CargaMasivaResponse) => {
+              if(res.exito===1)
+                {
+                  for (const row of res.data) 
+                    {
+                      if(row['exito']===4)
+                        {
+                          listaMantienen.push(row)
+                        }
+                        if(row['exito']===3)
+                        {
+                          listaDNoInsertados=row['data'];
+                          datosnoinsertados=row['data']; 
+                        }
+                        if(row['exito']===2)
+                        {
+                          datosactualizados=row['data'];
+                        }
+                        if(row['exito']===1)
+                        {
+                          datosinsertados=row['data'];
+                        }
+                    }//fin del for
+                       const msg1M = 'Se han Mantenido  ' + listaMantienen.length + ' ' + 'datos';
+                        const msg2M = 'Se han Actualizado ' + datosactualizados + ' ' + 'datos';
+                        const msg3M = 'Se han Registrado ' + datosinsertados + ' ' + 'datos';
+                        const msg4M = 'No se han Registrado ' + datosnoinsertados + ' ' + 'datos';
+                        this.mostrar4Alertas(msg1M, msg2M, msg3M, msg4M);
+                        if(listaDNoInsertados.length>0)
+                          {
+                            const wb = XLSX.utils.book_new();
+                            const wsTelefono = XLSX.utils.json_to_sheet(listaDNoInsertados);
+                            XLSX.utils.book_append_sheet(wb, wsTelefono, 'DatosInexistentes');
+                            XLSX.writeFile(wb, 'informeDatosInexistentes.xlsx');
+                          }      
+                }
+
+
+
+
+              
+              // aquí tu lógica de éxito
+            }),
+            catchError(err => {
+              // Evita propagar al interceptor si no quieres alerta global
+              console.error('PostCargaMasiva error:', err);
+              // Si quieres mostrar tu propia alerta, hazlo aquí:
+              // this.alerta.ErrorEnLaOperacion();
+              return EMPTY; // <- corta el stream sin reventar globalmente
+            }),
+            finalize(() => this.isLoading = false)
+          ).subscribe();
+        }// fin del if
+    });
+    }
+}
  
   
 
@@ -1287,3 +1773,9 @@ guardarMasiva()
 
 
 }
+interface CargaMasivaResponse {
+  exito: number;
+  mensaje: string;
+  data: any[]; // ajusta al shape real
+}
+

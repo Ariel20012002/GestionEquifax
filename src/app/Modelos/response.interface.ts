@@ -924,10 +924,22 @@ export interface cargarMasivaPersonaI
     per_esempresa:string
     serv_id:number
 }
+export interface cargaMasivaAsignacion
+{
+    per_identificacion:string;
+    serv_id:number;
+    ges_idasignado:number;
+    pgs_observacion:string;
+
+}
+
 export interface cargaMasiva {
   entidad: string;
   listado:
     | cargarMasivaPersonaI[]
+    |TelefonoICU[]
+    |CorreoICU[]
+    |cargaMasivaAsignacion[]
     
 }
 /*****************************INTERFACES PARA EL PROCESO DE CARGA DE DATOS************************************************ */
@@ -952,7 +964,6 @@ cor_mail:string
 }
 export interface AsignacionICU {
 per_identificacion:string;
-serv_id:number;
 ges_idasignado:number;
 pgs_observacion:string;
 }
@@ -975,6 +986,42 @@ export class clsPersona implements PersonaICU
     this.per_idestadocivil='1';
     this.per_fallecido='0';
     this.per_esempresa='';
+  }
+}
+export class clsTelefono implements TelefonoICU
+{
+  per_identificacion:string;
+  tiptelf_id:number;
+  telf_numero:string;
+  constructor()
+  {
+    this.per_identificacion='';
+    this.tiptelf_id=0;
+    this.telf_numero='';
+  }
+}
+export class clsCorreo implements CorreoICU
+{
+  per_identificacion:string;
+  corr_tip_id:number;
+  cor_mail:string
+  constructor()
+  {
+    this.per_identificacion='';
+    this.corr_tip_id=0;
+    this.cor_mail='';
+  }
+}
+export class clsAsignacion implements AsignacionICU
+{
+  per_identificacion:string;
+  ges_idasignado:number;
+  pgs_observacion:string;
+  constructor()
+  {
+    this.per_identificacion='';
+    this.ges_idasignado=0;
+    this.pgs_observacion='';
   }
 }
 
