@@ -131,7 +131,13 @@
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary w-100">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title"><strong>{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</strong></h3>
+                                                <h3 class="card-title">
+                                                    <strong>
+                                                    {{PersonaInf===null?'Datos Busqueda':
+                                                    PersonaInf.per_esempresa==='0'?'Datos Personales':
+                                                    PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}
+                                                    </strong>
+                                                </h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -615,14 +621,16 @@
                                                                                         [(ngModel)]="nc.contesta"></td>
                                                                                 <td><input type="email"
                                                                                         [(ngModel)]="nc.cor_mail"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm"
+                                                                                        style="width: 180px">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.corr_tip_id"
-                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()">
-                                                                                        <option [ngValue]=0 disabled
+                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
+                                                                                        style="width: 180px">
+                                                                                        <option [ngValue] = null disabled
                                                                                             selected>Seleccione
                                                                                             ...</option>
                                                                                         <option
@@ -740,15 +748,18 @@
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </td>
-                                                                                <td><input type="text"
+                                                                                <td>
+                                                                                    <input type="text"
                                                                                         [(ngModel)]="nc.dir_completa"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm"
+                                                                                        style="width: 180px">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.dir_tip_id"
-                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
+                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()"
+                                                                                        style="width: 180px">
                                                                                         <option [ngValue]="null"
                                                                                             disabled selected>Seleccione
                                                                                             ...</option>
@@ -823,9 +834,11 @@
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
-                                                                                <td><input type="text"
+                                                                                <td>
+                                                                                    <input type="text"
                                                                                         [(ngModel)]="nc.dir_observacion"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm"
+                                                                                        style="width: 180px">
                                                                                 </td>
                                                                             </tr>
 
@@ -931,7 +944,8 @@
                                                                                 <select
                                                                                     class="form-select form-select-sm"
                                                                                     [(ngModel)]="nc.tiptelf_id"
-                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
+                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()"
+                                                                                    style="width: 160px">
                                                                                     <option [ngValue]="null" disabled
                                                                                         selected>Seleccione
                                                                                         ...</option>
@@ -948,11 +962,13 @@
                                                                             </td>
                                                                             <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_numero"
-                                                                                    class="form-control form-control-sm">
+                                                                                    class="form-control form-control-sm"
+                                                                                    style="width: 180px">
                                                                             </td>
                                                                             <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_descripcion"
-                                                                                    class="form-control form-control-sm">
+                                                                                    class="form-control form-control-sm"
+                                                                                    style="width: 180px">
                                                                             </td>
                                                                             <td><input type="checkbox"
                                                                                     [(ngModel)]="nc.telf_predeterminado">
@@ -1090,7 +1106,7 @@
                                                                                                         Servicio:</strong>
                                                                                                     {{(PersonaInf?.per_esdesea
                                                                                                     ==
-                                                                                                    "0"||PersonaInf?.per_esdesea
+                                                                                                    "0"|| PersonaInf?.per_esdesea
                                                                                                     ==null )? "No" :
                                                                                                     "Si"}}
                                                                                                 </span>
@@ -1860,7 +1876,8 @@
                                                     'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
                                                     'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
                                                     'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
-                                                    && !['1'].includes(datos.per_escontgenerado)&&['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
+                                                    && !['1'].includes(datos.per_escontgenerado)
+                                                    && ['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>

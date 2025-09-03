@@ -1924,7 +1924,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BuscarInfPersona2(dato: any, tipo: number) {
@@ -3217,12 +3217,9 @@ onCantonChange(nc: any) {
           }),
         )
       .subscribe();
-    }
-    
-    
+    }  
   }
   
-
   ListarTipoS() {
     this.ListaEstado = [];
     this.api
@@ -3239,20 +3236,21 @@ onCantonChange(nc: any) {
       )
     .subscribe();
   }
-ListarServicioObjeto2(valor: number) {
-      this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
-        .pipe(
-          map(tracks => {
-            this.ListaSb = tracks['data'];
-            this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
-            console.log(this.ListaSb);
-          }),
-          catchError(error => {
-            this.alerta.ErrorAlRecuperarElementos();
-            throw error;
-          }),
-        )
-      .subscribe();  
+
+  ListarServicioObjeto2(valor: number) {
+    this.api.GetServicioFracionadoFiltro(valor.toString(), 9)
+      .pipe(
+        map(tracks => {
+          this.ListaSb = tracks['data'];
+          this.GestionLlamadaForms.get('gest_servicioTid').setValue(this.ListaSb[0].serv_id);
+          console.log(this.ListaSb);
+        }),
+        catchError(error => {
+          this.alerta.ErrorAlRecuperarElementos();
+          throw error;
+        }),
+      )
+    .subscribe();  
   }
 
   // ****************************************** METODOS PARA LLAMAR TELEFONOS, CORREOS y DIRECCION PARA CHECKS *****************************************************************
@@ -3475,7 +3473,7 @@ ListarServicioObjeto2(valor: number) {
 
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarServicio() {
@@ -3496,12 +3494,12 @@ ListarServicioObjeto2(valor: number) {
   servicioRecuperado: any;
   consultarServicioR(servicio: string, callback: (dato: any) => void) {
     this.api
-      .GetServicioFracionadoFiltro(servicio, 5)
-      .pipe(map((tracks) => tracks['data'][0]))
-      .subscribe((dato) => {
-        this.servicioRecuperado = dato;
-        callback(dato);
-      });
+    .GetServicioFracionadoFiltro(servicio, 5)
+    .pipe(map((tracks) => tracks['data'][0]))
+    .subscribe((dato) => {
+      this.servicioRecuperado = dato;
+      callback(dato);
+    });
   }
 
   ListarGDNG(num: number) {
@@ -3554,7 +3552,7 @@ ListarServicioObjeto2(valor: number) {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   idtipoServicio = 0;
@@ -3574,7 +3572,7 @@ ListarServicioObjeto2(valor: number) {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   NuevosCorreos: any[] = [];

@@ -17,11 +17,7 @@
     <section class="horizontal-center">
       <form [formGroup]="BuscarForms">
         <div class="card-header" style="background-color: var(--color-formulario-primario);">
-          <!-- <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="GetFiltrarElemento(BuscarForms.value)">
-                                    <i class="fa-solid fa-house"></i></button>
-
-                            </div> -->
+  
           <div class="row">
             <div class="col">
               <div class="row  justify-content-end">
@@ -148,8 +144,6 @@
       <div class="row">
         <div class="cards-wrap">
           <div class="card-body" style="background-color: var(--color-formulario-secundario);">
-
-
 
             <div class="row mt-3 g-2 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5"
               *ngIf="estadosConConteo?.length; else sinEstados">
