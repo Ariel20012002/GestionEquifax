@@ -1856,7 +1856,10 @@
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACIÓN', 'CONTRATO INGRESADO', 'NO CALIFICA', 'NO DESEA', '', 'CONTRATO GENERADO','VOLVER A LLAMAR'].includes(datos.estado_per)
+                                                    && ![null, 'NO DESEA', 'NO CONTESTA', 'SEGUIMIENTO', 
+                                                    'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
+                                                    'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
+                                                    'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
                                                     && !['1'].includes(datos.per_escontgenerado)&&['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">

@@ -256,9 +256,12 @@ export class GestionesComponent implements OnInit {
 
           if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'SUPERVISOR' || this.Rol == 'COORDINADOR' || this.Rol == 'AUXILIAR COORDINADOR') {
 
+            /*
             this.BuscarForms.patchValue({
               servicio: this.TodasServicios[this.TodasServicios.length - 1],
             });
+            */
+            this.GetFiltrarElemento(this.BuscarForms.value);
 
           } else {
             this.ListarElementos(1);
@@ -1375,6 +1378,28 @@ export class GestionesComponent implements OnInit {
 
   }
 
+  /*
+  CerrarAgregarEditarElementoContrato() {
+    const currentUrl = this.router.url;
+    let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let ges = this.route.snapshot.paramMap.get('ges');
+
+    if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else {
+      this.EncerarComponentes();
+      this.ListarElementos(1);
+      this.router.navigate(['/contratos/contratosgenerados']);
+      if (this.PaginaEstilo.trim() != '') {
+        this.EncerarComponentes();
+      } else {
+        this.EncerarComponentes();
+        this.ListarElementos(1);
+      }
+    }
+  }
+  */
   PersonaConsultaForms = new FormGroup({
     per_identificacion: new FormControl(''),
     per_nombrecompleto: new FormControl(''),
@@ -1447,7 +1472,7 @@ export class GestionesComponent implements OnInit {
         .subscribe();
     } else {
       this.api
-        .PostGestionarLlamada(datos)
+      .PostGestionarLlamada(datos)
         .pipe(
           map((tracks) => {
             const exito = tracks['exito'];
@@ -1472,8 +1497,42 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
+      .subscribe();
+      /*
+      if (datos.est_id == 7) {
+        this.api
+        .PostGestionarLlamada(datos)
+          .pipe(
+            map((tracks) => {
+              const exito = tracks['exito'];
+              if (exito == 1) {
+                this.CerrarAgregarEditarElementoContrato();
+                this.TextoFiltro.patchValue('');
+                console.log(this.TodasServicioList)
+                this.alerta.RegistroAgregado();
+              } else {
+                if (exito === 5) {
+                  this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
+                  this.ActDesControles(1);
+                } else {
+                  this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+                  this.ActDesControles(1);
+                }
+              }
+            }),
+            catchError((error) => {
+              this.alerta.ErrorEnLaOperacion();
+              this.ActDesControles(1);
+              throw new Error(error);
+            })
+          )
         .subscribe();
+      } else {
+       
+      }
+      */
     }
+
   }
 
   GuardarObjetoPersona(datos: any) {

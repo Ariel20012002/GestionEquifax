@@ -62,16 +62,19 @@ export class ContratosporgenerarComponent implements OnInit {
   ngOnInit(): void {
     this.ServiciosGestor();
 
-    if (this.Rol == 'ADMINISTRADOR') {
+    if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'COORDINADOR' || this.Rol == 'AUXILIAR COORDINADOR') {
 
+      /*
       this.BuscarForms.patchValue({
-        servicio: this.TodasServicios[this.TodasServicios.length - 3],
+        servicio: this.TodasServicios[this.TodasServicios.length - 1],
       });
-      
+      */
+      this.GetFiltrarElemento(this.BuscarForms.value);
 
     } else {
       this.ListarElementos(1);
     }
+
   }
 
   ServicioGestor: any[] = [];

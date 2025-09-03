@@ -737,7 +737,7 @@ export class ContratoComponent implements OnInit {
   }
 
   EliminarElemento(elemento: ContratoI) {
-    this.alerta.EliminarRegistro().then((confirmado) => {
+    this.alerta.EliminarRegistroContrato().then((confirmado) => {
       if (confirmado) {
         elemento.cont_dardebaja = '1';
         this.api.PutContrato(elemento).subscribe((x) => {

@@ -123,7 +123,7 @@ export class LoginComponent implements OnInit {
   showModal(mensaje: string) {
     Swal.fire({
       title: mensaje,
-      text: '¿Desea Remplazarla?',
+      text: '¿Desea Reemplazar?',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
