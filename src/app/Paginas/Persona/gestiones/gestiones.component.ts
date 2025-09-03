@@ -747,7 +747,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -2225,7 +2225,7 @@ export class GestionesComponent implements OnInit {
           this.TipoCorreoList = tracks['data'];
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GuardarObjetoCorreo(datos: any) {
@@ -3033,28 +3033,28 @@ export class GestionesComponent implements OnInit {
   }
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - DIRECCION - AGREGAR  ////////////////////////////////////////////////
-// Flags de carga simples (si quieres por-fila, puedes moverlos dentro del objeto nc)
-paisLoading = false;
-provLoading = false;
-cantLoading = false;
-parrLoading = false;
+  // Flags de carga simples (si quieres por-fila, puedes moverlos dentro del objeto nc)
+  paisLoading = false;
+  provLoading = false;
+  cantLoading = false;
+  parrLoading = false;
 
-// Listas (ya las tienes; las dejo aquí por claridad)
-PaisList2: any[] = [];
-ProvinciaList2: any[] = [];
-CantonList2: any[] = [];
-ParroquiaList2: any[] = [];
+  // Listas (ya las tienes; las dejo aquí por claridad)
+  PaisList2: any[] = [];
+  ProvinciaList2: any[] = [];
+  CantonList2: any[] = [];
+  ParroquiaList2: any[] = [];
 
-// Util: normaliza a string si la API lo necesita
-private toStr(id: any): string {
-  return id != null ? String(id) : '';
-}
+  // Util: normaliza a string si la API lo necesita
+  private toStr(id: any): string {
+    return id != null ? String(id) : '';
+  }
 
-// Carga Países (igual a tu ListarPais2, solo con flag)
-ListarPais2() {
-  this.paisLoading = true;
-  this.PaisList2 = [];
-  this.api.GetPaisFracionado(this.FraccionDatos, this.RangoDatos)
+  // Carga Países (igual a tu ListarPais2, solo con flag)
+  ListarPais2() {
+    this.paisLoading = true;
+    this.PaisList2 = [];
+    this.api.GetPaisFracionado(this.FraccionDatos, this.RangoDatos)
     .pipe(
       map(tracks => {
         this.PaisList2 = tracks['data'] || [];
@@ -3067,72 +3067,72 @@ ListarPais2() {
     .subscribe({
       complete: () => this.paisLoading = false
     });
-}
+  }
 
-// Carga Provincias por país
-private cargarProvincias(pais_id: string) {
-  this.provLoading = true;
-  this.ProvinciaList2 = [];
-  this.api.GetProvinciaFracionadoFiltro(this.toStr(pais_id), 9)
+  // Carga Provincias por país
+  private cargarProvincias(pais_id: string) {
+    this.provLoading = true;
+    this.ProvinciaList2 = [];
+    this.api.GetProvinciaFracionadoFiltro(this.toStr(pais_id), 9)
     .pipe(map(tracks => this.ProvinciaList2 = tracks['data'] || []))
     .subscribe({
       complete: () => this.provLoading = false
     });
-}
+  }
 
-// Carga Cantones por provincia
-private cargarCantones(pro_id: string) {
-  this.cantLoading = true;
-  this.CantonList2 = [];
-  this.api.GetCantonFracionadoFiltro(this.toStr(pro_id), 9)
+  // Carga Cantones por provincia
+  private cargarCantones(pro_id: string) {
+    this.cantLoading = true;
+    this.CantonList2 = [];
+    this.api.GetCantonFracionadoFiltro(this.toStr(pro_id), 9)
     .pipe(map(tracks => this.CantonList2 = tracks['data'] || []))
     .subscribe({
       complete: () => this.cantLoading = false
     });
-}
+  }
 
-// Carga Parroquias por cantón
-private cargarParroquias(cant_id: string) {
-  this.parrLoading = true;
-  this.ParroquiaList2 = [];
-  this.api.GetParroquiaFracionadoFiltro(this.toStr(cant_id), 9)
+  // Carga Parroquias por cantón
+  private cargarParroquias(cant_id: string) {
+    this.parrLoading = true;
+    this.ParroquiaList2 = [];
+    this.api.GetParroquiaFracionadoFiltro(this.toStr(cant_id), 9)
     .pipe(map(tracks => this.ParroquiaList2 = tracks['data'] || []))
     .subscribe({
       complete: () => this.parrLoading = false
     });
-}
-
-// Encadenadores (se llaman desde (ngModelChange))
-onPaisChange(nc: any) {
-  // limpiar descendientes
-  nc.pro_id = null;
-  nc.cant_id = null;
-  nc.parr_id = null;
-  this.ProvinciaList2 = [];
-  this.CantonList2 = [];
-  this.ParroquiaList2 = [];
-  if (nc.pais_id) {
-    this.cargarProvincias(nc.pais_id);
   }
-}
 
-onProvinciaChange(nc: any) {
-  nc.cant_id = null;
-  nc.parr_id = null;
-  this.CantonList2 = [];
-  this.ParroquiaList2 = [];
-  if (nc.pro_id) {
-    this.cargarCantones(nc.pro_id);
+  // Encadenadores (se llaman desde (ngModelChange))
+  onPaisChange(nc: any) {
+    // limpiar descendientes
+    nc.pro_id = null;
+    nc.cant_id = null;
+    nc.parr_id = null;
+    this.ProvinciaList2 = [];
+    this.CantonList2 = [];
+    this.ParroquiaList2 = [];
+    if (nc.pais_id) {
+      this.cargarProvincias(nc.pais_id);
+    }
   }
-}
 
-onCantonChange(nc: any) {
-  nc.parr_id = null;
-  this.ParroquiaList2 = [];
-  if (nc.cant_id) {
-    this.cargarParroquias(nc.cant_id);
+  onProvinciaChange(nc: any) {
+    nc.cant_id = null;
+    nc.parr_id = null;
+    this.CantonList2 = [];
+    this.ParroquiaList2 = [];
+    if (nc.pro_id) {
+      this.cargarCantones(nc.pro_id);
+    }
   }
-}
+
+  onCantonChange(nc: any) {
+    nc.parr_id = null;
+    this.ParroquiaList2 = [];
+    if (nc.cant_id) {
+      this.cargarParroquias(nc.cant_id);
+    }
+  }
 
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - COMBOBOX DE GESTIÓN  ////////////////////////////////////////////////
   tipoGestionList: Tipo_GestionI[] = [];
@@ -3158,7 +3158,7 @@ onCantonChange(nc: any) {
           this.medioContactadoList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   actividadComercialList: Actividad_ComercialI[] = [];

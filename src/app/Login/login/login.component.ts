@@ -13,13 +13,14 @@ import Swal from 'sweetalert2';
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
-   providers: [
+  providers: [
     {
       provide: CarouselConfig,
       useValue: { interval: 1500, noPause: true, showIndicators: true },
     },
   ],
 })
+
 export class LoginComponent implements OnInit {
   constructor(
     private api: ApiService,
