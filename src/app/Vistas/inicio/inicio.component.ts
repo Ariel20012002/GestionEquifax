@@ -122,7 +122,7 @@ export class InicioComponent implements OnInit {
           return this.ListaEstadosRecuperados;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // Menu: ResultadoMenuI[] = this.permisos.menu;
@@ -136,7 +136,7 @@ export class InicioComponent implements OnInit {
   loading: boolean = false;
 
 
-  ///////////////////////////////////////   ANIMACION IMAGEN    //////////////////////////////////////////////////
+  /////////////////////////////////////// ANIMACION IMAGEN //////////////////////////////////////////////////
   imageUrls: string[] = [
     // 'home0.gif',
     // 'home1.gif',
@@ -303,12 +303,11 @@ export class InicioComponent implements OnInit {
       nombres_persona: ('0'),
       servicio: datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
       gestor: datos.gestor,
-      estado: (datos.nombres_persona == '0' ? 0: Number(datos.estado)),
-      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate(): datos.fecha_inicial,
-      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate(): datos.fecha_final,
+      estado: (datos.nombres_persona == 0? 0: Number(datos.estado)),
+      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
+      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
       ultima_gestion: '1',
     };
-
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
     this.loading = true;
@@ -421,7 +420,7 @@ export class InicioComponent implements OnInit {
     const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
     return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
   }
-
+  
   buscarGestiones(est_id: number) {
     console.log(est_id);
     this.buscarXEstado(String(est_id));
@@ -467,7 +466,7 @@ export class InicioComponent implements OnInit {
     if(valor > 0)
     {
       this.GetFiltrarElemento(this.BuscarForms.value);
-    }   
+    }
   }
 
   ListaGestores: GestorI[] = [];
@@ -515,7 +514,6 @@ export class InicioComponent implements OnInit {
     this.ListaGestionXEstados = [];
     this.loading = true;
     this.DatosTemporalesBusqueda = [];
-
     this.api
       .GetGestionFracionadoMensual(filtro)
       .pipe(
@@ -538,7 +536,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   BtnNextUser(rango?: number) {
@@ -579,7 +577,6 @@ export class InicioComponent implements OnInit {
     event?.stopPropagation();
     console.log('hola' + ruc);
   }
-
   ListaGestionar: any[] = [];
   banderaSinGestion: string = '';
 
@@ -654,7 +651,6 @@ export class InicioComponent implements OnInit {
       )
     .subscribe();
   }
-
 }
 
 type IconCfg = { color: string; icon: string };

@@ -17,7 +17,7 @@
     <section class="horizontal-center">
       <form [formGroup]="BuscarForms">
         <div class="card-header" style="background-color: var(--color-formulario-primario);">
-  
+   
           <div class="row">
             <div class="col">
               <div class="row  justify-content-end">
@@ -29,7 +29,7 @@
                       aria-controls="MasParametrosBusqueda" ngbTooltip="Filtro de Búsqueda">
                       <i class="bi bi-funnel"></i>
                     </button>
-                    <button class="btnHome ml-2" type="button" (click)="ListarElementos(1)"
+                    <button class="btnHome ml-2" type="button" (click)="ResetBuscarForms(); ListarElementos(1)"
                       ngbTooltip="Listar Gestiones">
                       <i class="fa-solid fa-house"></i>
                     </button>
