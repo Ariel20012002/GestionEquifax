@@ -300,7 +300,9 @@ export class GestionesComponent implements OnInit {
   }
 
   ListaEstadosRecuperados: any[] = [];
+  ListaEstadosRecuperadosAutomatico: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
+  DatosTemporalesBusquedaMAutomatico: any[] = [];
 
   ListadoEstados(
     detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
@@ -311,8 +313,12 @@ export class GestionesComponent implements OnInit {
     this.Estados.ListarElementos(0, 0)
       .pipe(
         map((resp: any) => {
-          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string }> =
+
+          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string; }> =
             Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string; est_nivel?: string; }> =
+          //   Array.isArray(resp) ? resp : (resp?.data ?? []);
 
           // Indices por ID (numéricos)
           const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
@@ -327,12 +333,54 @@ export class GestionesComponent implements OnInit {
             const det = detById.get(id);
             return {
               est_id: id,
-              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
+              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? '',
+              //est_nivel: d.est_nivel ?? ''
             };
           });
           // (si necesitas la copia temporal)
           this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
           return this.ListaEstadosRecuperados;
+        })
+      )
+    .subscribe();
+  }
+
+  ListadoEstadosAutomaticoContrato(
+    detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
+  ) {
+    // Limpia listas
+    this.ListaEstadosRecuperadosAutomatico = [];
+    this.DatosTemporalesBusquedaMAutomatico = [];
+    this.Estados.ListarElementos(0, 0)
+      .pipe(
+        map((resp: any) => {
+
+          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string; }> =
+            Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string; est_nivel?: string; }> =
+          //   Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // Indices por ID (numéricos)
+          const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
+          const detById = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
+
+          // SOLO los estados cuyo est_id esté en 'detalle'
+          const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
+
+          // Mapea manteniendo la descripción del catálogo y los datos del detalle
+          this.ListaEstadosRecuperadosAutomatico = base.map(d => {
+            const id = Number(d.est_id);
+            const det = detById.get(id);
+            return {
+              est_id: id,
+              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? '',
+              //est_nivel: d.est_nivel ?? ''
+            };
+          });
+          // (si necesitas la copia temporal)
+          this.DatosTemporalesBusquedaMAutomatico = this.ListaEstadosRecuperadosAutomatico.map(x => ({ ...x }));
+          return this.ListaEstadosRecuperadosAutomatico;
         })
       )
     .subscribe();
@@ -1528,7 +1576,7 @@ export class GestionesComponent implements OnInit {
           )
         .subscribe();
       } else {
-       
+      
       }
       */
     }
@@ -1745,7 +1793,7 @@ export class GestionesComponent implements OnInit {
       gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
       gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
       gest_tipoplan: datos.gest_tipoplan ?? '',
-      gest_hora_volver_llamar:datos.gest_hora_volver_llamar,
+      gest_hora_volver_llamar: datos.gest_hora_volver_llamar ?? '',
     });
     console.log(this.GestionLlamadaForms.value);
 
@@ -1768,6 +1816,7 @@ export class GestionesComponent implements OnInit {
       this.ActDesControles(1);
     }
 
+    /*
     const existe = this.ListaEstadosRecuperados.some(e => e.ests_id === datos.est_id);
   
     if (existe) { 
@@ -1775,7 +1824,16 @@ export class GestionesComponent implements OnInit {
     } else {
       this.volverALlamarEstados();
     }
-
+    */
+  
+    const existe = this.ListaEstadosRecuperadosAutomatico.some(e => e.ests_id === datos.est_id);
+  
+    if (existe) { 
+      
+    } else {
+      this. volverALlamarEstadosContrato();
+    }
+  
     if (datos.gest_llam_contactos) {
       const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
       this.ListaTelefonos.forEach(t => {
@@ -1789,9 +1847,6 @@ export class GestionesComponent implements OnInit {
         c.selected = correosSeleccionados.includes(c.cor_mail);
       });
     }
-
-    // this.ActualizarTelefonosSeleccionados();
-    // this.ActualizarCorreosSeleccionados();
 
     if (this.ListaTelefonos?.length) this.ActualizarTelefonosSeleccionados();
     if (this.ListaCorreos?.length) this.ActualizarCorreosSeleccionados();
@@ -1821,6 +1876,7 @@ export class GestionesComponent implements OnInit {
 
   // ****************************************** INFORMACION DEL CLIENTE (PERSONA)  *****************************************************************
   PersonaInf: PersonaI | null = null;
+  EstadoInf!: EstadoI | null;
   ServicioInf!: ServicioI | null;
   TipoVistaInfPersona: number = 0;
   AsignacionInf!: Persona_Gestor_ServicioI | null;
@@ -2007,10 +2063,20 @@ export class GestionesComponent implements OnInit {
     .subscribe();
   }
 
+  volverALlamarEstadosContrato() {
+    this.Estados.ListarElementos(0, 0)
+      .pipe(
+        map((resp: any) => {
+          this.ListaEstadosRecuperadosAutomatico = resp;
+        })
+      )
+    .subscribe();
+  }
+
   tipoS: number;
   obtenerTipoServicio(servicio: number) {
     this.api.GetServicioFracionadoFiltro(servicio.toString(), 5)
-      .pipe(
+      .pipe( 
         map((tracks) => {
           const datos = tracks['data'];
           if (!datos) {

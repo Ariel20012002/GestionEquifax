@@ -1130,7 +1130,7 @@
                                                                             </div>
                                                                             <div class="card-footer"
                                                                                 style="max-height: 50px;"
-                                                                                *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
+                                                                                *ngIf="TipoVistaInfPersona == 0 
                                                                                     && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACIÓN'
                                                                                     && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
@@ -1164,12 +1164,11 @@
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <br>
-                                                                                    <div
-                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                        *ngIf="PersonaInf.per_escontgenerado == null && PersonaInf.per_escontgenerado != '0'">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
-                                                                                                <small>*
-                                                                                                </small><strong>Estado:</strong>
+                                                                                                <small>*</small><strong>Estado:</strong>
                                                                                             </span>
                                                                                             <select
                                                                                                 style="height: 35px;"
@@ -1194,10 +1193,50 @@
                                                                                             <Section>
                                                                                                 <div class="error-message"
                                                                                                     *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required') 
-                                                                                                && GestionLlamadaForms.get('est_id')?.touched">
+                                                                                                    && GestionLlamadaForms.get('est_id')?.touched">
                                                                                                     <span
                                                                                                         style="color: brown;">*Campo
-                                                                                                        obligatorio.</span>
+                                                                                                        obligatorio.
+                                                                                                    </span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                        *ngIf="PersonaInf.per_escontgenerado == '1'">
+                                                                                        <div class="form-group">
+                                                                                            <span title="Estado">
+                                                                                                <small>*</small><strong>Estado:</strong>
+                                                                                            </span>
+                                                                                            <select
+                                                                                                style="height: 35px;"
+                                                                                                class="form-select"
+                                                                                                formControlName="est_id"
+                                                                                                (change)="SeleccionarControlesActivar()"
+                                                                                                style="height: 40px; pointer-events: none; background-color: #e9ecef;">
+                                                                                                <option value=""
+                                                                                                    disabled selected>
+                                                                                                    Seleccione ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngIf="ListaEstadosRecuperadosAutomatico.length == 0"
+                                                                                                    disabled>Cargando
+                                                                                                    ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngFor="let s of ListaEstadosRecuperadosAutomatico"
+                                                                                                    [value]="s.est_id">
+                                                                                                    {{s.est_descripcion}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                            <Section>
+                                                                                                <div class="error-message"
+                                                                                                    *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required') 
+                                                                                                    && GestionLlamadaForms.get('est_id')?.touched">
+                                                                                                    <span
+                                                                                                        style="color: brown;">*Campo
+                                                                                                        obligatorio.
+                                                                                                    </span>
                                                                                                 </div>
                                                                                             </Section>
                                                                                         </div>

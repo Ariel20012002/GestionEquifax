@@ -506,10 +506,11 @@ export class InicioComponent implements OnInit {
       servicio: this.TodasServicios,
       gestor: datos.gestor,
       estado: datos.estado,
-      fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
-      fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
+      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
+      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
       ultima_gestion: '1',
     };
+
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestionXEstados = [];
     this.loading = true;
@@ -536,7 +537,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BtnNextUser(rango?: number) {
