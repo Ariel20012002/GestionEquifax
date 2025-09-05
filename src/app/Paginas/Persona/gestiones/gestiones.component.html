@@ -2889,33 +2889,31 @@
                                     <th>Estado</th>
                                     <th>Nombre Comercial</th>
                                     <th>Representante Legal</th>
-                                    <th>Calificacion</th>
-                                    <th>Puntaje</th>
-                                    <th>Detalle Plan</th>
+                                    <th>Calificador</th>
+                                    <th>Medio Contactado</th>
+                                    <th>Tipo. Gestion</th>
+                                    <th>Detalle Gestion</th>
                                     <th>Fec. Volver a Llamar</th>
-                                    <th>Contesta</th>
-                                    <th>Califica</th>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of ListaGestionesAnt; let i = index">
                                         <td>{{InicioPaginacion + i +1}}</td>
                                         <td>{{fechas.fechaCortaAbtF1(datos.gest_llam_fecha_gestion)}}</td>
                                         <td>{{datos.gest_nombres}}</td>
-                                        <td>{{datos.cli_con_id}}</td>
+                                        <td>{{datos.cli_con_id===0?'-':datos.cli_con_id}}</td>
                                         <td>{{datos.per_identificacion}}</td>
                                         <td><small>{{datos.per_nombrecompleto}}</small></td>
                                         <td><small>{{datos.servicio}}</small></td>
                                         <td><small>{{datos.estado}}</small></td>
                                         <td><small>{{datos.gest_nombrecomercial}}</small></td>
-                                        <td><small>{{datos.gest_nombrereplegal}}</small></td>
+                                        <td><small>{{datos.gest_nombrereplegal===null?"-":datos.gest_nombrereplegal}}</small></td>
                                         <td><small>{{datos.calificacion}}</small></td>
-                                        <td><small>{{datos.gest_score}}</small></td>
+                                        <td><small>{{datos.med_contactado}}</small></td>
+                                        <td><small>{{datos.tip_gestion}}</small></td>
                                         <td><small>{{datos.gest_detalle}}</small></td>
                                         <td><small>{{datos.gest_llam_fecha_volverallamar ==
-                                                null ? "" :
+                                                null ? "-" :
                                                 fechas.fechaCortaAbt(datos.gest_llam_fecha_volverallamar)}}</small></td>
-                                        <td><small>{{datos.gest_contesta == 1 ? "Si" : "No"}}</small></td>
-                                        <td><small>{{datos.gest_califica == 1 ? "Si" : "No"}}</small></td>
                                     </tr>
                                 </tbody>
                             </small>

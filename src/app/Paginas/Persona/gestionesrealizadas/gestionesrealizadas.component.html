@@ -255,7 +255,7 @@
                                         <th>{{datos.Gestion.gest_id}}</th>
                                         <th>{{datos.Gestion.Persona.per_identificacion}}</th>
                                         <th>{{datos.Gestion.Persona.per_nombrecompleto}}</th>     
-                                        <th>{{datos.Gestion.cli_con_id===null?'':datos.Gestion.cli_con_id}}</th>
+                                        <th>{{datos.Gestion.cli_con_id===null?'-':datos.Gestion.cli_con_id}}</th>
                                         <th>{{datos.Gestion.gest_nombrecomercial}}</th>
                                         <th>{{datos.Gestion.Gestor.ges_nombres+' '+datos.Gestion.Gestor.ges_apellidos}}   
                                         <th>{{datos.Servicio}}</th> 
@@ -263,7 +263,7 @@
                                         <th>{{datos.Gestion.gest_detalle}}</th>
                                         <th>{{datos.Gestion.gest_volverallamar == '1' ? 'Si' : 'No'}}</th>
                                         <th>{{datos.Gestion.gest_llam_fecha_volverallamar ==
-                                            null?null:Fechas.fechaCortaAbt(datos.Gestion.gest_llam_fecha_volverallamar)}}
+                                            null?'-':Fechas.fechaCortaAbt(datos.Gestion.gest_llam_fecha_volverallamar)}}
                                         </th>
                                         <th>{{datos.Gestion.gest_llam_fecha_gestion==null?null:Fechas.fechaCortaAbt(datos.Gestion.gest_llam_fecha_gestion)}}</th>
                                         <th>{{datos.Asignado}}</th>
