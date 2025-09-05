@@ -10,34 +10,35 @@ import { ApiService } from '../service/api.service';
 })
 export class Estados {
     constructor(
-        private api: ApiService,
-        private alerta: Alertas,
-        public fechas: Fechas
+      private api: ApiService,
+      private alerta: Alertas,
+      public fechas: Fechas
     ) {}
 
     ListarElementos(fraccion: number, rango: number) {
-    return this.api.GetEstadoFracionado(fraccion, rango).pipe(
-      map((tracks) => {
-        let exito = tracks['exito'];
-        let datos = tracks['data'];
-        let mensaje = tracks['mensaje'];
-        if (exito == '1') {
-          if (Array.isArray(datos) && datos.length > 0 || typeof datos === 'object' && datos !== null) {
-            return datos;
+      return this.api.GetEstadoFracionado(fraccion, rango).pipe(
+        map((tracks) => {
+          let exito = tracks['exito'];
+          let datos = tracks['data'];
+          let mensaje = tracks['mensaje'];
+          if (exito == '1') {
+            if (Array.isArray(datos) && datos.length > 0 || typeof datos === 'object' && datos !== null) {
+              return datos;
+            } else {
+              this.alerta.NoExistenDatos();
+              return [];
+            }
           } else {
-            this.alerta.NoExistenDatos();
+            this.alerta.ErrorEnLaPeticion(mensaje);
             return [];
           }
-        } else {
-          this.alerta.ErrorEnLaPeticion(mensaje);
-          return [];
+        }),
+        catchError((error) => {
+          console.log(error.status);
+          throw this.alerta.ErrorAlRecuperarElementos();
+          // throw new Error(error);
         }
-      }),
-      catchError((error) => {
-        console.log(error.status);
-        throw this.alerta.ErrorAlRecuperarElementos();
-        // throw new Error(error);
-      })
+      )
     );
   }
 }

@@ -41,18 +41,18 @@ export class InicioComponent implements OnInit {
     private route: ActivatedRoute,
     private Estados: Estados
   ) { }
+
   PaginaActual: any;
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
 
-
   valor: any[] = [];
   ListaEstadosRecuperados: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
+
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
     let val = this.route.snapshot.paramMap.get('val');
-
     this.PaginaActual = this.P_Acceso.checkLocal('inicio');
 
     if (id == null && val == null) {
@@ -64,12 +64,14 @@ export class InicioComponent implements OnInit {
         Servicio: val,
       };
     }
+
     this.ListarEstado();
     this.ServiciosGestor();
-     this.ListarElementos(1);
+    this.ListarElementos(1);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.llamarSinGestionar2();
   }
+
   cargarEstadosXRol(valor: string) {
     this.api
       .GetRolEstadosFracionadoFiltro(valor, 1)
@@ -86,6 +88,7 @@ export class InicioComponent implements OnInit {
       )
       .subscribe();
   }
+
   ListadoEstados(
     detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
   ) {
@@ -119,8 +122,9 @@ export class InicioComponent implements OnInit {
           return this.ListaEstadosRecuperados;
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   // Menu: ResultadoMenuI[] = this.permisos.menu;
   // PaginaActual2: ResultadoMenuI = this.Menu.find((elemento) => {
   //   return elemento.men_url === 'gestionesrealizadas';
@@ -132,7 +136,7 @@ export class InicioComponent implements OnInit {
   loading: boolean = false;
 
 
-  ///////////////////////////////////////   ANIMACION IMAGEN    //////////////////////////////////////////////////
+  /////////////////////////////////////// ANIMACION IMAGEN //////////////////////////////////////////////////
   imageUrls: string[] = [
     // 'home0.gif',
     // 'home1.gif',
@@ -159,6 +163,7 @@ export class InicioComponent implements OnInit {
     'home22.gif',
     'home23.gif',
   ];
+
   randomImageUrl: string = '';
   ServicioGestor: any[] = [];
   TodasServicios: number[] = [];
@@ -173,7 +178,6 @@ export class InicioComponent implements OnInit {
   onDateSelection(date: NgbDateStruct) {
     console.log('Selected date:', date);
   }
-
 
   selectToday() {
     const today = new Date();
@@ -198,7 +202,7 @@ export class InicioComponent implements OnInit {
     return series;
   }
 
-  ///////////////////////////////////////  BARRA FILTROS      //////////////////////////////////////////////////
+  /////////////////////////////////////// BARRA FILTROS //////////////////////////////////////////////////
   BuscarForms = new FormGroup({
     gestor: new FormControl('0', Validators.required),
     estado: new FormControl('0', Validators.required),
@@ -207,11 +211,12 @@ export class InicioComponent implements OnInit {
     fecha_final: new FormControl('', Validators.required),
     todas: new FormControl(false, Validators.required),
   });
+
   ResetBuscarForms() {
     this.BuscarForms.reset({
       gestor: '0',
       estado: '0',
-      servicio:0,
+      servicio: 0,
       fecha_inicial: '',
       fecha_final: '',
       todas: false,
@@ -219,8 +224,8 @@ export class InicioComponent implements OnInit {
     this.ListaGestionXEstados=[];
     this.ListaGestion = [];
     this.GetFiltrarElemento(this.BuscarForms.value);
-
   }
+
   // ****************************************** PAGINACION *****************************************************************
   DatosCargaMasiva!: any[];
   DatosTemporales: any[] = [];
@@ -228,6 +233,7 @@ export class InicioComponent implements OnInit {
   RangoPaginacion: number = 0;
   InicioPaginacion: number = 0;
   FinalPaginacion: number = 0;
+
   EncerarVariablesPaginacion() {
     this.ContadorDatos = 0;
     this.RangoPaginacion = 0;
@@ -254,6 +260,7 @@ export class InicioComponent implements OnInit {
       );
     }
   }
+
   ServiciosGestor() {
     for (let datos of this.Servicio) {
       let servicio: any = {
@@ -267,10 +274,8 @@ export class InicioComponent implements OnInit {
     }
   }
 
-
   // ****************************************** ADMINISTRADORES  *****************************************************************
   ServicioSelect: string = '';
-
   // InicioDatosAdmin: any | null = null;
 
   EncerarVariables() {
@@ -284,11 +289,13 @@ export class InicioComponent implements OnInit {
       this.router.navigate(['/inicio']);
     }
   }
+
   ListaGestion: any[] = [];
   ListaGestionXEstados: any[] = [];
   DatosTemporalesBusqueda: any[] = [];
   FraccionDatos: number = 0;
   ContadorDatosGeneral: number = 0;
+
   GetFiltrarElemento(datos: any) {
     let filtro: FiltroGestion = {
       tipo: 1,
@@ -296,9 +303,9 @@ export class InicioComponent implements OnInit {
       nombres_persona: ('0'),
       servicio: datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
       gestor: datos.gestor,
-      estado: (datos.nombres_persona == '0'? 0: Number(datos.estado)),
-      fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
-      fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
+      estado: (datos.estado == 0? 0: Number(datos.estado)),
+      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
+      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
       ultima_gestion: '1',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
@@ -326,7 +333,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListaEstado: EstadoI[] = [];
@@ -345,8 +352,9 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   estadosConConteo: Array<EstadoI & { cantidad: number }> = [];
 
   buildEstadosConConteo() {
@@ -361,7 +369,7 @@ export class InicioComponent implements OnInit {
 
     // 2) Proyecta el catálogo de estados con su cantidad
     this.estadosConConteo = (this.ListaEstadosRecuperados ?? []).map(e => {
-      let cantidad = counts.get(Number(e.est_id)) ?? 0;
+    let cantidad = counts.get(Number(e.est_id)) ?? 0;
 
       // 👇 Validar si es "SIN GESTIONAR"
       if (e.est_descripcion === 'SIN GESTIONAR') {
@@ -412,11 +420,12 @@ export class InicioComponent implements OnInit {
     const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
     return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
   }
+  
   buscarGestiones(est_id: number) {
     console.log(est_id);
     this.buscarXEstado(String(est_id));
-
   }
+
   estado!: EstadoI;
   buscarXEstado(valor: string) {
     this.ListarEstado();
@@ -449,17 +458,18 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
-  ListarElementos(valor:number)
+
+  ListarElementos(valor: number)
   {
-    if(valor>0)
-      {
-        this.GetFiltrarElemento(this.BuscarForms.value);
-      }
-    
+    if(valor > 0)
+    {
+      this.GetFiltrarElemento(this.BuscarForms.value);
+    }
   }
-    ListaGestores: GestorI[] = [];
+
+  ListaGestores: GestorI[] = [];
   ListarGestores() {
     this.ListaGestores = [];
     this.api
@@ -474,8 +484,9 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   BuscarInfPersona(dato: any, valor: number) {
     console.log(dato.identificacion + ' ' + valor)
     this.router.navigate([
@@ -486,6 +497,7 @@ export class InicioComponent implements OnInit {
       dato.identificacion
     ]);
   }
+
   GetFiltrarElemento2(datos: any) {
     let filtro: FiltroGestion = {
       tipo: 1,
@@ -494,10 +506,11 @@ export class InicioComponent implements OnInit {
       servicio: this.TodasServicios,
       gestor: datos.gestor,
       estado: datos.estado,
-     fecha_inicial: datos.fecha_inicial == ''?this.fechas.fechaMinDate():datos.fecha_inicial,
-      fecha_final:  datos.fecha_final == ''?this.fechas.fechaMinDate():datos.fecha_final,
+      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
+      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
       ultima_gestion: '1',
     };
+
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestionXEstados = [];
     this.loading = true;
@@ -509,7 +522,7 @@ export class InicioComponent implements OnInit {
           this.ListaGestionXEstados = tracks['data'];
           this.BuscarForms.get('estado')!.patchValue(datos.estado);
           this.DatosTemporalesBusqueda = tracks['data'];
-          if (this.ListaGestionXEstados .length === 0) {
+          if (this.ListaGestionXEstados.length === 0) {
             this.loading = false;
             this.alerta.NoExistenDatos();
           } else {
@@ -524,8 +537,9 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   BtnNextUser(rango?: number) {
     if (rango != null) {
       this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
@@ -548,6 +562,7 @@ export class InicioComponent implements OnInit {
       this.FraccionarValores();
     }
   }
+
   onGestionar(row: any, event?: MouseEvent) {
     event?.stopPropagation();
     console.log(row);
@@ -565,6 +580,7 @@ export class InicioComponent implements OnInit {
   }
   ListaGestionar: any[] = [];
   banderaSinGestion: string = '';
+
   llamarSinGestionar(datos: any) {
     let filtro: FiltroAsignacionesGestoresGestion = {
       identificacion: (datos.identificacion == ''
@@ -603,8 +619,9 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
+
   listaGestionarinit: any[] = [];
   llamarSinGestionar2() {
     let filtro: FiltroAsignacionesGestoresGestion = {
@@ -633,12 +650,10 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
-
-
-
 }
+
 type IconCfg = { color: string; icon: string };
 
 

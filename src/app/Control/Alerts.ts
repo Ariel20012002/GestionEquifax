@@ -166,6 +166,22 @@ export class Alertas {
       }
     });
   }
+  EliminarRegistroContrato(): Promise<boolean> {
+    return Swal.fire({
+      title: '¿Está seguro de dar de baja este contrato?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Aceptar',
+      cancelButtonText: 'Cancelar',
+      cancelButtonColor: '#f33734',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        return true;
+      } else {
+        return false;
+      }
+    });
+  }
   RegistroEliminado() {
     const alerta = Swal.mixin({
       toast: true,

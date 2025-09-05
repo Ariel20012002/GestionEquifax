@@ -221,7 +221,7 @@
                                 </div>
                             </div>
 
-                            <table class="table table-bordered table-responsive   table-auto small"
+                            <table class="table table-bordered table-responsive table-auto small"
                                 *ngIf="ListaGestion.length != 0">
                                 <thead>
                                     <tr>
@@ -247,7 +247,7 @@
                                         <th>{{InicioPaginacion + i + 1}}</th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer" (click)="Gestionar(datos)">
+                                                <button class="btnVer" (click)="Gestionar(datos)" ngbTooltip="Ver Gestion">
                                                     <i class="fa-regular fa-eye"></i>
                                                 </button>
                                             </div>

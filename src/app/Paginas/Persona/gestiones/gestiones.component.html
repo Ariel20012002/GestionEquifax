@@ -131,7 +131,13 @@
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary w-100">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title"><strong>{{PersonaInf===null?'Datos Busqueda':PersonaInf.per_esempresa==='0'?'Datos Personales':PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}</strong></h3>
+                                                <h3 class="card-title">
+                                                    <strong>
+                                                    {{PersonaInf===null?'Datos Busqueda':
+                                                    PersonaInf.per_esempresa==='0'?'Datos Personales':
+                                                    PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}
+                                                    </strong>
+                                                </h3>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -139,7 +145,7 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                            <div class="card-body small">
+                                            <div class="card-body small" style="overflow-y: auto; max-height: 200px;">
                                                 <div class="row" *ngIf="PersonaInf as per; else sinPersona">
                                                     <div class="col-md-3 col-lg-4 col-xl-3">
                                                         <div class="">
@@ -293,7 +299,7 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Activiad Economica:
+                                                                <h5>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
@@ -307,7 +313,7 @@
                                                             </div>
                                                             <div class="col-6">
                                                                 <h6>
-                                                                    <small class=""><strong>F.Creacion</strong>:
+                                                                    <small class=""><strong>F. Creacion</strong>:
                                                                         <!-- {{fechas.fechaCortaAbt(per.per_fecha_creacion)==='31-Dic-1969'?'':fechas.fechaCortaAbt(per.per_fecha_creacion)}} -->
                                                                         {{
                                                                         per.per_fecha_creacion &&
@@ -365,39 +371,12 @@
                                                         <div class="row">
                                                             <hr>
                                                             <div class="col-8">
-                                                                <h5>Activiad Economica:
+                                                                <h5>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </h5>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div
-                                                        class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2">
-                                                        <a class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://www.facebook.com')">
-                                                            <i class="fa-solid fa-question"></i>
-                                                            Calificador
-                                                        </a>
-
-                                                        <a *ngIf="ListaGestionesAnt?.length > 0"
-                                                            class="btn btn-sm btn-info mb-2"
-                                                            (click)="AbrirModalGestionesAnteriores()">
-                                                            <i class="fa-solid fa-clock-rotate-left"></i>
-                                                            Gestiones Anteriores
-                                                        </a>
-                                                        <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
-                                                            class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
-                                                            <i class="fa-solid fa-file-lines"></i>
-                                                            SRI
-                                                        </a>
-                                                        <a class="btn btn-sm btn-info mb-2"
-                                                            (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
-                                                            <i class="fa-solid fa-calendar-plus"></i>
-                                                            SUPERCIAS
-                                                        </a>
-                                                    </div>
-
 
                                                 </div>
                                                 <ng-template #sinPersona>
@@ -488,6 +467,31 @@
 
                                                     </form>
                                                 </ng-template>
+                                            </div>
+                                            <div class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2" *ngIf="PersonaInf as per;">
+                                                <a class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://www.facebook.com')">
+                                                    <i class="fa-solid fa-question"></i>
+                                                    Calificador
+                                                </a>
+
+                                                <a *ngIf="ListaGestionesAnt?.length > 0"
+                                                    class="btn btn-sm btn-info mb-2"
+                                                    (click)="AbrirModalGestionesAnteriores()">
+                                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                                    Gestiones Anteriores
+                                                </a>
+                                                <a *ngIf="GestionLlamadaForms.get('per_id')?.value"
+                                                    class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc')">
+                                                    <i class="fa-solid fa-file-lines"></i>
+                                                    SRI
+                                                </a>
+                                                <a class="btn btn-sm btn-info mb-2"
+                                                    (click)="abrirExterno('https://www.supercias.gob.ec/portalscvs/index.htm')">
+                                                    <i class="fa-solid fa-calendar-plus"></i>
+                                                    SUPERCIAS
+                                                </a>
                                             </div>
                                         </div>
                                     </section>
@@ -617,14 +621,16 @@
                                                                                         [(ngModel)]="nc.contesta"></td>
                                                                                 <td><input type="email"
                                                                                         [(ngModel)]="nc.cor_mail"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm"
+                                                                                        style="width: 180px">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.corr_tip_id"
-                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()">
-                                                                                        <option [ngValue]=0 disabled
+                                                                                        (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
+                                                                                        style="width: 180px">
+                                                                                        <option [ngValue]="null" disabled
                                                                                             selected>Seleccione
                                                                                             ...</option>
                                                                                         <option
@@ -742,15 +748,18 @@
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </td>
-                                                                                <td><input type="text"
+                                                                                <td>
+                                                                                    <input type="text"
                                                                                         [(ngModel)]="nc.dir_completa"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm"
+                                                                                        style="width: 180px">
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
                                                                                         [(ngModel)]="nc.dir_tip_id"
-                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()">
+                                                                                        (click)="TipoDireccionList.length != 0?null:ListarTipoDirecciones()"
+                                                                                        style="width: 180px">
                                                                                         <option [ngValue]="null"
                                                                                             disabled selected>Seleccione
                                                                                             ...</option>
@@ -824,10 +833,12 @@
                                                                                             {{ s.parr_nombre }} - {{ s.parr_codigo }}
                                                                                         </option>
                                                                                     </select>
-                                                                                </td>
-                                                                                <td><input type="text"
+                                                                                </td>
+                                                                                <td>
+                                                                                    <input type="text"
                                                                                         [(ngModel)]="nc.dir_observacion"
-                                                                                        class="form-control form-control-sm">
+                                                                                        class="form-control form-control-sm"
+                                                                                        style="width: 180px">
                                                                                 </td>
                                                                             </tr>
 
@@ -933,7 +944,8 @@
                                                                                 <select
                                                                                     class="form-select form-select-sm"
                                                                                     [(ngModel)]="nc.tiptelf_id"
-                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()">
+                                                                                    (click)="TipoTelefonoList.length != 0?null:ListarTipoTelefonos()"
+                                                                                    style="width: 160px">
                                                                                     <option [ngValue]="null" disabled
                                                                                         selected>Seleccione
                                                                                         ...</option>
@@ -950,11 +962,13 @@
                                                                             </td>
                                                                             <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_numero"
-                                                                                    class="form-control form-control-sm">
+                                                                                    class="form-control form-control-sm"
+                                                                                    style="width: 180px">
                                                                             </td>
                                                                             <td><input type="text"
                                                                                     [(ngModel)]="nc.telf_descripcion"
-                                                                                    class="form-control form-control-sm">
+                                                                                    class="form-control form-control-sm"
+                                                                                    style="width: 180px">
                                                                             </td>
                                                                             <td><input type="checkbox"
                                                                                     [(ngModel)]="nc.telf_predeterminado">
@@ -1092,7 +1106,7 @@
                                                                                                         Servicio:</strong>
                                                                                                     {{(PersonaInf?.per_esdesea
                                                                                                     ==
-                                                                                                    "0"||PersonaInf?.per_esdesea
+                                                                                                    "0"|| PersonaInf?.per_esdesea
                                                                                                     ==null )? "No" :
                                                                                                     "Si"}}
                                                                                                 </span>
@@ -1116,7 +1130,7 @@
                                                                             </div>
                                                                             <div class="card-footer"
                                                                                 style="max-height: 50px;"
-                                                                                *ngIf="TipoVistaInfPersona == 0 && PersonaInf.per_estado != 'CONTESTA'
+                                                                                *ngIf="TipoVistaInfPersona == 0 
                                                                                     && PersonaInf.per_estado != 'NO CONTESTA' && PersonaInf.per_estado != 'SEGUIMIENTO' && PersonaInf.per_estado != 'NEGOCIACIÓN'
                                                                                     && PersonaInf.per_estado != 'CONTRATO GENERADO' && PersonaInf.per_estado != 'CONTRATO INGRESADO' && PersonaInf.per_estado != null">
                                                                                 <div class="row">
@@ -1143,19 +1157,20 @@
                                                                         <div class="card direct-chat">
                                                                             <div
                                                                                 class="card-header bg-warning-subtle text-success-emphasis">
-                                                                                <h3 class="card-title"><strong>Detalle
-                                                                                        de Gestion</strong>
+                                                                                <h3 class="card-title">
+                                                                                    <strong>
+                                                                                        Detalle de Gestion
+                                                                                    </strong>
                                                                                 </h3>
                                                                             </div>
                                                                             <div class="card-body small">
                                                                                 <div class="row">
                                                                                     <br>
-                                                                                    <div
-                                                                                        class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                        *ngIf="PersonaInf.per_escontgenerado == null && PersonaInf.per_escontgenerado != '0'">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
-                                                                                                <small>*
-                                                                                                </small><strong>Estado:</strong>
+                                                                                                <small>*</small><strong>Estado:</strong>
                                                                                             </span>
                                                                                             <select
                                                                                                 style="height: 35px;"
@@ -1180,10 +1195,50 @@
                                                                                             <Section>
                                                                                                 <div class="error-message"
                                                                                                     *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required') 
-                                                                                                && GestionLlamadaForms.get('est_id')?.touched">
+                                                                                                    && GestionLlamadaForms.get('est_id')?.touched">
                                                                                                     <span
                                                                                                         style="color: brown;">*Campo
-                                                                                                        obligatorio.</span>
+                                                                                                        obligatorio.
+                                                                                                    </span>
+                                                                                                </div>
+                                                                                            </Section>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                        *ngIf="PersonaInf.per_escontgenerado == '1'">
+                                                                                        <div class="form-group">
+                                                                                            <span title="Estado">
+                                                                                                <small>*</small><strong>Estado:</strong>
+                                                                                            </span>
+                                                                                            <select
+                                                                                                style="height: 35px;"
+                                                                                                class="form-select"
+                                                                                                formControlName="est_id"
+                                                                                                (change)="SeleccionarControlesActivar()"
+                                                                                                style="height: 40px; pointer-events: none; background-color: #e9ecef;">
+                                                                                                <option value=""
+                                                                                                    disabled selected>
+                                                                                                    Seleccione ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngIf="ListaEstadosRecuperadosAutomatico.length == 0"
+                                                                                                    disabled>Cargando
+                                                                                                    ...
+                                                                                                </option>
+                                                                                                <option
+                                                                                                    *ngFor="let s of ListaEstadosRecuperadosAutomatico"
+                                                                                                    [value]="s.est_id">
+                                                                                                    {{s.est_descripcion}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                            <Section>
+                                                                                                <div class="error-message"
+                                                                                                    *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required') 
+                                                                                                    && GestionLlamadaForms.get('est_id')?.touched">
+                                                                                                    <span
+                                                                                                        style="color: brown;">*Campo
+                                                                                                        obligatorio.
+                                                                                                    </span>
                                                                                                 </div>
                                                                                             </Section>
                                                                                         </div>
@@ -1858,8 +1913,12 @@
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
                                                 <button *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'CONTESTA', 'NO CONTESTA', 'SEGUIMIENTO', 'NEGOCIACIÓN', 'CONTRATO INGRESADO', 'NO CALIFICA', 'NO DESEA', '', 'CONTRATO GENERADO','VOLVER A LLAMAR'].includes(datos.estado_per)
-                                                    && !['1'].includes(datos.per_escontgenerado)&&['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
+                                                    && ![null, 'NO DESEA', 'NO CONTESTA', 'SEGUIMIENTO', 
+                                                    'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
+                                                    'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
+                                                    'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
+                                                    && !['1'].includes(datos.per_escontgenerado)
+                                                    && ['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>

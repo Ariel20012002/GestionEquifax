@@ -112,6 +112,7 @@ export interface EstadoI {
     est_fecha_in: Date;
     est_fecha_mod: Date;
     est_esactivo: string;
+    est_nivel?: string;
 }
 
 export interface RolI {

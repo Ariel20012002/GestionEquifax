@@ -13,13 +13,14 @@ import Swal from 'sweetalert2';
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
-   providers: [
+  providers: [
     {
       provide: CarouselConfig,
       useValue: { interval: 1500, noPause: true, showIndicators: true },
     },
   ],
 })
+
 export class LoginComponent implements OnInit {
   constructor(
     private api: ApiService,
@@ -86,7 +87,7 @@ export class LoginComponent implements OnInit {
           }
           if (exito == '2') {
             LoginModal.classList.remove('modal--show');
-            this.showModal('usuario en sesión');
+            this.showModal('Usuario en sesión');
           } else {
             LoginModal.classList.remove('modal--show');
             this.errorStatus = true;
@@ -123,7 +124,7 @@ export class LoginComponent implements OnInit {
   showModal(mensaje: string) {
     Swal.fire({
       title: mensaje,
-      text: '¿Desea Remplazarla?',
+      text: '¿Desea Reemplazar?',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
