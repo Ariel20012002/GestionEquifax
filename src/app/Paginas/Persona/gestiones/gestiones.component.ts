@@ -124,7 +124,7 @@ export class GestionesComponent implements OnInit {
             this.GestionLlamadaForms.get('gest_id_gestor_asign').patchValue(v.informacionpsg.ges_idasignado);
             this.ServiciosGestor();
             this.GestionLlamadaForms.get('per_id').patchValue(this.PersonaInf.per_id);
-            this.buscarTipoServicio(this.AsignacionInf.serv_id);
+            this.buscarTipoServicio2(this.AsignacionInf.serv_id);
             this.ListarServicioObjeto(this.idtipoServicio)
             this.BuscarInfAdicional(5);
           }
@@ -248,7 +248,7 @@ export class GestionesComponent implements OnInit {
                   throw new Error(error);
                 })
               )
-            .subscribe();
+              .subscribe();
           }
 
         } else {
@@ -1726,7 +1726,7 @@ export class GestionesComponent implements OnInit {
       gest_tipoplan: datos.gest_tipoplan ?? '',
       gest_hora_volver_llamar:datos.gest_hora_volver_llamar,
     });
-    console.log(this.GestionLlamadaForms.value);
+     console.log(this.GestionLlamadaForms.value);
 
     if (datos.gest_llam_contactos) {
       const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
@@ -3526,6 +3526,24 @@ ListarServicioObjeto2(valor: number) {
           this.idtipoServicio = tracks['data'][0].tippserv_id;
           console.log(this.idtipoServicio);
           this.ListarServicioObjeto(this.idtipoServicio)
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+  }
+  buscarTipoServicio2(idServicio: number) {
+    console.log(idServicio)
+    this.api
+      .GetServicioFracionadoFiltro(idServicio.toString(), 5)
+      .pipe(
+        map((tracks) => {
+          this.idtipoServicio = tracks['data'][0].tippserv_id;
+          console.log(this.idtipoServicio);
+          this.ListarServicioObjeto2(this.idtipoServicio)
         }),
         catchError((error) => {
           this.loading = false;

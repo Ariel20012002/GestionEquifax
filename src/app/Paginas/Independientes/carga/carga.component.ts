@@ -21,6 +21,7 @@ import {
 import { Alertas } from 'src/app/Control/Alerts';
 import { Fechas } from 'src/app/Control/Fechas';
 import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI } from 'src/app/Modelos/login.interface';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-carga',
@@ -37,6 +38,7 @@ export class CargaComponent implements OnInit{
     private alertaCarga:Alertas,
     private Fechas:Fechas,
     private elementRef: ElementRef,
+    private http: HttpClient
 
   ) {
   }
@@ -352,16 +354,87 @@ export class CargaComponent implements OnInit{
   }
   async seleccionEntidad() {
     if (this.valorSelecEntidad === '1') {
-      this.alertaCarga.showCustomModal('Cliente-Cartera');
+      this.alertaCarga.showCustomModal('Persona');
       if(this.filtroCartera.invalid===false)
         {
           //await this.descargarArchivoExcelClienteCartera();
-          this.alerta.DescargaModelo('Descargar Modelo Cliente-Cartera');
+          this.alerta.DescargaModelo('Descargar Modelo Persona');
+          this.descargarPlantilla();
         }else
         {
-          this.alerta.ErrorEnLaPeticion('Necesita seleccionar una cartera');
+          this.alerta.ErrorEnLaPeticion('Necesita seleccionar un servicio');
         }
     }
+    if (this.valorSelecEntidad === '2') {
+      this.alertaCarga.showCustomModal('Telefonos');
+      //await this.descargarArchivoExcelClienteCartera();
+      this.descargarPlantilla();
+      this.alerta.DescargaModelo('Descargar Modelo Telefonos');
+    }
+    if (this.valorSelecEntidad === '3') {
+      this.alertaCarga.showCustomModal('Correos');
+      //await this.descargarArchivoExcelClienteCartera();
+      this.descargarPlantilla()
+      this.alerta.DescargaModelo('Descargar Modelo Correos');
+    }
+    if (this.valorSelecEntidad === '5') {
+      this.alertaCarga.showCustomModal('Asignacion');
+      if(this.filtroCartera.invalid===false)
+        {
+          //await this.descargarArchivoExcelClienteCartera();
+          this.descargarPlantilla();
+          this.alerta.DescargaModelo('Descargar Modelo Asignacion');
+        }else
+        {
+          this.alerta.ErrorEnLaPeticion('Necesita seleccionar un servicio');
+        }
+    }
+  }
+  descargarPlantilla()
+  {
+    if(this.valorSelecEntidad === '1')
+    {
+      this.selecionExcel('cargaPersona.xlsx');
+    }
+    if(this.valorSelecEntidad === '2')
+    {
+      this.selecionExcel('cargaTelefonos.xlsx');
+    }
+    if(this.valorSelecEntidad === '3')
+    {
+      this.selecionExcel('cargarCorreos.xlsx');
+    }
+    if(this.valorSelecEntidad === '5')
+    {
+      this.selecionExcel('cargarAsignaciones.xlsx');
+    }
+
+  }
+  selecionExcel(valor: string) {
+    console.log(valor);
+
+    const url = 'assets/plantillas/' + valor; // ruta dentro de src/assets
+    console.log(url);
+
+    const nombreArchivo = valor; // puedes usar el mismo nombre del archivo
+
+    this.http.get(url, { responseType: 'blob' as const }).subscribe({
+      next: (blob) => {
+        const blobUrl = window.URL.createObjectURL(
+          new Blob([blob], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+        );
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = nombreArchivo;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(blobUrl);
+      },
+      error: (e) => {
+        console.error('No se pudo descargar el archivo:', e);
+      }
+    });
   }
   cargarInf() {
     let valor: any = this.hojaFile.value;
