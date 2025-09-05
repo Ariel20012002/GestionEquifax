@@ -1470,7 +1470,7 @@ export class GestionesComponent implements OnInit {
     datos.planserv_id = Number(datos.planserv_id);
     datos.gest_servicioTid = Number(datos.gest_servicioTid);
     datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente);
-    datos.cli_con_id = Number(datos.cli_con_id);
+    //datos.cli_con_id = datos.cli_con_id;
     datos.per_identificacion = this.PersonaInf.per_identificacion;
     datos.per_id = this.PersonaInf.per_id;
     datos.pgs_id = this.AsignacionInf.pgs_id;
@@ -1795,7 +1795,7 @@ export class GestionesComponent implements OnInit {
       gest_tipoplan: datos.gest_tipoplan ?? '',
       gest_hora_volver_llamar: datos.gest_hora_volver_llamar ?? '',
     });
-     console.log(this.GestionLlamadaForms.value);
+    console.log(this.GestionLlamadaForms.value);
 
     this.buscarTipoServicio(datos.serv_id);
     this.ListarServicioObjeto(this.idtipoServicio);
@@ -1815,16 +1815,6 @@ export class GestionesComponent implements OnInit {
     } else {
       this.ActDesControles(1);
     }
-
-    /*
-    const existe = this.ListaEstadosRecuperados.some(e => e.ests_id === datos.est_id);
-  
-    if (existe) { 
-      
-    } else {
-      this.volverALlamarEstados();
-    }
-    */
   
     const existe = this.ListaEstadosRecuperadosAutomatico.some(e => e.ests_id === datos.est_id);
   
