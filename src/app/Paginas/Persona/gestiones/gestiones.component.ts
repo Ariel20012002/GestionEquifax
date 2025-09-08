@@ -66,6 +66,8 @@ export class GestionesComponent implements OnInit {
 
   identificacionBusqueda = '';
   banderaBotonGuradar = false;
+  visibleCamposGestion = true; 
+
   buscarPersona(datos: any) {
     console.log(datos)
     this.api
@@ -484,49 +486,6 @@ export class GestionesComponent implements OnInit {
       .subscribe();
   }
 
-  estado!: any;
-  v: number = 0;
-  buscarEstado(valor: string) {
-    this.ListaEstado = [];
-    this.api
-      .GetEstadoFracionadoFiltro(valor, 2)
-      .pipe(
-        map((tracks) => {
-          this.estado=tracks['data'][0];
-          if(this.estado.est_descripcion==='NO CONTESTA' || this.estado.est_descripcion==='ACTUALIZAR DATOS')
-          {
-            this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
-            this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
-            this.desabilitarC();
-          }
-          else {
-            if (this.estado.est_descripcion === 'VOLVER A LLAMAR') {
-              this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
-              this.horaPorDefecto();
-              this.fechaPorDefecto();
-              this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
-              this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
-              this.habilitarC();
-            }
-            else {
-              this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
-              this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue('');
-              this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue('');
-              this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
-              this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
-              this.habilitarC();
-            }
-          }
-        }),
-        catchError((error) => {
-          this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
-          throw new Error(error);
-        })
-      )
-    .subscribe();
-  }
-
   ListaCalificador: CalificadorI[] = [];
   ListarCalificador() {
     this.ListaCalificador = [];
@@ -565,6 +524,50 @@ export class GestionesComponent implements OnInit {
     });
   }
 
+  private aplicarVisibilidadPorEstado(desc: string) {
+    const ocultar = desc === 'NO DESEA' || desc === 'NO CONTESTA';
+    this.visibleCamposGestion = !ocultar;
+    this.setCamposOfertaSoloLectura(ocultar);   // <— NUEVO
+  }
+
+  estado!: any;
+  v: number = 0;
+  buscarEstado(valor: string) {
+    this.ListaEstado = [];
+    this.api.GetEstadoFracionadoFiltro(valor, 2)
+      .pipe(
+        map((tracks) => {
+          this.estado = tracks['data'][0];
+          if (this.estado.est_descripcion === 'NO DESEA' || this.estado.est_descripcion === 'NO CONTESTA') {
+            this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
+            this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
+          } else if (this.estado.est_descripcion === 'VOLVER A LLAMAR') {
+            this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
+            this.horaPorDefecto();
+            this.fechaPorDefecto();
+            this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+            this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
+          } else {
+            this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
+            this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue('');
+            this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue('');
+            this.GestionLlamadaForms.get('gest_contesta')?.patchValue('1');
+            this.GestionLlamadaForms.get('gest_califica')?.patchValue('1');
+          }
+
+          // NUEVO: aplica visibilidad según el estado
+          this.aplicarVisibilidadPorEstado(this.estado.est_descripcion);
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  /*
   desabilitarC() {
     this.GestionLlamadaForms.get('gest_cuentaCservicio')?.disable();
     this.GestionLlamadaForms.get('gest_servicioTid').disable();
@@ -586,6 +589,7 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
   }
+  */
 
   ListaScore: any[] = [];
   ListarScores(calif_id: number) {
@@ -616,7 +620,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   SeleccionarServico() {
@@ -725,7 +729,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GenerarContrato(datos: any) {
@@ -839,53 +843,51 @@ export class GestionesComponent implements OnInit {
     { id: 1, name: 'SI', value: '1' }
   ];
 
-  GestionLlamadaForms = new FormGroup(
-    {
-      gest_id: new FormControl(0, Validators.required),
-      ges_id: new FormControl(0, Validators.required),
-      serv_id: new FormControl(0, Validators.required),
-      per_id: new FormControl(0, Validators.required),
-      pgs_id: new FormControl(0),
-      calif_id: new FormControl(0, Validators.required),
-      sco_id: new FormControl(0, Validators.required),
-      prodserv_id: new FormControl(0, Validators.required),
-      planserv_id: new FormControl(0, Validators.required),
-      gest_id_gestor_asign: new FormControl(0, Validators.required),
-      gest_estadoruc: new FormControl('', Validators.required),
-      gest_nombrecomercial: new FormControl(''),
-      gest_nombrereplegal: new FormControl(''),
-      gest_cedulareplegal: new FormControl(''),
-      gest_actividadeconomica: new FormControl(''),
-      gest_tipoContribuyente: new FormControl(0),
-      gest_contesta: new FormControl('', Validators.required),
-      gest_cuentaCservicio: new FormControl('0', Validators.required),
-      gest_servicioTid: new FormControl(0, Validators.required),
-      gest_califica: new FormControl('', Validators.required),
-      gest_volverallamar: new FormControl(false),
-      gest_detalle: new FormControl('', Validators.required),
-      est_id: new FormControl('', Validators.required),
-      gest_tipo_gestion_id: new FormControl(0, Validators.required),
-      gest_medi_cont_id: new FormControl(0, Validators.required),
-      gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
-      gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
-      gest_llam_fecha_gestion: new FormControl(''),
-      gest_llam_fecha_volverallamar: new FormControl(''),
-      gest_hora_volver_llamar: new FormControl(''),
-      gest_tipoplan: new FormControl(''),
-      gest_llam_contactos: new FormControl('', Validators.required),
-      gest_llam_correos: new FormControl('', Validators.required),
-      gest_esactivo: new FormControl(true),
-      cli_con_id: new FormControl(0),
-      correos: new FormArray([]),
-      telefonos: new FormArray([]),
-      editable: new FormControl(0)
-    },
-    {
-      validators: [
-        this.validar.validarVolverLlamar(),
-      ]
-    }
-  );
+  GestionLlamadaForms = new FormGroup({
+    gest_id: new FormControl(0, Validators.required),
+    ges_id: new FormControl(0, Validators.required),
+    serv_id: new FormControl(0, Validators.required),
+    per_id: new FormControl(0, Validators.required),
+    pgs_id: new FormControl(0),
+    calif_id: new FormControl(0, Validators.required),
+    sco_id: new FormControl(0, Validators.required),
+    prodserv_id: new FormControl(0, Validators.required),
+    planserv_id: new FormControl(0, Validators.required),
+    gest_id_gestor_asign: new FormControl(0, Validators.required),
+    gest_estadoruc: new FormControl('', Validators.required),
+    gest_nombrecomercial: new FormControl(''),
+    gest_nombrereplegal: new FormControl(''),
+    gest_cedulareplegal: new FormControl(''),
+    gest_actividadeconomica: new FormControl(''),
+    gest_tipoContribuyente: new FormControl(0),
+    gest_contesta: new FormControl('', Validators.required),
+    gest_cuentaCservicio: new FormControl('0', Validators.required),
+    gest_servicioTid: new FormControl(0, Validators.required),
+    gest_califica: new FormControl('', Validators.required),
+    gest_volverallamar: new FormControl(false),
+    gest_detalle: new FormControl('', Validators.required),
+    est_id: new FormControl('', Validators.required),
+    gest_tipo_gestion_id: new FormControl(0, Validators.required),
+    gest_medi_cont_id: new FormControl(0, Validators.required),
+    gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
+    gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
+    gest_llam_fecha_gestion: new FormControl(''),
+    gest_llam_fecha_volverallamar: new FormControl(''),
+    gest_hora_volver_llamar: new FormControl(''),
+    gest_tipoplan: new FormControl(''),
+    gest_llam_contactos: new FormControl('', Validators.required),
+    gest_llam_correos: new FormControl('', Validators.required),
+    gest_esactivo: new FormControl(true),
+    cli_con_id: new FormControl(0),
+    correos: new FormArray([]),
+    telefonos: new FormArray([]),
+    editable: new FormControl(0)
+  },
+  {
+    validators: [
+      this.validar.validarVolverLlamar(),
+    ]
+  });
 
   GestionLlamadaFormsModal = new FormGroup(
     {
@@ -956,6 +958,7 @@ export class GestionesComponent implements OnInit {
     )).classList.remove('modal--show');
     this.ResetactividadEconomicaForms();
   }
+
   abrirExterno(url: string) {
     window.open(url, '_blank'); // nueva pestaña
   }
@@ -1010,15 +1013,15 @@ export class GestionesComponent implements OnInit {
     servicio: new FormControl(0),
     gestor: new FormControl(0)
   }
-    ,
-    {
-      validators: [
-        this.validar.ValidatorTipo_Identificacion(
-          'per_identificacion',
-          'per_idtipodeidentificacion'
-        ),
-      ],
-    });
+  ,
+  {
+    validators: [
+      this.validar.ValidatorTipo_Identificacion(
+        'per_identificacion',
+        'per_idtipodeidentificacion'
+      ),
+    ],
+  });
 
   ResetPersonaForms() {
     this.PersonaForms.reset({
@@ -1109,7 +1112,7 @@ export class GestionesComponent implements OnInit {
       sco_id: 0,
       prodserv_id: 0,
       planserv_id: 0,
-      gest_cuentaCservicio: '',
+      gest_cuentaCservicio: '0',
       gest_servicioTid: 0,
       cli_con_id: 0,
     });
@@ -1172,12 +1175,13 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
+    this.ListarServicioObjeto2(this.tipoSe);
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       est_id: '',
       gest_llam_contactos: '',
-      gest_cuentaCservicio: '',
-      gest_servicioTid: 0,
+      gest_cuentaCservicio: '0',
+      //gest_servicioTid: 0,
       calif_id: 0,
       sco_id: 0,
       prodserv_id: 0,
@@ -1290,7 +1294,6 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_nombrereplegal').disable();
       this.GestionLlamadaForms.get('gest_cedulareplegal').disable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').disable();
-
       this.GestionLlamadaForms.get('gest_contesta').disable();
       this.GestionLlamadaForms.get('gest_cuentaCservicio').disable();
       this.GestionLlamadaForms.get('gest_servicioTid').disable();
@@ -1327,7 +1330,6 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_nombrereplegal').enable();
       this.GestionLlamadaForms.get('gest_cedulareplegal').enable();
       this.GestionLlamadaForms.get('gest_actividadeconomica').enable();
-
       this.GestionLlamadaForms.get('gest_contesta').enable();
       this.GestionLlamadaForms.get('gest_califica').enable();
       this.GestionLlamadaForms.get('cli_con_id').enable();
@@ -1426,28 +1428,6 @@ export class GestionesComponent implements OnInit {
 
   }
 
-  /*
-  CerrarAgregarEditarElementoContrato() {
-    const currentUrl = this.router.url;
-    let per = this.route.snapshot.paramMap.get('per');
-    let serv = this.route.snapshot.paramMap.get('serv');
-    let ges = this.route.snapshot.paramMap.get('ges');
-
-    if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
-      this.router.navigate(['/contratos/contratosgenerados']);
-    } else {
-      this.EncerarComponentes();
-      this.ListarElementos(1);
-      this.router.navigate(['/contratos/contratosgenerados']);
-      if (this.PaginaEstilo.trim() != '') {
-        this.EncerarComponentes();
-      } else {
-        this.EncerarComponentes();
-        this.ListarElementos(1);
-      }
-    }
-  }
-  */
   PersonaConsultaForms = new FormGroup({
     per_identificacion: new FormControl(''),
     per_nombrecompleto: new FormControl(''),
@@ -1460,21 +1440,68 @@ export class GestionesComponent implements OnInit {
     });
   }
 
+  // === al nivel de la clase ===
+  private camposOferta = [
+    'gest_cuentaCservicio',
+    'gest_servicioTid',
+    'prodserv_id',
+    'gest_tipoplan',
+    'planserv_id'
+  ];
+
+  private validadoresOriginales = new Map<string, any>();
+
+  private cachearValidadoresOriginales() {
+    // Guarda los validadores iniciales una única vez
+    if (this.validadoresOriginales.size > 0) return;
+    for (const c of this.camposOferta) {
+      const ctrl = this.GestionLlamadaForms.get(c);
+      if (ctrl) this.validadoresOriginales.set(c, ctrl.validator);
+    }
+  }
+
+  // Llamar con true si es NO CONTESTA/NO DESEA; con false para restaurar
+  private setCamposOfertaSoloLectura(ocultar: boolean) {
+    this.cachearValidadoresOriginales();
+
+    for (const c of this.camposOferta) {
+      const ctrl = this.GestionLlamadaForms.get(c);
+      if (!ctrl) continue;
+
+      if (ocultar) {
+        // 1) quita required
+        ctrl.clearValidators();
+        ctrl.setErrors(null);
+        // 2) opcional: limpia valor si quieres
+        // ctrl.reset();  // o ctrl.setValue(null/0/'')
+        // 3) deshabilita (no viaja en this.GestionLlamadaForms.value)
+        ctrl.disable({ emitEvent: false });
+      } else {
+        // re-habilita y restaura validadores originales
+        ctrl.enable({ emitEvent: false });
+        ctrl.setValidators(this.validadoresOriginales.get(c) || null);
+      }
+      ctrl.updateValueAndValidity({ emitEvent: false });
+    }
+  }
+
   GuardarObjeto(datos: any) {
     const minDate = new Date('1969-12-31').toISOString().split('T')[0];
-    datos.gest_volverallamar = datos.gest_volverallamar.toString() === 'true' ? '1' : '0';
+
+    // Normalizaciones seguras (usa ?? para cuando el campo no venga en 'datos')
+    datos.gest_volverallamar = (datos.gest_volverallamar ?? false).toString() === 'true' ? '1' : '0';
     datos.est_id = Number(datos.est_id);
-    datos.calif_id = Number(datos.calif_id);
-    datos.sco_id = Number(datos.sco_id);
-    datos.prodserv_id = Number(datos.prodserv_id);
-    datos.planserv_id = Number(datos.planserv_id);
-    datos.gest_servicioTid = Number(datos.gest_servicioTid);
-    datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente);
+    datos.calif_id = Number(datos.calif_id ?? 0);
+    datos.sco_id = Number(datos.sco_id ?? 0);
+    datos.prodserv_id = Number(datos.prodserv_id ?? 0);
+    datos.planserv_id = Number(datos.planserv_id ?? 0);
+    datos.gest_servicioTid = Number(datos.gest_servicioTid ?? 0);
+    datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente ?? 0);
+    datos.gest_cuentaCservicio = String(datos.gest_cuentaCservicio ?? '0');
     //datos.cli_con_id = datos.cli_con_id;
     datos.per_identificacion = this.PersonaInf.per_identificacion;
     datos.per_id = this.PersonaInf.per_id;
     datos.pgs_id = this.AsignacionInf.pgs_id;
-    datos.gest_cuentaCservicio = String(datos.gest_cuentaCservicio)
     this.BuscarForms.get('servicio').patchValue(0);
 
     datos.gest_llam_fecha_volverallamar =
@@ -1546,39 +1573,6 @@ export class GestionesComponent implements OnInit {
           })
         )
       .subscribe();
-      /*
-      if (datos.est_id == 7) {
-        this.api
-        .PostGestionarLlamada(datos)
-          .pipe(
-            map((tracks) => {
-              const exito = tracks['exito'];
-              if (exito == 1) {
-                this.CerrarAgregarEditarElementoContrato();
-                this.TextoFiltro.patchValue('');
-                console.log(this.TodasServicioList)
-                this.alerta.RegistroAgregado();
-              } else {
-                if (exito === 5) {
-                  this.alerta.ErrorEnLaPeticion('Seleccione otro Estado de gestion, por que el seleccionado es inferior a la ultima gestion registrada.');
-                  this.ActDesControles(1);
-                } else {
-                  this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
-                  this.ActDesControles(1);
-                }
-              }
-            }),
-            catchError((error) => {
-              this.alerta.ErrorEnLaOperacion();
-              this.ActDesControles(1);
-              throw new Error(error);
-            })
-          )
-        .subscribe();
-      } else {
-      
-      }
-      */
     }
 
   }
@@ -1622,7 +1616,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   cargarInformacionRecient(datos: any) {
@@ -1692,25 +1686,6 @@ export class GestionesComponent implements OnInit {
       gest_esactivo: datos.gest_esactivo == '1' ? true : false
     });
 
-    /*
-    if (datos.gest_llam_contactos) {
-      const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
-      this.ListaTelefonos.forEach(t => {
-        t.selected = numerosSeleccionados.includes(t.telf_numero);
-      });
-    }
-  
-    if (datos.gest_llam_correos) {
-      const correosSeleccionados = datos.gest_llam_correos.split(',').map((c: string) => c.trim());
-      this.ListaCorreos.forEach(c => {
-        c.selected = correosSeleccionados.includes(c.cor_mail);
-      });
-    }
-  
-    this.ActualizarTelefonosSeleccionados();
-    this.ActualizarCorreosSeleccionados();
-  
-    */
     this.ListarEstado();
     this.ListarServicioT();
     this.ListarCalificador();
@@ -1821,7 +1796,7 @@ export class GestionesComponent implements OnInit {
     if (existe) { 
       
     } else {
-      this. volverALlamarEstadosContrato();
+      this.volverALlamarEstadosContrato();
     }
   
     if (datos.gest_llam_contactos) {
@@ -2007,7 +1982,7 @@ export class GestionesComponent implements OnInit {
               ges_id: datos.asignacion.ges_idasignado,
               gest_id_gestor_asign: datos.asignacion.ges_idasignado
             });
-            console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));        // como JSON bonito
+            console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));
             console.log(datos.asignacion.tipo_servicio.idtipo)
             this.InformacionForms.patchValue({
               tipo_servicio: datos.asignacion.tipo_servicio.nombre,
@@ -3277,7 +3252,7 @@ export class GestionesComponent implements OnInit {
   }
   
   ListarTipoS() {
-    this.ListaEstado = [];
+    this.ListaTipos = [];
     this.api
       .GetTipoServicioFracionado(0, 0)
       .pipe(
