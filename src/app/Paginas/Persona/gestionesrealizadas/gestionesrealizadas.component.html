@@ -255,9 +255,17 @@
                                         <th>{{datos.Gestion.gest_id}}</th>
                                         <th>{{datos.Gestion.Persona.per_identificacion}}</th>
                                         <th>{{datos.Gestion.Persona.per_nombrecompleto}}</th>     
-                                        <th>{{datos.Gestion.cli_con_id===null?'-':datos.Gestion.cli_con_id}}</th>
+                                        <th>
+                                            {{
+                                                datos.Gestion.cli_con_id === null ||
+                                                datos.Gestion.cli_con_id === 0 ||
+                                                datos.Gestion.cli_con_id === ''
+                                                ? '-'
+                                                : datos.Gestion.cli_con_id
+                                            }}
+                                        </th>
                                         <th>{{datos.Gestion.gest_nombrecomercial}}</th>
-                                        <th>{{datos.Gestion.Gestor.ges_nombres+' '+datos.Gestion.Gestor.ges_apellidos}}   
+                                        <th>{{datos.Gestion.Gestor.ges_nombres+' '+datos.Gestion.Gestor.ges_apellidos}}</th>   
                                         <th>{{datos.Servicio}}</th> 
                                         <th>{{datos.Estado.est_descripcion}}</th>
                                         <th>{{datos.Gestion.gest_detalle}}</th>
