@@ -167,7 +167,8 @@
                                                     'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
                                                     'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
                                                     'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
-                                                    && !['1'].includes(datos.per_escontgenerado)"
+                                                    && !['1'].includes(datos.per_escontgenerado)
+                                                    && ['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
                                                     class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                     (click)="GenerarContrato(datos)">
                                                     <i class="fa-solid fa-file-contract"></i>

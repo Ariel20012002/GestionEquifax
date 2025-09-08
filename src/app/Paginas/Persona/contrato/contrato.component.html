@@ -204,7 +204,7 @@
                                                                 <div class="col-md-5" div id="contactos">
                                                                     <div class="form-group">
                                                                         <span title="Telefonos Contestados">
-                                                                            <small>*</small> Telefonos Contestados
+                                                                            <small>*</small> Telefonos
                                                                         </span>
                                                                         <textarea type="text" class="form-control"
                                                                             id="cont_contactos" placeholder=""
@@ -225,7 +225,7 @@
                                                                 <div class="col-md-6" id="cont_correos">
                                                                     <div class="form-group">
                                                                         <span title="Correos Contestados">
-                                                                            <small>*</small> Correos Contestados
+                                                                            <small>*</small> Correos
                                                                         </span>
                                                                         <textarea type="text" class="form-control"
                                                                             id="cont_correos" placeholder=""
@@ -603,7 +603,8 @@
                                                     <div class="row Centrar ">
                                                         <small>
                                                             <button class="btnAceptar"
-                                                                [disabled]="ContratoForms.invalid &&['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
+                                                                [disabled]="ContratoForms.invalid &&
+                                                                ['ADMINISTRADOR', 'COORDINADOR', 'AUXILIAR COORDINADOR'].includes(Rol)"
                                                                 *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Editar'"
                                                                 id="btnAgregar"
                                                                 (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Generar</button>

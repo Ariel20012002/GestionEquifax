@@ -378,14 +378,11 @@
                                                 <p (click)="abrirObservacion(datos)">{{datos.ests_descripcion==="SIN GENERAR"?'':''}}</p>
                                             </span>
                                         </td>
-                                        <!-- <td>{{datos.observacion}}</td> -->
                                         <td class="OcultarMax450px">{{datos.clicon_fecha_up ==
                                             null?'':Fechas.fechaCortaAbt(datos.clicon_fecha_up)}}</td>
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
                                         </td>
-                                        <!-- <td *ngIf="datos.ests_descripcion==='CORREGIR INFORMACIÓN' || datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" > -->
-                                            <!-- <td *ngIf="datos.ests_descripcion==='SIN GENERAR' || datos.ests_descripcion==='DOCUMENTOS ENVIADOS' || datos.ests_descripcion==='APRUEBA EQUIFAX' || datos.ests_descripcion==='CAPACITACIÓN' || datos.ests_descripcion==='LLAMADA DE BIENVENIDA'" > -->
                                         <td>
                                             <button class="btnEditar small"
                                                 *ngIf="datos.ests_descripcion==='DOCUMENTOS ENVIADOS' 
@@ -875,12 +872,13 @@
                 <form [formGroup]="CabeceraInfoForms">
                     <h2 class="modal-title m-0">
                         <div class="form-group">
-                            <span>&nbsp;Observacion:&nbsp;</span>
+                            <span>&nbsp;Observación:&nbsp;</span>
                             <button type="button" (click)="cerrarModales()"
                                 class="btn btn-close float-right"></button>
                             <textarea type="text" class="form-control" id="observacion" placeholder=""
                                 formControlName="observacion"
-                                style="pointer-events: none; background-color: #e9ecef;"></textarea>
+                                style="pointer-events: none; background-color: #e9ecef;">
+                            </textarea>
                         </div>
                     </h2>
                     <!-- <h2 class="modal-title m-0">
@@ -925,16 +923,17 @@
             <div class="-flex align-items-center justify-content-between mb-2">
                 <form [formGroup]="CabeceraInfoForms">
                     <h2 class="modal-title m-0">
-                        <span>&nbsp;Observacion:&nbsp;</span>
+                        <span>&nbsp;Observación:&nbsp;</span>
                         <button type="button" (click)="CerrarModalesInfo()"
                             class="btn btn-close float-right">
                         </button>
                     </h2>
 
                     <div class="form-group mt-2">
-                        <pre class="form-control"
-                            style="white-space: pre-wrap; height:auto; min-height:200px; max-height:70vh; overflow:auto;">
-                            {{ CabeceraInfoForms.get('observacion')?.value }}
+                        <pre class="form-control" 
+                            style="white-space: pre-wrap; height: auto; min-height: 200px; max-height: 70vh; overflow: auto;
+                            text-justify: inter-word;">
+                            {{ CabeceraInfoForms.get('observacion')?.value }} 
                         </pre>
                     </div>
                 </form>
@@ -950,7 +949,7 @@
             <div class="-flex align-items-center justify-content-between mb-2">
                 <form [formGroup]="CabeceraInfoForms">
                     <h2 class="modal-title m-0">
-                        <span>&nbsp;Observacion:&nbsp;</span>
+                        <span>&nbsp;Observación:&nbsp;</span>
                         <button type="button" (click)="CerrarModalesInfo()"
                             class="btn btn-close float-right">
                         </button>

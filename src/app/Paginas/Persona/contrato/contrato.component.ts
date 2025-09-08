@@ -1047,6 +1047,7 @@ export class ContratoComponent implements OnInit {
 
               // patchValue cuando ya están listas cargadas
               this.ContratoForms.patchValue({
+                cont_id: datos.contrato.cont_id,
                 per_id: datos.persona.per_id,
                 serv_id: datos.contrato.serv_id,
                 calif_id: datos.contrato.calif_id,
@@ -1063,7 +1064,7 @@ export class ContratoComponent implements OnInit {
                 servicio: datos.contrato.servicio,
               });
 
-              this.BuscarComplementos(filtro);
+              this.BuscarComplementosEditar(filtro);
             },
             error: (err) => {
               this.alerta.ErrorAlRecuperarElementos();
@@ -1093,7 +1094,8 @@ export class ContratoComponent implements OnInit {
           } else {
             const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
             const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
-            const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const direcciones = (this.ContratoForms.get('cont_direccion')?.value || '').split(',').map((x: string) => x.trim())
+            .filter(x => x.length > 0);
 
             this.ListaCorreosModal = datos.correos.map((correo: any) => ({
               ...correo,
@@ -1102,7 +1104,8 @@ export class ContratoComponent implements OnInit {
 
             this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
               ...direccion,
-              selected: direcciones.includes(direccion.dir_completa)
+              // Compara contra el MISMO texto que guardas en cont_direccion
+              selected: direcciones.includes(this.formatearDireccion(direccion))
             }));
 
             this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
@@ -1138,7 +1141,8 @@ export class ContratoComponent implements OnInit {
           } else {
             const contactos = this.ContratoForms.get('cont_contactos')?.value?.split(',').map((x: string) => x.trim()) || [];
             const correos = this.ContratoForms.get('cont_correos')?.value?.split(',').map((x: string) => x.trim()) || [];
-            const direcciones = this.ContratoForms.get('cont_direccion')?.value?.split(',').map((x: string) => x.trim()) || [];
+            const direcciones = (this.ContratoForms.get('cont_direccion')?.value || '').split(',').map((x: string) => x.trim())
+            .filter(x => x.length > 0);
 
             this.ListaCorreosModal = datos.correos.map((correo: any) => ({
               ...correo,
@@ -1147,8 +1151,9 @@ export class ContratoComponent implements OnInit {
 
             this.ListaDireccionesModal = datos.direcciones.map((direccion: any) => ({
               ...direccion,
-              selected: direcciones.includes(direccion.dir_completa)
-            }));
+              // Compara contra el MISMO texto que guardas en cont_direccion
+              selected: direcciones.includes(this.formatearDireccion(direccion))
+            }))
 
             this.ListaTelefonosModal = datos.telefonos.map((telefono: any) => ({
               ...telefono,
@@ -2430,7 +2435,7 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  registrarClienteContrato(dato: Cliente_ContratoI, c:number, mensaje:string) {
+  registrarClienteContrato(dato: Cliente_ContratoI, c: number, mensaje: string) {
     this.api
       .PostClienteContrato(dato)
       .pipe(
@@ -2544,13 +2549,10 @@ export class ContratoComponent implements OnInit {
             Dirección: ${direccion}
             Lead: ${lead}`;
             const aux2 = this.contratoRecuperado.cont_id;
-            // const aux12 = this.contratoRecuperado.gestorquegenera;
-            // const aux22 = this.contratoRecuperado.cont_gestorquegenera;
-            // const aux23 = this.contratoRecuperado.planserv_nombre;
             console.log(aux2);
             console.log(mensaje);
             console.log(objeto);
-            this.registrarClienteContrato(objeto,aux2,mensaje);
+            this.registrarClienteContrato(objeto, aux2, mensaje);
           } else {
 
           }
