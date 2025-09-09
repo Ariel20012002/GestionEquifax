@@ -297,9 +297,11 @@ export class GestionesComponent implements OnInit {
   }
 
   ListaEstadosRecuperados: any[] = [];
-  ListaEstadosRecuperadosAutomatico: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
+  ListaEstadosRecuperadosAutomatico: any[] = [];
   DatosTemporalesBusquedaMAutomatico: any[] = [];
+  ListaEstadosRecuperadosContNoGenerado: any[] = [];
+  DatosTemporalesBusquedaMContNoGenerado: any[] = [];
 
   ListadoEstados(
     detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
@@ -378,6 +380,47 @@ export class GestionesComponent implements OnInit {
           // (si necesitas la copia temporal)
           this.DatosTemporalesBusquedaMAutomatico = this.ListaEstadosRecuperadosAutomatico.map(x => ({ ...x }));
           return this.ListaEstadosRecuperadosAutomatico;
+        })
+      )
+    .subscribe();
+  }
+
+  ListadoEstadosContNoGenerado(
+    detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
+  ) {
+    // Limpia listas
+    this.ListaEstadosRecuperadosContNoGenerado = [];
+    this.DatosTemporalesBusquedaMContNoGenerado = [];
+    this.Estados.ListarElementos(0, 0)
+      .pipe(
+        map((resp: any) => {
+
+          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string; }> =
+            Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string; est_nivel?: string; }> =
+          //   Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // Indices por ID (numéricos)
+          const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
+          const detById = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
+
+          // SOLO los estados cuyo est_id esté en 'detalle'
+          const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
+
+          // Mapea manteniendo la descripción del catálogo y los datos del detalle
+          this.ListaEstadosRecuperadosContNoGenerado = base.map(d => {
+            const id = Number(d.est_id);
+            const det = detById.get(id);
+            return {
+              est_id: id,
+              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? '',
+              //est_nivel: d.est_nivel ?? ''
+            };
+          });
+          // (si necesitas la copia temporal)
+          this.DatosTemporalesBusquedaMContNoGenerado = this.ListaEstadosRecuperadosContNoGenerado.map(x => ({ ...x }));
+          return this.ListaEstadosRecuperadosContNoGenerado;
         })
       )
     .subscribe();
