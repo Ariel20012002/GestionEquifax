@@ -169,6 +169,7 @@ export class Alertas {
   EliminarRegistroContrato(): Promise<boolean> {
     return Swal.fire({
       title: '¿Está seguro de dar de baja este contrato?',
+      text: 'Al dar de baja este contrato de este cliente puede generar uno nuevo.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: 'Aceptar',
@@ -200,6 +201,7 @@ export class Alertas {
       title: 'Registro Eliminado',
     });
   }
+
   ContratoEliminado() {
     const alerta = Swal.mixin({
       toast: true,
@@ -218,6 +220,7 @@ export class Alertas {
       title: 'Contrato Eliminado',
     });
   }
+
   PeticionModificada() {
     Swal.fire(
       'Oops....!',
