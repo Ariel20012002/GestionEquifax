@@ -1168,7 +1168,8 @@
                                                                                 <div class="row">
                                                                                     <br>
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
-                                                                                        *ngIf="PersonaInf.per_escontgenerado == null && PersonaInf.per_escontgenerado != '0'">
+                                                                                        *ngIf="PersonaInf.per_escontgenerado == null && PersonaInf.per_escontgenerado != '0' 
+                                                                                        || PersonaInf.per_estado == 'CONTRATO DADO DE BAJA'">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
                                                                                                 <small>*</small><strong>Estado:</strong>
@@ -1178,19 +1179,14 @@
                                                                                                 class="form-select"
                                                                                                 formControlName="est_id"
                                                                                                 (change)="SeleccionarControlesActivar()">
-                                                                                                <option value=""
-                                                                                                    disabled selected>
-                                                                                                    Seleccione ...
+                                                                                                <option [ngValue]="null" disabled>Seleccione ...</option>
+
+                                                                                                <option *ngIf="ListaEstadosRecuperados.length == 0" disabled>
+                                                                                                    Cargando ...
                                                                                                 </option>
-                                                                                                <option
-                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
-                                                                                                    disabled>Cargando
-                                                                                                    ...
-                                                                                                </option>
-                                                                                                <option
-                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
-                                                                                                    [value]="s.est_id">
-                                                                                                    {{s.est_descripcion}}
+
+                                                                                                <option *ngFor="let s of ListaEstadosRecuperados" [ngValue]="s.est_id">
+                                                                                                    {{ s.est_descripcion }}
                                                                                                 </option>
                                                                                             </select>
                                                                                             <Section>
@@ -1217,7 +1213,7 @@
                                                                                                 formControlName="est_id"
                                                                                                 (change)="SeleccionarControlesActivar()"
                                                                                                 style="height: 40px; pointer-events: none; background-color: #e9ecef;">
-                                                                                                <option value=""
+                                                                                                <option value="null"
                                                                                                     disabled selected>
                                                                                                     Seleccione ...
                                                                                                 </option>
@@ -1838,7 +1834,8 @@
                                                                 </button> -->
                                                                 <button class="btnInfo4 ml-2"
                                                                     (click)="ResetGestionFormsLimpiar();UltimaGestion()">&Uacute;ltima
-                                                                    Gestión</button>
+                                                                    Gestión
+                                                                </button>
                                                             </small>
                                                         </div>
                                                     </div>

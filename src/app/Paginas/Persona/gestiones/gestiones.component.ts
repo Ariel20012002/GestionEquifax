@@ -811,7 +811,7 @@ export class GestionesComponent implements OnInit {
     gest_califica: new FormControl('', Validators.required),
     gest_volverallamar: new FormControl(false),
     gest_detalle: new FormControl('', Validators.required),
-    est_id: new FormControl('', Validators.required),
+    est_id: new FormControl<number | null>(null, Validators.required),
     gest_tipo_gestion_id: new FormControl(0, Validators.required),
     gest_medi_cont_id: new FormControl(0, Validators.required),
     gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
@@ -1039,7 +1039,7 @@ export class GestionesComponent implements OnInit {
       gest_califica: '',
       gest_volverallamar: false,
       gest_detalle: '',
-      est_id: '',
+      est_id: null,
       gest_tipo_gestion_id: 0,
       gest_medi_cont_id: 0,
       gest_llam_fecha_in: this.fechas.fecha(),
@@ -1123,7 +1123,7 @@ export class GestionesComponent implements OnInit {
     this.ListarServicioObjeto2(this.tipoSe);
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
-      est_id: '',
+      est_id: null,
       gest_llam_contactos: '',
       gest_cuentaCservicio: '0',
       //gest_servicioTid: 0,
@@ -1377,6 +1377,55 @@ export class GestionesComponent implements OnInit {
     });
   }
 
+  // Estados permitidos cuando el contrato está dado de baja:
+  private estadosPermitidosBaja = [
+    'SIN GESTIONAR',
+    'NO CONTESTA',
+    'NO DESEA',
+    'SEGUIMIENTO',
+    'NEGOCIACIÓN',
+    'ENVIADO A GENERAR',
+    'ACTUALIZAR DATOS',
+    'VOLVER A LLAMAR'
+  ];
+
+  // Busca un est_id por descripción dentro de ListaEstadosRecuperados
+  private findEstadoIdPorDescripcion(descrs: string[]): number | null {
+    for (const d of descrs) {
+      const e = this.ListaEstadosRecuperados.find(
+        x => (x.est_descripcion || '').toUpperCase().trim() === d.toUpperCase().trim()
+      );
+      if (e) return Number(e.est_id);
+    }
+    return null;
+  }
+
+  // Asegura que est_id siempre sea válido
+  private asegurarEstadoValido(estIdUltima: number | null | undefined) {
+    const idsPermitidos = new Set<number>(
+      (this.ListaEstadosRecuperados || []).map(e => Number(e.est_id))
+    );
+
+    const esValido = estIdUltima != null && idsPermitidos.has(Number(estIdUltima));
+    if (esValido) {
+      this.GestionLlamadaForms.get('est_id')!.setValue(Number(estIdUltima));
+      return;
+    }
+
+    // Si el per_estado es "CONTRATO DADO DE BAJA", usa fallback dentro de la lista permitida
+    if (this.PersonaInf?.per_estado === 'CONTRATO DADO DE BAJA') {
+      const fallback = this.findEstadoIdPorDescripcion(this.estadosPermitidosBaja);
+      if (fallback != null) {
+        this.GestionLlamadaForms.get('est_id')!.setValue(fallback);
+        return;
+      }
+    }
+
+    // Último recurso: primer estado disponible
+    const primero = this.ListaEstadosRecuperados[0]?.est_id ?? null;
+    this.GestionLlamadaForms.get('est_id')!.setValue(primero ?? null);
+  }
+
   // === NUEVO: catálogo de estados por modo ===
   private estadosOfertaOpcional = new Set<string>([
     'NO CONTESTA',
@@ -1450,7 +1499,7 @@ export class GestionesComponent implements OnInit {
   SeleccionarControlesActivar() {
     setTimeout(() => {
       const respuesta = this.GestionLlamadaForms.get('est_id')?.value;
-      this.buscarEstado(respuesta)
+      this.buscarEstado(respuesta.toString())
     });
   }
   
@@ -1793,7 +1842,8 @@ export class GestionesComponent implements OnInit {
       gest_llam_contactos: datos.gest_llam_contactos ?? '',
       gest_llam_correos: datos.gest_llam_correos ?? '',
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
-      est_id: datos.est_id ?? 0,
+      //est_id: datos.est_id ?? this.ListarServicioObjeto2(this.tipoSe),
+      est_id: datos.est_id ?? '',
       cli_con_id: datos.cli_con_id ?? 0,
       gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
       gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
@@ -1828,6 +1878,8 @@ export class GestionesComponent implements OnInit {
     } else {
       this.volverALlamarEstadosContrato();
     }
+
+    this.asegurarEstadoValido(datos.est_id);
   
     if (datos.gest_llam_contactos) {
       const numerosSeleccionados = datos.gest_llam_contactos.split(',').map((n: string) => n.trim());
