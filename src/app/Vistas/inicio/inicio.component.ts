@@ -454,7 +454,7 @@ export class InicioComponent implements OnInit {
         }),
         catchError((error) => {
           this.loading = false;
-          this.alerta.ErrorAlRecuperarElementos();
+          //this.alerta.ErrorAlRecuperarElementos();
           throw new Error(error);
         })
       )
@@ -615,7 +615,7 @@ export class InicioComponent implements OnInit {
         catchError((error) => {
           this.loading = false;
           console.error('Error capturado:', error);
-          this.alerta.ErrorAlRecuperarElementos();
+          //this.alerta.ErrorAlRecuperarElementos();
           throw new Error(error);
         })
       )
