@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormControl, Validators, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import{PersonaICU,clsPersona,cargaMasiva,ServicioI, clsTelefono, clsCorreo, clsAsignacion}from 'src/app/Modelos/response.interface';
+import{PersonaICU,clsPersona,cargaMasiva,ServicioI, clsTelefono, clsCorreo, clsAsignacion, clsPersonaTelefonoCorreoSRI}from 'src/app/Modelos/response.interface';
 import * as XLSX from 'xlsx';
 import { ApiService } from 'src/app/service/api.service';
 import {
@@ -104,7 +104,7 @@ export class CargaComponent implements OnInit{
     { id: 1, name: 'PERSONAS', value: '1' },
     { id: 2, name: 'TELEFONOS', value: '2' },
     { id: 3, name: 'CORREOS', value: '3' },
-    { id: 4, name: 'DIRECCIONES', value: '4' },
+    { id: 4, name: 'PERSONAS2', value: '4' },
     { id: 5, name: 'ASIGNACIONES', value: '5' },
   ];
   
@@ -127,7 +127,8 @@ export class CargaComponent implements OnInit{
     | clsPersona
     |clsCorreo
     |clsTelefono
-    |clsAsignacion;
+    |clsAsignacion
+    |clsPersonaTelefonoCorreoSRI;
      LeerArchivo(event: any): void {
     //const file = event.target.files[0];
     const files = (event.target as HTMLInputElement).files;
@@ -307,16 +308,16 @@ export class CargaComponent implements OnInit{
           }
           if ( valor=== '2') {
             this.entidad = new clsTelefono();
-            //this.banderaCartera = true;
+            this.banderaCartera = false;
           }
            if ( valor=== '3') {
             this.entidad = new clsCorreo();
-            //this.banderaCartera = true;
+            this.banderaCartera = false;
           }
-          //  if ( valor=== '4') {
-          //   this.entidad = new clsPersona();
-          //   //this.banderaCartera = true;
-          // }
+           if ( valor=== '4') {
+            this.entidad = new clsPersonaTelefonoCorreoSRI();
+            this.banderaCartera = true;
+          }
            if ( valor=== '5') {
             this.entidad = new clsAsignacion();
             this.banderaCartera = true;
@@ -646,6 +647,54 @@ export class CargaComponent implements OnInit{
         this.ListaErroresXRow.push(obj);
       }
     }
+    if (this.itemFiles.value === '4') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([2,3,4,5,6].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+         if ([1,9,10].includes(indiceInf)) {
+          const esCorreo = this.contieneSoloLetras(objeto);
+          resultado[indiceInf] = esCorreo;
+        }
+        if ([11].includes(indiceInf)) {
+          const esAc = this.contieneSoloAC(objeto);
+          resultado[indiceInf] = esAc;
+        }
+        if ([7,8].includes(indiceInf)) {
+          const esCorreo2 = this.contieneSoloCorreo(objeto);
+          resultado[indiceInf] = esCorreo2;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        this.dataGood.push(row);
+      } else if (aux == 'Comprobar') {
+        this.banderaMenajeError = true;
+        this.dataBad.push(row);
+        const valuesArray = Object.values(resultado);
+        let messageBad = '';
+        for (let i = 0; i < valuesArray.length; i++) {
+          if (valuesArray[i] === false) {
+            messageBad += this.headers[i] + ' ' + i + ', ';
+          }
+        }
+        let message: string = 'Revise estas columnas: ' + messageBad;
+        const ultimaComaIndex = message.lastIndexOf(',');
+        if (ultimaComaIndex !== -1) {
+          message =
+            message.substring(0, ultimaComaIndex) +
+            '.' +
+            message.substring(ultimaComaIndex + 1);
+        }
+        let obj: any = { cedula: row[0], estado: false, mensaje: message };
+        this.ListaErroresXRow.push(obj);
+      }
+    }
     if (this.itemFiles.value === '5') {
       for (const [indiceInf, objeto] of row.entries()) {
         if ([1].includes(indiceInf)) {
@@ -875,6 +924,23 @@ contieneSoloCelularesCorreo(valor: string | null): boolean {
         res = this.contieneSoloCorreo(valor);
       }
     } //Para ClienteCartera
+    if (this.itemFiles.value === '4') {
+      if ([2,3,4,5,6].includes(posicion)) {
+        res = this.contieneSoloNumeros(valor);
+      }
+      if ([0].includes(posicion)) {
+        res = this.contieneSoloIdentificacion(valor);
+      }
+      if ([7,8].includes(posicion)) {
+        res = this.contieneSoloCorreo(valor);
+      }
+      if ([1,9,10].includes(posicion)) {
+        res = this.contieneSoloLetras(valor);
+      }
+      if ([11].includes(posicion)) {
+        res = this.contieneSoloAC(valor);
+      }
+    } //Para ClienteCartera
      if (this.itemFiles.value === '5') {
       if ([1].includes(posicion)) {
         res = this.contieneSoloNumeros(valor);
@@ -931,6 +997,32 @@ async guardarTodo()
     .replace(/\s+/g, ' ') // Reemplaza múltiples espacios por un único espacio
     .trim();
     const expresionRegular = /^[\p{L}0-9 áéíóúÁÉÍÓÚñÑ.,;:"/\-$*()@_°#~¿¡!%\/º×\n\r?&=–$´'\[\]+]+$/u;
+    return expresionRegular.test(textoLimpio);
+  }
+  corregirCodificacion(valor: string): string {
+  return valor
+    .replace(/Ã/g, "Í")
+    .replace(/Ã“/g, "Ó")
+    .replace(/Ã‰/g, "É")
+    .replace(/Ã/g, "Á")
+    .replace(/Ãš/g, "Ú")
+    .replace(/Ã±/g, "ñ")
+    .replace(/Ã‘/g, "Ñ");
+}
+  contieneSoloAC(valor: string | null): boolean {
+    if (
+      valor === 'NULL' ||
+      valor === 'null' ||
+      valor === null ||
+      valor === ''
+    ) {
+      return true;
+    }
+    const textoLimpio = this.corregirCodificacion(valor ?? "")
+  .replace(/[\u200E\u200F\u202A-\u202E]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+    const expresionRegular = /^[\p{L}\p{M}0-9\s.,;:"/\-$*()@_°#~¿¡!%\/º×\n\r?&=–$´'\[\]+]+$/u;
     return expresionRegular.test(textoLimpio);
   }
   valaux:number=0;
@@ -1396,6 +1488,36 @@ async onLimpiar3() {
         resDesabilitarBoton = true;
       }
     }
+    if (this.itemFiles.value === '4') {
+      for (const [indiceInf, objeto] of row.entries()) {
+        if ([2,3,4,5,6].includes(indiceInf)) {
+          const esNumero = this.contieneSoloNumeros(objeto);
+          resultado[indiceInf] = esNumero;
+        }
+        if ([0].includes(indiceInf)) {
+          const esIdentificacion = this.contieneSoloIdentificacion(objeto);
+          resultado[indiceInf] = esIdentificacion;
+        }
+        if ([7,8].includes(indiceInf)) {
+          const escorreo = this.contieneSoloCorreo(objeto);
+          resultado[indiceInf] = escorreo;
+        }
+        if ([1,9,10].includes(indiceInf)) {
+          const esletras = this.contieneSoloLetras(objeto);
+          resultado[indiceInf] = esletras;
+        }
+        if ([11].includes(indiceInf)) {
+          const esAc = this.contieneSoloAC(objeto);
+          resultado[indiceInf] = esAc;
+        }
+      }
+      let aux = this.todoCorrecto(resultado);
+      if (aux === 'Correcto') {
+        resDesabilitarBoton = false;
+      } else if (aux == 'Comprobar') {
+        resDesabilitarBoton = true;
+      }
+    }
     if (this.itemFiles.value === '5') {
       for (const [indiceInf, objeto] of row.entries()) {
         if ([1].includes(indiceInf)) {
@@ -1745,6 +1867,86 @@ guardarMasiva()
 
 
               
+              // aquí tu lógica de éxito
+            }),
+            catchError(err => {
+              // Evita propagar al interceptor si no quieres alerta global
+              console.error('PostCargaMasiva error:', err);
+              // Si quieres mostrar tu propia alerta, hazlo aquí:
+              // this.alerta.ErrorEnLaOperacion();
+              return EMPTY; // <- corta el stream sin reventar globalmente
+            }),
+            finalize(() => this.isLoading = false)
+          ).subscribe();
+        }// fin del if
+    });
+    }
+    if(this.valorSelecEntidad==='4')
+    {
+    for (const rowf of this.data) {
+      let ocD: any = {
+        per_identificacion: rowf[0].toString(),
+        razonSocial:(rowf[1].toString()=== 'VACIO'||rowf[1] === 'vacio'||rowf[1] === ' ')?null:rowf[1].toString(),
+        telefono1:(rowf[2].toString()=== 'VACIO'||rowf[2] === 'vacio'||rowf[2] === ' ')?null:rowf[2].toString(),
+        telefono2:(rowf[3].toString()=== 'VACIO'||rowf[3] === 'vacio'||rowf[3] === ' ')?null:rowf[3].toString(),
+        telefono3:(rowf[4].toString()=== 'VACIO'||rowf[4] === 'vacio'||rowf[4] === ' ')?null:rowf[4].toString(),
+        telefono4:(rowf[5].toString()=== 'VACIO'||rowf[5] === 'vacio'||rowf[5] === ' ')?null:rowf[5].toString(),
+        telefono5:(rowf[6].toString()=== 'VACIO'||rowf[6] === 'vacio'||rowf[6] === ' ')?null:rowf[6].toString(),
+        correo1:(rowf[7].toString()=== 'VACIO'||rowf[7] === 'vacio'||rowf[7] === ' ')?null:rowf[7].toString(),
+        correo2:(rowf[8].toString()=== 'VACIO'||rowf[8] === 'vacio'||rowf[8] === ' ')?null:rowf[8].toString(),
+        provinciaNombre:(rowf[9].toString()=== 'VACIO'||rowf[9] === 'vacio'||rowf[9] === ' ')?null:rowf[9].toString(),
+        ESTADO_CONTRIBUYENTE:(rowf[10].toString()=== 'VACIO'||rowf[10] === 'vacio'||rowf[10] === ' ')?null:rowf[10].toString(),
+        ACTIVIDAD_ECONOMICA:(rowf[11].toString()=== 'VACIO'||rowf[11] === 'vacio'||rowf[11] === ' ')?null:rowf[11].toString(),
+        serv_id: Number(this.filtroCartera.value)
+      };
+      this.CargaMasivaPost.push(ocD);
+    }
+    let om: cargaMasiva = {
+      entidad: 'persona2', listado: this.CargaMasivaPost
+    };
+    this.isLoading = true;
+      let datosinsertados:number=0;
+      let datosactualizados:number=0;
+      let datosnoinsertados:number=0;
+    this.alerta.AlertaProcesadosBien('!Esperar por lo menos 1min , luego de este tiempo se podra apreciar las otras alertas informativas que saben aparecer cuando este proceso de carga finalice!!').then((result) => {
+      if(result)
+        {
+                this.api.PostCargaMasiva(om).pipe(tap((res: CargaMasivaResponse) => {
+              if(res.exito===1)
+                {
+                  for (const row of res.data) 
+                    {
+                      if(row['exito']===4)
+                        {
+                          listaMantienen.push(row)
+                        }
+                        if(row['exito']===3)
+                        {
+                          listaDNoInsertados=row['data'];
+                          datosnoinsertados=row['data']; 
+                        }
+                        if(row['exito']===2)
+                        {
+                          datosactualizados=row['data'];
+                        }
+                        if(row['exito']===1)
+                        {
+                          datosinsertados=row['data'];
+                        }
+                    }//fin del for
+                       const msg1M = 'Se han Mantenido  ' + listaMantienen.length + ' ' + 'datos';
+                        const msg2M = 'Se han Actualizado ' + datosactualizados + ' ' + 'datos';
+                        const msg3M = 'Se han Registrado ' + datosinsertados + ' ' + 'datos';
+                        const msg4M = 'No se han Registrado ' + datosnoinsertados + ' ' + 'datos';
+                        this.mostrar4Alertas(msg1M, msg2M, msg3M, msg4M);
+                        if(listaDNoInsertados.length>0)
+                          {
+                            const wb = XLSX.utils.book_new();
+                            const wsTelefono = XLSX.utils.json_to_sheet(listaDNoInsertados);
+                            XLSX.utils.book_append_sheet(wb, wsTelefono, 'DatosInexistentes');
+                            XLSX.writeFile(wb, 'informeDatosInexistentes.xlsx');
+                          }      
+                }
               // aquí tu lógica de éxito
             }),
             catchError(err => {
