@@ -104,7 +104,7 @@ export class CargaComponent implements OnInit{
     { id: 1, name: 'PERSONAS', value: '1' },
     { id: 2, name: 'TELEFONOS', value: '2' },
     { id: 3, name: 'CORREOS', value: '3' },
-    { id: 4, name: 'PERSONAS2', value: '4' },
+    { id: 4, name: 'RUC_TELEFONO_CORREO_SRI', value: '4' },
     { id: 5, name: 'ASIGNACIONES', value: '5' },
   ];
   
@@ -378,6 +378,17 @@ export class CargaComponent implements OnInit{
       this.descargarPlantilla()
       this.alerta.DescargaModelo('Descargar Modelo Correos');
     }
+    if (this.valorSelecEntidad === '4') {
+      this.alertaCarga.showCustomModal('RUC_Telefono_Correo_SRI');
+      if(this.filtroCartera.invalid===false)
+        {
+          this.descargarPlantilla();
+          this.alerta.DescargaModelo('Descargar Modelo Asignacion');
+        }else
+        {
+          this.alerta.ErrorEnLaPeticion('Necesita seleccionar un servicio');
+        }
+    }
     if (this.valorSelecEntidad === '5') {
       this.alertaCarga.showCustomModal('Asignacion');
       if(this.filtroCartera.invalid===false)
@@ -404,6 +415,10 @@ export class CargaComponent implements OnInit{
     if(this.valorSelecEntidad === '3')
     {
       this.selecionExcel('cargarCorreos.xlsx');
+    }
+    if(this.valorSelecEntidad === '4')
+    {
+      this.selecionExcel('datosCargaExitosa.xlsx');
     }
     if(this.valorSelecEntidad === '5')
     {
