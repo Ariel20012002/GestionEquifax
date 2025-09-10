@@ -1184,12 +1184,12 @@
                                                                                                     Seleccione ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngIf="ListaEstadosRecuperados.length == 0"
+                                                                                                    *ngIf="ListaEstadosRecuperadosContNoGenerado.length == 0"
                                                                                                     disabled>Cargando
                                                                                                     ...
                                                                                                 </option>
                                                                                                 <option
-                                                                                                    *ngFor="let s of ListaEstadosRecuperados"
+                                                                                                    *ngFor="let s of ListaEstadosRecuperadosContNoGenerado"
                                                                                                     [value]="s.est_id">
                                                                                                     {{s.est_descripcion}}
                                                                                                 </option>

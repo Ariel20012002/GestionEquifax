@@ -153,6 +153,7 @@ export class GestionesComponent implements OnInit {
   ngOnInit(): void {
     console.log(this.Usuario.ges_rol);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
+    this.cargarEstadosXRolBaja(this.Usuario.ges_rol);
     this.ListarEstado();
     this.ListarTipoS();
     this.ListarTipoGestion();
@@ -286,6 +287,23 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           this.valor = tracks['data'][0].detalle;
           this.ListadoEstados(this.valor);
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  cargarEstadosXRolBaja(valor: string) {
+    this.api
+      .GetRolEstadosFracionadoFiltro(valor, 1)
+      .pipe(
+        map((tracks) => {
+          this.valor = tracks['data'][0].detalle;
+          this.ListadoEstadosContNoGenerado(this.valor);
         }),
         catchError((error) => {
           this.loading = false;
