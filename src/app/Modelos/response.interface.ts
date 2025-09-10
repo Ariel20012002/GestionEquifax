@@ -927,6 +927,21 @@ export interface cargarMasivaPersonaI
     per_esempresa:string
     serv_id:number
 }
+export interface cargaMasivaPersonaTelefonoCorreoSri{
+  per_identificacion?:string;
+  razonSocial ?:string;
+  telefono1 ?:string;
+  telefono2 ?:string;
+  telefono3?:string;
+  telefono4?:string;
+  telefono5 ?:string;
+  correo1 ?:string;
+  correo2 ?:string;
+  provinciaNombre ?:string; 
+  ESTADO_CONTRIBUYENTE?:string; 
+  ACTIVIDAD_ECONOMICA?:string;
+  serv_id:number;
+}
 export interface cargaMasivaAsignacion
 {
     per_identificacion:string;
@@ -943,6 +958,7 @@ export interface cargaMasiva {
     |TelefonoICU[]
     |CorreoICU[]
     |cargaMasivaAsignacion[]
+    |cargaMasivaPersonaTelefonoCorreoSri[]
     
 }
 /*****************************INTERFACES PARA EL PROCESO DE CARGA DE DATOS************************************************ */
@@ -955,6 +971,23 @@ export interface PersonaICU {
   per_fallecido: string;
   per_esempresa: string;
 }
+
+export interface PersonaTelefonoCorreoSRIICU
+{
+  per_identificacion?:string;
+  razonSocial ?:string;
+  telefono1 ?:string;
+  telefono2 ?:string;
+  telefono3?:string;
+  telefono4?:string;
+  telefono5 ?:string;
+  correo1 ?:string;
+  correo2 ?:string;
+  provinciaNombre ?:string; 
+  ESTADO_CONTRIBUYENTE?:string; 
+  ACTIVIDAD_ECONOMICA?:string;
+}
+
 export interface TelefonoICU {
 per_identificacion:string;
 tiptelf_id:number;
@@ -989,6 +1022,36 @@ export class clsPersona implements PersonaICU
     this.per_idestadocivil='1';
     this.per_fallecido='0';
     this.per_esempresa='';
+  }
+}
+export class clsPersonaTelefonoCorreoSRI implements PersonaTelefonoCorreoSRIICU
+{
+  per_identificacion?:string;
+  razonSocial ?:string;
+  telefono1 ?:string;
+  telefono2 ?:string;
+  telefono3?:string;
+  telefono4?:string;
+  telefono5 ?:string;
+  correo1 ?:string;
+  correo2 ?:string;
+  provinciaNombre ?:string; 
+  ESTADO_CONTRIBUYENTE?:string; 
+  ACTIVIDAD_ECONOMICA?:string;
+  constructor()
+  {
+    this.per_identificacion='';
+    this.razonSocial='';
+    this.telefono1='';
+    this.telefono2='',
+    this.telefono3='';
+    this.telefono4='',
+    this.telefono5='';
+    this.correo1='',
+    this.correo2='',
+    this.provinciaNombre='';
+    this.ESTADO_CONTRIBUYENTE='';
+    this.ACTIVIDAD_ECONOMICA='';
   }
 }
 export class clsTelefono implements TelefonoICU
