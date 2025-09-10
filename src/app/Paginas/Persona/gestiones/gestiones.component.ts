@@ -1184,7 +1184,6 @@ export class GestionesComponent implements OnInit {
     this.ListarServicioObjeto2(this.tipoSe);
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
-      est_id: '',
       gest_llam_contactos: '',
       gest_cuentaCservicio: '0',
       //gest_servicioTid: 0,
@@ -1441,24 +1440,28 @@ export class GestionesComponent implements OnInit {
   // === NUEVO: catálogo de estados por modo ===
   private estadosOfertaOpcional = new Set<string>([
     'NO CONTESTA',
-    'SIN GESTIONAR'
+    'SIN GESTIONAR',
+    'ACTUALIZAR DATOS',
   ]);
 
   private estadosOfertaObligatoria = new Set<string>([
     'SEGUIMIENTO',
     'NEGOCIACIÓN', 'NEGOCIACION',
     'ENVIADO A GENERAR',
-    'ACTUALIZAR DATOS',
     'VOLVER A LLAMAR'
   ]);
 
   // === Tus campos de oferta (ya los tienes); asegúrate de incluir gest_tipoplan:
   private camposOferta = [
     'gest_cuentaCservicio',
+    'calif_id',
+    'gest_tipo_gestion_id',
     'gest_servicioTid',
     'prodserv_id',
     'gest_tipoplan',
-    'planserv_id'
+    'planserv_id',
+    'gest_llam_correos',
+    'gest_llam_contactos'
   ];
 
   // === cacheo de validadores (ya lo tienes); lo reutilizamos
@@ -1515,10 +1518,9 @@ export class GestionesComponent implements OnInit {
     });
   }
   
-
   // Reemplazo de aplicarVisibilidadPorEstado
   private aplicarVisibilidadPorEstado(desc: string) {
-    if (desc === 'NO DESEA') {
+    if (desc === 'NO DESEA' || desc === 'NO CONTESTA' || desc === 'ACTUALIZAR DATOS') {
       this.setCamposOfertaModo('oculto');      // oculto + deshabilitado
       return;
     }
@@ -1547,7 +1549,7 @@ export class GestionesComponent implements OnInit {
           this.estado = tracks['data'][0];
 
           // Reglas existentes...
-          if (this.estado.est_descripcion === 'NO DESEA') {
+          if (this.estado.est_descripcion === 'NO DESEA' || this.estado.est_descripcion === 'NO CONTESTA') {
             this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
             this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
           } else if (this.estado.est_descripcion === 'VOLVER A LLAMAR') {
@@ -2724,7 +2726,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -3413,9 +3415,12 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').enable();
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
+    this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
+    this.visibleCamposGestion = true;          // por si quedó oculto antes
+    //this.setCamposOfertaModo('opcional');     
     this.PersonaInf = null;
     this.AsignacionInf = null;
     this.ListaCorreos = [];
