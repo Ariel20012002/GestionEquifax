@@ -131,13 +131,13 @@
                                         *ngIf="PersonaInf==null || PersonaInf!=null">
                                         <div class="card direct-chat direct-chat-primary w-100">
                                             <div class="card-header card-info card-outline">
-                                                <h3 class="card-title">
+                                                <h4 class="card-title">
                                                     <strong>
                                                     {{PersonaInf===null?'Datos Busqueda':
                                                     PersonaInf.per_esempresa==='0'?'Datos Personales':
                                                     PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}
                                                     </strong>
-                                                </h3>
+                                                </h4>
                                                 <div class="card-tools">
                                                     <button type="button" class="btn btn-tool"
                                                         data-card-widget="collapse">
@@ -156,13 +156,13 @@
                                                                         src="./assets/Imagenes/user2-160x160.jpg"
                                                                         alt="User profile picture">
                                                                 </div>
-                                                                <h5 class="text-center">
+                                                                <h6 class="text-center">
                                                                     <strong
                                                                         class="small">{{per.per_nombrecompleto}}</strong>
-                                                                </h5>
+                                                                </h6>
                                                                 <p class="text-center"
-                                                                    *ngIf="fechas.calcularEdad(per.per_fechanacimiento) > 0; else sinEdad">
-                                                                    <strong>Edad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fechanacimiento)}}&nbsp;años
+                                                                    *ngIf="fechas.calcularEdad(per.per_fecha_creacion) > 0; else sinEdad">
+                                                                    <strong>Edad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fecha_creacion)}}&nbsp;años
                                                                 </p>
                                                                 <ng-template #sinEdad>
                                                                     <p class="text-center">
@@ -177,10 +177,10 @@
                                                                         src="./assets/Imagenes/empresa.png"
                                                                         alt="User profile picture">
                                                                 </div>
-                                                                <h5 class="text-center">
+                                                                <h6 class="text-center">
                                                                     <strong
                                                                         class="small">{{per.per_nombrecompleto}}</strong>
-                                                                </h5>
+                                                                </h6>
                                                                 <p class="text-center"
                                                                     *ngIf="fechas.calcularEdad(per.per_fecha_creacion) > 0; else sinAntiguedad">
                                                                     <strong>Antigüedad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fecha_creacion)}}&nbsp;años
@@ -287,7 +287,6 @@
                                                         </div>
 
                                                         <div class="row">
-                                                            <hr>
                                                             <div class="col-8">
                                                                 <h6>Estado: {{ PersonaInf?.per_estado &&
                                                                     PersonaInf?.per_estado.trim() !== ""
@@ -297,11 +296,10 @@
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <hr>
                                                             <div class="col-8">
-                                                                <h5>Actividad Económica:
+                                                                <h6>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
-                                                                </h5>
+                                                                </h6>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -363,17 +361,15 @@
                                                         </div>
 
                                                         <div class="row">
-                                                            <hr>
                                                             <div class="col-8">
                                                                 <h6>Estado: {{PersonaInf?.per_estado}}</h6>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <hr>
                                                             <div class="col-8">
-                                                                <h5>Actividad Económica:
+                                                                <h6>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
-                                                                </h5>
+                                                                </h6>
                                                             </div>
                                                         </div>
                                                     </div>

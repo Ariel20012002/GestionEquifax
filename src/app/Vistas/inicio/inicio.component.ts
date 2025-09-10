@@ -67,7 +67,6 @@ export class InicioComponent implements OnInit {
 
     this.ListarEstado();
     this.ServiciosGestor();
-    this.ListarElementos(1);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.llamarSinGestionar2();
   }
@@ -79,6 +78,8 @@ export class InicioComponent implements OnInit {
         map((tracks) => {
           this.valor = tracks['data'][0].detalle;
           this.ListadoEstados(this.valor);
+          this.GetFiltrarElemento(this.BuscarForms.value);
+
         }),
         catchError((error) => {
           this.loading = false;
@@ -310,6 +311,7 @@ export class InicioComponent implements OnInit {
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
+    this.ListaGestionar= [];
     this.loading = true;
     this.api
       .GetGestionFracionadoMensual(filtro)
@@ -600,7 +602,6 @@ export class InicioComponent implements OnInit {
       .GetAsignacionGestorFiltroSinGestion(filtro)
       .pipe(
         map((tracks) => {
-          console.log(tracks['data']);
           this.ListaGestionar = tracks['data'];
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this.ListaGestionar.length === 0) {
