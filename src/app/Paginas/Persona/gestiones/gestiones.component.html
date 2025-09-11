@@ -200,38 +200,40 @@
                                                     <div class="col-md-9" *ngIf="PersonaInf.per_esempresa==='0'">
                                                         <div class="row">
                                                             <div class="col-6">
-                                                                <h6>Id: {{per.per_identificacion}}
-                                                                </h6>
+                                                                <small>
+                                                                    <strong>
+                                                                        Id:
+                                                                    </strong>
+                                                                    {{per.per_identificacion}}
+                                                                </small>
                                                             </div>
                                                             <div class="col-6">
-                                                                <h6>
-                                                                    <small class=""><strong>F. Nacimiento</strong>:
-                                                                        {{
-                                                                        per.per_fechanacimiento &&
-                                                                        fechas.fechaCortaAbt(per.per_fechanacimiento)
-                                                                        !== '31-Dic-1969'
-                                                                        ? fechas.fechaCortaAbt(per.per_fechanacimiento)
-                                                                        : 'No disponible'
-                                                                        }}
-                                                                    </small>
-                                                                </h6>
+                                                                <small><strong>F. Nacimiento</strong>:
+                                                                    {{
+                                                                    per.per_fechanacimiento &&
+                                                                    fechas.fechaCortaAbt(per.per_fechanacimiento)
+                                                                    !== '31-Dic-1969'
+                                                                    ? fechas.fechaCortaAbt(per.per_fechanacimiento)
+                                                                    : 'No disponible'
+                                                                    }}
+                                                                </small>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-6">
-                                                                <h6>Género:
-                                                                    <small>
+                                                                <small>
+                                                                    <strong>
+                                                                        Género:
+                                                                    </strong>
+                                                                    
                                                                         {{per.per_genero ==
                                                                         '1' ? 'Masculino' : per.per_genero ==
                                                                         '2' ? 'Femenino' : 'No responde'}}
-                                                                    </small>
-                                                                </h6>
+                                                                </small>
                                                             </div>
                                                             <div class="col-6">
-                                                                <h6>
-                                                                    <small class=""><strong>
-                                                                            Estado Civil
-                                                                        </strong>:
+                                                                <small>
+                                                                    <strong>Estado Civil</strong>:
                                                                         {{per.per_idestadocivil ==
                                                                         '1' ? 'Soltero/a' : per.per_idestadocivil ==
                                                                         '2' ? 'Casado/a' : per.per_idestadocivil ==
@@ -239,78 +241,87 @@
                                                                         : per.per_idestadocivil ==
                                                                         '4' ? 'Viudo/a' : per.per_idestadocivil ==
                                                                         '5' ? 'Union-Libre' : 'No especificado'}}
-                                                                    </small>
-                                                                </h6>
+                                                                </small>
                                                             </div>
                                                         </div>
 
                                                         <div class="row invoice-info">
                                                             <div class="col-sm-4 invoice-col">
                                                                 <div *ngIf="per.per_idtipodeidentificacion">
-                                                                    <strong> Tipo de Identificacion</strong><br>
-                                                                    <div class="text-muted">
-                                                                        {{ per.per_idtipodeidentificacion ==
-                                                                        1 ? 'Cedula' : per.per_idtipodeidentificacion ==
-                                                                        2 ? 'Ruc' : 'Pasaporte'
-                                                                        }}
-                                                                    </div>
+                                                                    <small>
+                                                                        <strong>Tipo de Identificación</strong><br>
+                                                                        <div class="text-muted">
+                                                                            {{ per.per_idtipodeidentificacion ==
+                                                                            1 ? 'Cedula' : per.per_idtipodeidentificacion ==
+                                                                            2 ? 'Ruc' : 'Pasaporte'
+                                                                            }}
+                                                                        </div>
+                                                                    </small>
                                                                 </div>
                                                                 <div *ngIf="per.per_descripcion">
-                                                                    <strong>Descripcion</strong><br>
-                                                                    <div class="text-muted">{{per.per_descripcion}}
-                                                                    </div>
+                                                                    <small>
+                                                                        <strong>Descripcion</strong><br>
+                                                                        <div class="text-muted">{{per.per_descripcion}}
+                                                                        </div>
+                                                                    </small>
                                                                 </div>
                                                             </div>
                                                             <div class="col-sm-4 invoice-col">
                                                                 <div *ngIf="per.per_fallecido">
-                                                                    <strong>Estado Cliente</strong><br>
-                                                                    <div class="text-muted">
-                                                                        {{ per.per_fallecido === '0' ? 'Vivo' :
-                                                                        'Fallecido' }}
-                                                                    </div>
+                                                                    <small>
+                                                                        <strong>Estado Cliente</strong><br>
+                                                                        <div class="text-muted">
+                                                                            {{ per.per_fallecido === '0' ? 'Vivo' :
+                                                                            'Fallecido' }}
+                                                                        </div>
+                                                                    </small>
                                                                 </div>
                                                                 <div *ngIf="per.per_esempresa">
-                                                                    <strong>Es Empresa</strong><br>
-                                                                    <div class="text-muted">
-                                                                        {{ per.per_esempresa === '1' ? 'Si' : 'No' }}
-                                                                    </div>
+                                                                    <small>
+                                                                        <strong>Es Empresa</strong><br>
+                                                                        <div class="text-muted">
+                                                                            {{ per.per_esempresa === '1' ? 'Si' : 'No' }}
+                                                                        </div>
+                                                                    </small>
                                                                 </div>
                                                             </div>
                                                             <div class="col-sm-4 invoice-col">
-                                                                <div *ngIf="per.per_fecha_ultima_gest">
-                                                                    <strong>Ultima gestión</strong><br>
-                                                                    <div class="text-muted">
-                                                                        {{fechas.fechaCortaAbt(per.per_fecha_ultima_gest)}}
+                                                                <small>
+                                                                    <div *ngIf="per.per_fecha_ultima_gest">
+                                                                        <strong>Ultima gestión</strong><br>
+                                                                        <div class="text-muted">
+                                                                            {{fechas.fechaCortaAbt(per.per_fecha_ultima_gest)}}
+                                                                        </div>
                                                                     </div>
-                                                                </div>
+                                                                </small>
                                                             </div>
                                                         </div>
-
                                                         <div class="row">
                                                             <div class="col-8">
-                                                                <h6>Estado: {{ PersonaInf?.per_estado &&
+                                                                <small><strong>Estado:</strong> {{ PersonaInf?.per_estado &&
                                                                     PersonaInf?.per_estado.trim() !== ""
                                                                     ? PersonaInf.per_estado
                                                                     : 'No seleccionado' }}
-                                                                </h6>
+                                                                </small>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-8">
-                                                                <h6>Actividad Económica:
+                                                            <div class="col-11">
+                                                                <small>
+                                                                    <strong>Actividad Económica:</strong>
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
-                                                                </h6>
+                                                                </small>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-9" *ngIf="PersonaInf.per_esempresa==='1'">
                                                         <div class="row">
                                                             <div class="col-6">
-                                                                <h6>Id: {{per.per_identificacion}}
-                                                                </h6>
+                                                                <small>Id: {{per.per_identificacion}}
+                                                                </small>
                                                             </div>
                                                             <div class="col-6">
-                                                                <h6>
+                                                                <small>
                                                                     <small class=""><strong>F. Creacion</strong>:
                                                                         <!-- {{fechas.fechaCortaAbt(per.per_fecha_creacion)==='31-Dic-1969'?'':fechas.fechaCortaAbt(per.per_fecha_creacion)}} -->
                                                                         {{
@@ -321,7 +332,7 @@
                                                                         : 'No disponible'
                                                                         }}
                                                                     </small>
-                                                                </h6>
+                                                                </small>
                                                             </div>
                                                         </div>
 
@@ -362,14 +373,14 @@
 
                                                         <div class="row">
                                                             <div class="col-8">
-                                                                <h6>Estado: {{PersonaInf?.per_estado}}</h6>
+                                                                <small>Estado: {{PersonaInf?.per_estado}}</small>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-8">
-                                                                <h6>Actividad Económica:
+                                                            <div class="col-11">
+                                                                <small>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
-                                                                </h6>
+                                                                </small>
                                                             </div>
                                                         </div>
                                                     </div>
