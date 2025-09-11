@@ -1518,7 +1518,6 @@ export class GestionesComponent implements OnInit {
     });
   }
   
-
   // Reemplazo de aplicarVisibilidadPorEstado
   private aplicarVisibilidadPorEstado(desc: string) {
     if (desc === 'NO DESEA' || desc === 'NO CONTESTA' || desc === 'ACTUALIZAR DATOS') {
@@ -2727,7 +2726,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     }
   }
 
@@ -3416,9 +3415,12 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_califica').enable();
     this.GestionLlamadaForms.get('calif_id').enable();
     this.GestionLlamadaForms.get('sco_id').enable();
+    this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
     this.GestionLlamadaForms.get('planserv_id').enable();
+    this.visibleCamposGestion = true;          // por si quedó oculto antes
+    //this.setCamposOfertaModo('opcional');     
     this.PersonaInf = null;
     this.AsignacionInf = null;
     this.ListaCorreos = [];
