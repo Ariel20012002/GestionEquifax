@@ -1486,13 +1486,13 @@ export class GestionesComponent implements OnInit {
   private estadosOfertaOpcional = new Set<string>([
     'NO CONTESTA',
     'SIN GESTIONAR',
+    'ENVIADO A GENERAR',
     'ACTUALIZAR DATOS',
   ]);
 
   private estadosOfertaObligatoria = new Set<string>([
     'SEGUIMIENTO',
     'NEGOCIACIÓN', 'NEGOCIACION',
-    'ENVIADO A GENERAR',
     'VOLVER A LLAMAR'
   ]);
 
