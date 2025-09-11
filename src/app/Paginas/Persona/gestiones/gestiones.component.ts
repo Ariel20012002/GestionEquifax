@@ -1488,12 +1488,12 @@ export class GestionesComponent implements OnInit {
     'SIN GESTIONAR',
     'ENVIADO A GENERAR',
     'ACTUALIZAR DATOS',
+    'VOLVER A LLAMAR'
   ]);
 
   private estadosOfertaObligatoria = new Set<string>([
     'SEGUIMIENTO',
     'NEGOCIACIÓN', 'NEGOCIACION',
-    'VOLVER A LLAMAR'
   ]);
 
   // === Tus campos de oferta (ya los tienes); asegúrate de incluir gest_tipoplan:
