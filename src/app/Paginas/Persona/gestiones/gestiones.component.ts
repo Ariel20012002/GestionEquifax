@@ -149,7 +149,50 @@ export class GestionesComponent implements OnInit {
 
   bnadera!:string;
   esEmpresaSeleccionada: boolean = true;
-  
+
+    // --- NUEVO: flags de control ---
+  private origenAccion: 'UltimaGestion' | 'VerGestion' | 'Otro' = 'Otro';
+  private modoEstados: 'baja' | 'normal' = 'normal';
+
+  // Muestra el combo solo en los casos pedidos
+  get debeMostrarSelectEstado(): boolean {
+    const esBajaYDesea =
+      this.PersonaInf?.per_estado === 'CONTRATO DADO DE BAJA' &&
+      this.PersonaInf?.per_esdesea === '1';
+
+    const noGenerado = this.PersonaInf?.per_escontgenerado === '0';
+
+    if (esBajaYDesea) {
+      return this.origenAccion === 'UltimaGestion' || this.origenAccion === 'VerGestion';
+    }
+    return !!noGenerado;
+  }
+
+  // Lista que debe verse en el select
+  get estadosParaSelect(): any[] {
+    return this.modoEstados === 'baja'
+      ? this.ListaEstadosRecuperadosContNoGenerado
+      : this.ListaEstadosRecuperados;
+  }
+
+  // Calcula modo y, si corresponde, limpia est_id para forzar "Seleccione..."
+  private configurarEstadosVisibles(): void {
+    const esBajaYDesea =
+      this.PersonaInf?.per_estado === 'CONTRATO DADO DE BAJA' &&
+      this.PersonaInf?.per_esdesea === '1';
+    const noGenerado = this.PersonaInf?.per_escontgenerado === '0';
+
+    if (esBajaYDesea && (this.origenAccion === 'UltimaGestion' || this.origenAccion === 'VerGestion')) {
+      this.modoEstados = 'baja';
+      // fuerza placeholder cuando vienes por Ult/Ver gestión en BAJA
+      this.GestionLlamadaForms.get('est_id')?.reset('');
+    } else if (noGenerado) {
+      this.modoEstados = 'normal';
+    } else {
+      this.modoEstados = 'normal';
+    }
+  }
+    
   ngOnInit(): void {
     console.log(this.Usuario.ges_rol);
     this.cargarEstadosXRol(this.Usuario.ges_rol);
@@ -219,6 +262,7 @@ export class GestionesComponent implements OnInit {
         }
         if (per && serv && ges && this.bnadera === '3') {
           console.log('3');
+          this.origenAccion = 'VerGestion';
           this.buscarTipoServicio(Number(serv));
           let varin = {
             identificacion: per,
@@ -244,6 +288,7 @@ export class GestionesComponent implements OnInit {
                   let datos = tracks['data'];
                   console.log(JSON.stringify(datos, null, 2));
                   this.CargarElementoUltGestion(datos, 0);
+                  this.configurarEstadosVisibles();
                 }),
                 catchError((error) => {
                   this.loading = false;
@@ -1169,7 +1214,7 @@ export class GestionesComponent implements OnInit {
   ResetGestionFormsLimpiar() {
     this.TituloFormulario = 'Gestionar';
     this.CamposVisuales.patchValue(0);
-    this.ListaEstado = [];
+    //this.ListaEstado = [];
     this.GestionLlamadaForms.get('gest_cuentaCservicio')?.enable();
     this.GestionLlamadaForms.get('gest_servicioTid').enable();
     this.GestionLlamadaForms.get('gest_califica').enable();
@@ -1826,6 +1871,7 @@ export class GestionesComponent implements OnInit {
 
   CargarElementoUltGestion(datos: any, num: number) {
         
+    this.origenAccion = 'UltimaGestion';
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       ges_id: datos.ges_id ?? 0,
@@ -3407,7 +3453,7 @@ export class GestionesComponent implements OnInit {
     this.loading = false;
     // this.itemBusqueda.patchValue('');
     // this.txtBusqueda.patchValue('');
-    this.ListaEstado = [];
+    //this.ListaEstado = [];
     this.TituloFormulario = '';
     this.Persona = '';
     this.GestionLlamadaForms.get('gest_cuentaCservicio')?.enable();
