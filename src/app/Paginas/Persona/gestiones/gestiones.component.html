@@ -1165,7 +1165,7 @@
                                                                                     <br>
 
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
-                                                                                        *ngIf="PersonaInf.per_estado == 'CONTRATO DADO DE BAJA' && PersonaInf.per_esdesea == '1' || PersonaInf.per_escontgenerado == '0'">
+                                                                                        *ngIf="(PersonaInf.per_estado == 'CONTRATO DADO DE BAJA' && PersonaInf.per_esdesea == '1') || PersonaInf.per_escontgenerado == '0'">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
                                                                                                 <small>*</small><strong>Estado:</strong>
