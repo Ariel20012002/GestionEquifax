@@ -28,8 +28,8 @@
                                                 (click)="ListarElementos(1)"><i
                                                     class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
 
-                                            <button type="button" class="btnLimpiar ml-2"
-                                                (click)="ResetBuscarForms()" ngbTooltip="Limpiar"><i class="fa-solid fa-trash-can"></i>
+                                            <button type="button" class="btnLimpiar ml-2" (click)="ResetBuscarForms()"
+                                                ngbTooltip="Limpiar"><i class="fa-solid fa-trash-can"></i>
                                             </button>
                                         </div>
                                         <div class="col">
@@ -133,9 +133,9 @@
                                             <div class="card-header card-info card-outline">
                                                 <h4 class="card-title">
                                                     <strong>
-                                                    {{PersonaInf===null?'Datos Busqueda':
-                                                    PersonaInf.per_esempresa==='0'?'Datos Personales':
-                                                    PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}
+                                                        {{PersonaInf===null?'Datos Busqueda':
+                                                        PersonaInf.per_esempresa==='0'?'Datos Personales':
+                                                        PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}
                                                     </strong>
                                                 </h4>
                                                 <div class="card-tools">
@@ -464,7 +464,8 @@
                                                     </form>
                                                 </ng-template>
                                             </div>
-                                            <div class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2" *ngIf="PersonaInf as per;">
+                                            <div class="card-footer bg-white d-flex justify-content-between flex-wrap gap-2"
+                                                *ngIf="PersonaInf as per;">
                                                 <a class="btn btn-sm btn-info mb-2"
                                                     (click)="abrirExterno('https://www.equifax.com.ec/sso-web/')">
                                                     <i class="fa-solid fa-question"></i>
@@ -570,7 +571,8 @@
                                                                                 <td *ngIf="TipoVistaInfPersona == 0">
                                                                                     <small>
                                                                                         <button class="btnEditar small"
-                                                                                            (click)="CargarElementoAgregarCorreos(datos)" ngbTooltip="Editar Correo">
+                                                                                            (click)="CargarElementoAgregarCorreos(datos)"
+                                                                                            ngbTooltip="Editar Correo">
                                                                                             <i
                                                                                                 class="bi bi-pencil-fill"></i>
                                                                                         </button>
@@ -578,7 +580,8 @@
                                                                                     <small>
                                                                                         <button
                                                                                             class="btnEliminar small"
-                                                                                            (click)="EliminarElementoCorreos(datos)" ngbTooltip="Borrar Correo">
+                                                                                            (click)="EliminarElementoCorreos(datos)"
+                                                                                            ngbTooltip="Borrar Correo">
                                                                                             <i class="bi bi-trash"></i>
                                                                                         </button>
                                                                                     </small>
@@ -596,20 +599,25 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
                                                                             <!-- Filas NUEVAS (en edición) -->
-                                                                            <tr *ngFor="let nc of NuevosCorreos; let j = index">
+                                                                            <tr
+                                                                                *ngFor="let nc of NuevosCorreos; let j = index">
                                                                                 <td></td>
                                                                                 <td>
                                                                                     <button class="btnAgregar small"
-                                                                                        (click)="GuardarNuevoCorreo(j)" ngbTooltip="Guardar Correo">
+                                                                                        (click)="GuardarNuevoCorreo(j)"
+                                                                                        ngbTooltip="Guardar Correo">
                                                                                         <i class="bi bi-save-fill"></i>
                                                                                     </button>
                                                                                     <button class="btnEliminar small"
-                                                                                        (click)="EliminarNuevoCorreo(j)" ngbTooltip="Eliminar Correo">
+                                                                                        (click)="EliminarNuevoCorreo(j)"
+                                                                                        ngbTooltip="Eliminar Correo">
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </td>
@@ -626,8 +634,8 @@
                                                                                         [(ngModel)]="nc.corr_tip_id"
                                                                                         (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
                                                                                         style="width: 180px">
-                                                                                        <option [ngValue]="null" disabled
-                                                                                            selected>Seleccione
+                                                                                        <option [ngValue]="null"
+                                                                                            disabled selected>Seleccione
                                                                                             ...</option>
                                                                                         <option
                                                                                             *ngIf="TipoCorreoList.length == 0"
@@ -702,7 +710,8 @@
                                                                                 <td *ngIf="TipoVistaInfPersona == 0">
                                                                                     <small>
                                                                                         <button class="btnEditar small"
-                                                                                            (click)="CargarElementoAgregarDirecciones(datos, 1)" ngbTooltip="Editar Dirección">
+                                                                                            (click)="CargarElementoAgregarDirecciones(datos, 1)"
+                                                                                            ngbTooltip="Editar Dirección">
                                                                                             <i
                                                                                                 class="bi bi-pencil-fill"></i>
                                                                                         </button>
@@ -710,7 +719,8 @@
                                                                                     <small>
                                                                                         <button
                                                                                             class="btnEliminar small"
-                                                                                            (click)="EliminarElementoDirecciones(datos)" ngbTooltip="Eliminar Dirección">
+                                                                                            (click)="EliminarElementoDirecciones(datos)"
+                                                                                            ngbTooltip="Eliminar Dirección">
                                                                                             <i class="bi bi-trash"></i>
                                                                                         </button>
                                                                                     </small>
@@ -773,17 +783,24 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <select
-                                                                                    class="form-select form-select-sm"
-                                                                                    [(ngModel)]="nc.pais_id"
-                                                                                    (ngModelChange)="onPaisChange(nc)"
-                                                                                    (focus)="PaisList2.length ? null : ListarPais2()"
-                                                                                    [disabled]="paisLoading"
-                                                                                    style="width: 180px">
+                                                                                        class="form-select form-select-sm"
+                                                                                        [(ngModel)]="nc.pais_id"
+                                                                                        (ngModelChange)="onPaisChange(nc)"
+                                                                                        (focus)="PaisList2.length ? null : ListarPais2()"
+                                                                                        [disabled]="paisLoading"
+                                                                                        style="width: 180px">
 
-                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
-                                                                                        <option *ngIf="paisLoading" disabled>Cargando ...</option>
-                                                                                        <option *ngFor="let s of PaisList2" [ngValue]="s.pais_id?.toString()">
-                                                                                            {{ s.pais_nombre }} - {{ s.pais_codigo }}
+                                                                                        <option [ngValue]="null"
+                                                                                            disabled>Seleccione ...
+                                                                                        </option>
+                                                                                        <option *ngIf="paisLoading"
+                                                                                            disabled>Cargando ...
+                                                                                        </option>
+                                                                                        <option
+                                                                                            *ngFor="let s of PaisList2"
+                                                                                            [ngValue]="s.pais_id?.toString()">
+                                                                                            {{ s.pais_nombre }} - {{
+                                                                                            s.pais_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -795,10 +812,17 @@
                                                                                         [disabled]="!nc.pais_id || provLoading"
                                                                                         style="width: 180px">
 
-                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
-                                                                                        <option *ngIf="provLoading" disabled>Cargando ...</option>
-                                                                                        <option *ngFor="let s of ProvinciaList2" [ngValue]="s.pro_id?.toString()">
-                                                                                            {{ s.pro_nombre }} - {{ s.pro_codigo }}
+                                                                                        <option [ngValue]="null"
+                                                                                            disabled>Seleccione ...
+                                                                                        </option>
+                                                                                        <option *ngIf="provLoading"
+                                                                                            disabled>Cargando ...
+                                                                                        </option>
+                                                                                        <option
+                                                                                            *ngFor="let s of ProvinciaList2"
+                                                                                            [ngValue]="s.pro_id?.toString()">
+                                                                                            {{ s.pro_nombre }} - {{
+                                                                                            s.pro_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -810,10 +834,17 @@
                                                                                         [disabled]="!nc.pro_id || cantLoading"
                                                                                         style="width: 180px">
 
-                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
-                                                                                        <option *ngIf="cantLoading" disabled>Cargando ...</option>
-                                                                                        <option *ngFor="let s of CantonList2" [ngValue]="s.cant_id?.toString()">
-                                                                                            {{ s.cant_nombre }} - {{ s.cant_codigo }}
+                                                                                        <option [ngValue]="null"
+                                                                                            disabled>Seleccione ...
+                                                                                        </option>
+                                                                                        <option *ngIf="cantLoading"
+                                                                                            disabled>Cargando ...
+                                                                                        </option>
+                                                                                        <option
+                                                                                            *ngFor="let s of CantonList2"
+                                                                                            [ngValue]="s.cant_id?.toString()">
+                                                                                            {{ s.cant_nombre }} - {{
+                                                                                            s.cant_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -824,10 +855,17 @@
                                                                                         [disabled]="!nc.cant_id || parrLoading"
                                                                                         style="width: 180px">
 
-                                                                                        <option [ngValue]="null" disabled>Seleccione ...</option>
-                                                                                        <option *ngIf="parrLoading" disabled>Cargando ...</option>
-                                                                                        <option *ngFor="let s of ParroquiaList2" [ngValue]="s.parr_id?.toString()">
-                                                                                            {{ s.parr_nombre }} - {{ s.parr_codigo }}
+                                                                                        <option [ngValue]="null"
+                                                                                            disabled>Seleccione ...
+                                                                                        </option>
+                                                                                        <option *ngIf="parrLoading"
+                                                                                            disabled>Cargando ...
+                                                                                        </option>
+                                                                                        <option
+                                                                                            *ngFor="let s of ParroquiaList2"
+                                                                                            [ngValue]="s.parr_id?.toString()">
+                                                                                            {{ s.parr_nombre }} - {{
+                                                                                            s.parr_codigo }}
                                                                                         </option>
                                                                                     </select>
                                                                                 </td>
@@ -888,14 +926,16 @@
                                                                             <td *ngIf="TipoVistaInfPersona == 0">
                                                                                 <small>
                                                                                     <button class="btnEditar small"
-                                                                                        (click)="CargarElementoAgregarTelefonos(datos)" ngbTooltip="Editar Teléfono">
+                                                                                        (click)="CargarElementoAgregarTelefonos(datos)"
+                                                                                        ngbTooltip="Editar Teléfono">
                                                                                         <i
                                                                                             class="bi bi-pencil-fill"></i>
                                                                                     </button>
                                                                                 </small>
                                                                                 <small>
                                                                                     <button class="btnEliminar small"
-                                                                                        (click)="EliminarElementoTelefonos(datos)" ngbTooltip="Eliminar Teléfono">
+                                                                                        (click)="EliminarElementoTelefonos(datos)"
+                                                                                        ngbTooltip="Eliminar Teléfono">
                                                                                         <i class="bi bi-trash"></i>
                                                                                     </button>
                                                                                 </small>
@@ -917,8 +957,19 @@
                                                                                     'Preterminado' : 'No Preterminado'}}
                                                                                 </small>
                                                                             </td>
-                                                                            <td>
-                                                                                <small>{{datos.telf_estado}}</small>
+                                                                            <td class="align-middle">
+                                                                                <select
+                                                                                    class="form-select form-select-sm w-auto py-0"
+                                                                                    [(ngModel)]="datos.telf_estado"
+                                                                                    [ngModelOptions]="{ standalone: true }"
+                                                                                    [name]="'telf_estado_' + i"
+                                                                                    (ngModelChange)="onEstadoChange(datos, $event)">
+                                                                                    <option [ngValue]="null" disabled>
+                                                                                        Seleccione ...</option>
+                                                                                    <option *ngFor="let s of Estado"
+                                                                                        [ngValue]="s.value">{{ s.name }}
+                                                                                    </option>
+                                                                                </select>
                                                                             </td>
                                                                         </tr>
                                                                         <!-- Filas NUEVAS (en edición) -->
@@ -1103,7 +1154,8 @@
                                                                                                         Servicio:</strong>
                                                                                                     {{(PersonaInf?.per_esdesea
                                                                                                     ==
-                                                                                                    "0"|| PersonaInf?.per_esdesea
+                                                                                                    "0"||
+                                                                                                    PersonaInf?.per_esdesea
                                                                                                     ==null )? "No" :
                                                                                                     "Si"}}
                                                                                                 </span>
@@ -1164,7 +1216,7 @@
                                                                                 <div class="row">
                                                                                     <br>
 
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
                                                                                         *ngIf="PersonaInf.per_estado == 'CONTRATO DADO DE BAJA' && PersonaInf.per_esdesea == '1' || PersonaInf.per_escontgenerado == '0'">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
@@ -1202,7 +1254,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
                                                                                         *ngIf="PersonaInf.per_escontgenerado == null">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
@@ -1240,7 +1292,7 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
                                                                                         *ngIf="PersonaInf.per_escontgenerado == '1'">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
@@ -1282,7 +1334,8 @@
                                                                                     <div
                                                                                         class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                         <div class="form-group">
-                                                                                            <span title="Medio Contactado">
+                                                                                            <span
+                                                                                                title="Medio Contactado">
                                                                                                 <small>*
                                                                                                 </small><strong>Medio
                                                                                                     Contactado:</strong>
@@ -1317,10 +1370,13 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div>
-                                                                                    <ng-container *ngIf="visibleCamposGestion">
-                                                                                        <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <ng-container
+                                                                                        *ngIf="visibleCamposGestion">
+                                                                                        <div
+                                                                                            class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                             <div class="form-group">
-                                                                                                <span title="Calificador">
+                                                                                                <span
+                                                                                                    title="Calificador">
                                                                                                     <small>*
                                                                                                     </small><strong>Calificador:</strong>
                                                                                                 </span>
@@ -1331,12 +1387,14 @@
                                                                                                     (click)="ListaCalificador.length != 0?null:ListarCalificador()"
                                                                                                     formControlName="calif_id">
                                                                                                     <option value="0"
-                                                                                                        disabled selected>
+                                                                                                        disabled
+                                                                                                        selected>
                                                                                                         Seleccione ...
                                                                                                     </option>
                                                                                                     <option
                                                                                                         *ngIf="ListaCalificador.length == 0"
-                                                                                                        disabled>Cargando
+                                                                                                        disabled>
+                                                                                                        Cargando
                                                                                                         ...
                                                                                                     </option>
                                                                                                     <option
@@ -1358,9 +1416,11 @@
                                                                                         <div
                                                                                             class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                             <div class="form-group">
-                                                                                                <span title="Tipo de Gestión">
+                                                                                                <span
+                                                                                                    title="Tipo de Gestión">
                                                                                                     <small>*
-                                                                                                    </small><strong>Tipo de
+                                                                                                    </small><strong>Tipo
+                                                                                                        de
                                                                                                         Gestión:</strong>
                                                                                                 </span>
                                                                                                 <select
@@ -1368,12 +1428,14 @@
                                                                                                     class="form-select"
                                                                                                     formControlName="gest_tipo_gestion_id">
                                                                                                     <option value="0"
-                                                                                                        disabled selected>
+                                                                                                        disabled
+                                                                                                        selected>
                                                                                                         Seleccione ...
                                                                                                     </option>
                                                                                                     <option
                                                                                                         *ngIf="tipoGestionList.length == 0"
-                                                                                                        disabled>Cargando
+                                                                                                        disabled>
+                                                                                                        Cargando
                                                                                                         ...
                                                                                                     </option>
                                                                                                     <option
@@ -1393,9 +1455,11 @@
                                                                                                 </Section>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                        <div
+                                                                                            class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                             <div class="form-group">
-                                                                                                <span title="Cuenta con el servicio">
+                                                                                                <span
+                                                                                                    title="Cuenta con el servicio">
                                                                                                     <small>*
                                                                                                     </small><strong>Cuenta
                                                                                                         con el
@@ -1406,7 +1470,8 @@
                                                                                                     class="form-select"
                                                                                                     formControlName="gest_cuentaCservicio">
                                                                                                     <option value=""
-                                                                                                        disabled selected>
+                                                                                                        disabled
+                                                                                                        selected>
                                                                                                         Seleccione ...
                                                                                                     </option>
                                                                                                     <option
@@ -1429,7 +1494,8 @@
                                                                                         <div
                                                                                             class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                             <div class="form-group">
-                                                                                                <span title="QueServicio">
+                                                                                                <span
+                                                                                                    title="QueServicio">
                                                                                                     <small>*
                                                                                                     </small><strong>Que
                                                                                                         servicio
@@ -1446,7 +1512,8 @@
                                                                                                     </option>
                                                                                                     <option
                                                                                                         *ngIf="ListaSb.length == 0"
-                                                                                                        disabled>Cargando
+                                                                                                        disabled>
+                                                                                                        Cargando
                                                                                                         ...
                                                                                                     </option>
                                                                                                     <option
@@ -1481,12 +1548,14 @@
                                                                                                     (click)="ListaProductos.length !== 0 ? null : ListarProducto(GestionLlamadaForms.get('gest_servicioTid')?.value)"
                                                                                                     formControlName="prodserv_id">
                                                                                                     <option value="0"
-                                                                                                        disabled selected>
+                                                                                                        disabled
+                                                                                                        selected>
                                                                                                         Seleccione ...
                                                                                                     </option>
                                                                                                     <option
                                                                                                         *ngIf="ListaProductos.length == 0"
-                                                                                                        disabled>Cargando
+                                                                                                        disabled>
+                                                                                                        Cargando
                                                                                                         ...
                                                                                                     </option>
                                                                                                     <option
@@ -1508,16 +1577,20 @@
                                                                                         <div
                                                                                             class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                             <div class="form-group">
-                                                                                                <span title="Tipo de Plan">
+                                                                                                <span
+                                                                                                    title="Tipo de Plan">
                                                                                                     <small>*
-                                                                                                    </small><strong>Tipo de Plan:</strong>
+                                                                                                    </small><strong>Tipo
+                                                                                                        de
+                                                                                                        Plan:</strong>
                                                                                                 </span>
                                                                                                 <select
                                                                                                     style="height: 35px;"
                                                                                                     class="form-select"
                                                                                                     formControlName="gest_tipoplan">
                                                                                                     <option value=""
-                                                                                                        disabled selected>
+                                                                                                        disabled
+                                                                                                        selected>
                                                                                                         Seleccione ...
                                                                                                     </option>
                                                                                                     <option
@@ -1551,12 +1624,14 @@
                                                                                                     (click)="ListaPlan.length !== 0 ? null : ListarPlan(GestionLlamadaForms.get('prodserv_id')?.value)"
                                                                                                     formControlName="planserv_id">
                                                                                                     <option value="0"
-                                                                                                        disabled selected>
+                                                                                                        disabled
+                                                                                                        selected>
                                                                                                         Seleccione ...
                                                                                                     </option>
                                                                                                     <option
                                                                                                         *ngIf="ListaPlan.length == 0"
-                                                                                                        disabled>Cargando
+                                                                                                        disabled>
+                                                                                                        Cargando
                                                                                                         ...
                                                                                                     </option>
                                                                                                     <option
@@ -1605,10 +1680,12 @@
                                                                                                 class="form-group">
                                                                                                 <div
                                                                                                     class="form-floating mb-3">
-                                                                                                    <span title="Telefonos">
+                                                                                                    <span
+                                                                                                        title="Telefonos">
                                                                                                         Telefonos:
                                                                                                     </span>
-                                                                                                    <textarea type="text"
+                                                                                                    <textarea
+                                                                                                        type="text"
                                                                                                         class="form-control"
                                                                                                         id="gest_llam_contactos"
                                                                                                         placeholder=""
@@ -1633,7 +1710,8 @@
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Fec. Volver a Llamar">
-                                                                                                <strong>Fec. Volver a Llamar</strong>
+                                                                                                <strong>Fec. Volver a
+                                                                                                    Llamar</strong>
                                                                                             </span>
                                                                                             <input type="date"
                                                                                                 class="form-control"
@@ -1647,15 +1725,17 @@
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Hora Volver a Llamar"><strong>Hora
-                                                                                                Volver a Llamar</strong></span>
+                                                                                                    Volver a
+                                                                                                    Llamar</strong></span>
                                                                                             <input type="time"
                                                                                                 class="form-control"
                                                                                                 formControlName="gest_hora_volver_llamar"
                                                                                                 id="gest_llam_fecha_volverallamar">
                                                                                         </div>
                                                                                     </div>
-                                                                                    
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" hidden>
+
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
+                                                                                        hidden>
                                                                                         <div class="form-group">
                                                                                             <span
                                                                                                 title="Id. Cliente Contrato">
@@ -1945,7 +2025,8 @@
                                                     ngbTooltip="Gestionar" (click)="BuscarInfPersona2(datos,0)">
                                                     <i class="fa-solid fa-people-carry-box"></i>
                                                 </button>
-                                                <button *ngIf="LecturaEscritura != 0 
+                                                <button
+                                                    *ngIf="LecturaEscritura != 0 
                                                     && ![null, 'NO DESEA', 'NO CONTESTA', 'SEGUIMIENTO', 
                                                     'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
                                                     'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
@@ -2940,7 +3021,8 @@
                                         <td><small>{{datos.servicio}}</small></td>
                                         <td><small>{{datos.estado}}</small></td>
                                         <td><small>{{datos.gest_nombrecomercial}}</small></td>
-                                        <td><small>{{datos.gest_nombrereplegal===null?"-":datos.gest_nombrereplegal}}</small></td>
+                                        <td><small>{{datos.gest_nombrereplegal===null?"-":datos.gest_nombrereplegal}}</small>
+                                        </td>
                                         <td><small>{{datos.calificacion}}</small></td>
                                         <td><small>{{datos.med_contactado}}</small></td>
                                         <td><small>{{datos.tip_gestion}}</small></td>
