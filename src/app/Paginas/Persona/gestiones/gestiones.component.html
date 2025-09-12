@@ -1677,46 +1677,7 @@
                                                                                                 </Section>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div
-                                                                                            class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-6">
-                                                                                            <div class="form-group">
-                                                                                                <span title="Plan">
-                                                                                                    <small>*
-                                                                                                    </small><strong>Plan
-                                                                                                        Servicio:</strong>
-                                                                                                </span>
-                                                                                                <select
-                                                                                                    style="height: 35px;"
-                                                                                                    class="form-select"
-                                                                                                    (click)="ListaPlan.length !== 0 ? null : ListarPlan(GestionLlamadaForms.get('prodserv_id')?.value)"
-                                                                                                    formControlName="planserv_id">
-                                                                                                    <option value="0"
-                                                                                                        disabled
-                                                                                                        selected>
-                                                                                                        Seleccione ...
-                                                                                                    </option>
-                                                                                                    <option
-                                                                                                        *ngIf="ListaPlan.length == 0"
-                                                                                                        disabled>
-                                                                                                        Cargando
-                                                                                                        ...
-                                                                                                    </option>
-                                                                                                    <option
-                                                                                                        *ngFor="let c of ListaPlan"
-                                                                                                        [value]="c.planserv_id">
-                                                                                                        {{c.planserv_nombre}}
-                                                                                                    </option>
-                                                                                                </select>
-                                                                                                <section>
-                                                                                                    <div class="error-message"
-                                                                                                        *ngIf="GestionLlamadaForms.get('planserv_id')?.hasError('required') && GestionLlamadaForms.get('planserv_id')?.touched">
-                                                                                                        <span
-                                                                                                            style="color: brown;">*Campo
-                                                                                                            obligatorio.</span>
-                                                                                                    </div>
-                                                                                                </section>
-                                                                                            </div>
-                                                                                        </div>
+                                                                                    
                                                                                         <div id="gest_llam_correos"
                                                                                             class="form-group" hidden>
                                                                                             <div

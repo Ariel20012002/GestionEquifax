@@ -679,8 +679,7 @@ export class GestionesComponent implements OnInit {
     this.ListaPlan = [];
 
     this.GestionLlamadaForms.patchValue({
-      prodserv_id: 0,
-      planserv_id: 0
+      prodserv_id: 0
     });
 
 
@@ -693,13 +692,13 @@ export class GestionesComponent implements OnInit {
     let prodserv_id = this.GestionLlamadaForms.get('prodserv_id')?.value;
     this.ListaPlan = [];
 
-    this.GestionLlamadaForms.patchValue({
-      planserv_id: 0
-    });
+    // this.GestionLlamadaForms.patchValue({
+    //   planserv_id: 0
+    // });
 
-    if (prodserv_id) {
-      this.ListarPlan(prodserv_id);
-    }
+    // if (prodserv_id) {
+    //   this.ListarPlan(prodserv_id);
+    // }
   }
 
   ListaProductos: any[] = [];
@@ -902,7 +901,7 @@ export class GestionesComponent implements OnInit {
     calif_id: new FormControl(0, Validators.required),
     sco_id: new FormControl(0, Validators.required),
     prodserv_id: new FormControl(0, Validators.required),
-    planserv_id: new FormControl(0, Validators.required),
+    //planserv_id: new FormControl(0, Validators.required),
     gest_id_gestor_asign: new FormControl(0, Validators.required),
     gest_estadoruc: new FormControl('', Validators.required),
     gest_nombrecomercial: new FormControl(''),
@@ -1161,7 +1160,6 @@ export class GestionesComponent implements OnInit {
       calif_id: 0,
       sco_id: 0,
       prodserv_id: 0,
-      planserv_id: 0,
       gest_cuentaCservicio: '0',
       gest_servicioTid: 0,
       cli_con_id: 0,
@@ -1234,7 +1232,6 @@ export class GestionesComponent implements OnInit {
       calif_id: 0,
       sco_id: 0,
       prodserv_id: 0,
-      planserv_id: 0,
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
@@ -1333,7 +1330,6 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('calif_id').disable();
       this.GestionLlamadaForms.get('sco_id').disable();
       this.GestionLlamadaForms.get('prodserv_id').disable();
-      this.GestionLlamadaForms.get('planserv_id').disable();
       this.GestionLlamadaForms.get('gest_id_gestor_asign').disable();
       this.GestionLlamadaForms.get('gest_estadoruc').disable();
       this.GestionLlamadaForms.get('gest_nombrecomercial').disable();
@@ -1393,7 +1389,6 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('calif_id').enable();
       this.GestionLlamadaForms.get('sco_id').enable();
       this.GestionLlamadaForms.get('prodserv_id').enable();
-      this.GestionLlamadaForms.get('planserv_id').enable();
       this.GestionLlamadaForms.get('gest_tipoContribuyente').enable();
       this.GestionLlamadaForms.get('gest_llam_contactos').enable();
       this.GestionLlamadaForms.get('gest_llam_correos').enable();
@@ -1454,11 +1449,11 @@ export class GestionesComponent implements OnInit {
     let ges = this.route.snapshot.paramMap.get('ges');
 
     if (per && serv && ges || currentUrl.includes('nuevaGestion')) {
-      this.router.navigate(['/gestionesrealizadas']);
+      this.router.navigate(['/inicio']);
     } else {
       this.EncerarComponentes();
       this.ListarElementos(1);
-      this.router.navigate(['/gestionar/gestiones']);
+      this.router.navigate(['/inicio']);
       if (this.PaginaEstilo.trim() != '') {
         this.EncerarComponentes();
       } else {
@@ -1631,7 +1626,7 @@ export class GestionesComponent implements OnInit {
     datos.calif_id = Number(datos.calif_id ?? 0);
     datos.sco_id = Number(datos.sco_id ?? 0);
     datos.prodserv_id = Number(datos.prodserv_id ?? 0);
-    datos.planserv_id = Number(datos.planserv_id ?? 0);
+    //datos.planserv_id = Number(datos.planserv_id ?? 0);
     datos.gest_servicioTid = Number(datos.gest_servicioTid ?? 0);
     datos.gest_tipoContribuyente = Number(datos.gest_tipoContribuyente ?? 0);
     datos.gest_cuentaCservicio = String(datos.gest_cuentaCservicio ?? '0');
@@ -1801,7 +1796,6 @@ export class GestionesComponent implements OnInit {
       calif_id: datos.calif_id,
       sco_id: datos.sco_id,
       prodserv_id: datos.prodserv_id,
-      planserv_id: datos.planserv_id,
       gest_servicioTid: datos.gest_servicioTid,
       gest_cuentaCservicio: datos.gest_cuentaCservicio,
       gest_estadoruc: datos.gest_estadoruc,
@@ -1881,7 +1875,6 @@ export class GestionesComponent implements OnInit {
       calif_id: datos.calif_id ?? 0,
       sco_id: datos.sco_id ?? 0,
       prodserv_id: datos.prodserv_id ?? 0,
-      planserv_id: datos.planserv_id ?? 0,
       gest_servicioTid: datos.gest_servicioTid ?? 0,
       gest_cuentaCservicio: datos.gest_cuentaCservicio ?? 0,
       gest_estadoruc: datos.gest_estadoruc ?? '',
@@ -1919,7 +1912,7 @@ export class GestionesComponent implements OnInit {
     this.ListarPlan(prodservId);
     this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId);
-    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id);
+  
 
     console.log(this.InformacionForms.get('idTipoServico')?.value);
 
@@ -1966,7 +1959,6 @@ export class GestionesComponent implements OnInit {
 
     this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ?? 0)
-    this.GestionLlamadaForms.get('planserv_id').patchValue(datos.planserv_id ?? 0)
 
     this.TituloFormulario = 'Gestionar';
   }
@@ -3728,8 +3720,7 @@ public onEstadoChange(fila: any, val: string | null) {
     this.ListaPlan = [];
 
     this.GestionLlamadaForms.patchValue({
-      prodserv_id: 0,
-      planserv_id: 0
+      prodserv_id: 0
     });
 
     if (gest_servicioTid) {
