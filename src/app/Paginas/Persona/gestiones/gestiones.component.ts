@@ -872,6 +872,7 @@ export class GestionesComponent implements OnInit {
   ];
 
   tipoPlanList: any[] = [
+    { id: 0, name: 'NINGUNO', value: 'NINGUNO' },
     { id: 1, name: 'PREPAGO', value: 'PREPAGO' },
     { id: 2, name: 'POSTPAGO', value: 'POSTPAGO' },
     { id: 3, name: 'ONETIME', value: 'ONETIME' },
@@ -923,7 +924,7 @@ export class GestionesComponent implements OnInit {
     gest_llam_fecha_gestion: new FormControl(''),
     gest_llam_fecha_volverallamar: new FormControl(''),
     gest_hora_volver_llamar: new FormControl(''),
-    gest_tipoplan: new FormControl(''),
+    gest_tipoplan: new FormControl('NINGUNO'),
     gest_llam_contactos: new FormControl('', Validators.required),
     gest_llam_correos: new FormControl('', Validators.required),
     gest_esactivo: new FormControl(true),
@@ -1151,7 +1152,7 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_gestion: '',
       gest_llam_fecha_volverallamar: '',
       gest_hora_volver_llamar: '',
-      gest_tipoplan: '',
+      gest_tipoplan: 'NINGUNO',
       gest_llam_contactos: '',
       gest_llam_correos: '',
       gest_esactivo: true,
@@ -1236,7 +1237,7 @@ export class GestionesComponent implements OnInit {
       gest_detalle: '',
       gest_tipo_gestion_id: 0,
       gest_medi_cont_id: 0,
-      gest_tipoplan: '',
+      gest_tipoplan: 'NINGUNO',
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
@@ -1898,7 +1899,7 @@ export class GestionesComponent implements OnInit {
       cli_con_id: datos.cli_con_id ?? 0,
       gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
       gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
-      gest_tipoplan: datos.gest_tipoplan ?? '',
+      gest_tipoplan: datos.gest_tipoplan ?? 'NINGUNO',
       gest_hora_volver_llamar: datos.gest_hora_volver_llamar ?? '',
     });
     console.log(this.GestionLlamadaForms.value);
@@ -2145,7 +2146,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   volverALlamarEstados() {
@@ -3392,7 +3393,7 @@ public onEstadoChange(fila: any, val: string | null) {
           this.medioContactadoList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   actividadComercialList: Actividad_ComercialI[] = [];
