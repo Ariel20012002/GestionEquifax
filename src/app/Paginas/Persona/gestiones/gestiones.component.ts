@@ -1222,7 +1222,6 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_medi_cont_id').enable();
     this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
-    this.GestionLlamadaForms.get('planserv_id').enable();
     this.ListarServicioObjeto2(this.tipoSe);
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
@@ -1316,7 +1315,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ActDesControles(num: number) {
@@ -1498,7 +1497,7 @@ export class GestionesComponent implements OnInit {
     'gest_servicioTid',
     'prodserv_id',
     'gest_tipoplan',
-    'planserv_id',
+    //'planserv_id',
     'gest_llam_correos',
     'gest_llam_contactos'
   ];
@@ -3528,7 +3527,7 @@ public onEstadoChange(fila: any, val: string | null) {
     this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
-    this.GestionLlamadaForms.get('planserv_id').enable();
+    //this.GestionLlamadaForms.get('planserv_id').enable();
     this.visibleCamposGestion = true;          // por si quedó oculto antes
     //this.setCamposOfertaModo('opcional');     
     this.PersonaInf = null;
