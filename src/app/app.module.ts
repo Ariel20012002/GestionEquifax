@@ -49,6 +49,7 @@ import { ScoreComponent } from './Paginas/Administracion/score/score.component';
 import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-estado.component';
 import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
 import { CargaComponent } from './Paginas/Independientes/carga/carga.component';
+import { SafeHtmlPipe } from './Control/safe-html.pipe';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -92,7 +93,8 @@ registerLocaleData(localeEs);
     ScoreComponent,
     RolEstadoComponent,
     RolEstadoSeguimientoComponent,
-    CargaComponent
+    CargaComponent,
+    SafeHtmlPipe
   ],
   imports: [
     BrowserModule,
@@ -119,6 +121,7 @@ registerLocaleData(localeEs);
 
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     provideClientHydration(),
+    SafeHtmlPipe
     //provideHttpClient(withFetch())
   ],
   bootstrap: [AppComponent]

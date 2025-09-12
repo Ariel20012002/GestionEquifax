@@ -759,7 +759,7 @@ export class ContratoComponent implements OnInit {
       cont_direccion: datos.cont_direccion,
       serv_id: datos.serv_id,
       prodserv_id: datos.prodserv_id,
-      planserv_id: datos.planserv_id,
+      planserv_id: datos.planserv_id ?? 0,
       calif_id: datos.calif_id,
       //sco_id: datos.sco_id,
       cont_formapago: datos.cont_formapago,
@@ -884,7 +884,7 @@ export class ContratoComponent implements OnInit {
                 calif_id: datos.gestion.calif_id,
                 //sco_id: datos.gestion.sco_id,
                 prodserv_id: datos.gestion.prodserv_id,
-                planserv_id: datos.gestion.planserv_id,
+                planserv_id: datos.gestion.planserv_id ?? 0,
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
@@ -968,7 +968,7 @@ export class ContratoComponent implements OnInit {
                 calif_id: datos.contrato.calif_id,
                 //sco_id: datos.contrato.sco_id,
                 prodserv_id: datos.contrato.prodserv_id,
-                planserv_id: datos.contrato.planserv_id,
+                planserv_id: datos.contrato.planserv_id ?? 0,
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
@@ -1053,7 +1053,7 @@ export class ContratoComponent implements OnInit {
                 calif_id: datos.contrato.calif_id,
                 //sco_id: datos.contrato.sco_id,
                 prodserv_id: datos.contrato.prodserv_id,
-                planserv_id: datos.contrato.planserv_id,
+                planserv_id: datos.contrato.planserv_id ?? 0,
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
@@ -2520,6 +2520,7 @@ export class ContratoComponent implements OnInit {
               ges_id_interactua: Number(this.Usuario.ges_id),
               clicon_esactivo: '1'
             };
+            
             const calificacion = this.contratoRecuperado.calif_calificacion ?? '-';
             const ruc = this.contratoRecuperado.cont_ruc ?? '-';
             const razonSocial = this.contratoRecuperado.cont_razonsocial ?? '-';
@@ -2536,41 +2537,44 @@ export class ContratoComponent implements OnInit {
             const lead = this.contratoRecuperado.lead ?? '-';
             const direccion = this.contratoRecuperado.cont_direccion ?? '-';
 
-            /*
-            const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
-            Experto con calificación: ${calificacion}
-            Ruc: ${ruc}
-            Razón social: ${razonSocial}
-            Representante legal: ${representante}
-            Cédula representante legal: ${cedulaRep}
-            Actividad Comercial: ${actividad}
-            Contactos: ${contactos}
-            Email: ${email}
-            Tipo de Plan: ${tipoPlan}
-            Plan a contratar: ${plan}
-            Forma de Pago: ${formaPago}
-            Dirección: ${direccion}
-            Lead: ${lead}`;
-            */
-            const mensajeHTML = `
-            <div style="text-align:justify; line-height:1.45; white-space:pre-line; font-family:Segoe UI, Arial; font-size:12pt">
-              <p><strong>Buenos días</strong>, por favor ayúdeme generando un contrato:</p>
-              <p><strong>Experto con calificación:</strong> ${calificacion}
-              <br><strong>RUC:</strong> ${ruc}
-              <br><strong>Razón social:</strong> ${razonSocial}
-              <br><strong>Representante legal:</strong> ${representante}
-              <br><strong>Cédula representante legal:</strong> ${cedulaRep}
-              <br><strong>Actividad comercial:</strong> ${actividad}
-              <br><strong>Contactos:</strong> ${contactos}
-              <br><strong>Email:</strong> ${email}
-              <br><strong>Tipo de plan:</strong> ${tipoPlan}
-              <br><strong>Plan a contratar:</strong> ${plan}
-              <br><strong>Forma de pago:</strong> ${formaPago}
-              <br><strong>Dirección:</strong> ${direccion}
-              <br><strong>Lead:</strong> ${lead}</p>
-            </div>`;
+            // const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
+            // Experto con calificación: ${calificacion}
+            // Ruc: ${ruc}
+            // Razón social: ${razonSocial}
+            // Representante legal: ${representante}
+            // Cédula representante legal: ${cedulaRep}
+            // Actividad Comercial: ${actividad}
+            // Contactos: ${contactos}
+            // Email: ${email}
+            // Tipo de Plan: ${tipoPlan}
+            // Plan a contratar: ${plan}
+            // Forma de Pago: ${formaPago}
+            // Dirección: ${direccion}
+            // Lead: ${lead}`;
+            const mensaje = `
+              <p class="obs-intro">Buenos días, por favor ayúdeme generando un contrato:</p>
+
+              <div class="obs-grid">
+                <div class="rowObs"><span class="lbl">Experto con calificación: </span><span class="val">${calificacion}</span></div>
+                <div class="rowObs"><span class="lbl">RUC: </span><span class="val">${ruc}</span></div>
+                <div class="rowObs"><span class="lbl">Razón social: </span><span class="val">${razonSocial}</span></div>
+                <div class="rowObs"><span class="lbl">Representante legal: </span><span class="val">${representante}</span></div>
+                <div class="rowObs"><span class="lbl">Cédula rep. legal: </span><span class="val">${cedulaRep}</span></div>
+                <div class="rowObs"><span class="lbl">Actividad Comercial: </span><span class="val">${actividad}</span></div>
+                <div class="rowObs"><span class="lbl">Contactos: </span><span class="val">${contactos}</span></div>
+                <div class="rowObs"><span class="lbl">Email: </span><span class="val">${email}</span></div>
+                <div class="rowObs"><span class="lbl">Tipo de Plan: </span><span class="val">${tipoPlan}</span></div>
+                <div class="rowObs"><span class="lbl">Plan a contratar: </span><span class="val">${plan}</span></div>
+                <div class="rowObs"><span class="lbl">Forma de Pago: </span><span class="val">${formaPago}</span></div>
+                <div class="rowObs"><span class="lbl">Dirección: </span><span class="val">${direccion}</span></div>
+                <div class="rowObs"><span class="lbl">Lead: </span><span class="val">${lead}</span></div>
+              </div>
+            `;
+
             const aux2 = this.contratoRecuperado.cont_id;
-            this.registrarClienteContrato(objeto, aux2, mensajeHTML);
+
+            this.registrarClienteContrato(objeto, aux2, mensaje);
+
           } else {
 
           }

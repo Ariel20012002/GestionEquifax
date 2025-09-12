@@ -918,7 +918,7 @@
 </section>
 
 <section class="modal" id="ModalPreviewObsInfo" style="max-width: 100vw; max-height: 100vh;">
-    <div class="modal__container" style="width: 80%; max-height: 90vh; margin: auto;">
+    <!-- <div class="modal__container" style="width: 80%; max-height: 90vh; margin: auto;">
         <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
             <div class="-flex align-items-center justify-content-between mb-2">
                 <form [formGroup]="CabeceraInfoForms">
@@ -939,9 +939,26 @@
                 </form>
             </div>
         </div>
+    </div> -->
+    <div class="modal__container" style="width: 80%; max-height: 90vh; margin: auto;">
+        <div class="col-sm alert" style="background-color: var(--color-formulario-primario);">
+        <div class="-flex align-items-center justify-content-between mb-2">
+            <form [formGroup]="CabeceraInfoForms">
+            <h2 class="modal-title m-0">
+                <span>&nbsp;Observación:&nbsp;</span>
+                <button type="button" (click)="CerrarModalesInfo()" class="btn btn-close float-right"></button>
+            </h2>
+
+            <div class="form-group mt-2">
+                <div class="form-control obs-view"
+                    [innerHTML]="CabeceraInfoForms.get('observacion')?.value | safeHtml">
+                </div>
+            </div>
+            </form>
+        </div>
+        </div>
     </div>
 </section>
-
 
 <section class="modal" id="ModalPreviewObsInfo2" style="max-width: 100vw; max-height: 100vh;">
     <div class="modal__container" style="width: 80%; max-height: 90vh; margin: auto;">
