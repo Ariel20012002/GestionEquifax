@@ -225,21 +225,21 @@
                                                                     <strong>
                                                                         Género:
                                                                     </strong>
-                                                                        {{per.per_genero ==
-                                                                        '1' ? 'Masculino' : per.per_genero ==
-                                                                        '2' ? 'Femenino' : 'No responde'}}
+                                                                    {{per.per_genero ==
+                                                                    '1' ? 'Masculino' : per.per_genero ==
+                                                                    '2' ? 'Femenino' : 'No responde'}}
                                                                 </small>
                                                             </div>
                                                             <div class="col-6">
                                                                 <small>
                                                                     <strong>Estado Civil</strong>:
-                                                                        {{per.per_idestadocivil ==
-                                                                        '1' ? 'Soltero/a' : per.per_idestadocivil ==
-                                                                        '2' ? 'Casado/a' : per.per_idestadocivil ==
-                                                                        '3' ? 'Divorciado/a'
-                                                                        : per.per_idestadocivil ==
-                                                                        '4' ? 'Viudo/a' : per.per_idestadocivil ==
-                                                                        '5' ? 'Union-Libre' : 'No especificado'}}
+                                                                    {{per.per_idestadocivil ==
+                                                                    '1' ? 'Soltero/a' : per.per_idestadocivil ==
+                                                                    '2' ? 'Casado/a' : per.per_idestadocivil ==
+                                                                    '3' ? 'Divorciado/a'
+                                                                    : per.per_idestadocivil ==
+                                                                    '4' ? 'Viudo/a' : per.per_idestadocivil ==
+                                                                    '5' ? 'Union-Libre' : 'No especificado'}}
                                                                 </small>
                                                             </div>
                                                         </div>
@@ -251,7 +251,8 @@
                                                                         <strong>Tipo de Identificación</strong><br>
                                                                         <div class="text-muted">
                                                                             {{ per.per_idtipodeidentificacion ==
-                                                                            1 ? 'Cedula' : per.per_idtipodeidentificacion ==
+                                                                            1 ? 'Cedula' :
+                                                                            per.per_idtipodeidentificacion ==
                                                                             2 ? 'Ruc' : 'Pasaporte'
                                                                             }}
                                                                         </div>
@@ -279,7 +280,8 @@
                                                                     <small>
                                                                         <strong>Es Empresa</strong><br>
                                                                         <div class="text-muted">
-                                                                            {{ per.per_esempresa === '1' ? 'Si' : 'No' }}
+                                                                            {{ per.per_esempresa === '1' ? 'Si' : 'No'
+                                                                            }}
                                                                         </div>
                                                                     </small>
                                                                 </div>
@@ -297,7 +299,8 @@
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-8">
-                                                                <small><strong>Estado:</strong> {{ PersonaInf?.per_estado &&
+                                                                <small><strong>Estado:</strong> {{
+                                                                    PersonaInf?.per_estado &&
                                                                     PersonaInf?.per_estado.trim() !== ""
                                                                     ? PersonaInf.per_estado
                                                                     : 'No seleccionado' }}
@@ -935,12 +938,14 @@
                                                                             <td>{{InicioPaginacion + i + 1}}</td>
                                                                             <td *ngIf="TipoVistaInfPersona == 0">
                                                                                 <small>
-                                                                                    <button class="btnEditar small"
-                                                                                        (click)="CargarElementoAgregarTelefonos(datos)"
+                                                                                    <button type="button"
+                                                                                        class="btnEditar small"
+                                                                                        (click)="CargarElementoAgregarTelefonos(datos);"
                                                                                         ngbTooltip="Editar Teléfono">
                                                                                         <i
                                                                                             class="bi bi-pencil-fill"></i>
                                                                                     </button>
+
                                                                                 </small>
                                                                                 <small>
                                                                                     <button class="btnEliminar small"
@@ -973,11 +978,12 @@
                                                                                     [(ngModel)]="datos.telf_estado"
                                                                                     [ngModelOptions]="{ standalone: true }"
                                                                                     [name]="'telf_estado_' + i"
-                                                                                    (ngModelChange)="onEstadoChange(datos, $event)">
-                                                                                    <option [ngValue]="null" disabled>
+                                                                                    (ngModelChange)="onEstadoChange(datos, $event)"
+                                                                                    (change)="onEstadoChange(datos, $any($event.target).value)">
+                                                                                    <option [value]="null" disabled>
                                                                                         Seleccione ...</option>
                                                                                     <option *ngFor="let s of Estado"
-                                                                                        [ngValue]="s.value">{{ s.name }}
+                                                                                        [value]="s.value">{{ s.name }}
                                                                                     </option>
                                                                                 </select>
                                                                             </td>
@@ -1176,7 +1182,8 @@
                                                                                                     <strong>Vendido:</strong>
                                                                                                     {{(PersonaInf?.per_esvendido
                                                                                                     ==
-                                                                                                    "0"|| PersonaInf?.per_esvendido
+                                                                                                    "0"||
+                                                                                                    PersonaInf?.per_esvendido
                                                                                                     ==null) ? "No" :
                                                                                                     "Si"}}
                                                                                                 </span>
@@ -1264,41 +1271,57 @@
                                                                                             </Section>
                                                                                         </div>
                                                                                     </div> -->
-                                                                                    <ng-container *ngIf="debeMostrarSelectEstado || PersonaInf.per_escontgenerado == '0'">
-                                                                                        <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
+                                                                                    <ng-container
+                                                                                        *ngIf="debeMostrarSelectEstado || PersonaInf.per_escontgenerado == '0'">
+                                                                                        <div
+                                                                                            class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6">
                                                                                             <div class="form-group">
-                                                                                            <span title="Estado">
-                                                                                                <small>*</small><strong>Estado:</strong>
-                                                                                            </span>
+                                                                                                <span title="Estado">
+                                                                                                    <small>*</small><strong>Estado:</strong>
+                                                                                                </span>
 
-                                                                                            <select
-                                                                                                style="height: 35px;"
-                                                                                                class="form-select"
-                                                                                                formControlName="est_id"
-                                                                                                (change)="SeleccionarControlesActivar()">
+                                                                                                <select
+                                                                                                    style="height: 35px;"
+                                                                                                    class="form-select"
+                                                                                                    formControlName="est_id"
+                                                                                                    (change)="SeleccionarControlesActivar()">
 
-                                                                                                <option value="" disabled selected>Seleccione ...</option>
+                                                                                                    <option value=""
+                                                                                                        disabled
+                                                                                                        selected>
+                                                                                                        Seleccione ...
+                                                                                                    </option>
 
-                                                                                                <!-- loading -->
-                                                                                                <option *ngIf="estadosParaSelect.length == 0" disabled>Cargando ...</option>
+                                                                                                    <!-- loading -->
+                                                                                                    <option
+                                                                                                        *ngIf="estadosParaSelect.length == 0"
+                                                                                                        disabled>
+                                                                                                        Cargando ...
+                                                                                                    </option>
 
-                                                                                                <!-- lista dinámica: baja (ContNoGenerado) o normal -->
-                                                                                                <option *ngFor="let s of estadosParaSelect" [value]="s.est_id">
-                                                                                                {{ s.est_descripcion }}
-                                                                                                </option>
-                                                                                            </select>
+                                                                                                    <!-- lista dinámica: baja (ContNoGenerado) o normal -->
+                                                                                                    <option
+                                                                                                        *ngFor="let s of estadosParaSelect"
+                                                                                                        [value]="s.est_id">
+                                                                                                        {{
+                                                                                                        s.est_descripcion
+                                                                                                        }}
+                                                                                                    </option>
+                                                                                                </select>
 
-                                                                                            <section>
-                                                                                                <div class="error-message"
-                                                                                                    *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required')
+                                                                                                <section>
+                                                                                                    <div class="error-message"
+                                                                                                        *ngIf="GestionLlamadaForms.get('est_id')?.hasError('required')
                                                                                                             && GestionLlamadaForms.get('est_id')?.touched">
-                                                                                                <span style="color: brown;">*Campo obligatorio.</span>
-                                                                                                </div>
-                                                                                            </section>
+                                                                                                        <span
+                                                                                                            style="color: brown;">*Campo
+                                                                                                            obligatorio.</span>
+                                                                                                    </div>
+                                                                                                </section>
                                                                                             </div>
                                                                                         </div>
-                                                                                        </ng-container>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6" 
+                                                                                    </ng-container>
+                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
                                                                                         *ngIf="PersonaInf.per_escontgenerado == null">
                                                                                         <div class="form-group">
                                                                                             <span title="Estado">
