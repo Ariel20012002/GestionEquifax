@@ -778,7 +778,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GenerarContrato(datos: any) {
@@ -848,7 +848,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -917,8 +917,8 @@ export class GestionesComponent implements OnInit {
     gest_volverallamar: new FormControl(false),
     gest_detalle: new FormControl('', Validators.required),
     est_id: new FormControl('', Validators.required),
-    gest_tipo_gestion_id: new FormControl(0, Validators.required),
-    gest_medi_cont_id: new FormControl(0, Validators.required),
+    gest_tipo_gestion_id: new FormControl(1, Validators.required),
+    gest_medi_cont_id: new FormControl(1, Validators.required),
     gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
     gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
     gest_llam_fecha_gestion: new FormControl(''),
@@ -1145,8 +1145,8 @@ export class GestionesComponent implements OnInit {
       gest_volverallamar: false,
       gest_detalle: '',
       est_id: '',
-      gest_tipo_gestion_id: 0,
-      gest_medi_cont_id: 0,
+      gest_tipo_gestion_id: 1,
+      gest_medi_cont_id: 1,
       gest_llam_fecha_in: this.fechas.fecha(),
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
@@ -1235,8 +1235,8 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
-      gest_tipo_gestion_id: 0,
-      gest_medi_cont_id: 0,
+      gest_tipo_gestion_id: 1,
+      gest_medi_cont_id: 1,
       gest_tipoplan: 'NINGUNO',
       gest_volverallamar: false,
       gest_contesta: '',
@@ -1897,8 +1897,8 @@ export class GestionesComponent implements OnInit {
       //est_id: datos.est_id ?? this.ListarServicioObjeto2(this.tipoSe),
       est_id: datos.est_id ?? '',
       cli_con_id: datos.cli_con_id ?? 0,
-      gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
-      gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
+      gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 1,
+      gest_medi_cont_id: datos.gest_medi_cont_id ?? 1,
       gest_tipoplan: datos.gest_tipoplan ?? 'NINGUNO',
       gest_hora_volver_llamar: datos.gest_hora_volver_llamar ?? '',
     });
