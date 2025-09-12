@@ -2529,12 +2529,15 @@ export class ContratoComponent implements OnInit {
             const contactos = this.contratoRecuperado.cont_contactos ?? '-';
             const email = this.contratoRecuperado.cont_correos ?? '-';
             const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
-            const plan = this.contratoRecuperado.planserv_nombre + '' + this.contratoRecuperado.planserv_numconsultas + ' al mes $' + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
+            const plan = this.contratoRecuperado.planserv_nombre + '' + 
+            this.contratoRecuperado.planserv_numconsultas + ' al mes $' 
+            + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
             const formaPago = this.contratoRecuperado.formaPago ?? '-';
             const lead = this.contratoRecuperado.lead ?? '-';
             const direccion = this.contratoRecuperado.cont_direccion ?? '-';
-            const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
 
+            /*
+            const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
             Experto con calificación: ${calificacion}
             Ruc: ${ruc}
             Razón social: ${razonSocial}
@@ -2548,11 +2551,26 @@ export class ContratoComponent implements OnInit {
             Forma de Pago: ${formaPago}
             Dirección: ${direccion}
             Lead: ${lead}`;
+            */
+            const mensajeHTML = `
+            <div style="text-align:justify; line-height:1.45; white-space:pre-line; font-family:Segoe UI, Arial; font-size:12pt">
+              <p><strong>Buenos días</strong>, por favor ayúdeme generando un contrato:</p>
+              <p><strong>Experto con calificación:</strong> ${calificacion}
+              <br><strong>RUC:</strong> ${ruc}
+              <br><strong>Razón social:</strong> ${razonSocial}
+              <br><strong>Representante legal:</strong> ${representante}
+              <br><strong>Cédula representante legal:</strong> ${cedulaRep}
+              <br><strong>Actividad comercial:</strong> ${actividad}
+              <br><strong>Contactos:</strong> ${contactos}
+              <br><strong>Email:</strong> ${email}
+              <br><strong>Tipo de plan:</strong> ${tipoPlan}
+              <br><strong>Plan a contratar:</strong> ${plan}
+              <br><strong>Forma de pago:</strong> ${formaPago}
+              <br><strong>Dirección:</strong> ${direccion}
+              <br><strong>Lead:</strong> ${lead}</p>
+            </div>`;
             const aux2 = this.contratoRecuperado.cont_id;
-            console.log(aux2);
-            console.log(mensaje);
-            console.log(objeto);
-            this.registrarClienteContrato(objeto, aux2, mensaje);
+            this.registrarClienteContrato(objeto, aux2, mensajeHTML);
           } else {
 
           }
