@@ -133,9 +133,9 @@
                                             <div class="card-header card-info card-outline">
                                                 <h4 class="card-title">
                                                     <strong>
-                                                        {{PersonaInf===null?'Datos Busqueda':
-                                                        PersonaInf.per_esempresa==='0'?'Datos Personales':
-                                                        PersonaInf.per_esempresa==='1'?'Datos de la Empresa':''}}
+                                                        {{PersonaInf === null?'Datos Busqueda':
+                                                        PersonaInf.per_esempresa === '0' ? 'Datos Personales':
+                                                        PersonaInf.per_esempresa === '1' ? 'Datos de la Empresa' : ''}}
                                                     </strong>
                                                 </h4>
                                                 <div class="card-tools">
@@ -150,7 +150,7 @@
                                                     <div class="col-md-3 col-lg-4 col-xl-3">
                                                         <div class="">
                                                             <div class="box-profile"
-                                                                *ngIf="PersonaInf.per_esempresa==='0'">
+                                                                *ngIf="PersonaInf.per_esempresa === '0'">
                                                                 <div class="text-center">
                                                                     <img class="profile-user-img img-fluid img-circle"
                                                                         src="./assets/Imagenes/user2-160x160.jpg"
@@ -158,7 +158,8 @@
                                                                 </div>
                                                                 <h6 class="text-center">
                                                                     <strong
-                                                                        class="small">{{per.per_nombrecompleto}}</strong>
+                                                                        class="small">{{per.per_nombrecompleto}}
+                                                                    </strong>
                                                                 </h6>
                                                                 <p class="text-center"
                                                                     *ngIf="fechas.calcularEdad(per.per_fecha_creacion) > 0; else sinEdad">
@@ -197,7 +198,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-md-9" *ngIf="PersonaInf.per_esempresa==='0'">
+                                                    <div class="col-md-9" *ngIf="PersonaInf.per_esempresa === '0'">
                                                         <div class="row">
                                                             <div class="col-6">
                                                                 <small>
@@ -612,9 +613,7 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado ==
-                                                                                        '1' ? 'Predeterminado' : 'No
-                                                                                        Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -644,7 +643,7 @@
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
-                                                                                        [(ngModel)]="nc.corr_tip_id"
+                                                                                        [(ngModel)]="nc.corr_tip_id" 
                                                                                         (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
                                                                                         style="width: 180px">
                                                                                         <option [ngValue]="null"
