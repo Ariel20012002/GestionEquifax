@@ -3048,22 +3048,70 @@ export class GestionesComponent implements OnInit {
       per_id: datos.per_id,
       tiptelf_id: datos.tiptelf_id,
 
-      /*
-      idoperadoratelefonica: datos.idoperadoratelefonica,
-      telf_detalleplanoperadoratelefonica: datos.telf_detalleplanoperadoratelefonica,
-      */
       telf_numero: datos.telf_numero,
       telf_descripcion: datos.telf_descripcion,
       telf_predeterminado: datos.telf_predeterminado === '1' ? true : false,
-      telf_estado: datos.telf_estado ?? '',
+      telf_estado: datos.telf_estado ?? null,
       telf_fecha_mod: this.fechas.fechaFormato(datos.telf_fecha_mod),
       telf_esactivo: datos.telf_esactivo === '1' ? true : false,
       telf_origendatos: datos.telf_origendatos
     });
-    this.ListarTipoTelefonos();
-    this.AbrirModalAgregarTelefono(1);
+    this.guardarEstadoTelefono(datos);
+  }
+  guardarEstadoTelefono(datos:any)
+  {
+    datos.per_id = Number(datos.per_id);
+    datos.tiptelf_id = Number(datos.tiptelf_id);
+    datos.telf_esactivo = datos.telf_esactivo.toString() === 'true' ? '1' : '0';
+    datos.telf_predeterminado = datos.telf_predeterminado.toString() === 'true' ? '1' : '0';
+      datos.telf_origendatos =
+        datos.telf_origendatos +
+        ' UP/' +
+        this.Usuario.ges_nombres +
+        ' ' +
+        this.Usuario.ges_apellidos;
+      this.api
+        .PutTelefono(datos)
+        .pipe(
+          map((tracks) => {
+            const exito = tracks['exito'];
+            if (exito == 1) {
+              this.alerta.RegistroActualizado();
+              this.MostrarContactos = true;
+              this.BuscarComplementos({
+                tipo: 1,
+                identificacion: this.PersonaInf.per_identificacion,
+                servicio: this.AsignacionInf.pgs_id
+              });
+            } else {
+              this.alerta.ErrorEnLaPeticion(tracks['mensaje']);
+            }
+          }),
+          catchError((error) => {
+            this.alerta.ErrorEnLaOperacion();
+            throw new Error(error);
+          })
+        )
+        .subscribe();
   }
 
+
+  telf_estado: number | string | null = null; // ajusta el tipo según s.value
+onEstadoChange(fila: any, val: any) {
+  fila.telf_estado = val;
+  const estadoTxt = String(val).toUpperCase().trim();
+   const estadosInvalidos = ['INCORRECTO', 'EQUIVOCADO', 'NO CONTESTA'];
+   const esInvalido = estadosInvalidos.includes(estadoTxt);
+   fila.telf_predeterminado = esInvalido ? 0 : 1;
+
+ this.TelefonosForms.patchValue(
+    {
+      telf_estado: val,
+      telf_predeterminado: fila.telf_predeterminado  // 1 o 0
+    },
+    { emitEvent: false }
+  );
+ }
   EliminarElementoTelefonos(elemento: TelefonoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {

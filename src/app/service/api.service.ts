@@ -85,7 +85,9 @@ constructor(
   
   objeto = new Encriptacion();
 
-  url: string = 'http://192.168.0.82:8086/api/';
+    url: string = 'https://localhost/api/';
+
+  //url: string = 'http://192.168.0.82:8086/api/';
 
   /********************** INICIAR Y CERRAR SESIÓN *************************** */
   PostIniciarSesion(loginData: LoginI): Observable<ResponseI> {
