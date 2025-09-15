@@ -188,6 +188,7 @@
             <th style="width: 10px">#</th>
             <th>Acciones</th>
             <th id="ThRUC">RUC</th>
+            <th id="ThCLIENTE">CLIENTE</th>
             <th id="ThAC">ACTIVIDAD COMERCIAL</th>
             <th>NÚMERO CONTACTADO / UG</th>
             <th>Gestor</th>
@@ -210,6 +211,7 @@
             <td (click)="clickRuc(datos.Gestion.Persona.per_identificacion, $event)" style="cursor: pointer;">
               {{ datos.Gestion.Persona.per_identificacion }}
             </td>
+            <td>{{ datos.Gestion.gest_nombrecomercial===''?datos.Gestion.Persona.per_nombrecompleto:datos.Gestion.gest_nombrecomercial}}</td>
             <td>{{ datos.Gestion.gest_actividadeconomica }}</td>
             <td>{{ datos.Gestion.gest_llam_contactos }}</td>
             <td>{{ datos.Asignado }}</td>

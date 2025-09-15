@@ -67,6 +67,7 @@ export class GestionesComponent implements OnInit {
   identificacionBusqueda = '';
   banderaBotonGuradar = false;
   visibleCamposGestion = true;
+  razon='';
 
   buscarPersona(datos: any) {
     console.log(datos)
@@ -91,7 +92,8 @@ export class GestionesComponent implements OnInit {
             this.ListaCorreos = v.informacionExterna.correos;
             this.PersonaInf = v.informacionInterna;
             this.AsignacionInf = v.informacionpsg;
-            console.log(this.AsignacionInf.serv_id + '.........................')
+            console.log(this.AsignacionInf.serv_id + '.........................');
+
             //this.tipoSe=datos.asignacion.tipo_servicio.idtipo;
             //this.ListarServicioObjeto(datos.asignacion.tipo_servicio.idtipo);
             this.Persona = this.PersonaInf!.per_nombrecompleto;
@@ -102,6 +104,7 @@ export class GestionesComponent implements OnInit {
                 descripcion: dato.serv_descripcion,
               });
             });
+
             this.GestionLlamadaForms.patchValue({
               gest_estadoruc: v.informacionSriInterno.infosri_estadoruc,
               gest_nombrecomercial: v.informacionSriInterno.infosri_nombrecomercial,
@@ -901,7 +904,6 @@ export class GestionesComponent implements OnInit {
     calif_id: new FormControl(0, Validators.required),
     sco_id: new FormControl(0, Validators.required),
     prodserv_id: new FormControl(0, Validators.required),
-    //planserv_id: new FormControl(0, Validators.required),
     gest_id_gestor_asign: new FormControl(0, Validators.required),
     gest_estadoruc: new FormControl('', Validators.required),
     gest_nombrecomercial: new FormControl(''),
@@ -2252,6 +2254,7 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           this.infRsri = tracks['data'][0];
           console.log(this.infRsri);
+          this.razon=this.infRsri.infosri_nombrecomercial;
           this.GestionLlamadaForms.patchValue({
             gest_estadoruc: this.infRsri.infosri_estadoruc,
             gest_nombrecomercial: this.infRsri.infosri_nombrecomercial,

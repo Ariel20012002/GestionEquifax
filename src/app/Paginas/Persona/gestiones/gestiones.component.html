@@ -163,7 +163,7 @@
                                                                 </h6>
                                                                 <p class="text-center"
                                                                     *ngIf="fechas.calcularEdad(per.per_fecha_creacion) > 0; else sinEdad">
-                                                                    <strong>Edad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fecha_creacion)}}&nbsp;años
+                                                                    <strong>Antiguedad:&nbsp;</strong>{{fechas.calcularEdad(per.per_fecha_creacion)}}&nbsp;años
                                                                 </p>
                                                                 <ng-template #sinEdad>
                                                                     <p class="text-center">
@@ -1094,7 +1094,7 @@
                                     <section class="col-lg-12 connectedSortable ui-sortable">
                                         <div *ngIf="AsignacionInf as asg">
                                             <section>
-                                                <div class="card direct-chat" style="max-height: 300px;">
+                                                <div class="card direct-chat">
                                                     <div class="card-header card-info card-outline">
                                                         <h3 class="card-title"><strong>GESTIÓN</strong></h3>
                                                         <div class="card-tools">
