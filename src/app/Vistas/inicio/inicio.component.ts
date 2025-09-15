@@ -311,7 +311,7 @@ export class InicioComponent implements OnInit {
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
-    this.ListaGestionar= [];
+    this.ListaGestionar = [];
     this.loading = true;
     this.api
       .GetGestionFracionadoMensual(filtro)
