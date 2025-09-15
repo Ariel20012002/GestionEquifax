@@ -781,7 +781,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   GenerarContrato(datos: any) {
@@ -851,7 +851,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -875,6 +875,7 @@ export class GestionesComponent implements OnInit {
   ];
 
   tipoPlanList: any[] = [
+    { id: 0, name: 'NINGUNO', value: 'NINGUNO' },
     { id: 1, name: 'PREPAGO', value: 'PREPAGO' },
     { id: 2, name: 'POSTPAGO', value: 'POSTPAGO' },
     { id: 3, name: 'ONETIME', value: 'ONETIME' },
@@ -918,14 +919,14 @@ export class GestionesComponent implements OnInit {
     gest_volverallamar: new FormControl(false),
     gest_detalle: new FormControl('', Validators.required),
     est_id: new FormControl('', Validators.required),
-    gest_tipo_gestion_id: new FormControl(0, Validators.required),
-    gest_medi_cont_id: new FormControl(0, Validators.required),
+    gest_tipo_gestion_id: new FormControl(1, Validators.required),
+    gest_medi_cont_id: new FormControl(1, Validators.required),
     gest_llam_fecha_in: new FormControl(this.fechas.fecha()),
     gest_llam_fecha_up: new FormControl(this.fechas.fecha()),
     gest_llam_fecha_gestion: new FormControl(''),
     gest_llam_fecha_volverallamar: new FormControl(''),
     gest_hora_volver_llamar: new FormControl(''),
-    gest_tipoplan: new FormControl(''),
+    gest_tipoplan: new FormControl('NINGUNO'),
     gest_llam_contactos: new FormControl('', Validators.required),
     gest_llam_correos: new FormControl('', Validators.required),
     gest_esactivo: new FormControl(true),
@@ -1146,14 +1147,14 @@ export class GestionesComponent implements OnInit {
       gest_volverallamar: false,
       gest_detalle: '',
       est_id: '',
-      gest_tipo_gestion_id: 0,
-      gest_medi_cont_id: 0,
+      gest_tipo_gestion_id: 1,
+      gest_medi_cont_id: 1,
       gest_llam_fecha_in: this.fechas.fecha(),
       gest_llam_fecha_up: this.fechas.fecha(),
       gest_llam_fecha_gestion: '',
       gest_llam_fecha_volverallamar: '',
       gest_hora_volver_llamar: '',
-      gest_tipoplan: '',
+      gest_tipoplan: 'NINGUNO',
       gest_llam_contactos: '',
       gest_llam_correos: '',
       gest_esactivo: true,
@@ -1224,7 +1225,6 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_medi_cont_id').enable();
     this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
-    this.GestionLlamadaForms.get('planserv_id').enable();
     this.ListarServicioObjeto2(this.tipoSe);
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
@@ -1237,9 +1237,9 @@ export class GestionesComponent implements OnInit {
       gest_llam_correos: '',
       gest_llam_fecha_gestion: '',
       gest_detalle: '',
-      gest_tipo_gestion_id: 0,
-      gest_medi_cont_id: 0,
-      gest_tipoplan: '',
+      gest_tipo_gestion_id: 1,
+      gest_medi_cont_id: 1,
+      gest_tipoplan: 'NINGUNO',
       gest_volverallamar: false,
       gest_contesta: '',
       gest_califica: '',
@@ -1318,7 +1318,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ActDesControles(num: number) {
@@ -1500,7 +1500,7 @@ export class GestionesComponent implements OnInit {
     'gest_servicioTid',
     'prodserv_id',
     'gest_tipoplan',
-    'planserv_id',
+    //'planserv_id',
     'gest_llam_correos',
     'gest_llam_contactos'
   ];
@@ -1899,9 +1899,9 @@ export class GestionesComponent implements OnInit {
       //est_id: datos.est_id ?? this.ListarServicioObjeto2(this.tipoSe),
       est_id: datos.est_id ?? '',
       cli_con_id: datos.cli_con_id ?? 0,
-      gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 0,
-      gest_medi_cont_id: datos.gest_medi_cont_id ?? 0,
-      gest_tipoplan: datos.gest_tipoplan ?? '',
+      gest_tipo_gestion_id: datos.gest_tipo_gestion_id ?? 1,
+      gest_medi_cont_id: datos.gest_medi_cont_id ?? 1,
+      gest_tipoplan: datos.gest_tipoplan ?? 'NINGUNO',
       gest_hora_volver_llamar: datos.gest_hora_volver_llamar ?? '',
     });
     console.log(this.GestionLlamadaForms.value);
@@ -2148,7 +2148,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   volverALlamarEstados() {
@@ -3396,7 +3396,7 @@ public onEstadoChange(fila: any, val: string | null) {
           this.medioContactadoList = datos;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   actividadComercialList: Actividad_ComercialI[] = [];
@@ -3531,7 +3531,7 @@ public onEstadoChange(fila: any, val: string | null) {
     this.GestionLlamadaForms.get('gest_tipoplan').enable();
     this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar').enable();
     this.GestionLlamadaForms.get('prodserv_id').enable();
-    this.GestionLlamadaForms.get('planserv_id').enable();
+    //this.GestionLlamadaForms.get('planserv_id').enable();
     this.visibleCamposGestion = true;          // por si quedó oculto antes
     //this.setCamposOfertaModo('opcional');     
     this.PersonaInf = null;

@@ -9,3 +9,47 @@ tr.fila-roja > th {
   background-color: #f8d7da !important; /* rojo */
   color: #721c24;
 }
+
+.obs-view {
+  white-space: normal;
+  height: auto;
+  min-height: 200px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: .75rem;
+  background: #fff;
+}
+
+/* Intro */
+.obs-intro {
+  margin: 0 0 .75rem 0;
+  text-align: justify;
+  text-justify: inter-word;   /* opcional; navegadores lo respetan con justify */
+}
+
+/* Grilla etiqueta/valor con columna fija para la etiqueta */
+.obs-grid {
+  display: grid;
+  grid-auto-rows: auto;
+  row-gap: .35rem;
+}
+
+/* Cada fila: 18ch para la etiqueta (cámbialo a tu gusto), resto fluido */
+.rowObs {
+  display: grid;
+  grid-template-columns: 18ch 1fr;
+  column-gap: .5rem;
+}
+
+/* Etiqueta */
+.rowObs .lbl {
+  font-weight: 600;
+  text-align: right;          /* alinea los dos puntos a la derecha */
+  white-space: nowrap;
+}
+
+/* Valor: justificado + sangría colgante natural por el grid */
+.rowObs .val {
+  text-align: justify;
+  text-justify: inter-word;
+}

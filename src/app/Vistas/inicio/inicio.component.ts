@@ -311,7 +311,7 @@ export class InicioComponent implements OnInit {
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
     this.ListaGestion = [];
-    this.ListaGestionar= [];
+    this.ListaGestionar = [];
     this.loading = true;
     this.api
       .GetGestionFracionadoMensual(filtro)
@@ -527,7 +527,7 @@ export class InicioComponent implements OnInit {
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this.ListaGestionXEstados.length === 0) {
             this.loading = false;
-            this.alerta.NoExistenDatos();
+            //this.alerta.NoExistenDatos();
           } else {
             this.loading = false;
             this.ContadorDatosGeneral = this.ListaGestionXEstados.length;
@@ -607,7 +607,7 @@ export class InicioComponent implements OnInit {
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this.ListaGestionar.length === 0) {
             this.loading = false;
-            this.alerta.NoExistenDatos();
+            //this.alerta.NoExistenDatos();
           } else {
             this.loading = false;
             this.ContadorDatosGeneral = this.ListaGestionar.length;
@@ -641,7 +641,7 @@ export class InicioComponent implements OnInit {
           this.listaGestionarinit = tracks['data'];
           if (this.listaGestionarinit.length === 0) {
             this.loading = false;
-            this.alerta.NoExistenDatos();
+            //this.alerta.NoExistenDatos();
           } else {
           }
         }),
