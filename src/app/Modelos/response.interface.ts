@@ -942,6 +942,21 @@ export interface cargaMasivaPersonaTelefonoCorreoSri{
   ACTIVIDAD_ECONOMICA?:string;
   serv_id:number;
 }
+export interface cargaMasivaLead
+{
+  lead_ruc?:string;
+  lead_nombre_empresa ?:string;
+  lead_nombres ?:string;
+  lead_telefono ?:string;
+  lead_ciudad?:string;
+  lead_provincia?:string;
+  lead_correo?:string;
+  lead_direccion?:string;
+  lead_mensaje?:string;
+  lead_detalle ?:string; 
+  lead_status?:string;
+  serv_id:number;
+}
 export interface cargaMasivaAsignacion
 {
     per_identificacion:string;
@@ -959,6 +974,7 @@ export interface cargaMasiva {
     |CorreoICU[]
     |cargaMasivaAsignacion[]
     |cargaMasivaPersonaTelefonoCorreoSri[]
+    |cargaMasivaLead[]
     
 }
 /*****************************INTERFACES PARA EL PROCESO DE CARGA DE DATOS************************************************ */
@@ -987,7 +1003,20 @@ export interface PersonaTelefonoCorreoSRIICU
   ESTADO_CONTRIBUYENTE?:string; 
   ACTIVIDAD_ECONOMICA?:string;
 }
-
+export interface Lead
+{
+  lead_ruc?:string;
+  lead_nombre_empresa ?:string;
+  lead_nombres ?:string;
+  lead_telefono ?:string;
+  lead_ciudad?:string;
+  lead_provincia?:string;
+  lead_correo?:string;
+  lead_direccion?:string;
+  lead_mensaje?:string;
+  lead_detalle ?:string; 
+  lead_status?:string; 
+}
 export interface TelefonoICU {
 per_identificacion:string;
 tiptelf_id:number;
@@ -1052,6 +1081,34 @@ export class clsPersonaTelefonoCorreoSRI implements PersonaTelefonoCorreoSRIICU
     this.provinciaNombre='';
     this.ESTADO_CONTRIBUYENTE='';
     this.ACTIVIDAD_ECONOMICA='';
+  }
+}
+export class clsLead implements Lead
+{
+  lead_ruc?:string;
+  lead_nombre_empresa ?:string;
+  lead_nombres ?:string;
+  lead_telefono ?:string;
+  lead_ciudad?:string;
+  lead_provincia?:string;
+  lead_correo?:string;
+  lead_direccion?:string;
+  lead_mensaje?:string;
+  lead_detalle ?:string; 
+  lead_status?:string; 
+  constructor()
+  {
+    this.lead_ruc='';
+    this.lead_nombre_empresa='';
+    this.lead_nombres='';
+    this.lead_telefono='',
+    this.lead_ciudad='';
+    this.lead_provincia='',
+    this.lead_correo='';
+    this.lead_direccion='',
+    this.lead_mensaje='',
+    this.lead_detalle='';
+    this.lead_status='';
   }
 }
 export class clsTelefono implements TelefonoICU
