@@ -536,8 +536,8 @@ export interface GestionLlamadasI {
   prodserv_id: number;
   calif_id: number;
   sco_id:number;
-  gest_servicioTid:number;
-  gest_cuentaCservico:string;
+  gest_servicioTid: number;
+  gest_cuentaCservico: string;
   gest_contesta: string;
   gest_califica: string;
   gest_volverallamar: string;
@@ -553,13 +553,12 @@ export interface GestionLlamadasI {
   gest_llam_correos: string;
   gest_esactivo: string;
   cli_con_id: number;
-  tipo_gestion_id:number;
-  medio_contactado_id:number;
-  gest_hora_volver_llamar:string;
-  gest_tipoplan:string;
-
+  tipo_gestion_id: number;
+  medio_contactado_id: number;
+  gest_num_consultas: string;
+  gest_precio_tarifa: string;
 }
-/***agrgar uno similar* */
+
 export interface GestionLlamadasAuxI {
   gest_id: number;
   ges_id: number;
@@ -599,6 +598,8 @@ export interface GestionLlamadasAuxI {
   medio_contactado_id: number;
   gest_hora_volver_llamar: string;
   gest_tipoplan: string;
+  gest_num_consultas: string;
+  gest_precio_tarifa: string;
 }
 
 export interface Cliente_ContratoI
@@ -636,15 +637,17 @@ export interface ContratoI
   sco_id: number;
   cont_ruc: string;
   cont_razonsocial: string;
-  cont_actividadcomercial: string
+  cont_actividadcomercial: string;
   cont_contactos: string;
   cont_correos: string;
   cont_formapago: number;
-  cont_direccion: string
+  cont_direccion: string;
   cont_referencia: string;
-  cont_monto: string;
+  cont_precio: string;
+  cont_consultas: string;
   cont_dardebaja: string;
   cont_referido: string;
+  cont_tipo_plan: string;
   cont_gestor_in: string;
   cont_gestor_mod: string;
   cont_gestor_rem: string;
@@ -655,7 +658,7 @@ export interface ContratoI
   cont_fecha_rem: Date;
   cont_fecha_act: Date;
   cont_fecha_desact: Date;
-  cont_esactivo: string
+  cont_esactivo: string;
 }
 export interface ContratoAuxI
 {
@@ -671,13 +674,15 @@ export interface ContratoAuxI
   sco_id: number;
   cont_ruc: string;
   cont_razonsocial: string;
-  cont_actividadcomercial: string
+  cont_actividadcomercial: string;
   cont_contactos: string;
   cont_correos: string;
   cont_formapago: number;
-  cont_direccion: string
+  cont_direccion: string;
   cont_referencia: string;
-  cont_monto: string;
+  cont_tipo_plan: string;
+  cont_precio: string;
+  cont_consultas: string;
   cont_dardebaja: string;
   cont_referido: string;
   cont_gestor_in: string;
@@ -691,9 +696,8 @@ export interface ContratoAuxI
   cont_fecha_act: Date;
   cont_fecha_desact: Date;
   cont_esactivo: string;
-  generar:string;
+  generar: string;
 }
-
 
 export interface Cabercera_DocumentosI
 {

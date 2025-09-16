@@ -876,9 +876,10 @@ export class GestionesComponent implements OnInit {
 
   tipoPlanList: any[] = [
     { id: 0, name: 'NINGUNO', value: 'NINGUNO' },
-    { id: 1, name: 'PREPAGO', value: 'PREPAGO' },
-    { id: 2, name: 'POSTPAGO', value: 'POSTPAGO' },
-    { id: 3, name: 'ONETIME', value: 'ONETIME' },
+    { id: 1, name: 'MENSUAL', value: 'MENSUAL' },
+    { id: 2, name: 'PREPAGO', value: 'PREPAGO' },
+    { id: 3, name: 'POSTPAGO', value: 'POSTPAGO' },
+    { id: 4, name: 'ONETIME', value: 'ONETIME' },
   ];
 
   CalificaOpc: any[] = [
@@ -928,7 +929,9 @@ export class GestionesComponent implements OnInit {
     gest_hora_volver_llamar: new FormControl(''),
     gest_tipoplan: new FormControl('NINGUNO'),
     gest_llam_contactos: new FormControl('', Validators.required),
-    gest_llam_correos: new FormControl('', Validators.required),
+    gest_llam_correos: new FormControl(''),
+    gest_num_consultas: new FormControl(''),
+    gest_precio_tarifa: new FormControl(''),
     gest_esactivo: new FormControl(true),
     cli_con_id: new FormControl(0),
     correos: new FormArray([]),
@@ -973,6 +976,8 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_gestion: new FormControl(''),
       gest_llam_fecha_volverallamar: new FormControl(''),
       gest_llam_contactos: new FormControl(''),
+      gest_num_consultas: new FormControl(''),
+      gest_precio_tarifa: new FormControl(''),
       gest_llam_correos: new FormControl(''),
       gest_esactivo: new FormControl(true),
       correos: new FormArray([]),
@@ -1157,6 +1162,8 @@ export class GestionesComponent implements OnInit {
       gest_tipoplan: 'NINGUNO',
       gest_llam_contactos: '',
       gest_llam_correos: '',
+      gest_num_consultas: '',
+      gest_precio_tarifa: '',
       gest_esactivo: true,
       correos: [],
       telefonos: [],
@@ -1199,6 +1206,8 @@ export class GestionesComponent implements OnInit {
       gest_llam_fecha_volverallamar: '',
       gest_llam_contactos: '',
       gest_llam_correos: '',
+      gest_num_consultas: '',
+      gest_precio_tarifa: '',
       gest_esactivo: true,
     });
     this.CamposVisuales.patchValue(0);
@@ -1229,6 +1238,8 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.patchValue({
       gest_id: 0,
       gest_llam_contactos: '',
+      gest_num_consultas: '',
+      gest_precio_tarifa: '',
       gest_cuentaCservicio: '0',
       //gest_servicioTid: 0,
       calif_id: 0,
@@ -1355,6 +1366,8 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('gest_hora_volver_llamar').disable();
       this.GestionLlamadaForms.get('gest_llam_contactos').disable();
       this.GestionLlamadaForms.get('gest_llam_correos').disable();
+      this.GestionLlamadaForms.get('gest_num_consultas').disable();
+      this.GestionLlamadaForms.get('gest_precio_tarifa').disable();
       this.GestionLlamadaForms.get('gest_esactivo').disable();
       this.GestionLlamadaForms.get('cli_con_id').disable();
     }
@@ -1393,6 +1406,8 @@ export class GestionesComponent implements OnInit {
       this.GestionLlamadaForms.get('prodserv_id').enable();
       this.GestionLlamadaForms.get('gest_tipoContribuyente').enable();
       this.GestionLlamadaForms.get('gest_llam_contactos').enable();
+      this.GestionLlamadaForms.get('gest_num_consultas').enable();
+      this.GestionLlamadaForms.get('gest_precio_tarifa').enable();
       this.GestionLlamadaForms.get('gest_llam_correos').enable();
       this.GestionLlamadaForms.get('gest_esactivo').enable();
 
@@ -1501,8 +1516,9 @@ export class GestionesComponent implements OnInit {
     'prodserv_id',
     'gest_tipoplan',
     //'planserv_id',
-    'gest_llam_correos',
-    'gest_llam_contactos'
+    'gest_llam_contactos',
+    'gest_num_consultas',
+    'gest_precio_tarifa'
   ];
 
   // === cacheo de validadores (ya lo tienes); lo reutilizamos
@@ -1816,6 +1832,8 @@ export class GestionesComponent implements OnInit {
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
       gest_llam_contactos: datos.gest_llam_contactos,
       gest_llam_correos: datos.gest_llam_correos,
+      gest_num_consultas: datos.gest_num_consultas,
+      gest_precio_tarifa: datos.gest_precio_tarifa,
       gest_esactivo: datos.gest_esactivo == '1' ? true : false
     });
 
@@ -1895,6 +1913,8 @@ export class GestionesComponent implements OnInit {
         ? '' : this.fechas.fechaCortaFormato(datos.gest_llam_fecha_volverallamar),
       gest_llam_contactos: datos.gest_llam_contactos ?? '',
       gest_llam_correos: datos.gest_llam_correos ?? '',
+      gest_num_consultas: datos.gest_num_consultas ?? '',
+      gest_precio_tarifa: datos.gest_precio_tarifa ?? '',
       gest_esactivo: datos.gest_esactivo == '1' ? true : false,
       //est_id: datos.est_id ?? this.ListarServicioObjeto2(this.tipoSe),
       est_id: datos.est_id ?? '',
