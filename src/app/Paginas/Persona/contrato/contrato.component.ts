@@ -432,11 +432,20 @@ export class ContratoComponent implements OnInit {
   FormaPago: any[] = [
     { id: 1, name: 'EFECTIVO', value: '1' },
     { id: 2, name: 'TARJETA DE CREDITO', value: '2' },
-    { id: 3, name: 'TARJETA DE DEBITO', value: '3' },
-    { id: 4, name: 'TRANS. BANCARIA', value: '4' },
-    { id: 5, name: 'CHEQUE', value: '5' },
-    { id: 6, name: 'PAGO EN LINEA', value: '6' },
-    { id: 7, name: 'OTRO', value: '7' }
+    { id: 3, name: 'DEBITO BANCARIO', value: '3' },
+    { id: 4, name: 'RECAUDADORA', value: '4' },
+    { id: 5, name: 'TRANSFERENCIA', value: '5' },
+    { id: 6, name: 'CHEQUE', value: '6' },
+    { id: 7, name: 'PAGO EN LINEA', value: '7' },
+    { id: 8, name: 'OTRO', value: '8' }
+  ];
+
+  TipoPlan: any[] = [
+    { id: 0, name: 'NINGUNO', value: 'NINGUNO' },
+    { id: 1, name: 'MENSUAL', value: 'MENSUAL' },
+    { id: 2, name: 'PREPAGO', value: 'PREPAGO' },
+    { id: 3, name: 'POSTPAGO', value: 'POSTPAGO' },
+    { id: 4, name: 'ONETIME', value: 'ONETIME' },
   ];
 
   /************************************** AGREGAR ELEMENTO  ******************************************************** */
@@ -458,7 +467,9 @@ export class ContratoComponent implements OnInit {
     cont_actividadcomercial: new FormControl(''),
     cont_formapago: new FormControl('', Validators.required),
     cont_gestorquegenera: new FormControl(0, Validators.required),
-    cont_monto: new FormControl(''),
+    cont_precio: new FormControl('', Validators.required),
+    cont_consultas: new FormControl('', Validators.required),
+    cont_tipo_plan: new FormControl('', Validators.required),
     cont_razonsocial: new FormControl('', Validators.required),
     cont_referencia: new FormControl(''),
     cont_ruc: new FormControl('', Validators.required),
@@ -490,7 +501,9 @@ export class ContratoComponent implements OnInit {
       cont_actividadcomercial: '',
       cont_formapago: '',
       cont_gestorquegenera: 0,
-      cont_monto: '',
+      cont_precio: '',
+      cont_consultas: '',
+      cont_tipo_plan: '',
       cont_razonsocial: '',
       cont_referencia: '',
       cont_ruc: '',
@@ -539,11 +552,12 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_actividadcomercial')?.disable();
       this.ContratoForms.get('cont_formapago')?.disable();
       this.ContratoForms.get('cont_gestorquegenera')?.disable();
-      this.ContratoForms.get('cont_monto')?.disable();
       this.ContratoForms.get('cont_razonsocial')?.disable();
       this.ContratoForms.get('cont_referencia')?.disable();
       this.ContratoForms.get('cont_ruc')?.disable();
-      this.ContratoForms.get('cont_monto')?.disable();
+      this.ContratoForms.get('cont_precio')?.disable();
+      this.ContratoForms.get('cont_consultas')?.disable();
+      this.ContratoForms.get('cont_tipo_plan')?.disable();
       this.ContratoForms.get('cont_referido')?.disable();
       this.ContratoForms.get('cont_idgestion')?.disable();
       this.ContratoForms.get('cont_fecha_act')?.disable();
@@ -573,12 +587,14 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
       this.ContratoForms.get('cont_gestorquegenera')?.enable();
-      this.ContratoForms.get('cont_monto')?.enable();
+      this.ContratoForms.get('cont_precio')?.enable();
+      this.ContratoForms.get('cont_consultas')?.enable();
+      this.ContratoForms.get('cont_tipo_plan')?.enable();
       this.ContratoForms.get('cont_razonsocial')?.enable();
       this.ContratoForms.get('cont_referido')?.enable();
       this.ContratoForms.get('cont_referencia')?.enable();
       this.ContratoForms.get('cont_ruc')?.enable();
-      this.ContratoForms.get('cont_monto')?.enable();
+      this.ContratoForms.get('cont_precio')?.enable();
       this.ContratoForms.get('cont_idgestion')?.enable();
       this.ContratoForms.get('cont_fecha_act')?.enable();
       this.ContratoForms.get('cont_fecha_desact')?.enable();
@@ -603,11 +619,11 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
       this.ContratoForms.get('cont_formapago')?.enable();
       this.ContratoForms.get('cont_gestorquegenera')?.enable();
-      this.ContratoForms.get('cont_monto')?.enable();
-      this.ContratoForms.get('cont_razonsocial')?.enable();
-      this.ContratoForms.get('cont_referencia')?.enable();
+      this.ContratoForms.get('cont_precio')?.enable();
+      this.ContratoForms.get('cont_consultas')?.enable();
+      this.ContratoForms.get('cont_tipo_plan')?.enable();
       this.ContratoForms.get('cont_ruc')?.enable();
-      this.ContratoForms.get('cont_monto')?.enable();
+      this.ContratoForms.get('cont_precio')?.enable();
       this.ContratoForms.get('cont_esactivo')?.enable();
       this.ContratoForms.get('cont_dardebaja')?.enable();
     }
@@ -640,9 +656,13 @@ export class ContratoComponent implements OnInit {
 
     if (per && serv && ges && ultges && pnumerico) {
       this.router.navigate(['/contratos/contratosgenerados']);
-    } else if (per && ges && ultges) {
-      this.router.navigate(['/gestiones']);
-    } else {
+    } else if (per && serv && ges && ultges) {
+      this.router.navigate(['/contratos/contratosporgenerar']);
+    } 
+    // else if (per && ges && ultges) {
+    //   this.router.navigate(['/gestiones']);
+    // } 
+    else {
       this.EncerarComponentes();
       this.ListarElementos(1);
     }
@@ -764,7 +784,9 @@ export class ContratoComponent implements OnInit {
       //sco_id: datos.sco_id,
       cont_formapago: datos.cont_formapago,
       cont_gestorquegenera: datos.cont_gestorquegenera,
-      cont_monto: datos.cont_monto,
+      cont_precio: datos.cont_precio,
+      cont_consultas: datos.cont_consultas,
+      cont_tipo_plan: datos.cont_tipo_plan ?? '',
       cont_referido: datos.cont_referido,
       cont_razonsocial: datos.cont_razonsocial,
       cont_actividadcomercial: datos.cont_actividadcomercial,
@@ -886,6 +908,9 @@ export class ContratoComponent implements OnInit {
                 prodserv_id: datos.gestion.prodserv_id,
                 planserv_id: datos.gestion.planserv_id ?? 0,
                 cont_ruc: datos.persona.per_identificacion,
+                cont_tipo_plan: datos.gestion.gest_tipoplan ?? '',
+                cont_precio: datos.gestion.gest_precio_tarifa,
+                cont_consultas: datos.gestion.gest_num_consultas,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
               });
@@ -972,6 +997,9 @@ export class ContratoComponent implements OnInit {
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
+                cont_precio: datos.contrato.cont_precio,
+                cont_tipo_plan: datos.contrato.cont_tipo_plan ?? '',
+                cont_consultas: datos.contrato.cont_consultas
               });
 
               this.InformacionForms.patchValue({
@@ -1057,6 +1085,9 @@ export class ContratoComponent implements OnInit {
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
+                cont_precio: datos.contrato.cont_precio,
+                cont_tipo_plan: datos.contrato.cont_tipo_plan ?? '',
+                cont_consultas: datos.contrato.cont_consultas
               });
 
               this.InformacionForms.patchValue({
@@ -2529,28 +2560,15 @@ export class ContratoComponent implements OnInit {
             const actividad = this.contratoRecuperado.cont_actividadcomercial ?? '-';
             const contactos = this.contratoRecuperado.cont_contactos ?? '-';
             const email = this.contratoRecuperado.cont_correos ?? '-';
-            const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
+            //const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
+            const tipoPlan = this.contratoRecuperado.cont_tipo_plan ?? '-';
             const plan = this.contratoRecuperado.planserv_nombre + '' + 
-            this.contratoRecuperado.planserv_numconsultas + ' al mes $' 
-            + this.contratoRecuperado.planserv_precio_fijo + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
+            this.contratoRecuperado.cont_consultas + ' al mes $' 
+            + this.contratoRecuperado.cont_precio + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
             const formaPago = this.contratoRecuperado.formaPago ?? '-';
             const lead = this.contratoRecuperado.lead ?? '-';
             const direccion = this.contratoRecuperado.cont_direccion ?? '-';
 
-            // const mensaje = `Buenos días, por favor ayúdeme generando un contrato:
-            // Experto con calificación: ${calificacion}
-            // Ruc: ${ruc}
-            // Razón social: ${razonSocial}
-            // Representante legal: ${representante}
-            // Cédula representante legal: ${cedulaRep}
-            // Actividad Comercial: ${actividad}
-            // Contactos: ${contactos}
-            // Email: ${email}
-            // Tipo de Plan: ${tipoPlan}
-            // Plan a contratar: ${plan}
-            // Forma de Pago: ${formaPago}
-            // Dirección: ${direccion}
-            // Lead: ${lead}`;
             const mensaje = `
               <p class="obs-intro">Buenos días, por favor ayúdeme generando un contrato:</p>
 

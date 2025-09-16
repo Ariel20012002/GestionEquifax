@@ -388,6 +388,37 @@
                                                                     </div>
                                                                 </div>
 
+                                                                <div class="col-md-5">
+                                                                    <div class="form-group">
+                                                                        <span title="Producto">
+                                                                            <small>*</small> Producto Servicio:
+                                                                        </span>
+                                                                        <select style="height: 35px;"
+                                                                            class="form-select"
+                                                                            (ngModelChange)="ContratoForms.get('prodserv_id')?.value == 0?null: SeleccionarProducto()"
+                                                                            (click)="ListaProducto.length != 0?null:ListarProductoServicio()"
+                                                                            formControlName="prodserv_id">
+                                                                            <option value="0" disabled selected>
+                                                                                Seleccione ...
+                                                                            </option>
+                                                                            <option *ngIf="ListaProducto.length == 0"
+                                                                                disabled>Cargando ...
+                                                                            </option>
+                                                                            <option *ngFor="let c of ListaProducto"
+                                                                                [value]="c.prodserv_id">
+                                                                                {{c.prodserv_nombre}}
+                                                                            </option>
+                                                                        </select>
+                                                                        <section>
+                                                                            <div class="error-message"
+                                                                                *ngIf="ContratoForms.get('prodserv_id')?.hasError('required') && ContratoForms.get('prodserv_id')?.touched">
+                                                                                <span style="color: brown;">*Campo
+                                                                                    obligatorio.</span>
+                                                                            </div>
+                                                                        </section>
+                                                                    </div>
+                                                                </div>
+
                                                                 <!-- <div class="col-sm-3">
                                                                     <div class="form-group">
                                                                         <span title="Score">
@@ -421,36 +452,6 @@
 
                                                             <div class="row">
                                                                 <br>
-                                                                <div class="col-md-5">
-                                                                    <div class="form-group">
-                                                                        <span title="Producto">
-                                                                            <small>*</small> Producto Servicio:
-                                                                        </span>
-                                                                        <select style="height: 35px;"
-                                                                            class="form-select"
-                                                                            (ngModelChange)="ContratoForms.get('prodserv_id')?.value == 0?null: SeleccionarProducto()"
-                                                                            (click)="ListaProducto.length != 0?null:ListarProductoServicio()"
-                                                                            formControlName="prodserv_id">
-                                                                            <option value="0" disabled selected>
-                                                                                Seleccione ...
-                                                                            </option>
-                                                                            <option *ngIf="ListaProducto.length == 0"
-                                                                                disabled>Cargando ...
-                                                                            </option>
-                                                                            <option *ngFor="let c of ListaProducto"
-                                                                                [value]="c.prodserv_id">
-                                                                                {{c.prodserv_nombre}}
-                                                                            </option>
-                                                                        </select>
-                                                                        <section>
-                                                                            <div class="error-message"
-                                                                                *ngIf="ContratoForms.get('prodserv_id')?.hasError('required') && ContratoForms.get('prodserv_id')?.touched">
-                                                                                <span style="color: brown;">*Campo
-                                                                                    obligatorio.</span>
-                                                                            </div>
-                                                                        </section>
-                                                                    </div>
-                                                                </div>
 
                                                                 <div class="col-md-5">
                                                                     <div class="form-group">
@@ -479,6 +480,78 @@
                                                                                     obligatorio.</span>
                                                                             </div>
                                                                         </section>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group">
+                                                                        <span title="Tipo de Plan">
+                                                                            <small>*</small> Tipo de Plan
+                                                                        </span>
+                                                                        <select style="height: 40px;"
+                                                                            class="form-select"
+                                                                            formControlName="cont_tipo_plan">
+                                                                            <option value="" disabled selected>
+                                                                                Seleccione ...
+                                                                            </option>
+                                                                            <option *ngFor="let s of TipoPlan"
+                                                                                [value]="s.value">
+                                                                                {{s.name}}
+                                                                            </option>
+                                                                        </select>
+                                                                        <Section>
+                                                                            <div class="error-message"
+                                                                                *ngIf="ContratoForms.get('cont_tipo_plan')?.hasError('required') 
+                                                                                && ContratoForms.get('cont_tipo_plan')?.touched">
+                                                                                <span style="color: brown;">*Campo
+                                                                                    obligatorio.</span>
+                                                                            </div>
+                                                                        </Section>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group">
+                                                                        <span title="Precio Tarifa">
+                                                                            <small>*</small> Precio Tarifa:
+                                                                        </span>
+                                                                        <input type="text" class="form-control"
+                                                                            id="cont_precio" placeholder=""
+                                                                            formControlName="cont_precio">
+                                                                        <Section>
+                                                                            <div class="error-message"
+                                                                                *ngIf="ContratoForms.get('cont_precio')?.hasError('required') 
+                                                                                && ContratoForms.get('cont_precio')?.touched">
+                                                                                <span style="color: brown;">
+                                                                                    *Este campo es
+                                                                                    obligatorio.
+                                                                                </span>
+                                                                            </div>
+                                                                        </Section>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row">
+                                                                <br>
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group">
+                                                                        <span title="Núm. de Consultas">
+                                                                            <small>*</small> Núm de Consultas:
+                                                                        </span>
+                                                                        <input type="text" class="form-control"
+                                                                            id="cont_consultas" placeholder=""
+                                                                            formControlName="cont_consultas">
+                                                                        <Section>
+                                                                            <div class="error-message"
+                                                                                *ngIf="ContratoForms.get('cont_consultas')?.hasError('required') 
+                                                                                && ContratoForms.get('cont_consultas')?.touched">
+                                                                                <span style="color: brown;">
+                                                                                    *Este campo es
+                                                                                    obligatorio.
+                                                                                </span>
+                                                                            </div>
+                                                                        </Section>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -519,29 +592,7 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <!-- <div class="col-md-3"
-                                                                    [hidden]="TituloFormulario === 'Generar'"
-                                                                    *ngIf="this.Rol == 'COORDINADOR' 
-                                                                    || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'">
-                                                                    <div class="form-group">
-                                                                        <span title="¿Dar de Baja?">
-                                                                            ¿Dar de Baja?
-                                                                        </span>
-                                                                        <div class="custom-control custom-switch"
-                                                                            title="Estado">
-                                                                            <input type="checkbox"
-                                                                                class="custom-control-input"
-                                                                                formControlName="cont_dardebaja"
-                                                                                name="cont_dardebaja"
-                                                                                id="cont_dardebaja">
-                                                                            <label class="custom-control-label"
-                                                                                for="cont_dardebaja">{{ContratoForms.get('cont_dardebaja')!.value
-                                                                                == false ?
-                                                                                'No' : 'Si'}}
-                                                                            </label>
-                                                                        </div>
-                                                                    </div>
-                                                                </div> -->
+
                                                             </div>
 
                                                             <div class="row">
@@ -607,13 +658,19 @@
                                                                 ['ADMINISTRADOR', 'COORDINADOR', 'AUXILIAR COORDINADOR'].includes(Rol)"
                                                                 *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Editar'"
                                                                 id="btnAgregar"
-                                                                (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Generar</button>
+                                                                (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">
+                                                                Generar
+                                                            </button>
                                                             <button class="btnEditar" [disabled]="ContratoForms.invalid"
                                                                 *ngIf="TituloFormulario != 'Visualizar' && TituloFormulario != 'Generar'"
                                                                 id="btnEditar"
-                                                                (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">Editar</button>
+                                                                (click)="ActDesControles(1);GuardarObjeto(ContratoForms.value);ActDesControles(0)">
+                                                                Editar
+                                                            </button>
                                                             <button class="btnCancelar ml-3"
-                                                                (click)="CerrarAgregarEditarElemento()">Cancelar</button>
+                                                                (click)="CerrarAgregarEditarElemento()">
+                                                                Cancelar
+                                                            </button>
                                         
                                                         </small>
                                                     </div>
