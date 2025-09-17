@@ -1,1 +1,14 @@
 @import "src/app/Estilos/Modal.css";
+
+html, body { height: 1%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Header y footer ocupan su altura natural */
+app-header, app-footer { flex: 0 0 auto; }
+
+/* El contenido crece y hace scroll dentro si es necesario */
+.content-wrapper { 
+    flex: 1 1 auto; 
+    min-height: 0;        /* importante para que el overflow funcione dentro de flex */
+    overflow: hidden;       /* si quieres scroll solo aquí; quítalo si prefieres scroll en body */
+}
