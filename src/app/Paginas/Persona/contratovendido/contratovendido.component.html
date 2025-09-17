@@ -139,8 +139,8 @@
                                         <th id="ThGCPlan">Plan</th>
                                         <th id="ThGCDescripcion">Descripcion</th>
                                         <th id="ThGCPrecio">Precio</th>
-                                        <th id="ThGCNumeroC">Num.Consultas</th>
-                                        <th class="OcultarMax450px">F.Gestion</th>
+                                        <th id="ThGCNumeroC">Num. Consultas</th>
+                                        <th class="OcultarMax450px">F. Gestion</th>
                                         <!-- <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th> -->
                                         <th *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
@@ -160,10 +160,10 @@
                                             null?'':Fechas.fechaCortaAbt(datos.cont_ven_fecha_gestion)}}</th>
                                         <th>
                                             <div class="btn-group" role="group">
-                                                <button class="btnVer"
+                                                <!-- <button class="btnVer"
                                                     >
                                                     <i class="fa-regular fa-eye"></i>
-                                                </button>
+                                                </button> -->
                                                 <button *ngIf="LecturaEscritura != 0 && this.Rol == 'COORDINADOR' 
                                                 || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'"
                                                     class="ml-2 btnEliminar" (click)="EliminarElemento(datos)" ngbTooltip="Dar de Baja">
@@ -233,8 +233,6 @@
                 </div>
             </div>
         </section>
-
-
 
     </div>
 </div>

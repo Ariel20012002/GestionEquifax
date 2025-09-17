@@ -26,14 +26,15 @@ export class ContratovendidoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    
+    this.ListarElementos(1); 
   }
+  
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
   Servicio: ResultadoServicioI[] = this.permisos.servicio;
   MenuAcceso: ResultadoMenuI[] = this.permisos.menu;
   PaginaActual: ResultadoMenuI = this.MenuAcceso.find((elemento) => {
-    return elemento.men_url === 'contrato-vendido';
+    return elemento.men_url === 'contratovendido';
   }) as ResultadoMenuI;
   Rol: string = this.Usuario.ges_rol;
   ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
@@ -358,6 +359,5 @@ export class ContratovendidoComponent implements OnInit {
       per_identificacion: '',
     });
   }
-  
 
 }

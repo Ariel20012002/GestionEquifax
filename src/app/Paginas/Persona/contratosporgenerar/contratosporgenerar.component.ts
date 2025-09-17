@@ -64,11 +64,6 @@ export class ContratosporgenerarComponent implements OnInit {
 
     if (this.Rol == 'ADMINISTRADOR' || this.Rol == 'COORDINADOR' || this.Rol == 'AUXILIAR COORDINADOR') {
 
-      /*
-      this.BuscarForms.patchValue({
-        servicio: this.TodasServicios[this.TodasServicios.length - 1],
-      });
-      */
       this.GetFiltrarElemento(this.BuscarForms.value);
 
     } else {
