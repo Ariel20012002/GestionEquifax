@@ -21,15 +21,16 @@ import { EstadoI, FiltroAsignacionesGestoresGestion, FiltroCompuesto, FiltroGest
 import Swal from 'sweetalert2';
 import { Estados } from 'src/app/Clases/Estados';
 
-
 @Injectable({
   providedIn: 'root',
 })
+
 @Component({
   selector: 'app-inicio',
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css'
 })
+
 export class InicioComponent implements OnInit {
   constructor(
     private api: ApiService,
@@ -79,7 +80,6 @@ export class InicioComponent implements OnInit {
           this.valor = tracks['data'][0].detalle;
           this.ListadoEstados(this.valor);
           this.GetFiltrarElemento(this.BuscarForms.value);
-
         }),
         catchError((error) => {
           this.loading = false;
@@ -87,7 +87,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   ListadoEstados(
@@ -123,7 +123,7 @@ export class InicioComponent implements OnInit {
           return this.ListaEstadosRecuperados;
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   // Menu: ResultadoMenuI[] = this.permisos.menu;
@@ -367,6 +367,7 @@ export class InicioComponent implements OnInit {
     }
     console.log(this.EstadosConConteo)
   }
+
   ejecutar(valor: number, descripcion: string) {
     let filtro: FiltroGestion = {
       tipo: 1,
@@ -407,15 +408,10 @@ export class InicioComponent implements OnInit {
             this.EstadosConConteo.push(cv);
           }
 
-
-
-
-
           if (this.ListaGestion.length === 0) {
             this.loading = false;
           } else {
             this.loading = false;
-
           }
         }),
         catchError((error) => {
@@ -429,8 +425,7 @@ export class InicioComponent implements OnInit {
   }
 
   buildEstadosConConteo() {
-              this.correcionDashboard();
-
+    this.correcionDashboard();
   }
 
   colorIconById: Record<number, IconCfg> = {
@@ -476,7 +471,6 @@ export class InicioComponent implements OnInit {
     this.buscarXEstado(String(est_id));
   }
 
-
   estado!: EstadoI;
   buscarXEstado(valor: string) {
     this.ListarEstado();
@@ -511,10 +505,9 @@ export class InicioComponent implements OnInit {
       )
       .subscribe();
   }
+
   buscarXEstadoDashboard(valor: string) {
     this.GetFiltrarElemento2(this.BuscarForms.value);
-
-
   }
 
   ListarElementos(valor: number) {
@@ -538,7 +531,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BuscarInfPersona(dato: any, valor: number) {
