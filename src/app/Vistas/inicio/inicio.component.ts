@@ -123,7 +123,7 @@ export class InicioComponent implements OnInit {
           return this.ListaEstadosRecuperados;
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   // Menu: ResultadoMenuI[] = this.permisos.menu;
@@ -222,7 +222,7 @@ export class InicioComponent implements OnInit {
       fecha_final: '',
       todas: false,
     });
-    this.ListaGestionXEstados=[];
+    this.ListaGestionXEstados = [];
     this.ListaGestion = [];
     this.GetFiltrarElemento(this.BuscarForms.value);
   }
@@ -304,9 +304,9 @@ export class InicioComponent implements OnInit {
       nombres_persona: ('0'),
       servicio: datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
       gestor: datos.gestor,
-      estado: (datos.estado == 0? 0: Number(datos.estado)),
+      estado: (datos.estado == 0 ? 0 : Number(datos.estado)),
       fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
-      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
+      fecha_final: datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
       ultima_gestion: '1',
     };
     datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
@@ -318,6 +318,7 @@ export class InicioComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.ListaGestion = tracks['data'];
+          console.log(this.ListaGestion)
           this.DatosTemporalesBusqueda = tracks['data'];
           this.buildEstadosConConteo();
           if (this.ListaGestion.length === 0) {
@@ -335,7 +336,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   ListaEstado: EstadoI[] = [];
@@ -354,35 +355,81 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   estadosConConteo: Array<EstadoI & { cantidad: number }> = [];
+  EstadosConConteo: ConteoEstado[] = [];
+
+  correcionDashboard() {
+    for (const item of this.ListaEstadosRecuperados) {
+      this.ejecutar(item.est_id, item.est_descripcion);
+    }
+  }
+  ejecutar(valor: number, descripcion: string) {
+    let filtro: FiltroGestion = {
+      tipo: 1,
+      identificacion: ('0')!,
+      nombres_persona: ('0'),
+      servicio: this.TodasServicios,
+      gestor: 0,
+      estado: Number(valor),
+      fecha_inicial: this.fechas.fechaMinDate(),
+      fecha_final: this.fechas.fechaMinDate(),
+      ultima_gestion: '1',
+    };
+    this.ListaGestion = [];
+    this.ListaGestionar = [];
+    this.loading = true;
+    this.api
+      .GetGestionFracionadoMensual(filtro)
+      .pipe(
+        map((tracks) => {
+          let cv: ConteoEstado;
+          if (descripcion === "SIN GESTIONAR") {
+            cv = {
+              est_id: valor,
+              valor: this.listaGestionarinit.length ?? 0,
+              descripcion: descripcion
+            };
+          } else {
+            cv = {
+              est_id: valor,
+              valor: tracks['data'].length ?? 0,
+              descripcion: descripcion
+            };
+          }
+          const i = this.EstadosConConteo.findIndex(x => x.est_id === valor);
+          if (i >= 0) {
+            this.EstadosConConteo[i] = cv;
+          } else {
+            this.EstadosConConteo.push(cv);
+          }
+
+
+
+
+
+          if (this.ListaGestion.length === 0) {
+            this.loading = false;
+          } else {
+            this.loading = false;
+
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+      .subscribe();
+
+  }
 
   buildEstadosConConteo() {
-    // 1) Conteo por est_id a partir de ListaGestion
-    const counts = new Map<number, number>();
+              this.correcionDashboard();
 
-    for (const item of this.ListaGestion ?? []) {
-      const id = Number(item?.Estado?.est_id);
-      if (!Number.isFinite(id)) continue;
-      counts.set(id, (counts.get(id) ?? 0) + 1);
-    }
-
-    // 2) Proyecta el catálogo de estados con su cantidad
-    this.estadosConConteo = (this.ListaEstadosRecuperados ?? []).map(e => {
-    let cantidad = counts.get(Number(e.est_id)) ?? 0;
-
-      // 👇 Validar si es "SIN GESTIONAR"
-      if (e.est_descripcion === 'SIN GESTIONAR') {
-        cantidad = this.listaGestionarinit?.length ?? 0;
-      }
-
-      return {
-        ...e,
-        cantidad
-      };
-    });
   }
 
   colorIconById: Record<number, IconCfg> = {
@@ -422,11 +469,12 @@ export class InicioComponent implements OnInit {
     const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
     return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
   }
-  
+
   buscarGestiones(est_id: number) {
     console.log(est_id);
     this.buscarXEstado(String(est_id));
   }
+
 
   estado!: EstadoI;
   buscarXEstado(valor: string) {
@@ -460,13 +508,16 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
+  }
+  buscarXEstadoDashboard(valor: string) {
+    this.GetFiltrarElemento2(this.BuscarForms.value);
+
+
   }
 
-  ListarElementos(valor: number)
-  {
-    if(valor > 0)
-    {
+  ListarElementos(valor: number) {
+    if (valor > 0) {
       this.GetFiltrarElemento(this.BuscarForms.value);
     }
   }
@@ -486,7 +537,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   BuscarInfPersona(dato: any, valor: number) {
@@ -509,7 +560,7 @@ export class InicioComponent implements OnInit {
       gestor: datos.gestor,
       estado: datos.estado,
       fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
-      fecha_final:  datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
+      fecha_final: datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
       ultima_gestion: '1',
     };
 
@@ -540,7 +591,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   BtnNextUser(rango?: number) {
@@ -621,7 +672,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 
   listaGestionarinit: any[] = [];
@@ -652,11 +703,16 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-    .subscribe();
+      .subscribe();
   }
 }
 
 type IconCfg = { color: string; icon: string };
+interface ConteoEstado {
+  est_id: number;
+  valor: number;
+  descripcion?: string;
+}
 
 
 
