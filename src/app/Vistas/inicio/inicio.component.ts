@@ -365,6 +365,7 @@ export class InicioComponent implements OnInit {
     for (const item of this.ListaEstadosRecuperados) {
       this.ejecutar(item.est_id, item.est_descripcion);
     }
+    console.log(this.EstadosConConteo)
   }
   ejecutar(valor: number, descripcion: string) {
     let filtro: FiltroGestion = {
@@ -466,7 +467,7 @@ export class InicioComponent implements OnInit {
   getCfg(e: any): IconCfg {
     const byId = this.colorIconById?.[Number(e?.est_id)];
     if (byId) return byId;
-    const name = (e?.est_descripcion ?? '').toString().trim().toUpperCase();
+    const name = (e?.descripcion ?? '').toString().trim().toUpperCase();
     return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
   }
 
