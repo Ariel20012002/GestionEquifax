@@ -34,11 +34,23 @@ export class ClientecontratoComponent implements OnInit {
     this.cargarEstadosXRol(this.Usuario.ges_rol)
     const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     const per = this.route.snapshot.paramMap.get('per');
+    const serv = this.route.snapshot.paramMap.get('serv');
     const idges = this.route.snapshot.paramMap.get('idges');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
+    //const idcont = this.route.snapshot.paramMap.get('idcont');
+    //const conid = this.route.snapshot.paramMap.get('conid');
+    const idgest = this.route.snapshot.paramMap.get('idgest');
+    const gesid = this.route.snapshot.paramMap.get('gesid');
+    const ruc = this.route.snapshot.paramMap.get('ruc');
+    const perid = this.route.snapshot.paramMap.get('perid');
     
     if (pnumerico && per && idges) {
+      this.ListarCCS(pnumerico, 5);
+      this.getContrato(pnumerico);
+    }
+
+    if (pnumerico && per && serv && gesidg && idgest) {
       this.ListarCCS(pnumerico, 5);
       this.getContrato(pnumerico);
     }
@@ -52,6 +64,18 @@ export class ClientecontratoComponent implements OnInit {
 
 
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesidg));
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
+      this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
+      this.getContrato(contid);
+    } 
+    else if (contid && ruc && perid && gesid) {
+      this.TituloFormulario = 'Agregar'
+      this.ListarEstadoSeguimientos();
+      this.ListarGestores();
+      this.ClienteCForms.get('cont_id')?.patchValue(Number(contid));
+      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value);
+
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesid));
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
       this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
       this.getContrato(contid);
@@ -370,18 +394,28 @@ export class ClientecontratoComponent implements OnInit {
   CerrarAgregarEditarElemento() {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let per = this.route.snapshot.paramMap.get('per');
+    let serv = this.route.snapshot.paramMap.get('serv');
     let idges = this.route.snapshot.paramMap.get('idges');
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    //let conid = this.route.snapshot.paramMap.get('conid');
+    let perid = this.route.snapshot.paramMap.get('perid');
+    let gesid = this.route.snapshot.paramMap.get('gesid');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    //let idcont = this.route.snapshot.paramMap.get('idcont');
+
+    if (contid && ruc && perid && gesid) {
+      this.router.navigate(['/inicio']);
+    }
+    else if (pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate(['/inicio']);
+    } else
     if (contid && gesidg) {
       this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (pnumerico && per && idges) {
       this.router.navigate(['/contratos/contratosgenerados']);
-      /*
-      this.EncerarComponentes();
-      this.ListarCCS(pnumerico, 5);
-      */
     }
     else {
       this.router.navigate(['/contratos/contratosgenerados']);
@@ -392,7 +426,14 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
-    if (pnumerico && per && idges) {
+    //let conid = this.route.snapshot.paramMap.get('conid');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+    if (pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate(['/inicio']);
+    } 
+    else if (pnumerico && per && idges) {
       this.router.navigate(['/contratos/contratosgenerados']);
     }
   }
@@ -617,8 +658,20 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     let idges = this.route.snapshot.paramMap.get('idges');
     let per = this.route.snapshot.paramMap.get('per');
-  
+    //let conid = this.route.snapshot.paramMap.get('conid');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+
     if (pnumerico && per && idges) {
+      this.ResetClienteCForms();
+      this.loading = false;
+
+      this.itemBusqueda.patchValue('');
+      this.txtBusqueda.patchValue('');
+
+      this.TituloFormulario = '';
+    } else if (pnumerico && per && serv && gesidg && idgest) {
       this.ResetClienteCForms();
       this.loading = false;
 
@@ -638,8 +691,7 @@ export class ClientecontratoComponent implements OnInit {
 
       this.ActDesControles(0);
     }
-    
-
+  
   }
 
   ResetearModalCabeceraDetalle() {
@@ -1138,6 +1190,10 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');  
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
+    //let conid = this.route.snapshot.paramMap.get('conid');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
     
     if (pnumerico && per && idges) {
       this.TituloFormulario = 'Agregar'
@@ -1147,6 +1203,16 @@ export class ClientecontratoComponent implements OnInit {
       this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value)
 
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(idges));
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
+      this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
+    } else if (pnumerico && per && serv && gesidg && idgest) {
+      this.TituloFormulario = 'Agregar'
+      this.ListarEstadoSeguimientos();
+      this.ListarGestores();
+      this.ClienteCForms.get('cont_id')?.patchValue(Number(pnumerico));
+      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value)
+
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesidg));
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
       this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
     }
@@ -1165,6 +1231,14 @@ export class ClientecontratoComponent implements OnInit {
     let idges = this.route.snapshot.paramMap.get('idges');
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    //let conid = this.route.snapshot.paramMap.get('conid');
+    let perid = this.route.snapshot.paramMap.get('perid');
+    let gesid = this.route.snapshot.paramMap.get('gesid');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    //let idcont = this.route.snapshot.paramMap.get('idcont');
+    let serv = this.route.snapshot.paramMap.get('serv');
+
     if (this.CabeceraForms.invalid === true) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
       this.buscarCCE(v)
@@ -1174,10 +1248,14 @@ export class ClientecontratoComponent implements OnInit {
     }
     const modalPreview = document.getElementById('ModalPreview');
 
-    if (contid && gesidg) {
+    if (contid && ruc && perid && gesid) {
+      this.router.navigate(['/inicio']);
+    }
+    else if (pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate(['/inicio']);
+    } else if (contid && gesidg) {
       this.router.navigate(['/contratos/contratosgenerados']);
-    } 
-    else if (pnumerico && per && idges) {
+    } else if (pnumerico && per && idges) {
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
@@ -1192,8 +1270,15 @@ export class ClientecontratoComponent implements OnInit {
   cerrarModalesE() {
     let contid = this.route.snapshot.paramMap.get('contid');
     let gesidg = this.route.snapshot.paramMap.get('gesidg'); 
+    //let idcont = this.route.snapshot.paramMap.get('idcont');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    let perid = this.route.snapshot.paramMap.get('perid');
+    let gesid = this.route.snapshot.paramMap.get('gesid');
+
     const modalPreview = document.getElementById('ModalEditarCabecera');
-    if (contid && gesidg) {
+    if (contid && ruc && perid && gesid) {
+      this.router.navigate(['/inicio']);
+    } else if (contid && gesidg) {
       this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (modalPreview) {
@@ -1207,10 +1292,16 @@ export class ClientecontratoComponent implements OnInit {
 
   cerrarModales() {
     let contid = this.route.snapshot.paramMap.get('contid');
-    let gesidg = this.route.snapshot.paramMap.get('gesidg');                                                                                                                                 // primero remueve la clase si el modal existe
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');  
+    //let idcont = this.route.snapshot.paramMap.get('idcont');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    let perid = this.route.snapshot.paramMap.get('perid');
+    let gesid = this.route.snapshot.paramMap.get('gesid');                                                                                                                               // primero remueve la clase si el modal existe
     const modalPreview = document.getElementById('ModalPreview');
 
-    if (contid && gesidg) {
+    if (contid && ruc && perid && gesid) {
+      this.router.navigate(['/inicio']);
+    } else if (contid && gesidg) {
       this.router.navigate(['/contratos/contratosgenerados']);
     }
     else if (modalPreview) {
@@ -1427,8 +1518,56 @@ export class ClientecontratoComponent implements OnInit {
     const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     const per = this.route.snapshot.paramMap.get('per');
     const idges = this.route.snapshot.paramMap.get('idges');
+    //const conid = this.route.snapshot.paramMap.get('conid');
+    const serv = this.route.snapshot.paramMap.get('serv');
+    const gesidg = this.route.snapshot.paramMap.get('gesidg');
+    const idgest = this.route.snapshot.paramMap.get('idgest');
+
     if (pnumerico && per && idges) {
       this.getBuscarES(valor.ests_id, 1)
+        .subscribe((res) => {
+          this.estadoSeguimiento = res['data'];
+          if
+            (
+            this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
+            || this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN'
+            || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
+            || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
+            || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'
+            || this.estadoSeguimiento.ests_descripcion === 'NO APRUEBA EQUIFAX'
+            || this.estadoSeguimiento.ests_descripcion === 'APRUEBA EQUIFAX'
+            || this.estadoSeguimiento.ests_descripcion === 'LLAMADA DE BIENVENIDA') {
+            this.ocultarEs = 'si';
+            this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
+            this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+          }
+          if (
+            this.estadoSeguimiento.ests_descripcion === 'GENERADO'
+          ) {
+            this.ocultarEs = 'no';
+            this.CabeceraForms.get('cab_doc_secarga')?.patchValue(true);
+          }
+
+          if (
+            this.estadoSeguimiento.ests_descripcion === 'FIRMADO'
+            || this.estadoSeguimiento.ests_descripcion === 'USUARIOS ENTREGADOS'
+            || this.estadoSeguimiento.ests_descripcion === 'CAPACITACIÓN'
+          ) {
+            this.ocultarEs = 'no';
+            this.CabeceraForms.get('cab_doc_secarga')?.patchValue(false);
+          }
+
+          // this.CabeceraForms.get('cli_con_id')?.patchValue(valor.cli_con_id);
+          // this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+          // this.CabeceraForms.get('cab_doc_observacion')?.patchValue(valor.observacion);
+          this.buscarCabecera(valor.cli_con_id, 1);
+          setTimeout(() => {
+            this.AbrirModalEditarCab(2);
+          }, 0);
+        }
+      );
+    } else if (pnumerico && per && serv && gesidg && idgest) {
+        this.getBuscarES(valor.ests_id, 1)
         .subscribe((res) => {
           this.estadoSeguimiento = res['data'];
           if

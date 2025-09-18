@@ -17,7 +17,7 @@ import { auto } from '@popperjs/core';
 import { PermisosAcceso } from '../../Control/Permisos';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { EstadoI, FiltroAsignacionesGestoresGestion, FiltroCompuesto, FiltroGestion, GestorI } from '../../Modelos/response.interface';
+import { EstadoI, FiltroAsignacionesGestoresContratos, FiltroAsignacionesGestoresGestion, FiltroCompuesto, FiltroGestion, GestorI } from '../../Modelos/response.interface';
 import Swal from 'sweetalert2';
 import { Estados } from 'src/app/Clases/Estados';
 
@@ -43,18 +43,25 @@ export class InicioComponent implements OnInit {
     private Estados: Estados
   ) { }
 
-  PaginaActual: any;
+  //PaginaActual: any;
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
   Usuario: ResultadoGestorI = this.permisos.gestor;
+  Rol: string = this.Usuario.ges_rol;
+  MenuAcceso: ResultadoMenuI[] = this.permisos.menu;
+  PaginaActual: ResultadoMenuI = this.MenuAcceso.find((elemento) => {
+    return elemento.men_url === 'inicio';
+  }) as ResultadoMenuI;
+  LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
 
   valor: any[] = [];
   ListaEstadosRecuperados: any[] = [];
   DatosTemporalesBusquedaM: any[] = [];
+  ListaContrato: any[] = [];
 
   ngOnInit(): void {
     let id = this.route.snapshot.paramMap.get('id');
     let val = this.route.snapshot.paramMap.get('val');
-    this.PaginaActual = this.P_Acceso.checkLocal('inicio');
+    //this.PaginaActual = this.P_Acceso.checkLocal('inicio');
 
     if (id == null && val == null) {
       this.randomImageUrl = this.RandomImage();
@@ -70,6 +77,7 @@ export class InicioComponent implements OnInit {
     this.ServiciosGestor();
     this.cargarEstadosXRol(this.Usuario.ges_rol);
     this.llamarSinGestionar2();
+    this.ListarElementosContGenerado(1);
   }
 
   cargarEstadosXRol(valor: string) {
@@ -136,6 +144,206 @@ export class InicioComponent implements OnInit {
   // PaginaNombre: string = this.PaginaActual.men_descripcion;
   loading: boolean = false;
 
+  // ****************************************** CONTROLES (CONTRATOS GENERADOS) *****************************************************************
+  BuscarFormsContratoGenerado = new FormGroup({
+    identificacion: new FormControl('', Validators.required),
+    nombres_persona: new FormControl('', Validators.required),
+    gestor: new FormControl(0, Validators.required),
+  });
+
+  // ****************************************** LISTAR ELEMENTOS *****************************************************************
+  ListarElementosContGenerado(num: number) {
+    const CargandoLoad = document.getElementById(
+      'Cargando'
+    ) as HTMLInputElement;
+    CargandoLoad.classList.add('modal--show');
+    if (num === 1) {
+      this.FraccionDatos = 0;
+    }
+    let datos = this.BuscarFormsContratoGenerado.value;
+
+    let filtro: FiltroAsignacionesGestoresContratos = {
+      identificacion: (datos.identificacion == ''
+        ? '0'
+        : datos.identificacion)!,
+      nombres_persona: (datos.nombres_persona == ''
+        ? '0'
+        : datos.nombres_persona)!,
+      // cartera: [7,10],
+      gestor: datos.gestor!,
+      tipo: 0,
+    }
+    this.loading = true;
+    this.ListaContrato = [];
+    this.api
+      .GetContratosGestorFiltro(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaContrato = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaContrato.length === 0) {
+            this.loading = false;
+            this.alerta.NoExistenDatos();
+            this.ContadorDatosGeneral = 0;
+            this.ContadorDatos = 0;
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaContrato.length;
+            this.FraccionarValores(this.ListaContrato, this.ConstanteFraccion);
+          }
+          CargandoLoad.classList.remove('modal--show');
+        }),
+        catchError((error) => {
+          this.loading = false;
+          CargandoLoad.classList.remove('modal--show');
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+  
+  // ****************************************** CONTRATO (CONTROLES) *****************************************************************
+  Generar(datos: any) {
+    this.router.navigate([
+      '/clientecontrato',
+      datos.cont_id,
+      datos.cont_ruc,
+      datos.per_id,
+      datos.cont_gestorquegenera
+    ]);
+  }
+
+  VisualizarCG(datos: any) {
+    console.log(datos.cont_id);
+    this.router.navigate([
+      '/clientecontrato',
+      datos.cont_id,
+      datos.per_id,
+      datos.serv_id,
+      datos.cont_gestorquegenera,
+      datos.gest_id
+    ]);
+  }
+
+  /*********************  FILTRO MODO GENERAL *********************** */
+  FirltroPor: string = '';
+  TextoFiltro = new FormControl({ value: '', disabled: true }, [
+    Validators.required,
+  ]);
+
+  FiltrarPor(filtro: string) {
+    this.FirltroPor = filtro;
+    this.TextoFiltro.patchValue('');
+    const inputElement = document.getElementById(
+      'TxtFiltro'
+    ) as HTMLInputElement;
+
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+
+    const ThNombreRazonSocial = document.getElementById(
+      'ThNombreRazonSocial'
+    ) as HTMLInputElement;
+
+    const ThGCGenerado = document.getElementById(
+      'ThGCGenerado'
+    ) as HTMLInputElement;
+
+    ThIdentificacion.style.color = '';
+    ThNombreRazonSocial.style.color = '';
+    ThGCGenerado.style.color = '';
+    inputElement.disabled = false;
+    inputElement.focus();
+  }
+
+  FiltrarLista(num: number) {
+    const contador = this.TextoFiltro.value!.trim().length!;
+    this.EncerarVariablesPaginacion();
+    this.TextoFiltro.patchValue(this.TextoFiltro.value!.toUpperCase());
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+
+    const ThNombreRazonSocial = document.getElementById(
+      'ThNombreRazonSocial'
+    ) as HTMLInputElement;
+
+    const ThGCGenerado = document.getElementById(
+      'ThGCGenerado'
+    ) as HTMLInputElement;
+
+    if (this.FirltroPor === 'Identificacion') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaContrato.filter((elemento) => {
+          return elemento.identificacion.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+      if (contador != 0) {
+        ThIdentificacion.style.color = 'red';
+      } else {
+        ThIdentificacion.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'Nombre / Razon Social') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaContrato.filter((elemento) => {
+          return elemento.nombres_per.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+      if (contador != 0) {
+        ThNombreRazonSocial.style.color = 'red';
+      } else {
+        ThNombreRazonSocial.style.color = '';
+      }
+    }
+
+    if (this.FirltroPor === 'Gestor Cont. Generado') {
+      let nombre = this.TextoFiltro.value!;
+      if (num === 0) {
+        const resultado = this.ListaContrato.filter((elemento) => {
+          return elemento.gestor.includes(nombre.toUpperCase());
+        });
+        this.FraccionarValores(resultado, this.ConstanteFraccion);
+      }
+      if (contador != 0) {
+        ThGCGenerado.style.color = 'red';
+      } else {
+        ThGCGenerado.style.color = '';
+      }
+    }
+  }
+
+  VaciarFiltro() {
+    const inputElement = document.getElementById(
+      'TxtFiltro'
+    ) as HTMLInputElement;
+    const ThIdentificacion = document.getElementById(
+      'ThIdentificacion'
+    ) as HTMLInputElement;
+    const ThNombreRazonSocial = document.getElementById(
+      'ThNombreRazonSocial'
+    ) as HTMLInputElement;
+    const ThGCGenerado = document.getElementById(
+      'ThGCGenerado'
+    ) as HTMLInputElement;
+    ThIdentificacion.style.color = '';
+    ThNombreRazonSocial.style.color = '';
+    ThGCGenerado.style.color = '';
+    inputElement.disabled = true;
+    this.FirltroPor = '';
+    this.TextoFiltro.patchValue('');
+    this.FraccionarValores(
+      this.DatosTemporalesBusqueda,
+      this.ConstanteFraccion
+    );
+  }
 
   /////////////////////////////////////// ANIMACION IMAGEN //////////////////////////////////////////////////
   imageUrls: string[] = [
