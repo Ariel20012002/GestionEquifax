@@ -151,6 +151,14 @@ export class InicioComponent implements OnInit {
     gestor: new FormControl(0, Validators.required),
   });
 
+  ResetBuscarFormsContratoGenerado() {
+    this.BuscarFormsContratoGenerado.reset({
+      identificacion: '',
+      nombres_persona: '',
+      gestor: 0
+    });
+  }
+  
   // ****************************************** LISTAR ELEMENTOS *****************************************************************
   ListarElementosContGenerado(num: number) {
     const CargandoLoad = document.getElementById(
@@ -725,6 +733,23 @@ export class InicioComponent implements OnInit {
   }
 
   ListaGestores: GestorI[] = [];
+    ListarGestoresObj() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
   ListarGestores() {
     this.ListaGestores = [];
     this.api
@@ -905,7 +930,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 }
 
