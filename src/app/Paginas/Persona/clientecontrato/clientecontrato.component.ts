@@ -561,19 +561,28 @@ export class ClientecontratoComponent implements OnInit {
   });
 
   CabeceraInfoForms = new FormGroup({
-    observacion: new FormControl(''),
-    //comentario: new FormControl('')
+    observacion: new FormControl('')
   });
 
   ResetCabeceraInfoForms() {
     this.CabeceraInfoForms.reset({
       observacion: '',
-      //comentario: ''
     })
   }
 
   evitarCambioCheckBox(event: Event) {
     event.preventDefault();
+  }
+
+  /************************************** DETALLE ******************************************************** */
+  DetCabeceraInfoForms = new FormGroup({
+    detobservacion: new FormControl('')
+  });
+
+  ResetDetCabeceraInfoForms() {
+    this.DetCabeceraInfoForms.reset({
+      detobservacion: '',
+    })
   }
 
   /***************************************************************************************************** */
@@ -1009,16 +1018,7 @@ export class ClientecontratoComponent implements OnInit {
     {
 
     }
-      // let objeto: Cabercera_DocumentosI =
-      // {
-      //   cab_doc_id: Number(this.CabeceraForms.get('cab_doc_id')?.value),
-      //   cli_con_id: Number(this.CabeceraForms.get('cli_con_id')?.value),
-      //   cab_doc_observacion: this.CabeceraForms.get('cab_doc_observacion')?.value,
-      //   cab_doc_gestorsubeid: Number(this.CabeceraForms.get('cab_doc_gestorsubeid').value),
-      //   cab_doc_aprobado: '1'
-      // };
-      // console.log(objeto);
-      // console.log(this.CabeceraForms.value)
+
     if (this.ocultarEs === 'no') {
       listaParaGuardar = this.listaArchivosTabla.map(item => ({
         det_doc_ruta: item.url,
@@ -1088,12 +1088,14 @@ export class ClientecontratoComponent implements OnInit {
 
   pdfSrc: string | undefined;
   TituloFormularioAgregarCabecera = '';
-  abrirPDF(ruta: string | undefined, datos: any) {
+  abrirPDF(ruta: string | undefined, datos: any, obsdet?: string) {
     if (ruta && datos) {
       this.pdfSrc = ruta;
       this.CabeceraInfoForms.patchValue({
         observacion: datos.observacion || '',
-        //comentario: datos.observacionDocEntregados || ''
+      });
+      this.DetCabeceraInfoForms.patchValue({
+        detobservacion: (obsdet ?? datos.detobservacion ?? '')
       });
       console.log(this.pdfSrc);
       this.AbrirModalPreview(this.pdfSrc, 1);
@@ -1122,13 +1124,11 @@ export class ClientecontratoComponent implements OnInit {
       if (datos.ests_descripcion === "CORREGIR INFORMACIÓN") {
         this.CabeceraInfoForms.patchValue({
           observacion: datos.observacion || '',
-          //comentario: datos.comentario || ''
         });
         this.AbrirModalObservacionPreview2(1);
       } else {
         this.CabeceraInfoForms.patchValue({
           observacion: datos.observacion || '',
-          //comentario: datos.comentario || ''
         });
         this.AbrirModalObservacionPreview(1);
       }
