@@ -1667,6 +1667,35 @@
                                                                                                     formControlName="gest_precio_tarifa">
                                                                                             </div>
                                                                                         </div>
+
+                                                                                        <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
+                                                                                            *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
+                                                                                            <div class="form-group">
+                                                                                                <span
+                                                                                                    title="Fec. Volver a Llamar">
+                                                                                                    <strong>Fec. Volver a
+                                                                                                        Llamar</strong>
+                                                                                                </span>
+                                                                                                <input type="date"
+                                                                                                    class="form-control"
+                                                                                                    formControlName="gest_llam_fecha_volverallamar"
+                                                                                                    id="gest_llam_fecha_volverallamar"
+                                                                                                    placeholder="">
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
+                                                                                            *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
+                                                                                            <div class="form-group">
+                                                                                                <span
+                                                                                                    title="Hora Volver a Llamar"><strong>Hora
+                                                                                                        Volver a
+                                                                                                        Llamar</strong></span>
+                                                                                                <input type="time"
+                                                                                                    class="form-control"
+                                                                                                    formControlName="gest_hora_volver_llamar"
+                                                                                                    id="gest_llam_fecha_volverallamar">
+                                                                                            </div>
+                                                                                        </div>
                                                                                     
                                                                                         <div id="gest_llam_correos"
                                                                                             class="form-group" hidden>
@@ -1723,35 +1752,6 @@
                                                                                         </div>
                                                                                     </ng-container>
                                                                                     <br>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
-                                                                                        *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
-                                                                                        <div class="form-group">
-                                                                                            <span
-                                                                                                title="Fec. Volver a Llamar">
-                                                                                                <strong>Fec. Volver a
-                                                                                                    Llamar</strong>
-                                                                                            </span>
-                                                                                            <input type="date"
-                                                                                                class="form-control"
-                                                                                                formControlName="gest_llam_fecha_volverallamar"
-                                                                                                id="gest_llam_fecha_volverallamar"
-                                                                                                placeholder="">
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
-                                                                                        *ngIf="GestionLlamadaForms.get('gest_volverallamar')!.value">
-                                                                                        <div class="form-group">
-                                                                                            <span
-                                                                                                title="Hora Volver a Llamar"><strong>Hora
-                                                                                                    Volver a
-                                                                                                    Llamar</strong></span>
-                                                                                            <input type="time"
-                                                                                                class="form-control"
-                                                                                                formControlName="gest_hora_volver_llamar"
-                                                                                                id="gest_llam_fecha_volverallamar">
-                                                                                        </div>
-                                                                                    </div>
-
                                                                                     <div class="col-xl-2 col-lg-3 col-md-3 col-sm-4 col-6"
                                                                                         hidden>
                                                                                         <div class="form-group">

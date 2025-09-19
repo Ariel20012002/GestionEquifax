@@ -1605,10 +1605,14 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           this.estado = tracks['data'][0];
 
-          // Reglas existentes...
           if (this.estado.est_descripcion === 'NO DESEA' || this.estado.est_descripcion === 'NO CONTESTA') {
             this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
             this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
+
+            this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(false);
+            this.GestionLlamadaForms.get('gest_hora_volver_llamar')!.patchValue('');
+            this.GestionLlamadaForms.get('gest_llam_fecha_volverallamar')!.patchValue('');
+
           } else if (this.estado.est_descripcion === 'VOLVER A LLAMAR') {
             this.GestionLlamadaForms.get('gest_volverallamar')?.patchValue(true);
             this.horaPorDefecto();
