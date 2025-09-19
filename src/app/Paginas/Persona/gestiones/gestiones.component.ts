@@ -1283,7 +1283,7 @@ export class GestionesComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   VolverLlamarCheck() {
@@ -1698,7 +1698,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       this.api
         .PostGestionarLlamada(datos)
@@ -2966,7 +2966,7 @@ export class GestionesComponent implements OnInit {
             throw new Error(error);
           })
         )
-        .subscribe();
+      .subscribe();
     } else {
       datos.telf_origendatos =
         'Gestion_Equifax IN/' +
