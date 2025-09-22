@@ -42,27 +42,27 @@ export class SidebarComponent implements OnInit {
   }
 
   detectarColapsoSidebar() {
-  const observer = new MutationObserver(() => {
-    const body = document.body;
-    const sidebarColapsado = body.classList.contains('sidebar-collapse');
+    const observer = new MutationObserver(() => {
+      const body = document.body;
+      const sidebarColapsado = body.classList.contains('sidebar-collapse');
 
-    if (sidebarColapsado) {
-      this.cerrarTodosLosSubmenus();
-    }
-  });
+      if (sidebarColapsado) {
+        this.cerrarTodosLosSubmenus();
+      }
+    });
 
-  observer.observe(document.body, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-}
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  }
 
-cerrarTodosLosSubmenus() {
-  const submenusAbiertos = document.querySelectorAll('.nav.collapse.show');
-  submenusAbiertos.forEach((submenu: Element) => {
-    submenu.classList.remove('show');
-  });
-}
+  cerrarTodosLosSubmenus() {
+    const submenusAbiertos = document.querySelectorAll('.nav.collapse.show');
+    submenusAbiertos.forEach((submenu: Element) => {
+      submenu.classList.remove('show');
+    });
+  }
   
   permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
 
@@ -190,6 +190,7 @@ cerrarTodosLosSubmenus() {
     this.MenuClienteCount = MenuCliente.length;
     //this.MenuGestionarExiste = MenuGestionar.length > 0 ? true : false;
   }
+
   getIdFromDescripcion(texto: string): string {
     return 'sub' + texto.replace(/\s+/g, '');
   }

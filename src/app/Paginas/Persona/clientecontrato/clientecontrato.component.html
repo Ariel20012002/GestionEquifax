@@ -357,7 +357,8 @@
                                                 <p (click)="abrirObservacion(datos)">
                                                     {{ datos.ests_descripcion === "SIN GENERAR" 
                                                         ? "MENSAJE" 
-                                                        : (datos.ests_descripcion === "CORREGIR INFORMACIÓN" ? "OBSERVACIÓN" : "") }}
+                                                        : (datos.ests_descripcion === "CORREGIR INFORMACIÓN" ? "OBSERVACIÓN" : "") 
+                                                    }}
                                                 </p>  
                                             </span>
                                         </td>
@@ -391,6 +392,14 @@
                                                     (click)="LlamarCabeceraDocumento(datos)" 
                                                     ngbTooltip="Editar Seguimiento">
                                                 <i class="bi bi-pencil-fill"></i>
+                                            </button>
+
+                                            <!-- Botón Editar Contrato -->
+                                            <button class="btnEditar small"
+                                                *ngIf="datos.ests_descripcion==='CORREGIR INFORMACIÓN'"
+                                                (click)="EditarContrato(datos)" 
+                                                ngbTooltip="Editar Contrato">
+                                                <i class="bi bi-file-earmark-text"></i>
                                             </button>
                                         </td>
                                     </tr>

@@ -106,24 +106,23 @@ export class ContratoComponent implements OnInit {
         serv_id: Number(serv),
         cont_id: Number(pnumerico)
       };
-      this.BuscarInfPersonaEditar(varin, 0);
+      this.BuscarInfPersonaEditar2(varin, 0);
 
-      if (ges != '0') {
-        let filtro: FiltroAsignacionesGestoresContratos = {
+      if (pnumerico != '0') {
+        let filtro: ContratoEditarPropio = {
           identificacion: '0',
-          nombres_persona: '0',
-          // cartera: [7,10],
-          gestor: Number(ges),
+          servicio: 0,
+          contrato: Number(pnumerico),
           tipo: 10,
         }
 
         this.api
-          .GetContratosGestorFiltro(filtro)
+          .GetContratoEditarFracionadoFiltro(filtro)
           .pipe(
             map((tracks) => {
               let datos = tracks['data'];
               console.log(JSON.stringify(datos, null, 2));
-              this.CargarElemento(datos, 2);
+              this.CargarElementoEditar(datos, 2);
             }),
             catchError((error) => {
               this.loading = false;
@@ -431,7 +430,7 @@ export class ContratoComponent implements OnInit {
 
   FormaPago: any[] = [
     { id: 1, name: 'EFECTIVO', value: '1' },
-    { id: 2, name: 'TARJETA DE CREDITO', value: '2' },
+    { id: 2, name: 'TARJETA DE CRÉDITO', value: '2' },
     { id: 3, name: 'DEBITO BANCARIO', value: '3' },
     { id: 4, name: 'RECAUDADORA', value: '4' },
     { id: 5, name: 'TRANSFERENCIA', value: '5' },
@@ -814,6 +813,53 @@ export class ContratoComponent implements OnInit {
     this.AgregarEditarElemento(num);
   }
 
+  CargarElementoEditar(datos: any, num: number) {
+    console.log(datos);
+    this.ContratoForms.patchValue({
+      cont_id: datos.cont_id,
+      per_id: datos.per_id,
+      tplea_id: datos.tplea_id,
+      cont_contactos: datos.cont_contactos,
+      cont_correos: datos.cont_correos,
+      cont_direccion: datos.cont_direccion,
+      serv_id: datos.serv_id,
+      prodserv_id: datos.prodserv_id,
+      planserv_id: datos.planserv_id ?? 0,
+      calif_id: datos.calif_id,
+      //sco_id: datos.sco_id,
+      cont_formapago: datos.cont_formapago,
+      cont_gestorquegenera: datos.cont_gestorquegenera,
+      cont_precio: datos.cont_precio,
+      cont_consultas: datos.cont_consultas,
+      cont_tipo_plan: datos.cont_tipo_plan ?? '',
+      cont_referido: datos.cont_referido,
+      cont_razonsocial: datos.cont_razonsocial,
+      cont_actividadcomercial: datos.cont_actividadcomercial,
+      cont_referencia: datos.cont_referencia,
+      cont_ruc: datos.cont_ruc,
+      cont_idgestion: datos.cont_idgestion,
+      cont_fecha_act: this.Fechas.fechaFormato(datos.cont_fecha_act),
+      cont_fecha_desact: this.Fechas.fechaFormato(datos.cont_fecha_desact),
+      cont_fecha_in: this.Fechas.fechaFormato(datos.cont_fecha_in),
+      cont_fecha_mod: this.Fechas.fechaFormato(datos.cont_fecha_mod),
+      cont_esactivo: datos.cont_esactivo === '1' ? true : false,
+      cont_dardebaja: datos.cont_dardebaja === '1' ? true : false,
+    });
+
+    this.ContratoFormsObj.patchValue({
+      cont_id: datos.cont_id,
+      cont_contactos: datos.cont_contactos,
+      cont_correos: datos.cont_correos,
+      cont_direccion: datos.cont_direccion
+    });
+
+    this.ListarTipoLead(datos.tplea_id);
+    this.ListarCalificador();
+    this.ListarProductoServicio();
+    this.ListarPlan(datos.prodserv_id);
+    this.AgregarEditarElemento(num);
+  }
+
   // ****************************************** INFORMACION DEL CLIENTE (PERSONA)  *****************************************************************
   PersonaInf: PersonaI | null = null;
   AsignacionInf!: Persona_Gestor_ServicioI | null;
@@ -973,8 +1019,9 @@ export class ContratoComponent implements OnInit {
           // Cargar listas antes del patchValue
           forkJoin({
             calificadores: this.api.GetCalificadorFracionado(0, 0),
-            productos: this.api.GetProductoServicioFracionado(0, 0),
+            //productos: this.api.GetProductoServicioFracionado(0, 0),
             //scores: this.api.GetScoreFracionadoFiltro(datos.contrato.calif_id.toString(), 9),
+            productos: this.api.GetProductoServicioFracionadoFiltro(datos.contrato.serv_id.toString(), 9),
             planes: this.api.GetPlanServicioFracionadoFiltro(datos.contrato.prodserv_id.toString(), 9),
           }).subscribe({
             next: ({ calificadores, productos, planes }) => {
@@ -988,6 +1035,7 @@ export class ContratoComponent implements OnInit {
 
               // patchValue cuando ya están listas cargadas
               this.ContratoForms.patchValue({
+                cont_id: datos.contrato.cont_id,
                 per_id: datos.persona.per_id,
                 serv_id: datos.contrato.serv_id,
                 calif_id: datos.contrato.calif_id,
@@ -1007,7 +1055,7 @@ export class ContratoComponent implements OnInit {
                 servicio: datos.contrato.servicio,
               });
 
-              this.BuscarComplementos(filtro);
+              this.BuscarComplementosEditar(filtro);
             },
             error: (err) => {
               this.alerta.ErrorAlRecuperarElementos();
@@ -1030,6 +1078,7 @@ export class ContratoComponent implements OnInit {
       'Cargando'
     ) as HTMLInputElement;
     CargandoLoad.classList.add('modal--show');
+
     this.TipoVistaInfPersona = tipo;
     this.TituloFormulario = 'Editar';
     this.ActDesControles(1);
