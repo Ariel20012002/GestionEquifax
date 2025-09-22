@@ -38,8 +38,6 @@ export class ClientecontratoComponent implements OnInit {
     const idges = this.route.snapshot.paramMap.get('idges');
     const contid = this.route.snapshot.paramMap.get('contid');
     const gesidg = this.route.snapshot.paramMap.get('gesidg');
-    //const idcont = this.route.snapshot.paramMap.get('idcont');
-    //const conid = this.route.snapshot.paramMap.get('conid');
     const idgest = this.route.snapshot.paramMap.get('idgest');
     const gesid = this.route.snapshot.paramMap.get('gesid');
     const ruc = this.route.snapshot.paramMap.get('ruc');
@@ -1175,14 +1173,60 @@ export class ClientecontratoComponent implements OnInit {
   // ****************************************** CONTROLES - MODAL *****************************************************************  
   EditarContrato(datos: any) {
     console.log(datos.cont_id);
-    this.router.navigate([
-      '/contratos/contratosgenerados',
-      datos.cont_id,
-      datos.per_identificacion,
-      datos.contrato.serv_id,
-      datos.contrato.cont_gestorquegenera,
-      datos.contrato.cont_idgestion
-    ]);
+
+    // if(datos.cont_id && datos.per_identificacion && datos.cont_gestorquegenera) {
+    //   this.router.navigate([
+    //     '/contratos/contratosgenerados',
+    //     datos.cont_id,
+    //     datos.per_identificacion,
+    //     datos.cont_gestorquegenera
+    //   ]);
+    // } else if (datos.cont_id && datos.per_identificacion 
+    //   && datos.contrato.serv_id && datos.contrato.cont_gestorquegenera && datos.contrato.cont_idgestion) {
+    //   this.router.navigate([
+    //     '/contratos/contratosgenerados',
+    //     datos.cont_id,
+    //     datos.per_identificacion,
+    //     datos.contrato.serv_id,
+    //     datos.contrato.cont_gestorquegenera,
+    //     datos.contrato.cont_idgestion
+    //   ]);
+    // }
+
+    // this.router.navigate([
+    //   '/contratos/contratosgenerados',
+    //   datos.cont_id,
+    //   datos.per_identificacion,
+    //   datos.contrato.serv_id,
+    //   datos.contrato.cont_gestorquegenera,
+    //   datos.contrato.cont_idgestion
+    // ]);
+
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');  
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
+    let serv = this.route.snapshot.paramMap.get('serv');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+
+    if(pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate([
+        '/contratos/contratosgenerados',
+        datos.cont_id,
+        datos.per_identificacion,
+        datos.contrato.serv_id,
+        datos.contrato.cont_gestorquegenera,
+        datos.contrato.cont_idgestion
+      ]);
+    } else if (pnumerico && per && idges) {
+      this.router.navigate([
+        '/contratos/contratosgenerados',
+        datos.cont_id,
+        datos.per_identificacion,
+        datos.contrato.serv_id,
+        datos.contrato.cont_gestorquegenera
+      ]);
+    }
   }
 
   // ****************************************** CONTROLES *****************************************************************
@@ -1190,7 +1234,6 @@ export class ClientecontratoComponent implements OnInit {
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');  
     let per = this.route.snapshot.paramMap.get('per');
     let idges = this.route.snapshot.paramMap.get('idges');
-    //let conid = this.route.snapshot.paramMap.get('conid');
     let serv = this.route.snapshot.paramMap.get('serv');
     let gesidg = this.route.snapshot.paramMap.get('gesidg');
     let idgest = this.route.snapshot.paramMap.get('idgest');

@@ -50,6 +50,7 @@ export class ContratoComponent implements OnInit {
     let per = this.route.snapshot.paramMap.get('per');
     let serv = this.route.snapshot.paramMap.get('serv');
     let ges = this.route.snapshot.paramMap.get('ges');
+    let idges = this.route.snapshot.paramMap.get('idges');
     let ultges = this.route.snapshot.paramMap.get('ultges');
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
 
@@ -104,9 +105,11 @@ export class ContratoComponent implements OnInit {
       let varin = {
         identificacion: per,
         serv_id: Number(serv),
+        //per_id_ultima_gestion: Number(ultges)
         cont_id: Number(pnumerico)
       };
-      this.BuscarInfPersonaEditar2(varin, 0);
+      //this.BuscarInfPersona(varin, 0);
+      this.BuscarInfPersonaEditarCorregir(varin, 0);
 
       if (pnumerico != '0') {
         let filtro: ContratoEditarPropio = {
@@ -117,7 +120,7 @@ export class ContratoComponent implements OnInit {
         }
 
         this.api
-          .GetContratoEditarFracionadoFiltro(filtro)
+          .GetContratoEditarCorreccionFracionadoFiltro(filtro)
           .pipe(
             map((tracks) => {
               let datos = tracks['data'];
@@ -132,8 +135,43 @@ export class ContratoComponent implements OnInit {
           )
         .subscribe();        
       }
-    }
+    } else if(pnumerico && per && serv && ges) {
+      this.TituloFormulario = 'Editar';
+      let varin = {
+        identificacion: per,
+        serv_id: Number(serv),
+        //per_id_ultima_gestion: Number(ultges)
+        cont_id: Number(pnumerico)
+      };
+      //this.BuscarInfPersona(varin, 0);
+      this.BuscarInfPersonaEditarCorregir(varin, 0);
 
+      if (pnumerico != '0') {
+        let filtro: ContratoEditarPropio = {
+          identificacion: '0',
+          servicio: 0,
+          contrato: Number(pnumerico),
+          tipo: 10,
+        }
+
+        this.api
+          .GetContratoEditarCorreccionFracionadoFiltro(filtro)
+          .pipe(
+            map((tracks) => {
+              let datos = tracks['data'];
+              console.log(JSON.stringify(datos, null, 2));
+              this.CargarElementoEditar(datos, 2);
+            }),
+            catchError((error) => {
+              this.loading = false;
+              this.alerta.ErrorAlRecuperarElementos();
+              throw new Error(error);
+            })
+          )
+        .subscribe();        
+      }
+    } 
+    
     if (per && serv && ges && ultges) {
       this.TituloFormulario = 'Generar';
       this.ContratoForms.get('cont_gestorquegenera')?.patchValue(Number(ges));
@@ -653,14 +691,14 @@ export class ContratoComponent implements OnInit {
     let ultges = this.route.snapshot.paramMap.get('ultges');
     let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
 
-    if (per && serv && ges && ultges && pnumerico) {
+    if (pnumerico && per && serv && ges && ultges) { 
+      this.router.navigate(['/inicio']);
+    } else if (pnumerico && per && serv && ges) {
       this.router.navigate(['/contratos/contratosgenerados']);
-    } else if (per && serv && ges && ultges) {
+    }  
+    else if (per && serv && ges && ultges) {
       this.router.navigate(['/contratos/contratosporgenerar']);
     } 
-    // else if (per && ges && ultges) {
-    //   this.router.navigate(['/gestiones']);
-    // } 
     else {
       this.EncerarComponentes();
       this.ListarElementos(1);
@@ -807,9 +845,13 @@ export class ContratoComponent implements OnInit {
       cont_direccion: datos.cont_direccion
     });
 
+    const servicioId = datos.serv_id ?? 0;
+    this.ListarProducto(servicioId);
+    const prodservId = datos.prodserv_id ?? 0;
+    this.ListarPlan(prodservId);
     this.ListarTipoLead(datos.tplea_id);
     this.ListarCalificador();
-    this.ListarProductoServicio();
+    //this.ListarProductoServicio();
     this.AgregarEditarElemento(num);
   }
 
@@ -831,13 +873,13 @@ export class ContratoComponent implements OnInit {
       cont_gestorquegenera: datos.cont_gestorquegenera,
       cont_precio: datos.cont_precio,
       cont_consultas: datos.cont_consultas,
-      cont_tipo_plan: datos.cont_tipo_plan ?? '',
+      cont_tipo_plan: datos.cont_tipo_plan ?? 'NINGUNO',
       cont_referido: datos.cont_referido,
       cont_razonsocial: datos.cont_razonsocial,
       cont_actividadcomercial: datos.cont_actividadcomercial,
       cont_referencia: datos.cont_referencia,
       cont_ruc: datos.cont_ruc,
-      cont_idgestion: datos.cont_idgestion,
+      cont_idgestion: datos.cont_idgesstion,
       cont_fecha_act: this.Fechas.fechaFormato(datos.cont_fecha_act),
       cont_fecha_desact: this.Fechas.fechaFormato(datos.cont_fecha_desact),
       cont_fecha_in: this.Fechas.fechaFormato(datos.cont_fecha_in),
@@ -853,10 +895,15 @@ export class ContratoComponent implements OnInit {
       cont_direccion: datos.cont_direccion
     });
 
+    if (num != 1) {
     this.ListarTipoLead(datos.tplea_id);
+    const servicioId = datos.serv_id ?? 0;
+    this.ListarProducto(servicioId);
     this.ListarCalificador();
-    this.ListarProductoServicio();
-    this.ListarPlan(datos.prodserv_id);
+    //this.ListarProductoServicio();
+    const prodservId = datos.prodserv_id ?? 0;
+    this.ListarPlan(prodservId);
+    }
     this.AgregarEditarElemento(num);
   }
 
@@ -939,7 +986,7 @@ export class ContratoComponent implements OnInit {
             //next: ({ calificadores, productos, scores, planes }) => {
             next: ({ calificadores, productos, planes }) => {
               this.ListaCalificador = calificadores.data;
-              this.ListaProducto = productos.data.filter(
+              this.ListaProductos = productos.data.filter(
                 (x: any) => x.serv_id == this.GestionLlamadaInf?.serv_id
               );
               //this.ListaScore = scores.data;
@@ -984,7 +1031,7 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  BuscarInfPersonaEditar2(dato: any, tipo: number) {
+  BuscarInfPersonaEditarCorregir(dato: any, tipo: number) {
     const CargandoLoad = document.getElementById(
       'Cargando'
     ) as HTMLInputElement;
@@ -1001,7 +1048,7 @@ export class ContratoComponent implements OnInit {
     };
 
     this.api
-      .GetContratoEditarFracionadoFiltro(filtro)
+      .GetContratoEditarCorreccionFracionadoFiltro(filtro)
       .pipe(
         map((tracks) => {
           const datos = tracks['data'];
@@ -1027,7 +1074,7 @@ export class ContratoComponent implements OnInit {
             next: ({ calificadores, productos, planes }) => {
             //next: ({ calificadores, productos, scores, planes }) => {
               this.ListaCalificador = calificadores.data;
-              this.ListaProducto = productos.data.filter(
+              this.ListaProductos = productos.data.filter(
                 (x: any) => x.serv_id == this.ContratoInf?.serv_id
               );
               //this.ListaScore = scores.data;
@@ -1116,7 +1163,7 @@ export class ContratoComponent implements OnInit {
             next: ({ calificadores, productos, planes }) => {
             //next: ({ calificadores, productos, scores, planes }) => {
               this.ListaCalificador = calificadores.data;
-              this.ListaProducto = productos.data.filter(
+              this.ListaProductos = productos.data.filter(
                 (x: any) => x.serv_id == this.ContratoInf?.serv_id
               );
               //this.ListaScore = scores.data;
@@ -1424,7 +1471,7 @@ export class ContratoComponent implements OnInit {
     this.ListaTiposLead = [];
     this.ListaCalificador = [];
     //this.ListaScore = [];
-    this.ListaProducto = [];
+    this.ListaProductos = [];
     this.ListaPlan = [];
     this.ResetInformacionForms();
     /************ variables de Contenido ********** */
@@ -2459,6 +2506,7 @@ export class ContratoComponent implements OnInit {
   }
   */
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - SERVICIO   ////////////////////////////////////////////////
+  /*
   ListaProducto: Producto_ServicioI[] = [];
   ListarProductoServicio() {
     this.ListaProducto = [];
@@ -2490,6 +2538,16 @@ export class ContratoComponent implements OnInit {
         throw new Error(error);
       })
     ).subscribe();
+  }
+  */
+  ListaProductos: any[] = [];
+  ListarProducto(serv_id: number) {
+    return this.api
+      .GetProductoServicioFracionadoFiltro(serv_id.toString(), 9)
+      .pipe(map((tracks) => {
+        this.ListaProductos = tracks['data'];
+      }))
+    .subscribe();
   }
 
   SeleccionarProducto() {

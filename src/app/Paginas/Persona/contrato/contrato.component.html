@@ -393,18 +393,23 @@
                                                                         <span title="Producto">
                                                                             <small>*</small> Producto Servicio:
                                                                         </span>
-                                                                        <select style="height: 35px;"
+                                                                        <!-- <select style="height: 35px;"
                                                                             class="form-select"
                                                                             (ngModelChange)="ContratoForms.get('prodserv_id')?.value == 0?null: SeleccionarProducto()"
                                                                             (click)="ListaProducto.length != 0?null:ListarProductoServicio()"
+                                                                            formControlName="prodserv_id"> -->
+                                                                        <select style="height: 35px;"
+                                                                            class="form-select"
+                                                                            (ngModelChange)="ContratoForms.get('serv_id')?.value == 0?null: SeleccionarProducto()"
+                                                                            (click)="ListaProductos.length !== 0 ? null : ListarProducto(ContratoForms.get('serv_id')?.value)"
                                                                             formControlName="prodserv_id">
                                                                             <option value="0" disabled selected>
                                                                                 Seleccione ...
                                                                             </option>
-                                                                            <option *ngIf="ListaProducto.length == 0"
+                                                                            <option *ngIf="ListaProductos.length == 0"
                                                                                 disabled>Cargando ...
                                                                             </option>
-                                                                            <option *ngFor="let c of ListaProducto"
+                                                                            <option *ngFor="let c of ListaProductos"
                                                                                 [value]="c.prodserv_id">
                                                                                 {{c.prodserv_nombre}}
                                                                             </option>

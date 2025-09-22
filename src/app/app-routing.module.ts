@@ -97,6 +97,8 @@ const routes: Routes = [
   { path: 'gestionar/nuevaGestion', component: GestionesComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratosgenerados', component: ContratoComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratosgenerados/:pnumerico/:per/:serv/:ges/:ultges', component: ContratoComponent, canActivate: [TokenGuard] },
+  { path: 'contratos/contratosgenerados/:pnumerico/:per/:serv/:ges', component: ContratoComponent, canActivate: [TokenGuard] },
+  { path: 'contratos/contratosgenerados/:pnumerico/:per/:idges', component: ContratoComponent, canActivate: [TokenGuard] },
   { path: 'contratos/contratosporgenerar', component: ContratosporgenerarComponent, canActivate: [TokenGuard] },
   { path: 'informacionsri', component: InformacionsriComponent, canActivate: [TokenGuard] },
   { path: 'calificador', component: CalificadorComponent, canActivate: [TokenGuard] },

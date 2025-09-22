@@ -130,7 +130,7 @@ export class GestionesComponent implements OnInit {
             this.ServiciosGestor();
             this.GestionLlamadaForms.get('per_id').patchValue(this.PersonaInf.per_id);
             this.buscarTipoServicio2(this.AsignacionInf.serv_id);
-            this.ListarServicioObjeto(this.idtipoServicio)
+            this.ListarServicioObjeto(this.idtipoServicio);
             this.BuscarInfAdicional(5);
           }
         }),
@@ -1939,7 +1939,6 @@ export class GestionesComponent implements OnInit {
     this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
     this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId);
   
-
     console.log(this.InformacionForms.get('idTipoServico')?.value);
 
     if (this.banderaBotonGuradar === true) {
