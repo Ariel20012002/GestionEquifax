@@ -282,6 +282,7 @@ export class CargaComponent implements OnInit {
       lectura.readAsDataURL(valorArchivo);
     }
   }
+
   async iniciarEntidad() {
     try {
       this.valorSelecEntidad = this.itemFiles.value;
@@ -293,6 +294,7 @@ export class CargaComponent implements OnInit {
       }
     } catch (error) { }
   }
+
   banderaCartera: boolean = false;
   valorSelecEntidad: any;
 
@@ -321,9 +323,8 @@ export class CargaComponent implements OnInit {
       this.entidad = new clsLead();
       this.banderaCartera = true;
     }
-
-
   }
+
   async onCleanSelect() {
     const miInput: HTMLInputElement = document.getElementById('SubirArchivos') as HTMLInputElement;
     // Llamando a clearFileInput
@@ -1665,6 +1666,7 @@ export class CargaComponent implements OnInit {
       }
     });
   }
+
   isButtonDisabled(): boolean {
     if (this.banderaCartera === false) {
       return this.itemFiles.invalid;
@@ -1673,6 +1675,7 @@ export class CargaComponent implements OnInit {
     }
 
   }
+
   convertirStringATipo(str: string, tipo: string): number | string {
     switch (tipo) {
       case 'number':
@@ -1681,13 +1684,14 @@ export class CargaComponent implements OnInit {
         return 'Tipo no soportado';
     }
   }
+
   async guardarMasivo() {
     await this.guardarMasiva();
     //this.alerta.ExitoEnLaPeticion('Todos los objetos se han guardado correctamente.');
     await this.onLimpiar2();
     this.banderaGuardar = false;
-
   }
+
   guardarMasiva() {
     this.CargaMasivaPost = [];
     let listaMantienen: any[] = [];

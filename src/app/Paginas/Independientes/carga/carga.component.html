@@ -13,6 +13,9 @@
                         <label class="form-label"><strong>Entidad</strong></label>
                         <select class="form-select form-select-sm" [formControl]="itemFiles"
                             (ngModelChange)="iniciarEntidad()">
+                            <option value="" disabled selected>
+                                Seleccione ...
+                            </option>
                             <option *ngFor="let s of TipoElementoOrdenado" [value]="s.value">{{ s.name }}</option>
                             <option *ngIf="TipoElemento.length == 0" disabled>Cargando ...</option>
                         </select>
@@ -31,24 +34,35 @@
                         <input [disabled]="itemFiles.invalid" id="SubirArchivos" type="file" #filePicker
                             class="form-control form-control-sm" (change)="LeerArchivo($event)" accept=".xlsx">
                     </div>
+
                     <!-- Seleccionar archivo -->
                     <div class="col-xl-1 col-lg-1 col-md-2 col-sm-2 col-6">
                         <label class="form-label"><strong>Hoja</strong></label>
                         <select class="form-select" [formControl]="hojaFile" (ngModelChange)="this.cargarInf()">
+                            <option value="" disabled selected>
+                                Seleccione ...
+                            </option>
                             <option *ngFor="let s of indicesDeHojas" [value]="s">
                                 {{s}}
                             </option>
                         </select>
                     </div>
+
                     <!-- Botón Descargar -->
                     <div class="col-auto d-flex align-items-end">
                         <button type="button" class="btnCancelar btn-sm" (click)="clearFileInput(filePicker)"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="Limpiar"><i
-                                class="bi bi-x-circle"></i>Limpiar</button>
+                                class="bi bi-x-circle"></i>
+                                Limpiar
+                        </button>
                     </div>
+                    
                     <div class="col-xl-1 col-lg-1 col-md-2 col-sm-3 col-6" *ngIf="banderaCartera">
                         <label class="form-label"><strong>Servicio</strong></label>
                         <select class="form-select" [formControl]="filtroCartera" (ngModelChange)="desactivaXCartera()">
+                            <option value="" disabled selected>
+                                Seleccione ...
+                            </option>
                             <option *ngFor="let s of listaCarteras" [value]="s.serv_id">
                                 {{s.serv_nombre}}
                             </option>
@@ -58,18 +72,23 @@
                     <div class="col-xl-1 col-lg-1 col-md-3 col-4">
                         <div class="form-group">
                             <span title="Cantidad de meses sin gestión"><strong>Columnas:</strong></span>
-                            <p>{{ countColumns.value }}</p>
+                            <p>
+                                {{ countColumns.value  === '' ? '-' : countColumns.value }}
+                            </p>
                         </div>
                     </div>
                     <div class="col-xl-1 col-lg-1 col-md-3 col-4">
                         <div class="form-group">
                             <span title="Cantidad de meses sin gestión"><strong>Filas:</strong></span>
-                            <p>{{ countRows.value}}</p>
+                            <p>{{ countRows.value === '' ? '-' : countRows.value }}</p>
                         </div>
                     </div>
                     <div class="col-xl-1 col-lg-1 col-md-2 col-sm-2 col-6">
                         <label class="form-label"><strong>Filtro</strong></label>
                         <select class="form-select" [formControl]="filtroMensaje" (ngModelChange)="seleccionFiltro()">
+                            <option value="" disabled selected>
+                                Seleccione ...
+                            </option>
                             <option *ngFor="let s of listaFiltros" [value]="s">
                                 {{s}}
                             </option>
@@ -85,7 +104,7 @@
                     </div>
                     <div class="col-xl-1 col-lg-1 col-md-2 col-sm-2 col-6" *ngIf="banderaMenajeError">
                         <label class="form-label"><strong>Errores:</strong></label>
-                        <span title="Cantidad de meses sin gestión"><strong>{{ListaErroresXRow.length}}</strong></span>
+                        <span title="Cantidad de meses sin gestión"><strong> {{ListaErroresXRow.length}}</strong></span>
                     </div>
                     <div class="col-xl-3 col-lg-3 col-md-7 col-sm-12  col-12" *ngIf="banderaMenajeError">
                         <div class="table-container">
@@ -103,7 +122,7 @@
                                                 {{ fila.cedula }}
                                             </td>
                                             <td [ngStyle]="{'color': 'red'}">
-                                                {{ fila.mensaje}}
+                                                {{ fila.mensaje }}
                                             </td>
                                               
                                         </tr>
@@ -119,6 +138,9 @@
                             <span title="Cantidad de meses sin gestión"><strong>Buscar por:</strong></span>
                             <select class="form-select flex-grow-1" formControlName="opcionBusqueda"
                                 (ngModelChange)="busquedaXFiltro()">
+                                <option value="" selected>
+                                    Seleccione ...
+                                </option>
                                 <option *ngFor="let s of headers" [value]="s">
                                     {{s}}
                                 </option>
@@ -166,7 +188,7 @@
                         </div>
                     </div>
                     <div class="col-md-12 col-sm-12 col-12">
-                        <div class="table-container" *ngIf="data.length>0">
+                        <div class="table-container" *ngIf="data.length > 0">
                             <div class="table-responsive">
                                 <table class="table">
                                     <thead>
@@ -197,40 +219,12 @@
                         </div>
                     </div>
 
-
-
-
-
                 </div>
             </div>
         </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </div>
 </div>
-
-
-
-
-
-
 
 <app-footer></app-footer>
 <ng-template #loadingOrError1>
