@@ -330,7 +330,11 @@
                                         <th id="ThCargaD">D. Carga</th>
                                         <th class="OcultarMax450px">Fec. Interacción</th>
                                         <th id="ThUltimoI">U. Interactuar</th>
-                                        <th id="ThAccion">Acciones</th>
+                                        <th id="ThAccion"
+                                        *ngIf="this.Rol == 'COORDINADOR' 
+                                        || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'
+                                        || this.Rol == 'SUPERVISOR'"
+                                        >Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -383,7 +387,9 @@
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
                                         </td>
-                                        <td>
+                                        <td *ngIf="this.Rol == 'COORDINADOR' 
+                                        || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'
+                                        || this.Rol == 'SUPERVISOR'">
                                             <button class="btnEditar small"
                                                 *ngIf="datos.ests_descripcion==='DOCUMENTOS ENVIADOS' 
                                                     || datos.ests_descripcion==='APRUEBA EQUIFAX' 

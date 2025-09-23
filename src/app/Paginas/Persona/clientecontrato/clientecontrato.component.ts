@@ -104,6 +104,7 @@ export class ClientecontratoComponent implements OnInit {
   }) as ResultadoMenuI;
 
   ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
+  Rol: string = this.Usuario.ges_rol;
   RangoDatos: number = Number(this.Usuario.usr_rango_datos);
   LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
 
