@@ -1085,6 +1085,7 @@ export class ClientecontratoComponent implements OnInit {
 
   pdfSrc: string | undefined;
   TituloFormularioAgregarCabecera = '';
+  esExcel = (tipo: string) => ['xls', 'xlsx', 'csv'].includes((tipo || '').toLowerCase());
   abrirPDF(ruta: string | undefined, datos: any, obsdet?: string) {
     if (ruta && datos) {
       this.pdfSrc = ruta;
@@ -1100,8 +1101,26 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   bTipo: string = "";
+  nombreArchivo = '';
+  // AbrirModalPreview(ruta: string, num: number) {
+  //   this.bTipo = this.obtenerExtensionDeArchvio(ruta);
+  //   if (num == 0) {
+  //     this.TituloFormularioAgregarCabecera = 'Agregar';
+  //   } else {
+  //     this.TituloFormularioAgregarCabecera = 'Editar';
+  //   }
+
+  //   setTimeout(() => {
+  //     const modal = document.getElementById('ModalPreview');
+  //     if (modal) {
+  //       modal.classList.add('modal--show');
+  //     }
+  //   }, 0);
+  // }
+
   AbrirModalPreview(ruta: string, num: number) {
-    this.bTipo = this.obtenerExtensionDeArchvio(ruta);
+    this.bTipo = this.obtenerExtensionDeArchvio(ruta)?.toLowerCase();
+    this.nombreArchivo = this.obtenerNombreDeArchivo(ruta);
     if (num == 0) {
       this.TituloFormularioAgregarCabecera = 'Agregar';
     } else {
@@ -1114,6 +1133,26 @@ export class ClientecontratoComponent implements OnInit {
         modal.classList.add('modal--show');
       }
     }, 0);
+  }
+
+  private obtenerNombreDeArchivo(url: string): string {
+    try {
+      const clean = url.split('?')[0].split('#')[0];
+      return decodeURIComponent(clean.substring(clean.lastIndexOf('/') + 1));
+    } catch { return ''; }
+  }
+
+  descargarArchivo() {
+    if (!this.pdfSrc) { return; }
+
+    // Opción 1: descarga directa con <a download> (simple y rápido)
+    const a = document.createElement('a');
+    a.href = this.pdfSrc;
+    a.target = '_blank';
+    a.download = this.nombreArchivo || `archivo.${this.bTipo || 'xlsx'}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   abrirObservacion(datos: any) {
