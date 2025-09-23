@@ -2281,7 +2281,7 @@ export class GestionesComponent implements OnInit {
 
       const infoRuc = tracks?.data?.InformacionRuc?.[0];
       const establecimientos = tracks?.data?.Establecimientos ?? [];
-         this.infApi = {
+        this.infApi = {
         razonSocial: infoRuc?.RazonSocial ?? '',
         establecimientos: Array.isArray(establecimientos) ? establecimientos.length : 0,
       };
@@ -2296,7 +2296,7 @@ export class GestionesComponent implements OnInit {
     .subscribe();
   }
 
-infRsri!: any;
+  infRsri!: any;
   buscarSriInformacion(valor: string, tipo: number) {
     this.api
       .GetInformacionRUCFracionadoFiltro(valor, tipo)
