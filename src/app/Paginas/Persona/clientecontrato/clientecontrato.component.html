@@ -330,7 +330,11 @@
                                         <th id="ThCargaD">D. Carga</th>
                                         <th class="OcultarMax450px">Fec. Interacción</th>
                                         <th id="ThUltimoI">U. Interactuar</th>
-                                        <th id="ThAccion">Acciones</th>
+                                        <th id="ThAccion"
+                                        *ngIf="this.Rol == 'COORDINADOR' 
+                                        || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'
+                                        || this.Rol == 'SUPERVISOR'"
+                                        >Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -383,7 +387,9 @@
                                         <td>
                                             {{datos.NombreUltimoInteractuar}}
                                         </td>
-                                        <td>
+                                        <td *ngIf="this.Rol == 'COORDINADOR' 
+                                        || this.Rol == 'AUXILIAR COORDINADOR' || this.Rol == 'ADMINISTRADOR'
+                                        || this.Rol == 'SUPERVISOR'">
                                             <button class="btnEditar small"
                                                 *ngIf="datos.ests_descripcion==='DOCUMENTOS ENVIADOS' 
                                                     || datos.ests_descripcion==='APRUEBA EQUIFAX' 
@@ -896,14 +902,26 @@
             </div>
             <div class="d-flex align-items-center justify-content-between mb-2">
                 <div class="d-flex align-items-center">
-                    <ng-container *ngIf="bTipo === 'pdf'; else imagenTipo">
+                    <!-- PDF -->
+                    <ng-container *ngIf="bTipo === 'pdf'; else checkExcel">
                         <i class="fa-solid fa-file-pdf text-danger me-2 fs-4"></i>
                         <h2 class="modal-title m-0">Documento PDF</h2>
                     </ng-container>
+
+                    <!-- Excel -->
+                    <ng-template #checkExcel>
+                        <ng-container *ngIf="bTipo === 'xls' || bTipo === 'xlsx' || bTipo === 'csv'; else imagenTipo">
+                            <i class="fa-solid fa-file-excel text-success me-2 fs-4"></i>
+                            <h2 class="modal-title m-0">Documento Excel</h2>
+                        </ng-container>
+
+                    </ng-template>
+
+                    <!-- Imagen -->
                     <ng-template #imagenTipo>
                         <i class="fa-solid fa-file-image text-primary me-2 fs-4"></i>
                         <h2 class="modal-title m-0">Imagen</h2>
-                    </ng-template>
+                    </ng-template>          
                 </div>
             </div>
             <div class="d-flex justify-content-center align-items-center"
@@ -913,6 +931,13 @@
                 <ngx-extended-pdf-viewer *ngIf="bTipo === 'pdf'" [src]="pdfSrc" [handTool]="false"
                     [showHandToolButton]="true" style="width: 100%; height: 100%;">
                 </ngx-extended-pdf-viewer>
+                <div *ngIf="esExcel(bTipo)" class="text-center p-4">
+                    <i class="fa-solid fa-file-arrow-down fs-1 text-success d-block mb-2"></i>
+                    <p class="mb-3">{{ nombreArchivo || 'archivo.' + bTipo }}</p>
+                    <button class="btn btnOk" (click)="descargarArchivo()">
+                    <i class="fa-solid fa-download"></i> Descargar
+                    </button>
+                </div>
             </div>
         </div>
     </div>
