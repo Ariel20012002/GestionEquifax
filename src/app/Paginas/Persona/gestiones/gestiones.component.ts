@@ -2278,12 +2278,18 @@ export class GestionesComponent implements OnInit {
       .GetBusquedaApi(valor)
       .pipe(
         map((tracks) => {
-
+          console.log(tracks?.data);
       const infoRuc = tracks?.data?.InformacionRuc?.[0];
       const establecimientos = tracks?.data?.Establecimientos ?? [];
+      const abiertos = establecimientos.filter((e: any) =>
+        String(e?.EstadoEstablecimiento ?? '')
+          .trim()
+          .toUpperCase() === 'ABIERTO'
+      ).length;
+      console.log(abiertos)
         this.infApi = {
         razonSocial: infoRuc?.RazonSocial ?? '',
-        establecimientos: Array.isArray(establecimientos) ? establecimientos.length : 0,
+        establecimientos:abiertos,
       };
       console.log(this.infApi);
         }),

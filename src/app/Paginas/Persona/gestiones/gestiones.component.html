@@ -158,7 +158,7 @@
                                                                 </div>
                                                                 <h6 class="text-center">
                                                                     <strong
-                                                                        class="small">{{per.per_nombrecompleto}}
+                                                                        class="small">{{infApi?.razonSocial===""?per.per_nombrecompleto:infApi?.razonSocial}}
                                                                     </strong>
                                                                 </h6>
                                                                 <p class="text-center"
@@ -180,7 +180,7 @@
                                                                 </div>
                                                                 <h6 class="text-center">
                                                                     <strong
-                                                                        class="small">{{per.per_nombrecompleto}}</strong>
+                                                                        class="small">{{infApi?.razonSocial===""?per.per_nombrecompleto:infApi?.razonSocial}}</strong>
                                                                 </h6>
                                                                 <p class="text-center"
                                                                     *ngIf="fechas.calcularEdad(per.per_fecha_creacion) > 0; else sinAntiguedad">
@@ -319,8 +319,8 @@
                                                         <div class="row">
                                                             <div class="col-11"*ngIf="infApi as info">
                                                                 <small>
-                                                                    <strong>Numero de Establecimientos:</strong>
-                                                                    {{info?.establecimientos}}
+                                                                      <strong> Numero de Establecimientos Abiertos:</strong>
+                                                                    {{info?.establecimientos===0?"No dispobe":info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>
@@ -397,8 +397,8 @@
                                                         <div class="row">
                                                             <div class="col-11"*ngIf="infApi as info">
                                                                 <small>
-                                                                    <strong>Numero de Establecimientos:</strong>
-                                                                    {{info?.establecimientos}}
+                                                                    <strong> Numero de Establecimientos Abiertos:</strong>
+                                                                    {{info?.establecimientos===0?"No dispobe":info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>
