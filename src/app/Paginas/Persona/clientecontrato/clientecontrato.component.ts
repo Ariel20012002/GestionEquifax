@@ -60,7 +60,6 @@ export class ClientecontratoComponent implements OnInit {
       this.ClienteCForms.get('cont_id')?.patchValue(Number(contid));
       this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value)
 
-
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesidg));
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
       this.ClienteCForms.get('ges_id_interactua')?.patchValue(Number(this.Usuario.ges_id));
