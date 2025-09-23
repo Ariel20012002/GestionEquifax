@@ -2481,65 +2481,8 @@ export class ContratoComponent implements OnInit {
     .subscribe();
   }
 
-  /*
-  SeleccionarCalificador() {
-    let calif_id = this.ContratoForms.get('calif_id')?.value;
-    this.ListaScore = [];
-
-    this.ContratoForms.patchValue({
-      sco_id: 0
-    });
-
-    if (calif_id) {
-      this.ListarScores(calif_id);
-    }
-  }
-
-  ListaScore: any[] = [];
-  ListarScores(calif_id: number) {
-    return this.api
-      .GetScoreFracionadoFiltro(calif_id.toString(), 9)
-      .pipe(map((tracks) => {
-        this.ListaScore = tracks['data'];
-      }))
-    .subscribe();
-  }
-  */
   ////////////////////////////////////////  ELEMENTOS DE BUSQUEDA - SERVICIO   ////////////////////////////////////////////////
-  /*
-  ListaProducto: Producto_ServicioI[] = [];
-  ListarProductoServicio() {
-    this.ListaProducto = [];
 
-    this.api.GetProductoServicioFracionado(0, 0).pipe(
-      map((tracks) => {
-        this.ListaProducto = tracks['data'];
-
-        let servicioId: number | undefined;
-
-        if (this.TituloFormulario === 'Editar') {
-          servicioId = this.ContratoInf?.serv_id;
-        } else {
-          servicioId = this.GestionLlamadaInf?.serv_id;
-        }
-
-        if (servicioId !== undefined) {
-          this.ListaProducto = this.ListaProducto.filter(
-            (x: any) => x.serv_id === servicioId
-          );
-        } else {
-          console.warn('No se pudo obtener el serv_id para filtrar productos');
-        }
-
-      }),
-      catchError((error) => {
-        this.loading = false;
-        this.alerta.ErrorAlRecuperarElementos();
-        throw new Error(error);
-      })
-    ).subscribe();
-  }
-  */
   ListaProductos: any[] = [];
   ListarProducto(serv_id: number) {
     return this.api
