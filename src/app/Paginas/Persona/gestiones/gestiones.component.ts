@@ -2070,6 +2070,7 @@ export class GestionesComponent implements OnInit {
             });
             console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));        // como JSON bonito
             console.log(datos.asignacion.tipo_servicio.idtipo)
+            this.bApi(this.PersonaInf.per_identificacion);
             this.InformacionForms.patchValue({
               tipo_servicio: datos.asignacion.tipo_servicio.nombre,
               servicio: datos.asignacion.servicio,
@@ -2140,6 +2141,7 @@ export class GestionesComponent implements OnInit {
             });
             console.log(JSON.stringify(datos.asignacion.tipo_servicio, null, 2));
             console.log(datos.asignacion.tipo_servicio.idtipo)
+            this.bApi(this.PersonaInf.per_identificacion);
             this.InformacionForms.patchValue({
               tipo_servicio: datos.asignacion.tipo_servicio.nombre,
               servicio: datos.asignacion.servicio,
@@ -2269,7 +2271,32 @@ export class GestionesComponent implements OnInit {
   }
 
   /*****Variabel sriRecuperado* */
-  infRsri!: any;
+  infApi?: { razonSocial: string; establecimientos: number };
+  bApi(valor:string)
+  {
+    this.api
+      .GetBusquedaApi(valor)
+      .pipe(
+        map((tracks) => {
+
+      const infoRuc = tracks?.data?.InformacionRuc?.[0];
+      const establecimientos = tracks?.data?.Establecimientos ?? [];
+         this.infApi = {
+        razonSocial: infoRuc?.RazonSocial ?? '',
+        establecimientos: Array.isArray(establecimientos) ? establecimientos.length : 0,
+      };
+      console.log(this.infApi);
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+infRsri!: any;
   buscarSriInformacion(valor: string, tipo: number) {
     this.api
       .GetInformacionRUCFracionadoFiltro(valor, tipo)
@@ -3133,25 +3160,21 @@ export class GestionesComponent implements OnInit {
     console.log('onEstadoChange fired. value =', val);
     fila.telf_estado = val;
     fila.telf_predeterminado = (val && this.estadosNoPred.has(val)) ? 0 : 1;
-    console.log('fila después =', fila);
-  }
+    this.TelefonosForms.patchValue({
+      telf_id: fila.telf_id,
+      per_id: fila.per_id,
+      tiptelf_id: fila.tiptelf_id,
 
-  onEstadoChange2(fila: any, val: any) {
-    fila.telf_estado = val;
-    const estadoTxt = String(val).toUpperCase().trim();
-    const estadosInvalidos = ['INCORRECTO', 'EQUIVOCADO', 'NO CONTESTA'];
-    const esInvalido = estadosInvalidos.includes(estadoTxt);
-    fila.telf_predeterminado = esInvalido ? 0 : 1;
-
-    this.TelefonosForms.patchValue(
-      {
-        telf_estado: val,
-        telf_predeterminado: fila.telf_predeterminado  // 1 o 0
-      },
-      { emitEvent: false }
-    );
+      telf_numero: fila.telf_numero,
+      telf_descripcion: fila.telf_descripcion,
+      telf_predeterminado: fila.telf_predeterminado === '1' ? true : false,
+      telf_estado: fila.telf_estado ?? null,
+      telf_fecha_mod: this.fechas.fechaFormato(fila.telf_fecha_mod),
+      telf_esactivo: fila.telf_esactivo === '1' ? true : false,
+      telf_origendatos: fila.telf_origendatos
+    });
+    this.guardarEstadoTelefono(this.TelefonosForms.value);
   }
-  
   EliminarElementoTelefonos(elemento: TelefonoI) {
     this.alerta.EliminarRegistro().then((confirmado) => {
       if (confirmado) {

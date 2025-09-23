@@ -167,7 +167,7 @@
                                                                 </p>
                                                                 <ng-template #sinEdad>
                                                                     <p class="text-center">
-                                                                        <strong>Edad:&nbsp;</strong>No disponible
+                                                                        <strong>Antigüedad:&nbsp;</strong>No disponible
                                                                     </p>
                                                                 </ng-template>
                                                             </div>
@@ -188,7 +188,7 @@
                                                                 </p>
                                                                 <ng-template #sinAntiguedad>
                                                                     <p class="text-center">
-                                                                        <strong>Edad:&nbsp;</strong>No disponible
+                                                                        <strong>Antigüedad:&nbsp;</strong>No disponible
                                                                     </p>
                                                                 </ng-template>
 
@@ -209,12 +209,12 @@
                                                                 </small>
                                                             </div>
                                                             <div class="col-6">
-                                                                <small><strong>F. Nacimiento</strong>:
+                                                                <small><strong>F. Creacion</strong>:
                                                                     {{
-                                                                    per.per_fechanacimiento &&
-                                                                    fechas.fechaCortaAbt(per.per_fechanacimiento)
+                                                                    per.per_fecha_creacion &&
+                                                                    fechas.fechaCortaAbt(per.per_fecha_creacion)
                                                                     !== '31-Dic-1969'
-                                                                    ? fechas.fechaCortaAbt(per.per_fechanacimiento)
+                                                                    ? fechas.fechaCortaAbt(per.per_fecha_creacion)
                                                                     : 'No disponible'
                                                                     }}
                                                                 </small>
@@ -316,6 +316,14 @@
                                                                 </small>
                                                             </div>
                                                         </div>
+                                                        <div class="row">
+                                                            <div class="col-11"*ngIf="infApi as info">
+                                                                <small>
+                                                                    <strong>Numero de Establecimientos:</strong>
+                                                                    {{info?.establecimientos}}
+                                                                </small>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <div class="col-md-9" *ngIf="PersonaInf.per_esempresa==='1'">
                                                         <div class="row">
@@ -383,6 +391,14 @@
                                                             <div class="col-11">
                                                                 <small>Actividad Económica:
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-11"*ngIf="infApi as info">
+                                                                <small>
+                                                                    <strong>Numero de Establecimientos:</strong>
+                                                                    {{info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>

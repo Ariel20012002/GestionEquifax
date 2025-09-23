@@ -85,9 +85,14 @@ constructor(
   
   objeto = new Encriptacion();
 
-    url: string = 'https://localhost/api/';
+   url: string = 'https://localhost/api/';
+//url: string = 'http://192.168.0.82:8086/api/'; //Vale desde la base el david
+  //url: string = 'http://192.168.0.83:9082/api/';
+  //http:192.168.0.82:8086:http:192.168.0.82:9086
 
-  //url: string = 'http://192.168.0.82:8086/api/';
+  //   url: string = 'https://localhost/api/';
+
+  // //url: string = 'http://192.168.0.82:8086/api/';
 
   /********************** INICIAR Y CERRAR SESIÓN *************************** */
   PostIniciarSesion(loginData: LoginI): Observable<ResponseI> {
@@ -3868,6 +3873,26 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     servicio:number
   ): Observable<ResponseI> {
   const direccion = `${this.url}busqueda/consultaGestion/${identificacion}/${tipo}/${servicio}`;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
+
+        throw error;
+      })
+    );
+  }
+  GetBusquedaApi(
+    identificacion: string
+  ): Observable<ResponseI> {
+  const direccion = `${this.url}ClienteDwh/busquedaApi/${identificacion}`;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
         return JSON.parse(this.objeto.decrypt(data['valor']));
