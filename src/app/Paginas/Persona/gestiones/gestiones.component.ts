@@ -1605,7 +1605,9 @@ export class GestionesComponent implements OnInit {
         map((tracks) => {
           this.estado = tracks['data'][0];
 
-          if (this.estado.est_descripcion === 'NO DESEA' || this.estado.est_descripcion === 'NO CONTESTA') {
+          if (this.estado.est_descripcion === 'NO DESEA' || this.estado.est_descripcion === 'NO CONTESTA'
+            || this.estado.est_descripcion === 'ACTUALIZAR DATOS'
+          ) {
             this.GestionLlamadaForms.get('gest_contesta')?.patchValue('0');
             this.GestionLlamadaForms.get('gest_califica')?.patchValue('0');
 
@@ -1983,7 +1985,15 @@ export class GestionesComponent implements OnInit {
     });
 
     this.GestionLlamadaForms.get('gest_servicioTid').patchValue(servicioId);
-    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ?? 0)
+    this.GestionLlamadaForms.get('prodserv_id').patchValue(prodservId ?? 0);
+
+    this.configurarEstadosVisibles();
+
+    // 2) Dispara la lógica de visibilidad según el estado cargado
+    const estId = this.GestionLlamadaForms.get('est_id')?.value;
+    if (estId) {
+      this.buscarEstado(estId.toString());
+    }
 
     this.TituloFormulario = 'Gestionar';
   }
