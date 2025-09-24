@@ -675,6 +675,37 @@ export class InicioComponent implements OnInit {
     'SIN GESTIONAR': { color: '#630702ff', icon: 'bi-telephone-outbound' },
   };
 
+  colorIconByIdSeguimiento: Record<number, IconCfg> = {
+    // Ajusta a tus ests_id reales
+    1: { color: '#6c757d', icon: 'bi-dash-circle' },          // NO DESEA
+    2: { color: '#dc3545', icon: 'bi-x-circle' },              // NO CALIFICA
+    3: { color: '#0d6efd', icon: 'bi-telephone' },             // CONTESTA
+    4: { color: '#6c757d', icon: 'bi-telephone-x' },           // NO CONTESTA
+    5: { color: '#0dcaf0', icon: 'bi-clock-history' },         // SEGUIMIENTO
+    6: { color: '#20c997', icon: 'bi-graph-up' },              // NEGOCIACIÓN
+    7: { color: '#6610f2', icon: 'bi-send-check' },            // ENVIADO A GENERAR
+    8: { color: '#198754', icon: 'bi-file-earmark-text' },     // CONTRATO GENERADO
+    9: { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },// CONTRATO INGRESADO
+    10: { color: '#ffc107', icon: 'bi-mortarboard' },           // CAPACITACIÓN
+    11: { color: '#198754', icon: 'bi-bag-check' },             // VENDIDO
+  };
+
+  colorIconByNameSeguimiento: Record<string, IconCfg> = {
+    'NO DESEA': { color: '#6c757d', icon: 'bi-dash-circle' },
+    'NO CALIFICA': { color: '#dc3545', icon: 'bi-x-circle' },
+    'CONTESTA': { color: '#0d6efd', icon: 'bi-telephone' },
+    'NO CONTESTA': { color: '#6c757d', icon: 'bi-telephone-x' },
+    'SEGUIMIENTO': { color: '#0dcaf0', icon: 'bi-clock-history' },
+    'NEGOCIACIÓN': { color: '#20c997', icon: 'bi-graph-up' },
+    'ENVIADO A GENERAR': { color: '#6610f2', icon: 'bi-send-check' },
+    'CONTRATO GENERADO': { color: '#198754', icon: 'bi-file-earmark-text' },
+    'CONTRATO INGRESADO': { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },
+    'CAPACITACIÓN': { color: '#ffc107', icon: 'bi-mortarboard' },
+    'VENDIDO': { color: '#198754', icon: 'bi-bag-check' },
+    'VOLVER A LLAMAR': { color: '#c61d06ff', icon: 'bi-telephone-inbound' },
+    'SIN GESTIONAR': { color: '#630702ff', icon: 'bi-telephone-outbound' },
+  };
+
   getCfg(e: any): IconCfg {
     const byId = this.colorIconById?.[Number(e?.est_id)];
     if (byId) return byId;

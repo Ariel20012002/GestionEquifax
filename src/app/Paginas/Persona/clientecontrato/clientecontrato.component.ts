@@ -937,7 +937,7 @@ export class ClientecontratoComponent implements OnInit {
     { id: 1, name: 'IMAGEN', value: '1' },
     { id: 2, name: 'PDF', value: '2' },
     { id: 3, name: 'EXCEL', value: '3' },
-    { id: 4, name: 'OTROS', value: '4' },
+    { id: 4, name: 'VARIOS', value: '4' },
   ];
 
   form = new FormGroup({
@@ -979,8 +979,6 @@ export class ClientecontratoComponent implements OnInit {
               extension: this.obtenerExtensionDeArchvio(url),
               estado: '1'
             }));
-
-
             this.alerta.ArchivoCargado();
           } else {
             this.alerta.ErrorEnLaOperacion();
@@ -1102,21 +1100,6 @@ export class ClientecontratoComponent implements OnInit {
 
   bTipo: string = "";
   nombreArchivo = '';
-  // AbrirModalPreview(ruta: string, num: number) {
-  //   this.bTipo = this.obtenerExtensionDeArchvio(ruta);
-  //   if (num == 0) {
-  //     this.TituloFormularioAgregarCabecera = 'Agregar';
-  //   } else {
-  //     this.TituloFormularioAgregarCabecera = 'Editar';
-  //   }
-
-  //   setTimeout(() => {
-  //     const modal = document.getElementById('ModalPreview');
-  //     if (modal) {
-  //       modal.classList.add('modal--show');
-  //     }
-  //   }, 0);
-  // }
 
   AbrirModalPreview(ruta: string, num: number) {
     this.bTipo = this.obtenerExtensionDeArchvio(ruta)?.toLowerCase();
@@ -1252,7 +1235,7 @@ export class ClientecontratoComponent implements OnInit {
       this.ListarEstadoSeguimientos();
       this.ListarGestores();
       this.ClienteCForms.get('cont_id')?.patchValue(Number(pnumerico));
-      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value)
+      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value);
 
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(idges));
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
@@ -1262,7 +1245,7 @@ export class ClientecontratoComponent implements OnInit {
       this.ListarEstadoSeguimientos();
       this.ListarGestores();
       this.ClienteCForms.get('cont_id')?.patchValue(Number(pnumerico));
-      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value)
+      this.recuperarClicnotrato(this.ClienteCForms.get('cont_id')?.value);
 
       this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.patchValue(Number(gesidg));
       this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.patchValue(Number(this.Usuario.ges_id));
