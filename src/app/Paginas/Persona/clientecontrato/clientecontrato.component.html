@@ -491,13 +491,22 @@
                         <div class="col-md-4">
                             <div class="d-flex align-items-center gap-3" style="width: 500px;">
                                 <label><small>* </small>Tipo de Archivo</label>
-                                <select class="form-select" formControlName="cab_doc_tipo"
-                                    style="width: 200px;">
+                                <select class="form-select"
+                                        formControlName="cab_doc_tipo"
+                                        style="width: 200px;"
+                                        (change)="onTipoArchivoChange(fileInput)">
                                     <option value="" disabled>Seleccione tipo...</option>
                                     <option *ngFor="let s of TipoArchivo" [value]="s.name">{{ s.name }}</option>
                                 </select>
-                                <input type="file" (change)="LeerArchivos($event)" multiple class="form-control"
-                                    style="width: 600px;" />
+
+                                <!-- Importante: el accept dinámico -->
+                                <input #fileInput
+                                        type="file"
+                                        [attr.accept]="acceptForSeleccion"
+                                        (change)="LeerArchivos($event)"
+                                        multiple
+                                        class="form-control"
+                                        style="width: 600px;" />
                                 <button type="button" class="btnAceptar" (click)="subirArchivos()" ngbTooltip="Subir Archivos">
                                     <i class="bi bi-upload"></i>
                                 </button>

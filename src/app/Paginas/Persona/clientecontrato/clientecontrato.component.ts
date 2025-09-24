@@ -947,15 +947,66 @@ export class ClientecontratoComponent implements OnInit {
 
   archivos: File[] = [];
 
-  LeerArchivos(event: any): void {
-    const files = (event.target as HTMLInputElement).files;
-    if (files && files.length > 0) {
-      this.archivos = Array.from(files); // convierte FileList a array
-      this.form.patchValue({ archivos: this.archivos });
-      this.form.get('archivos')!.updateValueAndValidity();
-    }
+  acceptMap: Record<string, string> = {
+    IMAGEN: '.jpg,.jpeg,.png,.svg',
+    PDF: '.pdf',
+    EXCEL: '.xls,.xlsx,.csv',
+    VARIOS: ''
+  };
+
+  // Devuelve el string que usará el input[type=file] en [attr.accept]
+  get acceptForSeleccion(): string {
+    const tipo = this.CabeceraForms.get('cab_doc_tipo')?.value;
+    return this.acceptMap[tipo] ?? '';
   }
 
+  // Limpia el input de archivos y la lista en memoria cuando cambie el tipo
+  onTipoArchivoChange(fileInput: HTMLInputElement) {
+    this.archivos = [];
+    this.form.patchValue({ archivos: [] });
+    this.listaArchivosTabla = [];
+    if (fileInput) fileInput.value = '';
+  }
+
+  LeerArchivos(event: any): void {
+    const input = event.target as HTMLInputElement;
+    const files = input.files;
+    if (!files || files.length === 0) return;
+
+    const accept = this.acceptForSeleccion;
+    const allowed = new Set(
+      (accept || '')
+      .split(',')
+      .map(s => s.trim().toLowerCase())
+      .filter(Boolean)
+    );
+
+    const validos: File[] = [];
+    const rechazados: string[] = [];
+
+    // Si no hay restricción (VARIOS), acepta todo
+    const sinRestriccion = allowed.size === 0;
+
+    Array.from(files).forEach(f => {
+      const ext = '.' + (f.name.split('.').pop() || '').toLowerCase();
+      if (sinRestriccion || allowed.has(ext)) {
+        validos.push(f);
+      } else {
+        rechazados.push(f.name);
+      }
+    });
+
+    this.archivos = validos;
+    this.form.patchValue({ archivos: this.archivos });
+    this.form.get('archivos')!.updateValueAndValidity();
+
+    if (rechazados.length) {
+      this.alerta.ErrorEnLaPeticion(
+        `Los siguientes archivos no coinciden con el tipo seleccionado (${this.CabeceraForms.get('cab_doc_tipo')?.value}):\n- ${rechazados.join('\n- ')}`
+      );
+    }
+  }
+  
   limpiarArchivos() {
 
   }
@@ -1231,7 +1282,7 @@ export class ClientecontratoComponent implements OnInit {
     let idgest = this.route.snapshot.paramMap.get('idgest');
     
     if (pnumerico && per && idges) {
-      this.TituloFormulario = 'Agregar'
+      this.TituloFormulario = 'Agregar';
       this.ListarEstadoSeguimientos();
       this.ListarGestores();
       this.ClienteCForms.get('cont_id')?.patchValue(Number(pnumerico));
@@ -1543,8 +1594,8 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   LlamarCabeceraDocumento(valor: any) {
-    console.log(valor)
-    this.ListarGestores()
+    console.log(valor);
+    this.ListarGestores();
     const pnumerico = this.route.snapshot.paramMap.get('pnumerico');
     const per = this.route.snapshot.paramMap.get('per');
     const idges = this.route.snapshot.paramMap.get('idges');
