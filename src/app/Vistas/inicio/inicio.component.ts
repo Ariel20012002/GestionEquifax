@@ -646,17 +646,17 @@ export class InicioComponent implements OnInit {
 
   colorIconById: Record<number, IconCfg> = {
     // Ajusta a tus est_id reales
-    1: { color: '#6c757d', icon: 'bi-dash-circle' },          // NO DESEA
-    2: { color: '#dc3545', icon: 'bi-x-circle' },              // NO CALIFICA
-    3: { color: '#0d6efd', icon: 'bi-telephone' },             // CONTESTA
-    4: { color: '#6c757d', icon: 'bi-telephone-x' },           // NO CONTESTA
-    5: { color: '#0dcaf0', icon: 'bi-clock-history' },         // SEGUIMIENTO
-    6: { color: '#20c997', icon: 'bi-graph-up' },              // NEGOCIACIÓN
-    7: { color: '#6610f2', icon: 'bi-send-check' },            // ENVIADO A GENERAR
-    8: { color: '#198754', icon: 'bi-file-earmark-text' },     // CONTRATO GENERADO
-    9: { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },// CONTRATO INGRESADO
-    10: { color: '#ffc107', icon: 'bi-mortarboard' },           // CAPACITACIÓN
-    11: { color: '#198754', icon: 'bi-bag-check' },             // VENDIDO
+    1: { color: '#6c757d', icon: 'bi-dash-circle' },              // NO DESEA
+    2: { color: '#dc3545', icon: 'bi-x-circle' },                 // NO CALIFICA
+    3: { color: '#0d6efd', icon: 'bi-telephone' },                // CONTESTA
+    4: { color: '#6c757d', icon: 'bi-telephone-x' },              // NO CONTESTA
+    5: { color: '#0dcaf0', icon: 'bi-clock-history' },            // SEGUIMIENTO
+    6: { color: '#20c997', icon: 'bi-graph-up' },                 // NEGOCIACIÓN
+    7: { color: '#6610f2', icon: 'bi-send-check' },               // ENVIADO A GENERAR
+    8: { color: '#198754', icon: 'bi-file-earmark-text' },        // CONTRATO GENERADO
+    9: { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },  // CONTRATO INGRESADO
+    10: { color: '#ffc107', icon: 'bi-mortarboard' },             // CAPACITACIÓN
+    11: { color: '#198754', icon: 'bi-bag-check' },               // VENDIDO
   };
 
   colorIconByName: Record<string, IconCfg> = {
@@ -677,33 +677,33 @@ export class InicioComponent implements OnInit {
 
   colorIconByIdSeguimiento: Record<number, IconCfg> = {
     // Ajusta a tus ests_id reales
-    1: { color: '#6c757d', icon: 'bi-dash-circle' },          // NO DESEA
-    2: { color: '#dc3545', icon: 'bi-x-circle' },              // NO CALIFICA
-    3: { color: '#0d6efd', icon: 'bi-telephone' },             // CONTESTA
-    4: { color: '#6c757d', icon: 'bi-telephone-x' },           // NO CONTESTA
-    5: { color: '#0dcaf0', icon: 'bi-clock-history' },         // SEGUIMIENTO
-    6: { color: '#20c997', icon: 'bi-graph-up' },              // NEGOCIACIÓN
-    7: { color: '#6610f2', icon: 'bi-send-check' },            // ENVIADO A GENERAR
-    8: { color: '#198754', icon: 'bi-file-earmark-text' },     // CONTRATO GENERADO
-    9: { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },// CONTRATO INGRESADO
-    10: { color: '#ffc107', icon: 'bi-mortarboard' },           // CAPACITACIÓN
-    11: { color: '#198754', icon: 'bi-bag-check' },             // VENDIDO
+    1: { color: '#6c757d', icon: 'bi-file-text' },                // SIN GENERAR
+    2: { color: '#0dcaf0', icon: 'bi-file-earmark-text' },        // GENERADO
+    3: { color: '#20c997', icon: 'bi-file-earmark-post' },        // FIRMADO
+    4: { color: '#dc3545', icon: 'bi-file-earmark-x' },           // DOCUMENTOS INCORRECTOS
+    5: { color: '#ff8000', icon: 'bi-folder-x' },                 // FALTA DOCUMENTOS
+    6: { color: '#008000', icon: 'bi-send-check' },               // DOCUMENTOS ENVIADOS
+    7: { color: '#6610f2', icon: 'bi-check' },                    // APRUEBA EQUIFAX
+    8: { color: '#198754', icon: 'bi-x-circle' },                 // NO APRUEBA EQUIFAX
+    9: { color: '#0d6efd', icon: 'bi-people' },                   // USUARIOS ENTREGADOS
+    10: { color: '#ffc107', icon: 'bi-journal-bookmark' },        // CAPACITACIÓN
+    11: { color: '#ffa500', icon: 'bi-door-open' },               // LLAMADA DE BIENVENIDA
+    12: { color: '#ffffff', icon: 'bi-pencil-square' },           // CORREGIR INFORMACIÓN
   };
 
   colorIconByNameSeguimiento: Record<string, IconCfg> = {
-    'NO DESEA': { color: '#6c757d', icon: 'bi-dash-circle' },
-    'NO CALIFICA': { color: '#dc3545', icon: 'bi-x-circle' },
-    'CONTESTA': { color: '#0d6efd', icon: 'bi-telephone' },
-    'NO CONTESTA': { color: '#6c757d', icon: 'bi-telephone-x' },
-    'SEGUIMIENTO': { color: '#0dcaf0', icon: 'bi-clock-history' },
-    'NEGOCIACIÓN': { color: '#20c997', icon: 'bi-graph-up' },
-    'ENVIADO A GENERAR': { color: '#6610f2', icon: 'bi-send-check' },
-    'CONTRATO GENERADO': { color: '#198754', icon: 'bi-file-earmark-text' },
-    'CONTRATO INGRESADO': { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },
-    'CAPACITACIÓN': { color: '#ffc107', icon: 'bi-mortarboard' },
-    'VENDIDO': { color: '#198754', icon: 'bi-bag-check' },
-    'VOLVER A LLAMAR': { color: '#c61d06ff', icon: 'bi-telephone-inbound' },
-    'SIN GESTIONAR': { color: '#630702ff', icon: 'bi-telephone-outbound' },
+    'SIN GENERAR': { color: '#6c757d', icon: 'bi-file-text' },
+    'GENERADO': { color: '#0dcaf0', icon: 'bi-file-earmark-text' },
+    'FIRMADO': { color: '#20c997', icon: 'bi-file-earmark-post' },
+    'DOCUMENTOS INCORRECTOS': { color: '#dc3545', icon: 'bi-file-earmark-x' },
+    'FALTA DOCUMENTOS': { color: '#ff8000', icon: 'bi-folder-x' },
+    'DOCUMENTOS ENVIADOS': { color: '#008000', icon: 'bi-send-check' },
+    'APRUEBA EQUIFAX': { color: '#6610f2', icon: 'bi-check' },
+    'NO APRUEBA EQUIFAX': { color: '#198754', icon: 'bi-x-circle' },
+    'USUARIOS ENTREGADOS': { color: '#0d6efd', icon: 'bi-people' },
+    'CAPACITACIÓN': { color: '#ffc107', icon: 'bi-journal-bookmark' },
+    'LLAMADA DE BIENVENIDA': { color: '#ffa500', icon: 'bi-door-open' },
+    'CORREGIR INFORMACIÓN': { color: '#ffffff', icon: 'bi-pencil-square' }
   };
 
   getCfg(e: any): IconCfg {
@@ -721,7 +721,7 @@ export class InicioComponent implements OnInit {
   estado!: EstadoI;
   buscarXEstado(valor: string) {
     this.ListarEstado();
-    this.BuscarForms.get('estado')!.setValue(valor)
+    this.BuscarForms.get('estado')!.setValue(valor);
     this.ListaEstado = [];
     this.api
       .GetEstadoFracionadoFiltro(valor, 2)
@@ -750,7 +750,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   buscarXEstadoDashboard(valor: string) {
@@ -849,7 +849,7 @@ export class InicioComponent implements OnInit {
           throw new Error(error);
         })
       )
-      .subscribe();
+    .subscribe();
   }
 
   BtnNextUser(rango?: number) {
@@ -968,6 +968,12 @@ export class InicioComponent implements OnInit {
 type IconCfg = { color: string; icon: string };
 interface ConteoEstado {
   est_id: number;
+  valor: number;
+  descripcion?: string;
+}
+
+interface ConteoEstadoSeguimiento {
+  ests_id: number;
   valor: number;
   descripcion?: string;
 }

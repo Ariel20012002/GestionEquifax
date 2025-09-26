@@ -438,7 +438,7 @@
                     aria-label="" style="display: inline-block;"><i class="bi bi-arrow-left-circle"></i>
                     Anterior</button>
 
-                  <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                  <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos || ContadorDatos == RangoDatos"
                     (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
                     type="button" class="BtnNextPrevious ml-2 " aria-label="" style="display: inline-block;">Siguiente
                     <i class="bi bi-arrow-right-circle"></i>
@@ -497,7 +497,7 @@
                 </div>
             </div>
 
-            <table class="table table-bordered table-responsive-md" *ngIf=" ListaContrato.length != 0">
+            <table class="table table-bordered table-responsive-md" *ngIf="ListaContrato.length != 0">
               <thead>
                 <tr>
                     <th style="width: 10px">#</th>
@@ -508,8 +508,7 @@
                     <th>Est. Gestión</th>
                     <th>Est. Seguimiento</th>
                     <th class="OcultarMax450px">Fec. Cont. Generado</th>
-                    <!-- <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th> -->
-                    <!-- <th *ngIf="LecturaEscritura != 0">Acciones</th> -->
+
                 </tr>
               </thead>
               <tbody>

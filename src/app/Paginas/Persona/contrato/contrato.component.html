@@ -467,7 +467,7 @@
                                                                             class="form-select"
                                                                             (click)="ListaPlan.length !== 0 ? null : ListarPlan(ContratoForms.get('prodserv_id')?.value)"
                                                                             formControlName="planserv_id">
-                                                                            <option value="0" disabled selected>
+                                                                            <option [ngValue]="null" disabled>
                                                                                 Seleccione ...
                                                                             </option>
                                                                             <option *ngIf="ListaPlan.length == 0"
