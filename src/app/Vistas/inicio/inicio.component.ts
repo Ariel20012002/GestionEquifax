@@ -583,7 +583,7 @@ export class InicioComponent implements OnInit {
     }
     console.log(this.EstadosConConteo)
   }
-
+  TituloDasjboard!:string;
   ejecutar(valor: number, descripcion: string) {
     let filtro: FiltroGestion = {
       tipo: 1,
@@ -728,6 +728,7 @@ export class InicioComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.estado = tracks['data'][0];
+          this.TituloDasjboard=this.estado?.est_descripcion!;
           if (this.estado.est_descripcion === 'SIN GESTIONAR') {
             this.banderaSinGestion = 'S';
             let buscar: any = {
@@ -758,6 +759,7 @@ export class InicioComponent implements OnInit {
   }
 
   ListarElementos(valor: number) {
+    this.TituloDasjboard='';
     if (valor > 0) {
       this.GetFiltrarElemento(this.BuscarForms.value);
     }
