@@ -17,7 +17,7 @@
     <section class="horizontal-center" *ngIf="['SUPERVISOR','GESTOR'].includes(Rol)">
       <form [formGroup]="BuscarForms">
         <div class="card-header" style="background-color: var(--color-formulario-primario);">
-  
+
           <div class="row">
             <div class="col">
               <div class="row  justify-content-end">
@@ -121,12 +121,12 @@
                     <div class="col-xl-2 col-lg-2 col-md-3 col-6">
                       <div class="form-floating mb-3">
                         <button type="button" class="btnBuscar  ml-2" (click)="GetFiltrarElemento(BuscarForms.value)"><i
-                          class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
-                          <button type="button" class="btnLimpiar ml-2" (click)="ResetBuscarForms()"><i
-                          class="fa-solid fa-trash-can"></i></button>
+                            class="fa-solid fa-magnifying-glass"></i>&nbsp;Buscar</button>
+                        <button type="button" class="btnLimpiar ml-2" (click)="ResetBuscarForms()"><i
+                            class="fa-solid fa-trash-can"></i></button>
                       </div>
                     </div>
-                  
+
                   </div>
                 </div>
               </div>
@@ -143,7 +143,7 @@
     <section class="horizontal-center" *ngIf="['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)">
       <form [formGroup]="BuscarForms">
         <div class="card-header" style="background-color: var(--color-formulario-primario);">
-  
+
           <div class="row">
             <div class="col">
               <div class="row  justify-content-end">
@@ -156,8 +156,7 @@
                       <i class="bi bi-funnel"></i>
                     </button>
                     <button class="btnHome ml-2" type="button" (click)="ResetBuscarFormsContratoGenerado(); 
-                      ListarElementosContGenerado(1)"
-                      ngbTooltip="Listar Contratos">
+                      ListarElementosContGenerado(1)" ngbTooltip="Listar Contratos">
                       <i class="fa-solid fa-house"></i>
                     </button>
                   </div>
@@ -182,15 +181,15 @@
                   <div class="row">
                     <div class="col-lg-3 col-md-4 col-sm-6 col-12">
                       <div class="form-floating">
-                        <input type="text" class="form-control" id="identificacion"
-                            placeholder="" formControlName="identificacion">
+                        <input type="text" class="form-control" id="identificacion" placeholder=""
+                          formControlName="identificacion">
                         <label class="truncate-text" for="identificacion">Cédula</label>
                       </div>
                     </div>
                     <div class="col-lg-3 col-md-2 col-sm-3 col-6">
                       <div class="form-floating">
-                        <input type="text" class="form-control" id="nombres_persona"
-                            placeholder="" formControlName="nombres_persona">
+                        <input type="text" class="form-control" id="nombres_persona" placeholder=""
+                          formControlName="nombres_persona">
                         <label class="truncate-text" for="nombres_persona">Nombres</label>
                       </div>
                     </div>
@@ -199,27 +198,26 @@
                         <span title="Cantidad de meses sin gestión">Gestor</span>
 
                         <select style="height: 35px;" class="form-select"
-                          (click)="ListaGestores.length == 0?ListarGestoresObj():null"
-                          formControlName="gestor">
+                          (click)="ListaGestores.length == 0?ListarGestoresObj():null" formControlName="gestor">
                           <option *ngIf="ListaGestores.length == 0" disabled>
-                              Cargando...
+                            Cargando...
                           </option>
                           <option [value]="0">Todos</option>
                           <option *ngFor="let s of ListaGestores" [value]="s.ges_id">
-                              {{s.ges_nombres + ' ' + s.ges_apellidos}}
+                            {{s.ges_nombres + ' ' + s.ges_apellidos}}
                           </option>
                         </select>
                       </div>
                     </div>
                     <div class="col-lg-3 col-md-4 col-sm-6 col-6">
-                      <button type="button" class="btnBuscar  ml-2"
-                          (click)="ListarElementosContGenerado(1)"><i class="fa-solid fa-magnifying-glass"></i>&nbsp;
+                      <button type="button" class="btnBuscar  ml-2" (click)="ListarElementosContGenerado(1)"><i
+                          class="fa-solid fa-magnifying-glass"></i>&nbsp;
                         Buscar
                       </button>
 
-                      <button type="button" class="btnLimpiar ml-2"
-                          (click)="ResetBuscarFormsContratoGenerado()" ngbTooltip="Limpiar">
-                          <i class="fa-solid fa-trash-can"></i>
+                      <button type="button" class="btnLimpiar ml-2" (click)="ResetBuscarFormsContratoGenerado()"
+                        ngbTooltip="Limpiar">
+                        <i class="fa-solid fa-trash-can"></i>
                       </button>
                     </div>
                   </div>
@@ -267,7 +265,7 @@
         </div>
       </div>
       <br>
-      <div class="loaderLine"></div>
+      <h4 class="NombrePage">CONTEO DE GESTIONES POR ESTADO</h4>
       <div>
 
       </div>
@@ -349,7 +347,7 @@
               {{ datos.Gestion.Persona.per_identificacion }}
             </td>
             <td>
-              {{ datos.Gestion.gest_nombrecomercial 
+              {{ datos.Gestion.gest_nombrecomercial
               === '' ? datos.Gestion.Persona.per_nombrecompleto : datos.Gestion.gest_nombrecomercial }}
             </td>
             <td>{{ datos.Gestion.gest_actividadeconomica }}</td>
@@ -460,46 +458,43 @@
 
           <div class="card-body" style="background-color: var(--color-formulario-secundario);"
             *ngIf="!loading; else loadingOrError">
-              <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
-                *ngIf=" ListaContrato.length != 0">
-                <div class="float-right clearfix">
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <button type="button" class="btn btnOk btn-sm dropdown-toggle"
-                                data-toggle="dropdown" aria-expanded="false">
-                                {{ FirltroPor }}
-                            </button>
-                            <ul class="dropdown-menu" x-placement="top-start">
-                                <li class="dropdown-item" style="cursor: pointer;"
-                                    (click)="FiltrarPor('Identificacion')">
-                                    <a>Identificacion</a>
-                                </li>
-                                <li class="dropdown-item" style="cursor: pointer;"
-                                    (click)="FiltrarPor('Nombre / Razon Social')">
-                                    <a>Nombre / Razon Social</a>
-                                </li>
-                                <li class="dropdown-item" style="cursor: pointer;"
-                                    (click)="FiltrarPor('Gestor Cont. Generado')">
-                                    <a>Gestor Cont. Generado</a>
-                                </li>
-                            </ul>
-                        </div>
+            <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
+              *ngIf=" ListaContrato.length != 0">
+              <div class="float-right clearfix">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <button type="button" class="btn btnOk btn-sm dropdown-toggle" data-toggle="dropdown"
+                      aria-expanded="false">
+                      {{ FirltroPor }}
+                    </button>
+                    <ul class="dropdown-menu" x-placement="top-start">
+                      <li class="dropdown-item" style="cursor: pointer;" (click)="FiltrarPor('Identificacion')">
+                        <a>Identificacion</a>
+                      </li>
+                      <li class="dropdown-item" style="cursor: pointer;" (click)="FiltrarPor('Nombre / Razon Social')">
+                        <a>Nombre / Razon Social</a>
+                      </li>
+                      <li class="dropdown-item" style="cursor: pointer;" (click)="FiltrarPor('Gestor Cont. Generado')">
+                        <a>Gestor Cont. Generado</a>
+                      </li>
+                    </ul>
+                  </div>
 
-                        <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)"
-                            [formControl]="TextoFiltro" class="form-control form-control-sm">
+                  <input type="text" id="TxtFiltro" (keyup)="FiltrarLista(0)" [formControl]="TextoFiltro"
+                    class="form-control form-control-sm">
 
-                        <div class="input-group-append">
-                            <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </div>
-                    </div>
+                  <div class="input-group-append">
+                    <button type="button" class="btn btnOk btn-sm" (click)="VaciarFiltro()">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
                 </div>
+              </div>
             </div>
-
-            <table class="table table-bordered table-responsive-md" *ngIf="ListaContrato.length != 0">
-              <thead>
-                <tr>
+            <div class="table-responsive-md tabla-contratos-wrap">
+              <table class="table table-bordered table-responsive-md" *ngIf="ListaContrato.length != 0">
+                <thead>
+                  <tr>
                     <th style="width: 10px">#</th>
                     <th>Generar</th>
                     <th id="ThIdentificacion">Identificación</th>
@@ -509,87 +504,81 @@
                     <th>Est. Seguimiento</th>
                     <th class="OcultarMax450px">Fec. Cont. Generado</th>
 
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                  <th>{{InicioPaginacion + i + 1}}</th>
-                  <th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                    <th>{{InicioPaginacion + i + 1}}</th>
+                    <th class="nowrap col-acciones">
                       <div class="btn-group" role="group">
-                          <button class="ml-2 btnAgregar" ngbTooltip="Cambiar Estado"
-                              (click)="Generar(datos)">
-                              <i class="fa-regular fa-pen-to-square"></i>
-                          </button>
-                          <button class="ml-2 btnVer" ngbTooltip="Ver Seguimiento"
-                              (click)="VisualizarCG(datos)">
-                              <i class="fa-regular fa-rectangle-list"></i>
-                          </button>
+                        <button class="ml-2 btnAgregar" ngbTooltip="Cambiar Estado" (click)="Generar(datos)">
+                          <i class="fa-regular fa-pen-to-square"></i>
+                        </button>
+                        <button class="ml-2 btnVer" ngbTooltip="Ver Seguimiento" (click)="VisualizarCG(datos)">
+                          <i class="fa-regular fa-rectangle-list"></i>
+                        </button>
                       </div>
-                  </th>
-                  <th>{{datos.identificacion}}</th>
-                  <th>{{datos.nombres_per}}</th>
-                  <th>{{datos.gestor}}</th>
-                  <th>{{datos.estado_gestion}}</th>
-                  <th>{{datos.estado_seg}}</th>
-                  <th class="OcultarMax450px">{{datos.fecha_ingreso ==
-                    null?'':fechas.fechaCortaAbt(datos.fecha_ingreso)}}
-                  </th>
-                </tr>
-              </tbody>
-            </table>            
+                    </th>
+                    <th>{{datos.identificacion}}</th>
+                    <th>{{datos.nombres_per}}</th>
+                    <th>{{datos.gestor}}</th>
+                    <th>{{datos.estado_gestion}}</th>
+                    <th>{{datos.estado_seg}}</th>
+                    <th class="OcultarMax450px">{{datos.fecha_ingreso ==
+                      null?'':fechas.fechaCortaAbt(datos.fecha_ingreso)}}
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
-              *ngIf=" ListaContrato.length != 0 ">
-              <div class="row">
-                  <div class="col-lg-2 col-6">
-                      <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
-                  </div>
-                  <div class="col-lg-2 col-6">
-                      <div *ngIf="ContadorDatosGeneral != ContadorDatos">
-                          <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
-                      </div>
-
-                  </div>
-                  <div class="col-lg-2 col-6">
-                      <div>
-                        <p>Elementos
-                          <strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
-                            + RangoPaginacion}}
-                          </strong>
-                        </p>
-                      </div>
-                  </div>
-                  <div class="col-lg-2 col-6">
-                      <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
-                  </div>
-                  <div class="col-lg-4 col-12">
-                      <div class="form-group">
-                          <div class="float-right">
-                              <small>
-                                  <button
-                                      (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
-                                      *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button"
-                                      class="BtnNextPrevious" aria-label=""
-                                      style="display: inline-block;"><i
-                                          class="bi bi-arrow-left-circle"></i>
-                                      Anterior
-                                  </button>
-
-                                  <button
-                                      *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
-                                      (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
-                                      type="button" class="BtnNextPrevious ml-2 " aria-label=""
-                                      style="display: inline-block;">Siguiente <i
-                                          class="bi bi-arrow-right-circle"></i>
-                                  </button>
-                              </small>
-
-                          </div>
-                      </div>
-
-                  </div>
+            *ngIf=" ListaContrato.length != 0 ">
+            <div class="row">
+              <div class="col-lg-2 col-6">
+                <p>Total<strong>&nbsp;{{ContadorDatosGeneral}}</strong></p>
               </div>
+              <div class="col-lg-2 col-6">
+                <div *ngIf="ContadorDatosGeneral != ContadorDatos">
+                  <p>Resultado Filtro<strong>&nbsp;{{ContadorDatos}}</strong></p>
+                </div>
+
+              </div>
+              <div class="col-lg-2 col-6">
+                <div>
+                  <p>Elementos
+                    <strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                      + RangoPaginacion}}
+                    </strong>
+                  </p>
+                </div>
+              </div>
+              <div class="col-lg-2 col-6">
+                <!-- <p>Grupo<strong>&nbsp;1</strong>-<strong>&nbsp;10</strong></p> -->
+              </div>
+              <div class="col-lg-4 col-12">
+                <div class="form-group">
+                  <div class="float-right">
+                    <small>
+                      <button (click)="InicioPaginacion == 0?BtnPreviousUser(1):BtnPreviousUser()"
+                        *ngIf="FraccionDatos !== 0||InicioPaginacion !==0" type="button" class="BtnNextPrevious"
+                        aria-label="" style="display: inline-block;"><i class="bi bi-arrow-left-circle"></i>
+                        Anterior
+                      </button>
+
+                      <button *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                        (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
+                        type="button" class="BtnNextPrevious ml-2 " aria-label=""
+                        style="display: inline-block;">Siguiente <i class="bi bi-arrow-right-circle"></i>
+                      </button>
+                    </small>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
 
           </div>
 
@@ -609,25 +598,25 @@
 <app-footer></app-footer>
 
 <ng-template #loadingOrError>
-    <section>
-        <div class="ContenidoCentrado">
-            <div class="loader"></div>
-        </div>
-    </section>
+  <section>
+    <div class="ContenidoCentrado">
+      <div class="loader"></div>
+    </div>
+  </section>
 </ng-template>
 
 <ng-template #loadingOrError1>
-    <section>
-        <div class="ContenidoCentrado">
-            <div class="loaderSecundario"></div>
-        </div>
-    </section>
+  <section>
+    <div class="ContenidoCentrado">
+      <div class="loaderSecundario"></div>
+    </div>
+  </section>
 </ng-template>
 
 <section class="modal" id="Cargando">
-    <section>
-        <div class="CentroSobrepuesto">
-            <div class="loaderLogin"></div>
-        </div>
-    </section>
+  <section>
+    <div class="CentroSobrepuesto">
+      <div class="loaderLogin"></div>
+    </div>
+  </section>
 </section>

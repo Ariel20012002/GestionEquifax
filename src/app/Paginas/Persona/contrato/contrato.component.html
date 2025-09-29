@@ -1044,26 +1044,25 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <table class="table table-bordered table-responsive-md" *ngIf=" ListaContrato.length != 0">
+                            <div class="table-responsive-md tabla-contratos-wrap">
+                                <table class="table table-bordered" *ngIf=" ListaContrato.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th>Generar</th>
-                                        <th id="ThIdentificacion">Identificación</th>
-                                        <th id="ThNombreRazonSocial">Nombre / Razon Social</th>
-                                        <th id="ThGCGenerado">Gestor Cont. Generado</th>
-                                        <th>Est. Gestión</th>
-                                        <th>Est. Seguimiento</th>
-                                        <th class="OcultarMax450px">Fec. Cont. Generado</th>
-                                        <!-- <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th> -->
-                                        <th *ngIf="LecturaEscritura != 0">Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap">Generar</th>
+                                        <th class="nowrap" id="ThIdentificacion">Identificación</th>
+                                        <th class="nowrap" id="ThNombreRazonSocial">Nombre / Razon Social</th>
+                                        <th class="nowrap" id="ThGCGenerado">Gestor Cont. Generado</th>
+                                        <th class="nowrap">Est. Gestión</th>
+                                        <th class="nowrap" >Est. Seguimiento</th>
+                                        <th class="nowrap OcultarMax450px">Fec. Cont. Generado</th>
+                                        <th class="nowrap" *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>
+                                        <th scope="row" class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <td class="nowrap col-acciones">
                                             <div class="btn-group" role="group">
                                                 <button class="ml-2 btnAgregar" ngbTooltip="Cambiar Estado"
                                                     (click)="Generar(datos)">
@@ -1074,25 +1073,15 @@
                                                     <i class="fa-regular fa-rectangle-list"></i>
                                                 </button>
                                             </div>
-                                        </th>
-                                        <th>{{datos.identificacion}}</th>
-                                        <th>{{datos.nombres_per}}</th>
-                                        <th>{{datos.gestor}}</th>
-                                        <th>{{datos.estado_gestion}}</th>
-                                        <th>{{datos.estado_seg}}</th>
-                                        <th class="OcultarMax450px">{{datos.fecha_ingreso ==
-                                            null?'':Fechas.fechaCortaAbt(datos.fecha_ingreso)}}</th>
-                                        <!-- <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
-                                            <div class="custom-switch">
-                                                <input type="checkbox" class="custom-control-input"
-                                                    id="idEstado_{{datos.cont_id}}"
-                                                    [checked]="datos.cont_esactivo==='1'?true:false" name="estado"
-                                                    (change)="ActualizaEstado(datos)">
-                                                <label class="custom-control-label"
-                                                    for="idEstado_{{datos.cont_id}}"></label>
-                                            </div>
-                                        </th> -->
-                                        <th>
+                                        </td>
+                                        <td class="nowrap">{{datos.identificacion}}</td>
+                                        <td class="wrap">{{datos.nombres_per}}</td>
+                                         <td class="nowrap">{{datos.gestor}}</td>
+                                        <td class="nowrap">{{datos.estado_gestion}}</td>
+                                        <td class="nowrap">{{datos.estado_seg}}</td>
+                                        <td class="nowrap OcultarMax450px">{{datos.fecha_ingreso ==
+                                            null?'':Fechas.fechaCortaAbt(datos.fecha_ingreso)}}</td>
+                                        <td class="nowrap col-acciones">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer"
                                                     (click)="BuscarInfPersonaEditar(datos, 0); CargarElemento(datos,3)" ngbTooltip="Ver Contrato">
@@ -1108,11 +1097,13 @@
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
-                                        </th>
+                                        </td>
 
                                     </tr>
                                 </tbody>
                             </table>
+
+                            </div>
 
                         </div>
 
