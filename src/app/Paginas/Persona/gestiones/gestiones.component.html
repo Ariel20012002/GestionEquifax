@@ -321,8 +321,8 @@
                                                                 <small>
                                                                     <strong> Numero de Establecimientos
                                                                         Abiertos:</strong>
-                                                                    {{info?.establecimientos===0?"No
-                                                                    dispobe":info?.establecimientos}}
+                                                                    {{info?.establecimientos===0?
+                                                                    "No disponible":info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>
@@ -401,8 +401,8 @@
                                                                 <small>
                                                                     <strong> Numero de Establecimientos
                                                                         Abiertos:</strong>
-                                                                    {{info?.establecimientos===0?"No
-                                                                    dispobe":info?.establecimientos}}
+                                                                    {{info?.establecimientos===0?"No disponible":
+                                                                    info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>
@@ -633,9 +633,7 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado ==
-                                                                                        '1' ? 'Predeterminado' : 'No
-                                                                                        Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -1829,7 +1827,7 @@
                                                                                             <Section>
                                                                                                 <div class="error-message"
                                                                                                     *ngIf="GestionLlamadaForms.get('gest_estadoruc')?.hasError('required') 
-                                                                                                && GestionLlamadaForms.get('gest_estadoruc')?.touched">
+                                                                                                    && GestionLlamadaForms.get('gest_estadoruc')?.touched">
                                                                                                     <span
                                                                                                         style="color: brown;">*Campo
                                                                                                         obligatorio.</span>
@@ -2051,12 +2049,12 @@
                                                     </button>
                                                     <button
                                                         *ngIf="LecturaEscritura != 0 
-                                                    && ![null, 'NO DESEA', 'NO CONTESTA', 'SEGUIMIENTO', 
-                                                    'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
-                                                    'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
-                                                    'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
-                                                    && !['1'].includes(datos.per_escontgenerado)
-                                                    && ['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
+                                                        && ![null, 'NO DESEA', 'NO CONTESTA', 'SEGUIMIENTO', 
+                                                        'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
+                                                        'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
+                                                        'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
+                                                        && !['1'].includes(datos.per_escontgenerado)
+                                                        && ['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
                                                         class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
                                                         (click)="GenerarContrato(datos)">
                                                         <i class="fa-solid fa-file-contract"></i>
