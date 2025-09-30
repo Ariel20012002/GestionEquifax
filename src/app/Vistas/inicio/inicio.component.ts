@@ -833,12 +833,10 @@ export class InicioComponent implements OnInit {
       .pipe(
         map((tracks) => {
           this.ListaGestionXEstados = tracks['data'];
-          console.log(this.ListaGestionXEstados)
           this.BuscarForms.get('estado')!.patchValue(datos.estado);
           this.DatosTemporalesBusqueda = tracks['data'];
           if (this.ListaGestionXEstados.length === 0) {
             this.loading = false;
-            //this.alerta.NoExistenDatos();
           } else {
             this.loading = false;
             this.ContadorDatosGeneral = this.ListaGestionXEstados.length;

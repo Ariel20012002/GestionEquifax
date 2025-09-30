@@ -48,3 +48,54 @@
   border: 3px solid #555;
 }
 
+/**************************************************************************************/
+.tabla-sinGestion-wrap{
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* la tabla fuerza scroll cuando el viewport es menor */
+.tabla-sinGestion-wrap > table{
+  min-width: 1100px;  /* ajusta 1000–1200 según columnas */
+  width: 100%;
+  table-layout: auto;
+}
+
+/* columnas por defecto: sin salto; solo el nombre puede partir */
+.tabla-sinGestion-wrap .table th,
+.tabla-sinGestion-wrap .table td{ vertical-align: middle; white-space: nowrap; }
+.tabla-sinGestion-wrap .wrap{ white-space: normal; word-break: break-word; }
+
+/* Acciones: ancho fijo y sin wrap */
+.col-acciones2{
+  min-width: 64px;
+  width: 64px;
+  text-align: center;
+}
+.col-acciones2 .btn-group{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: .35rem;
+}
+
+/* Botón compacto */
+.btn-icon{
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Si en otro lado tienes .btn-group { flex-wrap: wrap; }, lo anulamos aquí */
+.tabla-sinGestion-wrap .col-acciones2 .btn-group{ flex-wrap: nowrap !important; }
+
+/* (Opcional) En pantallas muy chicas sí dejamos que baje a dos filas */
+@media (max-width: 575.98px){
+  .col-acciones{ min-width: 0; width: auto; }
+  .col-acciones .btn-group{ flex-wrap: wrap; }
+}

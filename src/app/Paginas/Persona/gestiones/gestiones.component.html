@@ -204,7 +204,7 @@
                                                                 <small>
                                                                     <strong>
                                                                         Id:
-                                                                    </strong>                                                                    
+                                                                    </strong>
                                                                     {{per.per_identificacion}}
                                                                 </small>
                                                             </div>
@@ -311,16 +311,18 @@
                                                         <div class="row">
                                                             <div class="col-11">
                                                                 <small>
-                                                                    <strong>Actividad Económica:</strong>                                     
+                                                                    <strong>Actividad Económica:</strong>
                                                                     {{GestionLlamadaForms.get('gest_actividadeconomica')?.value}}
                                                                 </small>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-11"*ngIf="infApi as info">
+                                                            <div class="col-11" *ngIf="infApi as info">
                                                                 <small>
-                                                                      <strong> Numero de Establecimientos Abiertos:</strong>
-                                                                    {{info?.establecimientos===0?"No dispobe":info?.establecimientos}}
+                                                                    <strong> Numero de Establecimientos
+                                                                        Abiertos:</strong>
+                                                                    {{info?.establecimientos===0?"No
+                                                                    dispobe":info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>
@@ -395,10 +397,12 @@
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-11"*ngIf="infApi as info">
+                                                            <div class="col-11" *ngIf="infApi as info">
                                                                 <small>
-                                                                    <strong> Numero de Establecimientos Abiertos:</strong>
-                                                                    {{info?.establecimientos===0?"No dispobe":info?.establecimientos}}
+                                                                    <strong> Numero de Establecimientos
+                                                                        Abiertos:</strong>
+                                                                    {{info?.establecimientos===0?"No
+                                                                    dispobe":info?.establecimientos}}
                                                                 </small>
                                                             </div>
                                                         </div>
@@ -629,7 +633,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     <small>
-                                                                                        {{datos.cor_predeterminado == '1' ? 'Predeterminado' : 'No Predeterminado'}}
+                                                                                        {{datos.cor_predeterminado ==
+                                                                                        '1' ? 'Predeterminado' : 'No
+                                                                                        Predeterminado'}}
                                                                                     </small>
                                                                                 </td>
                                                                             </tr>
@@ -659,7 +665,7 @@
                                                                                 <td>
                                                                                     <select
                                                                                         class="form-select form-select-sm"
-                                                                                        [(ngModel)]="nc.corr_tip_id" 
+                                                                                        [(ngModel)]="nc.corr_tip_id"
                                                                                         (click)="TipoCorreoList.length > 0 ? null : ListarTipoCorreos()"
                                                                                         style="width: 180px">
                                                                                         <option [ngValue]="null"
@@ -1071,7 +1077,7 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    
+
                                                 </div>
                                             </div>
 
@@ -1638,7 +1644,8 @@
                                                                                             <div class="form-group">
                                                                                                 <span
                                                                                                     title="Núm de Consultas">
-                                                                                                    <strong>Núm de Consultas:</strong>
+                                                                                                    <strong>Núm de
+                                                                                                        Consultas:</strong>
                                                                                                 </span>
                                                                                                 <input type="text"
                                                                                                     class="form-control"
@@ -1653,7 +1660,8 @@
                                                                                             <div class="form-group">
                                                                                                 <span
                                                                                                     title="Precio Tarifa">
-                                                                                                    <strong>Precio Tarifa:</strong>
+                                                                                                    <strong>Precio
+                                                                                                        Tarifa:</strong>
                                                                                                 </span>
                                                                                                 <input type="text"
                                                                                                     class="form-control"
@@ -1668,7 +1676,8 @@
                                                                                             <div class="form-group">
                                                                                                 <span
                                                                                                     title="Fec. Volver a Llamar">
-                                                                                                    <strong>Fec. Volver a
+                                                                                                    <strong>Fec. Volver
+                                                                                                        a
                                                                                                         Llamar</strong>
                                                                                                 </span>
                                                                                                 <input type="date"
@@ -1691,7 +1700,7 @@
                                                                                                     id="gest_llam_fecha_volverallamar">
                                                                                             </div>
                                                                                         </div>
-                                                                                    
+
                                                                                         <div id="gest_llam_correos"
                                                                                             class="form-group" hidden>
                                                                                             <div
@@ -2016,59 +2025,62 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaGestionar.length != 0">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th>Acciones</th>
-                                        <th id="ThIdentificacion">Identificacion</th>
-                                        <th id="ThNombre">Nombres y Apellidos</th>
-                                        <th>Estado</th>
-                                        <th>Gestor</th>
-                                        <th>Servicio</th>
-                                        <th>Fec. Asignación</th>
-                                        <th>Ultima Gestión</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <td>{{InicioPaginacion + i + 1}}</td>
-                                        <td>
-                                            <div class="btn-group" role="group">
-                                                <button class="ml-2 btnGestionar" *ngIf="LecturaEscritura != 0"
-                                                    ngbTooltip="Gestionar" (click)="BuscarInfPersona2(datos,0)">
-                                                    <i class="fa-solid fa-people-carry-box"></i>
-                                                </button>
-                                                <button
-                                                    *ngIf="LecturaEscritura != 0 
+                            <div class="table-responsive-md tabla-sinGestion-wrap">
+                                <table class="table table-bordered" *ngIf="ListaGestionar.length != 0">
+                                    <thead>
+                                        <tr>
+                                            <th class="nowrap" style="width: 10px">#</th>
+                                            <th class="nowrap col-acciones2">Acciones</th>
+                                            <th class="nowrap" id="ThIdentificacion">Identificacion</th>
+                                            <th class="wrap" id="ThNombre">Nombres y Apellidos</th>
+                                            <th class="nowrap">Estado</th>
+                                            <th class="nowrap">Gestor</th>
+                                            <th class="nowrap">Servicio</th>
+                                            <th class="nowrap">Fec. Asignación</th>
+                                            <th class="nowrap">Ultima Gestión</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+                                            <td class="nowrap">{{InicioPaginacion + i + 1}}</td>
+                                            <td class="nowrap col-acciones2">
+                                                <div class="btn-group" role="group">
+                                                    <button class="ml-2 btnGestionar" *ngIf="LecturaEscritura != 0"
+                                                        ngbTooltip="Gestionar" (click)="BuscarInfPersona2(datos,0)">
+                                                        <i class="fa-solid fa-people-carry-box"></i>
+                                                    </button>
+                                                    <button
+                                                        *ngIf="LecturaEscritura != 0 
                                                     && ![null, 'NO DESEA', 'NO CONTESTA', 'SEGUIMIENTO', 
                                                     'NEGOCIACIÓN', 'CONTRATO INGRESADO', '', 'CAPACITACIÓN', 
                                                     'ACTUALIZAR DATOS', 'VOLVER A LLAMAR', 'SIN GESTIONAR', 
                                                     'CONTRATO DADO DE BAJA'].includes(datos.estado_per)
                                                     && !['1'].includes(datos.per_escontgenerado)
                                                     && ['ADMINISTRADOR','COORDINADOR','AUXILIAR COORDINADOR'].includes(Rol)"
-                                                    class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
-                                                    (click)="GenerarContrato(datos)">
-                                                    <i class="fa-solid fa-file-contract"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                        <td>{{datos.identificacion}}</td>
-                                        <td>{{datos.nombres_per}}</td>
-                                        <td>{{datos.estado_per}}</td>
-                                        <td>{{datos.gestor}}</td>
-                                        <td>{{datos.servicio}}</td>
-                                        <td>
-                                            {{datos.pgs_fecha_in == null || datos.pgs_fecha_in ==
-                                            ''?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
-                                        </td>
-                                        <td>
-                                            {{datos.ultima_gestion == null || datos.ultima_gestion ==
-                                            ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                                        class="ml-2 btnContrato" ngbTooltip="Generar Contrato"
+                                                        (click)="GenerarContrato(datos)">
+                                                        <i class="fa-solid fa-file-contract"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                            <td class="nowrap">{{datos.identificacion}}</td>
+                                            <td class="wrap">{{datos.nombres_per}}</td>
+                                            <td class="nowrap">{{datos.estado_per}}</td>
+                                            <td class="nowrap">{{datos.gestor}}</td>
+                                            <td class="nowrap">{{datos.servicio}}</td>
+                                            <td class="nowrap">
+                                                {{datos.pgs_fecha_in == null || datos.pgs_fecha_in ==
+                                                ''?'':fechas.fechaCortaAbt(datos.pgs_fecha_in)}}
+                                            </td>
+                                            <td class="nowrap">
+                                                {{datos.ultima_gestion == null || datos.ultima_gestion ==
+                                                ''?'':fechas.fechaCortaAbt(datos.ultima_gestion)}}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
                         </div>
                         <div class="card-footer" style="background-color: var(--color-formulario-terciario);"
                             *ngIf="ListaGestionar.length != 0 ">
