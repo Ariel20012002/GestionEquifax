@@ -383,31 +383,31 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md"
+                            <table class="table table-bordered table-responsive-md tabla-pgs-wrap"
                                 *ngIf="ListaPersonaGestorServicio.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th>Id Asig.</th>
-                                        <th id="ThIdentificacion">Identificacion</th>
-                                        <th>Nombres y Apellidos</th>
-                                        <th>Gestor</th>
-                                        <th>Servicio / Tipo</th>
-                                        <th class="OcultarMax450px">Fecha Asig.</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap">Id Asig.</th>
+                                        <th class="wrap" id="ThIdentificacion">Identificacion</th>
+                                        <th class="wrap">Nombres y Apellidos</th>
+                                        <th class="wrap">Gestor</th>
+                                        <th class="wrap">Servicio / Tipo</th>
+                                        <th class="OcultarMax450px nowrap">Fecha Asig.</th>
+                                        <th class="nowrap col-accionesPGS">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.pgs_id}}</th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.gestor}}</th>
-                                        <th>{{datos.servicio}}</th>
-                                        <th class="OcultarMax450px">{{datos.pgs_fecha_in ==
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.pgs_id}}</th>
+                                        <th class="wrap">{{datos.per_identificacion}}</th>
+                                        <th class="wrap">{{datos.per_nombrecompleto}}</th>
+                                        <th class="wrap">{{datos.gestor}}</th>
+                                        <th class="wrap">{{datos.servicio}}</th>
+                                        <th class="OcultarMax450px nowrap">{{datos.pgs_fecha_in ==
                                             null?'':Fechas.fechaCortaAbt(datos.pgs_fecha_in)}}</th>
-                                        <th>
+                                        <th class="nowrap col-accionesPGS">
                                             <div class="btn-group" role="group">
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
                                                     (click)="CargarElemento(datos,2)" ngbTooltip="Editar Asignación">
@@ -440,7 +440,8 @@
                                 </div>
                                 <div class="col-lg-2 col-6">
                                     <div>
-                                        <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}</strong>-<strong>&nbsp;{{InicioPaginacion
+                                        <p>Elementos<strong>&nbsp;{{InicioPaginacion+1}}                                           
+                                        </strong>-<strong>&nbsp;{{InicioPaginacion
                                                 + RangoPaginacion}}</strong></p>
                                     </div>
                                 </div>
@@ -458,14 +459,17 @@
                                                     class="BtnNextPrevious" aria-label=""
                                                     style="display: inline-block;"><i
                                                         class="bi bi-arrow-left-circle"></i>
-                                                    Anterior</button>
+                                                    Anterior
+                                                </button>
 
                                                 <button
-                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos
+                                                    || ContadorDatos == RangoDatos"
                                                     (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
                                                     type="button" class="BtnNextPrevious ml-2 " aria-label=""
                                                     style="display: inline-block;">Siguiente <i
-                                                        class="bi bi-arrow-right-circle"></i></button>
+                                                        class="bi bi-arrow-right-circle"></i>
+                                                </button>
                                             </small>
 
                                         </div>

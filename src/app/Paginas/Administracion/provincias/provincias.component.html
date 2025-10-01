@@ -261,27 +261,29 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaProvincia.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-provincias-wrap" 
+                                *ngIf="ListaProvincia.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th>Pais</th>
-                                        <th>Codigo</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThNombre">Nombre</th>
+                                        <th class="wrap">Pais</th>
+                                        <th class="wrap">Codigo</th>
+                                        <th class="wrap OcultarMax450px">Actualización</th>
+                                        <th class="nowrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesProvincias">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.pro_nombre}}</th>
-                                        <th>{{datos.pais_nombre}}</th>
-                                        <th class="OcultarMax450px">{{datos.pro_codigo}}</th>
-                                        <th class="OcultarMax450px">{{datos.pro_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.pro_fecha_mod)}}
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.pro_nombre}}</th>
+                                        <th class="wrap">{{datos.pais_nombre}}</th>
+                                        <th class="wrap">{{datos.pro_codigo}}</th>
+                                        <th class="OcultarMax450px wrap">{{datos.pro_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.pro_fecha_mod)}}
                                         </th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="ContenidoCentrado nowrap" 
+                                            *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.pro_id}}"
@@ -291,7 +293,7 @@
                                                     for="idEstado_{{datos.pro_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesProvincias">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Provincia">
                                                     <i class="fa-regular fa-eye"></i>

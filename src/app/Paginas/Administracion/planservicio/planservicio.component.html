@@ -301,31 +301,31 @@
                                 </div>
                             </div>
 
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaPlanServicio.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-planserv-wrap" *ngIf="ListaPlanServicio.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th id="ThTipo">Tipo de Servicio</th>
-                                        <th id="ThServicio">Servicio</th>
-                                        <th id="ThProducto">Producto</th>
-                                        <th>Precio</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThNombre">Nombre</th>
+                                        <th class="nowrap" id="ThTipo">Tipo de Servicio</th>
+                                        <th class="nowrap" id="ThServicio">Servicio</th>
+                                        <th class="nowrap" id="ThProducto">Producto</th>
+                                        <th class="nowrap">Precio</th>
+                                        <th class="nowrap">Actualización</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="nowrap col-accionesPlanServ">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.planserv_nombre}}</th>
-                                        <th>{{datos.tippserv_nombre}}</th>
-                                        <th class="OcultarMax450px">{{datos.serv_nombre}}</th>
-                                        <th class="OcultarMax450px">{{datos.prodserv_nombre}}</th>
-                                        <th class="OcultarMax450px">{{datos.planserv_precio_fijo}}</th>
-                                        <th class="OcultarMax450px">{{datos.planserv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.planserv_fecha_mod)}}
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.planserv_nombre}}</th>
+                                        <th class="nowrap">{{datos.tippserv_nombre}}</th>
+                                        <th class="nowrap">{{datos.serv_nombre}}</th>
+                                        <th class="nowrap">{{datos.prodserv_nombre}}</th>
+                                        <th class="nowrap">{{datos.planserv_precio_fijo}}</th>
+                                        <th class="nowrap">{{datos.planserv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.planserv_fecha_mod)}}
                                         </th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="ContenidoCentrado wrap" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.planserv_id}}"
@@ -335,7 +335,7 @@
                                                     for="idEstado_{{datos.planserv_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="nowrap col-accionesPlanServ">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Plan">
                                                     <i class="fa-regular fa-eye"></i></button>
