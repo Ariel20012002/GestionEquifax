@@ -235,29 +235,29 @@
                                 </div>
                             </div>
                         </div>
-                        <table class="table table-bordered table-responsive-md"
+                        <table class="table table-bordered table-responsive-md tabla-calificador-wrap"
                             *ngIf="ListaCalificador.length != 0">
                             <thead>
                                 <tr>
-                                    <th style="width: 10px">#</th>
-                                    <th id="ThDescripcion">Descripcion</th>
-                                    <th class="OcultarMax450px">Ingreso</th>
-                                    <th class="OcultarMax450px">Actualización</th>
-                                    <th class="OcultarMax450px">Activación</th>
-                                    <th class="OcultarMax450px">Desactivación</th>
-                                    <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                    <th *ngIf="LecturaEscritura != 0">Acciones</th>
+                                    <th class="nowrap" style="width: 10px">#</th>
+                                    <th class="nowrap" id="ThDescripcion">Descripcion</th>
+                                    <th class="wrap OcultarMax450px">Ingreso</th>
+                                    <th class="wrap OcultarMax450px">Actualización</th>
+                                    <th class="wrap OcultarMax450px">Activación</th>
+                                    <th class="wrap OcultarMax450px">Desactivación</th>
+                                    <th class="nowrap OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                    <th class="nowrap col-accionesCalificador" *ngIf="LecturaEscritura != 0">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                    <th>{{InicioPaginacion + i + 1}}</th>
-                                    <th>{{datos.calif_calificacion}}</th>
-                                    <th class="OcultarMax450px">{{datos.calif_fecha_in == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_in)}}</th>
-                                    <th class="OcultarMax450px">{{datos.calif_fecha_up == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_up)}}</th>
-                                    <th class="OcultarMax450px">{{datos.calif_fecha_act == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_act)}}</th>
-                                    <th class="OcultarMax450px">{{datos.calif_fecha_desact == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_desact)}}</th>
-                                    <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                    <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                    <th class="nowrap">{{datos.calif_calificacion}}</th>
+                                    <th class="wrap OcultarMax450px">{{datos.calif_fecha_in == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_in)}}</th>
+                                    <th class="wrap OcultarMax450px">{{datos.calif_fecha_up == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_up)}}</th>
+                                    <th class="wrap OcultarMax450px">{{datos.calif_fecha_act == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_act)}}</th>
+                                    <th class="wrap OcultarMax450px">{{datos.calif_fecha_desact == null?'':Fechas.fechaCortaAbt(datos.calif_fecha_desact)}}</th>
+                                    <th class="nowrap OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                         <div class="custom-switch">
                                             <input type="checkbox" class="custom-control-input"
                                                 id="idEstado_{{datos.calif_id}}"
@@ -267,7 +267,7 @@
                                                 for="idEstado_{{datos.calif_id}}"></label>
                                         </div>
                                     </th>
-                                    <th>
+                                    <th class="nowrap col-accionesCalificador">
                                         <div class="btn-group" role="group">
                                             <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Calificador">
                                                 <i class="fa-regular fa-eye"></i></button>

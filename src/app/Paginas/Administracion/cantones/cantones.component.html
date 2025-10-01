@@ -262,27 +262,27 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaCanton.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-cantones-wrap" *ngIf="ListaCanton.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th>Provincia</th>
-                                        <th>Codigo</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThNombre">Nombre</th>
+                                        <th class="wrap">Provincia</th>
+                                        <th class="wrap">Codigo</th>
+                                        <th class="nowrap OcultarMax450px">Actualización</th>
+                                        <th class="nowrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesCantones">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.cant_nombre}}</th>
-                                        <th>{{datos.pro_nombre}}</th>
-                                        <th class="OcultarMax450px">{{datos.cant_codigo}}</th>
-                                        <th class="OcultarMax450px">{{datos.cant_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.cant_fecha_mod)}}
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.cant_nombre}}</th>
+                                        <th class="wrap">{{datos.pro_nombre}}</th>
+                                        <th class="wrap">{{datos.cant_codigo}}</th>
+                                        <th class="nowrap OcultarMax450px">{{datos.cant_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.cant_fecha_mod)}}
                                         </th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="ContenidoCentrado nowrap" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.cant_id}}"
@@ -292,17 +292,19 @@
                                                     for="idEstado_{{datos.cant_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesCantones">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Cantón">
-                                                    <i class="fa-regular fa-eye"></i></button>
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
                                                     (click)="CargarElemento(datos,2)" ngbTooltip="Editar Cantón">
-                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
                                                     (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Cantón">
-                                                    <i class="bi bi-trash"></i></button>
-
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </th>
 

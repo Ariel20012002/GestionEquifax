@@ -1,1 +1,50 @@
 @import "src/app/Estilos/Modal.css";
+
+/* Wrapper con scroll */
+.tabla-cantones-wrap{
+width: 100%;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+/* Fuerza scroll si el viewport es menor */
+.tabla-cantones-wrap > table{
+min-width: 1200px;     /* sube/baja 1100–1400 según columnas */
+width: 100%;
+table-layout: auto;
+}
+
+.nowrap{ white-space:nowrap; }
+.wrap{ white-space:normal; word-break:break-word; }
+
+/* Por defecto, columnas estrechas sin salto */
+.tabla-cantones-wrap .table th,
+.tabla-cantones-wrap .table td{
+vertical-align: middle;
+white-space: nowrap;
+}
+
+/* Solo estas pueden partir línea */
+.tabla-cantones-wrap .wrap{
+white-space: normal;
+word-break: break-word;
+}
+
+/* Columna Acciones compacta, sin wrap */
+.col-accionesCantones{
+    min-width: 64px;
+    width: 64px;
+    text-align: center;
+}
+.col-accionesCantones .btn-group{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: .35rem;
+}
+
+/* Si tienes un .btn-group global con wrap, aquí lo anulamos */
+.tabla-cantones-wrap .col-accionesCantones .btn-group{
+  flex-wrap: nowrap !important;
+}

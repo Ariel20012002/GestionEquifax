@@ -252,28 +252,28 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaMenu.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-menus-wrap" *ngIf="ListaMenu.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion">Descripcion</th>
-                                        <th>Url</th>
-                                        <th>Icono</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThDescripcion">Descripcion</th>
+                                        <th class="wrap">Url</th>
+                                        <th class="nowrap">Icono</th>
+                                        <th class="wrap OcultarMax450px">Ingreso</th>
+                                        <th class="wrap OcultarMax450px">Actualización</th>
+                                        <th class="wrap OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesMenus">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.men_descripcion}}</th>
-                                        <th>{{datos.men_url}}</th>
-                                        <th class="ContenidoCentrado"><i class="{{datos.men_icono}}"></i></th>
-                                        <th class="OcultarMax450px">{{datos.men_fecha_in==null?'':Fechas.fechaCortaAbt(datos.men_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.men_fecha_up==null?'':Fechas.fechaCortaAbt(datos.men_fecha_up)}}</th> 
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.men_descripcion}}</th>
+                                        <th class="wrap">{{datos.men_url}}</th>
+                                        <th class="nowrap ContenidoCentrado"><i class="{{datos.men_icono}}"></i></th>
+                                        <th class="wrap OcultarMax450px">{{datos.men_fecha_in==null?'':Fechas.fechaCortaAbt(datos.men_fecha_in)}}</th>
+                                        <th class="wrap OcultarMax450px">{{datos.men_fecha_up==null?'':Fechas.fechaCortaAbt(datos.men_fecha_up)}}</th> 
+                                        <th class="wrap OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.men_id}}"
@@ -283,7 +283,7 @@
                                                     for="idEstado_{{datos.men_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesMenus">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Menú">
                                                     <i class="fa-regular fa-eye"></i></button>

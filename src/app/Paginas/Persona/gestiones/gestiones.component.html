@@ -961,8 +961,7 @@
                                                                                         class="btnEditar small"
                                                                                         (click)="CargarElementoAgregarTelefonos(datos);"
                                                                                         ngbTooltip="Editar Teléfono">
-                                                                                        <i
-                                                                                            class="bi bi-pencil-fill"></i>
+                                                                                        <i class="bi bi-pencil-fill"></i>
                                                                                     </button>
 
                                                                                 </small>
@@ -1473,7 +1472,7 @@
                                                                                                 <Section>
                                                                                                     <div class="error-message"
                                                                                                         *ngIf="GestionLlamadaForms.get('gest_tipo_gestion_id')?.hasError('required') 
-                                                                                                    && GestionLlamadaForms.get('gest_tipo_gestion_id')?.touched">
+                                                                                                        && GestionLlamadaForms.get('gest_tipo_gestion_id')?.touched">
                                                                                                         <span
                                                                                                             style="color: brown;">*Campo
                                                                                                             obligatorio.</span>
@@ -1714,7 +1713,7 @@
                                                                                                 <Section>
                                                                                                     <div class="error-message"
                                                                                                         *ngIf="GestionLlamadaForms.get('gest_llam_correos')?.hasError('required') 
-                                                                                                    && GestionLlamadaForms.get('gest_llam_correos')?.touched">
+                                                                                                        && GestionLlamadaForms.get('gest_llam_correos')?.touched">
                                                                                                         <span
                                                                                                             style="color: brown;">*Este
                                                                                                             campo es
@@ -2115,7 +2114,8 @@
                                                     Anterior</button>
 
                                                 <button
-                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
+                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos
+                                                    || ContadorDatos == RangoDatos"
                                                     (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNextUser(1):BtnNextUser()"
                                                     type="button" class="BtnNextPrevious ml-2 " aria-label=""
                                                     style="display: inline-block;">Siguiente <i

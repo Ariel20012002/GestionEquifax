@@ -272,59 +272,59 @@
     <div class="card-body" style="background-color: var(--color-formulario-secundario);"
       *ngIf="!loading; else loadingOrError">
       <div class="table-responsive-md tabla-gestionXEstado-wrap">
-  <table class="table table-bordered"
-         *ngIf="ListaGestionXEstados.length != 0 && banderaSinGestion==='N'">
-    <thead>
-      <tr>
-        <th class="nowrap" style="width:10px">#</th>
-        <th class="nowrap col-accionesGXE">Acciones</th>
-        <th class="nowrap" id="ThRUC">RUC</th>
-        <th class="wrap"   id="ThCLIENTE">CLIENTE</th>
-        <th class="wrap"   id="ThAC">ACTIVIDAD COMERCIAL</th>
-        <th class="nowrap">NÚMERO CONTACTADO / UG</th>
-        <th class="nowrap">Gestor</th>
-        <th class="nowrap">Servicio</th>
-        <th class="nowrap">Última Gestión</th>
-      </tr>
-    </thead>
+        <table class="table table-bordered"
+            *ngIf="ListaGestionXEstados.length != 0 && banderaSinGestion==='N'">
+          <thead>
+            <tr>
+              <th class="nowrap" style="width:10px">#</th>
+              <th class="nowrap col-accionesGXE">Acciones</th>
+              <th class="nowrap" id="ThRUC">RUC</th>
+              <th class="wrap"   id="ThCLIENTE">CLIENTE</th>
+              <th class="wrap"   id="ThAC">ACTIVIDAD COMERCIAL</th>
+              <th class="nowrap">NÚMERO CONTACTADO / UG</th>
+              <th class="nowrap">Gestor</th>
+              <th class="nowrap">Servicio</th>
+              <th class="nowrap">Última Gestión</th>
+            </tr>
+          </thead>
 
-    <tbody>
-      <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-        <td class="nowrap">{{ InicioPaginacion + i + 1 }}</td>
+          <tbody>
+            <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
+              <td class="nowrap">{{ InicioPaginacion + i + 1 }}</td>
 
-        <td class="nowrap col-accionesGXE">
-          <div class="btn-group" role="group">
-            <button type="button" class="btnGestionar2 btn-icon"
-                    ngbTooltip="Gestionar"
-                    (click)="onGestionar(datos, $event)">
-              <i class="fa-solid fa-people-carry-box"></i>
-            </button>
-          </div>
-        </td>
+              <td class="nowrap col-accionesGXE">
+                <div class="btn-group" role="group">
+                  <button type="button" class="btnGestionar2 btn-icon"
+                      ngbTooltip="Gestionar"
+                      (click)="onGestionar(datos, $event)">
+                    <i class="fa-solid fa-people-carry-box"></i>
+                  </button>
+                </div>
+              </td>
 
-        <td class="nowrap" (click)="clickRuc(datos.Gestion.Persona.per_identificacion, $event)"
-            style="cursor:pointer;">
-          {{ datos.Gestion.Persona.per_identificacion }}
-        </td>
+              <td class="nowrap" (click)="clickRuc(datos.Gestion.Persona.per_identificacion, $event)"
+                  style="cursor:pointer;">
+                {{ datos.Gestion.Persona.per_identificacion }}
+              </td>
 
-        <td class="wrap">
-          {{ datos.Gestion.gest_nombrecomercial === '' 
-              ? datos.Gestion.Persona.per_nombrecompleto 
-              : datos.Gestion.gest_nombrecomercial }}
-        </td>
+              <td class="wrap">
+                {{ datos.Gestion.gest_nombrecomercial === '' 
+                    ? datos.Gestion.Persona.per_nombrecompleto 
+                    : datos.Gestion.gest_nombrecomercial }}
+              </td>
 
-        <td class="wrap">{{ datos.Gestion.gest_actividadeconomica }}</td>
-        <td class="nowrap">{{ datos.Gestion.gest_llam_contactos }}</td>
-        <td class="nowrap">{{ datos.Asignado }}</td>
-        <td class="nowrap">{{ datos.Servicio }}</td>
-        <td class="nowrap">
-          {{ datos.Gestion.Persona.per_fecha_ultima_gest 
-              ? fechas.fechaCortaAbt(datos.Gestion.Persona.per_fecha_ultima_gest) : '' }}
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+              <td class="wrap">{{ datos.Gestion.gest_actividadeconomica }}</td>
+              <td class="nowrap">{{ datos.Gestion.gest_llam_contactos }}</td>
+              <td class="nowrap">{{ datos.Asignado }}</td>
+              <td class="nowrap">{{ datos.Servicio }}</td>
+              <td class="nowrap">
+                {{ datos.Gestion.Persona.per_fecha_ultima_gest 
+                    ? fechas.fechaCortaAbt(datos.Gestion.Persona.per_fecha_ultima_gest) : '' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="table-responsive-md tabla-sinGestion-wrap">
         <table class="table table-bordered" *ngIf="ListaGestionar.length != 0 && banderaSinGestion==='S'">

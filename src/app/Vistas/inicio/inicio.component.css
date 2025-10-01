@@ -174,9 +174,9 @@ td { position: relative; z-index: 1; }
 }
 
 
-/* Si antes pusimos algo global como `.btn-group{ flex-wrap: wrap; }`,
-   déjalo pero añade esta excepción arriba para Acciones.
-   O elimina el global y usa wrap solo donde lo necesites. */
+  /* Si antes pusimos algo global como `.btn-group{ flex-wrap: wrap; }`,
+  déjalo pero añade esta excepción arriba para Acciones.
+  O elimina el global y usa wrap solo donde lo necesites. */
 
 .tabla-sinGestion-wrap{
   width: 100%;
@@ -230,29 +230,29 @@ td { position: relative; z-index: 1; }
 }
 /* Wrapper con scroll */
 .tabla-gestionXEstado-wrap{
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+width: 100%;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
 }
 
 /* Fuerza scroll si el viewport es menor */
 .tabla-gestionXEstado-wrap > table{
-  min-width: 1200px;     /* sube/baja 1100–1400 según columnas */
-  width: 100%;
-  table-layout: auto;
+min-width: 1200px;     /* sube/baja 1100–1400 según columnas */
+width: 100%;
+table-layout: auto;
 }
 
 /* Por defecto, columnas estrechas sin salto */
 .tabla-gestionXEstado-wrap .table th,
 .tabla-gestionXEstado-wrap .table td{
-  vertical-align: middle;
-  white-space: nowrap;
+vertical-align: middle;
+white-space: nowrap;
 }
 
 /* Solo estas pueden partir línea */
 .tabla-gestionXEstado-wrap .wrap{
-  white-space: normal;
-  word-break: break-word;
+white-space: normal;
+word-break: break-word;
 }
 
 /* Columna Acciones compacta, sin wrap */

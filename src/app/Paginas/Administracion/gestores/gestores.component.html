@@ -68,7 +68,7 @@
 
                             <div class="btn-group float-right" role="group">
                                 <input
-                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' ||itemBusqueda.value === 'Descripción Incompleta')"
+                                    *ngIf="itemBusqueda.value !== '' && (itemBusqueda.value === 'Descripción' || itemBusqueda.value === 'Descripción Incompleta')"
                                     id="txtValorBusqueda" style="width: 80%;" [formControl]="txtBusqueda"
                                     (keydown.enter)="FiltrarElemento()" (keyup)="ConvertirMayusculas()"
                                     class="form-control ml-2" type="text" placeholder="Buscar" autofocus>
@@ -367,29 +367,30 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaGestores.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-gestores-wrap" 
+                                *ngIf="ListaGestores.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th id="ThApellido">Apellido</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th class="OcultarMax450px" *ngIf="PaginaActual.Menu_Act.men_lectura != 0">
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThNombre">Nombre</th>
+                                        <th class="nowrap" id="ThApellido">Apellido</th>
+                                        <th class="wrap OcultarMax450px">Ingreso</th>
+                                        <th class="wrap OcultarMax450px">Actualización</th>
+                                        <th class="wrap OcultarMax450px" *ngIf="PaginaActual.Menu_Act.men_lectura != 0">
                                             Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="wrap col-accionesGestores">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.ges_nombres}}</th>
-                                        <th>{{datos.ges_apellidos}}</th>
-                                        <th class="OcultarMax450px">{{datos.ges_fecha_in == null
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.ges_nombres}}</th>
+                                        <th class="nowrap">{{datos.ges_apellidos}}</th>
+                                        <th class="wrap OcultarMax450px">{{datos.ges_fecha_in == null
                                             ?'':Fechas.fechaCortaAbt(datos.ges_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.ges_fecha_up == null
+                                        <th class="wrap OcultarMax450px">{{datos.ges_fecha_up == null
                                             ?'':Fechas.fechaCortaAbt(datos.ges_fecha_up)}}</th>
-                                        <th class="OcultarMax450px ContenidoCentrado"
+                                        <th class="wrap OcultarMax450px ContenidoCentrado"
                                             *ngIf="PaginaActual.Menu_Act.men_lectura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
@@ -400,7 +401,7 @@
                                                     for="idEstado_{{datos.ges_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesGestores">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Gestor">
                                                     <i class="fa-regular fa-eye"></i></button>

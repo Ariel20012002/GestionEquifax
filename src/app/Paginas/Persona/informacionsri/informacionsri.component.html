@@ -465,27 +465,28 @@
                                 </div>
                             </div>
 
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaInformacionSRI.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-infosri-wrap" 
+                                *ngIf="ListaInformacionSRI.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThIdentificacion0">Identificacion</th>
-                                        <th id="ThRazonSocial0">Razon Social</th>
-                                        <th id="ThNombreComercial0">Nombre Comercial</th>
-                                        <th id="TThRepresentanteLegal0">Representante Legal</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThIdentificacion0">Identificacion</th>
+                                        <th class="wrap" id="ThRazonSocial0">Razon Social</th>
+                                        <th class="wrap" id="ThNombreComercial0">Nombre Comercial</th>
+                                        <th class="wrap" id="TThRepresentanteLegal0">Representante Legal</th>
                                         <!-- <th class="OcultarMax450px">Actualización</th> -->
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="nowrap col-accionesInfoSRI">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.infosri_nombrecomercial}}</th>
-                                        <th>{{datos.infosri_nombrereplegal}}</th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.per_identificacion}}</th>
+                                        <th class="wrap">{{datos.per_nombrecompleto}}</th>
+                                        <th class="wrap">{{datos.infosri_nombrecomercial}}</th>
+                                        <th class="wrap">{{datos.infosri_nombrereplegal}}</th>
+                                        <th class="wrap OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.infosri_id}}"
@@ -495,16 +496,19 @@
                                                     for="idEstado_{{datos.infosri_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="nowrap col-accionesInfoSRI">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)">
-                                                    <i class="fa-regular fa-eye"></i></button>
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
                                                     (click)="CargarElemento(datos,2)">
-                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
                                                     (click)="EliminarElemento(datos)">
-                                                    <i class="bi bi-trash"></i></button>
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </th>
                                     </tr>
