@@ -291,29 +291,30 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListRoles.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-rolestadoseg-wrap" 
+                                *ngIf="ListRoles.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThF0">Rol</th>
-                                        <th id="ThF1">Observación</th>
-                                        <th>F. Ingresado</th>
-                                        <th>F. Actualizado</th>
-                                        <th class="OcultarMax450px" *ngIf="PaginaActual.Menu_Act.men_lectura != 0">
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThF0">Rol</th>
+                                        <th class="wrap" id="ThF1">Observación</th>
+                                        <th class="wrap">F. Ingresado</th>
+                                        <th class="wrap">F. Actualizado</th>
+                                        <th class="wrap" *ngIf="PaginaActual.Menu_Act.men_lectura != 0">
                                             Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="wrap col-accionesRolEstadoSeg">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.rol_descripcion}}</th>
-                                        <th>{{datos.rol_observacion}}</th>
-                                        <th>{{datos.rol_fecha_in == null?'':Fechas.fechaCortaAbt(datos.rol_fecha_in)}}
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.rol_descripcion}}</th>
+                                        <th class="wrap">{{datos.rol_observacion}}</th>
+                                        <th class="wrap">{{datos.rol_fecha_in == null?'':Fechas.fechaCortaAbt(datos.rol_fecha_in)}}
                                         </th>
-                                        <th>{{datos.rol_fecha_up == null?'':Fechas.fechaCortaAbt(datos.rol_fecha_up)}}
+                                        <th class="wrap">{{datos.rol_fecha_up == null?'':Fechas.fechaCortaAbt(datos.rol_fecha_up)}}
                                         </th>
-                                        <th class="OcultarMax450px ContenidoCentrado"
+                                        <th class="wrap ContenidoCentrado"
                                             *ngIf="PaginaActual.Menu_Act.men_lectura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
@@ -324,7 +325,7 @@
                                                     for="idEstado_{{datos.rol_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesRolEstadoSeg">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Registro">
                                                     <i class="fa-regular fa-eye"></i>

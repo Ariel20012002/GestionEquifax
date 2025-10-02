@@ -486,28 +486,28 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaUsuarios.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-usuarios-wrap" *ngIf="ListaUsuarios.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion0">Usuario</th>
-                                        <th id="ThDescripcion1">Gestor</th>
-                                        <th>Rol</th>
-                                        <th class="OcultarMax450px">Sesión</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThDescripcion0">Usuario</th>
+                                        <th class="wrap" id="ThDescripcion1">Gestor</th>
+                                        <th class="wrap">Rol</th>
+                                        <th class="wrap">Sesión</th>
+                                        <th class="wrap">Ingreso</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesTipoTelefono">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.usr_usuario}}</th>
-                                        <th>{{datos.ges_nombres+' '+datos.ges_apellidos}}</th>
-                                        <th>{{datos.rol_descripcion}}</th>
-                                        <th class="OcultarMax450px">{{datos.usr_estasesion==='1'?'Si':'No'}}</th>
-                                        <th class="OcultarMax450px">{{datos.usr_fecha_in == null?'':Fechas.fechaCortaAbt(datos.usr_fecha_in)}}</th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.usr_usuario}}</th>
+                                        <th class="wrap">{{datos.ges_nombres+' '+datos.ges_apellidos}}</th>
+                                        <th class="wrap">{{datos.rol_descripcion}}</th>
+                                        <th class="wrap">{{datos.usr_estasesion==='1'?'Si':'No'}}</th>
+                                        <th class="wrap">{{datos.usr_fecha_in == null?'':Fechas.fechaCortaAbt(datos.usr_fecha_in)}}</th>
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.usr_id}}"
@@ -517,7 +517,7 @@
                                                     for="idEstado_{{datos.usr_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th  class="wrap col-accionesUsuarios">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Usuario">
                                                     <i class="fa-regular fa-eye"></i></button>

@@ -10,8 +10,9 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Scores"><i
-                                        class="fa-solid fa-house"></i></button>
+                                <button class="btnHome" (click)="ListarElementos(1)" ngbTooltip="Listar Scores">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
 
                             </div>
                             <div class="btn-group float-right" role="group">
@@ -245,28 +246,28 @@
                                 </div>
                             </div>
 
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaScore.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-score-wrap" *ngIf="ListaScore.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThScore">Score</th>
-                                        <th id="ThCalificador">Calificador</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThScore">Score</th>
+                                        <th class="wrap" id="ThCalificador">Calificador</th>
+                                        <th class="wrap">Ingreso</th>
+                                        <th class="wrap">Actualización</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesScore">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.sco_score}}</th>
-                                        <th>{{datos.calif_calificacion}}</th>
-                                        <th class="OcultarMax450px">{{datos.sco_fecha_in==null?'':Fechas.fechaCortaAbt(datos.sco_fecha_in)}}
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.sco_score}}</th>
+                                        <th class="wrap">{{datos.calif_calificacion}}</th>
+                                        <th class="wrap">{{datos.sco_fecha_in==null?'':Fechas.fechaCortaAbt(datos.sco_fecha_in)}}
                                         </th>
-                                        <th class="OcultarMax450px">{{datos.sco_fecha_up==null?'':Fechas.fechaCortaAbt(datos.sco_fecha_up)}}
+                                        <th class="wrap">{{datos.sco_fecha_up==null?'':Fechas.fechaCortaAbt(datos.sco_fecha_up)}}
                                         </th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.sco_id}}"
@@ -276,7 +277,7 @@
                                                     for="idEstado_{{datos.sco_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesScore">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Score">
                                                     <i class="fa-regular fa-eye"></i>

@@ -274,27 +274,27 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaServicio.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-servicio-wrap" *ngIf="ListaServicio.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th>Tipo</th>
-                                        <th>Descripcion</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThNombre">Nombre</th>
+                                        <th class="wrap">Tipo</th>
+                                        <th class="wrap">Descripcion</th>
+                                        <th class="wrap">Actualización</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesServicio">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.serv_nombre}}</th>
-                                        <th>{{datos.tippserv_nombre}}</th>
-                                        <th class="OcultarMax450px">{{datos.serv_descripcion}}</th>
-                                        <th class="OcultarMax450px">{{datos.serv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.serv_fecha_mod)}}
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.serv_nombre}}</th>
+                                        <th class="wrap">{{datos.tippserv_nombre}}</th>
+                                        <th class="wrap">{{datos.serv_descripcion}}</th>
+                                        <th class="wrap">{{datos.serv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.serv_fecha_mod)}}
                                         </th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.serv_id}}"
@@ -304,17 +304,19 @@
                                                     for="idEstado_{{datos.serv_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesServicio">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Servicio">
-                                                    <i class="fa-regular fa-eye"></i></button>
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
                                                     (click)="CargarElemento(datos,2)" ngbTooltip="Editar Servicio">
-                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
                                                     (click)="EliminarElemento(datos)" ngbTooltip="Eliminar Servicio">
-                                                    <i class="bi bi-trash"></i></button>
-
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </th>
 

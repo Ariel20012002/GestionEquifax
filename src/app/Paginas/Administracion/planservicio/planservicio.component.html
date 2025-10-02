@@ -305,10 +305,10 @@
                                 <thead>
                                     <tr>
                                         <th class="nowrap" style="width: 10px">#</th>
-                                        <th class="nowrap" id="ThNombre">Nombre</th>
+                                        <th class="wrap" id="ThNombre">Nombre</th>
                                         <th class="nowrap" id="ThTipo">Tipo de Servicio</th>
-                                        <th class="nowrap" id="ThServicio">Servicio</th>
-                                        <th class="nowrap" id="ThProducto">Producto</th>
+                                        <th class="wrap" id="ThServicio">Servicio</th>
+                                        <th class="wrap" id="ThProducto">Producto</th>
                                         <th class="nowrap">Precio</th>
                                         <th class="nowrap">Actualización</th>
                                         <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
@@ -318,10 +318,10 @@
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
-                                        <th class="nowrap">{{datos.planserv_nombre}}</th>
+                                        <th class="wrap">{{datos.planserv_nombre}}</th>
                                         <th class="nowrap">{{datos.tippserv_nombre}}</th>
-                                        <th class="nowrap">{{datos.serv_nombre}}</th>
-                                        <th class="nowrap">{{datos.prodserv_nombre}}</th>
+                                        <th class="wrap">{{datos.serv_nombre}}</th>
+                                        <th class="wrap">{{datos.prodserv_nombre}}</th>
                                         <th class="nowrap">{{datos.planserv_precio_fijo}}</th>
                                         <th class="nowrap">{{datos.planserv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.planserv_fecha_mod)}}
                                         </th>

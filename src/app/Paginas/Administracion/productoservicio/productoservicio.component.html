@@ -256,7 +256,7 @@
                                 <thead>
                                     <tr>
                                         <th class="nowrap" style="width: 10px">#</th>
-                                        <th class="nowrap" id="ThNombre">Nombre</th>
+                                        <th class="wrap" id="ThNombre">Nombre</th>
                                         <th class="nowrap" id="ThTipo">Tipo de Servicio</th>
                                         <th class="nowrap" id="ThServicio">Servicio</th>
                                         <th class="nowrap">Actualización</th>
@@ -267,7 +267,7 @@
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
-                                        <th class="nowrap">{{datos.prodserv_nombre}}</th>
+                                        <th class="wrap">{{datos.prodserv_nombre}}</th>
                                         <th class="nowrap">{{datos.tippserv_nombre}}</th>
                                         <th class="nowrap">{{datos.serv_nombre}}</th>
                                         <th class="nowrap">{{datos.prodserv_fecha_mod==null?'':Fechas.fechaCortaAbt(datos.prodserv_fecha_mod)}}

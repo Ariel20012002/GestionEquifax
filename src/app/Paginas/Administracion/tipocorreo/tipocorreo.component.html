@@ -220,29 +220,29 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md"
+                            <table class="table table-bordered table-responsive-md tabla-tipocorreo-wrap"
                                 *ngIf="ListaTipoCorreo.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThDescripcion">Descripcion</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th class="OcultarMax450px">Activación</th>
-                                        <th class="OcultarMax450px">Desactivación</th>
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th *ngIf="LecturaEscritura != 0">Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThDescripcion">Descripcion</th>
+                                        <th class="wrap">Ingreso</th>
+                                        <th class="wrap">Actualización</th>
+                                        <th class="wrap">Activación</th>
+                                        <th class="wrap">Desactivación</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap col-accionesTipoCorreo" *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.corr_tip_descripcion}}</th>
-                                        <th class="OcultarMax450px">{{datos.corr_tip_fecha_in == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.corr_tip_fecha_up == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_up)}}</th>
-                                        <th class="OcultarMax450px">{{datos.corr_tip_fecha_act == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_act)}}</th>
-                                        <th class="OcultarMax450px">{{datos.corr_tip_fecha_desact == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_desact)}}</th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.corr_tip_descripcion}}</th>
+                                        <th class="wrap">{{datos.corr_tip_fecha_in == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_in)}}</th>
+                                        <th class="wrap">{{datos.corr_tip_fecha_up == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_up)}}</th>
+                                        <th class="wrap">{{datos.corr_tip_fecha_act == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_act)}}</th>
+                                        <th class="wrap">{{datos.corr_tip_fecha_desact == null?'':Fechas.fechaCortaAbt(datos.corr_tip_fecha_desact)}}</th>
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.corr_tip_id}}"
@@ -252,7 +252,7 @@
                                                     for="idEstado_{{datos.corr_tip_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesTipoCorreo">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Tipo de Correo">
                                                     <i class="fa-regular fa-eye"></i>
