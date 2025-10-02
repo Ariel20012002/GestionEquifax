@@ -470,23 +470,23 @@
                                 <thead>
                                     <tr>
                                         <th class="nowrap" style="width: 10px">#</th>
-                                        <th class="nowrap" id="ThIdentificacion0">Identificacion</th>
+                                        <th class="wrap" id="ThIdentificacion0">Identificacion</th>
                                         <th class="wrap" id="ThRazonSocial0">Razon Social</th>
                                         <th class="wrap" id="ThNombreComercial0">Nombre Comercial</th>
                                         <th class="wrap" id="TThRepresentanteLegal0">Representante Legal</th>
                                         <!-- <th class="OcultarMax450px">Actualización</th> -->
-                                        <th class="nowrap OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th class="nowrap col-accionesInfoSRI">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
                                         <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
-                                        <th class="nowrap">{{datos.per_identificacion}}</th>
+                                        <th class="wrap">{{datos.per_identificacion}}</th>
                                         <th class="wrap">{{datos.per_nombrecompleto}}</th>
                                         <th class="wrap">{{datos.infosri_nombrecomercial}}</th>
                                         <th class="wrap">{{datos.infosri_nombrereplegal}}</th>
-                                        <th class="wrap OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.infosri_id}}"

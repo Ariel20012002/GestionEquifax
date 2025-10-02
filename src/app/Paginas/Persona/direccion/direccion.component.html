@@ -148,7 +148,7 @@
 
                             <!-- MOSTRAR CEDULA Y NOMBRE -->
                             <div class="card-body" style="background-color: var(--color-formulario-secundario);"
-                            *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
+                                *ngIf="TituloFormulario != 'Agregar' && TituloFormulario != 'Editar'">
                                 <form [formGroup]="PersonaConsultaForms">
                                     <div class="row">
                                         <div class="col-lg-4 col-12">
@@ -475,28 +475,28 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaDirecciones.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-direccion-wrap" *ngIf="ListaDirecciones.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThIdentificacion0">Identificacion</th>
-                                        <th id="ThDescripcion0">Nombres</th>
-                                        <th id="ThDireccion0">Direccion</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThIdentificacion0">Identificacion</th>
+                                        <th class="wrap" id="ThDescripcion0">Nombres</th>
+                                        <th class="wrap" id="ThDireccion0">Direccion</th>
+                                        <th class="wrap OcultarMax450px">Ingreso</th>
                                         <!-- <th class="OcultarMax450px">Actualización</th> -->
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="nowrap col-accionesDireccion">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.dir_completa}}</th>
-                                        <th class="OcultarMax450px">{{datos.dir_fecha_in==null?'':Fechas.fechaCortaAbt(datos.dir_fecha_in)}}</th>
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.per_identificacion}}</th>
+                                        <th class="wrap">{{datos.per_nombrecompleto}}</th>
+                                        <th class="wrap">{{datos.dir_completa}}</th>
+                                        <th class="wrap OcultarMax450px">{{datos.dir_fecha_in==null?'':Fechas.fechaCortaAbt(datos.dir_fecha_in)}}</th>
                                         <!-- <th class="OcultarMax450px">{{Fechas.fechaCorta(datos.dir_fecha_up)}}</th> -->
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.dir_id}}"
@@ -506,7 +506,7 @@
                                                     for="idEstado_{{datos.dir_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="nowrap col-accionesDireccion">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)" ngbTooltip="Ver Dirección">
                                                     <i class="fa-regular fa-eye"></i>

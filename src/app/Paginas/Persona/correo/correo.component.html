@@ -312,12 +312,10 @@
                                         <th class="nowrap" style="width: 10px">#</th>
                                         <th class="nowrap" id="ThIdentificacion">Identificacion</th>
                                         <th class="wrap" id="ThNombre">Nombre</th>
-                                        <th class="nowrap" id="ThTipo">Tipo</th>
                                         <th class="wrap" id="ThCorreo">Correo</th>
-                                        <th class="wrap" id="ThDescripcion">Descripcion</th>
                                         <th class="nowrap OcultarMax450px">Ingreso</th>
                                         <th class="nowrap OcultarMax450px">Actualización</th>
-                                        <th class="nowrap OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
                                         <th class="nowrap col-accionesCorreo" *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
                                 </thead>
@@ -326,12 +324,10 @@
                                         <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
                                         <th class="nowrap">{{datos.per_identificacion}}</th>
                                         <th class="wrap">{{datos.per_nombrecompleto}}</th>
-                                        <th class="nowrap">{{datos.corr_tip_descripcion}}</th>
                                         <th class="wrap">{{datos.cor_mail}}</th>
-                                        <th class="wrap">{{datos.cor_descripcion}}</th>
                                         <th class="nowrap OcultarMax450px">{{datos.cor_fecha_in == null?'':Fechas.fechaCortaAbt(datos.cor_fecha_in)}}</th>
                                         <th class="nowrap OcultarMax450px">{{datos.cor_fecha_mod == null?'':Fechas.fechaCortaAbt(datos.cor_fecha_mod)}}</th>
-                                        <th class="nowrap OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.cor_id}}"

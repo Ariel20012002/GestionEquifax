@@ -379,25 +379,25 @@
                                 *ngIf=" ListaPersona.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThIdentificacion">Identificacion</th>
-                                        <th id="ThNombre">Nombre</th>
-                                        <th id="ThFechaNacimiento">Fecha Nacimiento</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Actualización</th>
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th *ngIf="LecturaEscritura != 0">Acciones</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="wrap" id="ThIdentificacion">Identificacion</th>
+                                        <th class="wrap" id="ThNombre">Nombre</th>
+                                        <th class="wrap" id="ThFechaNacimiento">Fecha Nacimiento</th>
+                                        <th class="nowrap OcultarMax450px">Ingreso</th>
+                                        <th class="nowrap OcultarMax450px">Actualización</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="nowrap col-accionesPersonas" *ngIf="LecturaEscritura != 0">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.per_fechanacimiento == null?'':Fechas.fechaCortaAbt(datos. per_fechanacimiento)}}</th>
-                                        <th class="OcultarMax450px">{{datos.per_fecha_in == null?'':Fechas.fechaCortaAbt(datos. per_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.per_fecha_mod == null?'':Fechas.fechaCortaAbt(datos. per_fecha_mod)}}</th>
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="wrap">{{datos.per_identificacion}}</th>
+                                        <th class="wrap">{{datos.per_nombrecompleto}}</th>
+                                        <th class="wrap">{{datos.per_fechanacimiento == null?'':Fechas.fechaCortaAbt(datos. per_fechanacimiento)}}</th>
+                                        <th class="nowrap OcultarMax450px">{{datos.per_fecha_in == null?'':Fechas.fechaCortaAbt(datos. per_fecha_in)}}</th>
+                                        <th class="nowrap OcultarMax450px">{{datos.per_fecha_mod == null?'':Fechas.fechaCortaAbt(datos. per_fecha_mod)}}</th>
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.per_id}}"
@@ -407,7 +407,7 @@
                                                     for="idEstado_{{datos. per_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="nowrap col-accionesPersonas">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)">
                                                     <i class="fa-regular fa-eye"></i></button>

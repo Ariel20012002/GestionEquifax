@@ -343,30 +343,28 @@
                                     </div>
                                 </div>
                             </div>
-                            <table class="table table-bordered table-responsive-md" *ngIf="ListaTelefonos.length != 0">
+                            <table class="table table-bordered table-responsive-md tabla-telefonos-wrap" *ngIf="ListaTelefonos.length != 0">
                                 <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th id="ThIdentificacion0">Identificacion</th>
-                                        <th id="ThNombres0">Nombres</th>
-                                        <th id="ThTelefono0">Telefono</th>
-                                        <th class="OcultarMax450px">Ingreso</th>
-                                        <th class="OcultarMax450px">Detalle Estado</th>
+                                        <th class="nowrap" style="width: 10px">#</th>
+                                        <th class="nowrap" id="ThIdentificacion0">Identificacion</th>
+                                        <th class="wrap" id="ThNombres0">Nombres</th>
+                                        <th class="wrap" id="ThTelefono0">Telefono</th>
+                                        <th class="wrap OcultarMax450px">Ingreso</th>
                                         <!-- <th class="OcultarMax450px">Actualización</th> -->
-                                        <th class="OcultarMax450px" *ngIf="LecturaEscritura != 0">Estado</th>
-                                        <th>Acciones</th>
+                                        <th class="wrap" *ngIf="LecturaEscritura != 0">Estado</th>
+                                        <th class="nowrap col-accionesTelefonos">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index">
-                                        <th>{{InicioPaginacion + i + 1}}</th>
-                                        <th>{{datos.per_identificacion}}</th>
-                                        <th>{{datos.per_nombrecompleto}}</th>
-                                        <th>{{datos.telf_numero}}</th>
-                                        <th class="OcultarMax450px">{{datos.telf_fecha_in==null?'':Fechas.fechaCortaAbt(datos.telf_fecha_in)}}</th>
-                                        <th class="OcultarMax450px">{{datos.telf_estado}}</th>
+                                        <th class="nowrap">{{InicioPaginacion + i + 1}}</th>
+                                        <th class="nowrap">{{datos.per_identificacion}}</th>
+                                        <th class="wrap">{{datos.per_nombrecompleto}}</th>
+                                        <th class="wrap">{{datos.telf_numero}}</th>
+                                        <th class="wrap OcultarMax450px">{{datos.telf_fecha_in==null?'':Fechas.fechaCortaAbt(datos.telf_fecha_in)}}</th>
                                         <!-- <th class="OcultarMax450px">{{Fechas.fechaCorta(datos.tel_fecha_up)}}</th> -->
-                                        <th class="OcultarMax450px ContenidoCentrado" *ngIf="LecturaEscritura != 0">
+                                        <th class="wrap ContenidoCentrado" *ngIf="LecturaEscritura != 0">
                                             <div class="custom-switch">
                                                 <input type="checkbox" class="custom-control-input"
                                                     id="idEstado_{{datos.telf_id}}"
@@ -376,17 +374,19 @@
                                                     for="idEstado_{{datos.telf_id}}"></label>
                                             </div>
                                         </th>
-                                        <th>
+                                        <th class="wrap col-accionesTelefonos">
                                             <div class="btn-group" role="group">
                                                 <button class="btnVer" (click)="CargarElemento(datos,3)">
-                                                    <i class="fa-regular fa-eye"></i></button>
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEditar"
                                                     (click)="CargarElemento(datos,2)">
-                                                    <i class="bi bi-pencil-fill"></i></button>
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </button>
                                                 <button *ngIf="LecturaEscritura != 0" class="ml-2 btnEliminar"
                                                     (click)="EliminarElemento(datos)">
-                                                    <i class="bi bi-trash"></i></button>
-
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </th>
 
