@@ -500,7 +500,7 @@ export class ContratoComponent implements OnInit {
     calif_id: new FormControl(0, Validators.required),
     //sco_id: new FormControl(0, Validators.required),
     prodserv_id: new FormControl(0, Validators.required),
-    planserv_id: new FormControl<number|null>(null, Validators.required),
+    planserv_id: new FormControl<number|null>(null),
     cont_actividadcomercial: new FormControl(''),
     cont_formapago: new FormControl('', Validators.required),
     cont_gestorquegenera: new FormControl(0, Validators.required),
@@ -618,7 +618,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_direccion')?.enable();
       this.ContratoForms.get('serv_id')?.enable();
       this.ContratoForms.get('prodserv_id')?.enable();
-      this.ContratoForms.get('planserv_id')?.enable();
+      //this.ContratoForms.get('planserv_id')?.enable();
       this.ContratoForms.get('calif_id')?.enable();
       //this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
@@ -650,7 +650,7 @@ export class ContratoComponent implements OnInit {
       this.ContratoForms.get('cont_referido')?.enable();
       this.ContratoForms.get('serv_id')?.enable();
       this.ContratoForms.get('prodserv_id')?.enable();
-      this.ContratoForms.get('planserv_id')?.enable();
+      //this.ContratoForms.get('planserv_id')?.enable();
       this.ContratoForms.get('calif_id')?.enable();
       //this.ContratoForms.get('sco_id')?.enable();
       this.ContratoForms.get('cont_actividadcomercial')?.enable();
@@ -716,7 +716,7 @@ export class ContratoComponent implements OnInit {
     datos.tplea_id = Number(datos.tplea_id);
     datos.serv_id = Number(datos.serv_id);
     datos.prodserv_id = Number(datos.prodserv_id);
-    datos.planserv_id = Number(datos.planserv_id);
+    //datos.planserv_id = Number(datos.planserv_id);
     datos.calif_id = Number(datos.calif_id);
     //datos.sco_id = Number(datos.sco_id);
     datos.cont_gestorquegenera = Number(datos.cont_gestorquegenera);
@@ -816,7 +816,7 @@ export class ContratoComponent implements OnInit {
       cont_direccion: datos.cont_direccion,
       serv_id: datos.serv_id,
       prodserv_id: datos.prodserv_id,
-      planserv_id: datos.planserv_id ?? null,
+      //planserv_id: datos.planserv_id ?? null,
       calif_id: datos.calif_id,
       //sco_id: datos.sco_id,
       cont_formapago: datos.cont_formapago,
@@ -866,7 +866,7 @@ export class ContratoComponent implements OnInit {
       cont_direccion: datos.cont_direccion,
       serv_id: datos.serv_id,
       prodserv_id: datos.prodserv_id,
-      planserv_id: datos.planserv_id ?? null,
+      //planserv_id: datos.planserv_id ?? null,
       calif_id: datos.calif_id,
       //sco_id: datos.sco_id,
       cont_formapago: datos.cont_formapago,
@@ -999,7 +999,7 @@ export class ContratoComponent implements OnInit {
                 calif_id: datos.gestion.calif_id,
                 //sco_id: datos.gestion.sco_id,
                 prodserv_id: datos.gestion.prodserv_id,
-                planserv_id: datos.gestion.planserv_id ?? null,
+                //planserv_id: datos.gestion.planserv_id ?? null,
                 cont_ruc: datos.persona.per_identificacion,
                 cont_tipo_plan: datos.gestion.gest_tipoplan ?? '',
                 cont_precio: datos.gestion.gest_precio_tarifa,
@@ -1088,7 +1088,7 @@ export class ContratoComponent implements OnInit {
                 calif_id: datos.contrato.calif_id,
                 //sco_id: datos.contrato.sco_id,
                 prodserv_id: datos.contrato.prodserv_id,
-                planserv_id: datos.contrato.planserv_id ?? null,
+                //planserv_id: datos.contrato.planserv_id ?? null,
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',
@@ -1177,7 +1177,7 @@ export class ContratoComponent implements OnInit {
                 calif_id: datos.contrato.calif_id,
                 //sco_id: datos.contrato.sco_id,
                 prodserv_id: datos.contrato.prodserv_id,
-                planserv_id: datos.contrato.planserv_id ?? null,
+                //planserv_id: datos.contrato.planserv_id ?? null,
                 cont_ruc: datos.persona.per_identificacion,
                 cont_razonsocial: datos.persona.per_nombrecompleto,
                 cont_actividadcomercial: datos.ruc?.infosri_actividadeconomica ?? '',

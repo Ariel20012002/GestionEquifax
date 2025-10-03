@@ -440,7 +440,6 @@ export interface Producto_ServicioI {
 
 export interface Plan_ServicioI {
   planserv_id: number;
-  prodserv_id: number;
   planserv_nombre: string;
   planserv_descripcion: string;
   planserv_precio_fijo: string;

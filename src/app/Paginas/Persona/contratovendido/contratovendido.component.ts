@@ -34,7 +34,7 @@ export class ContratovendidoComponent implements OnInit {
   Servicio: ResultadoServicioI[] = this.permisos.servicio;
   MenuAcceso: ResultadoMenuI[] = this.permisos.menu;
   PaginaActual: ResultadoMenuI = this.MenuAcceso.find((elemento) => {
-    return elemento.men_url === 'contratovendido';
+    return elemento.men_url === 'contrato-vendido';
   }) as ResultadoMenuI;
   Rol: string = this.Usuario.ges_rol;
   ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
