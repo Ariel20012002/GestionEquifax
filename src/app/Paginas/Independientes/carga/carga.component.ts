@@ -930,6 +930,7 @@ export class CargaComponent implements OnInit {
     const expresionRegular = /^(?:[0-9]+)$|^VACIO$|^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return expresionRegular.test(valorLimpio);
   }
+  
   /***************************************************************************** */
   todoCorrecto(param: any): string {
     const valores = Object.values(param);
