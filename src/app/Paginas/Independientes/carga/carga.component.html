@@ -29,32 +29,10 @@
                     </div>
 
                     <!-- Seleccionar archivo -->
-                    <div class="col-xl-2 col-lg-2 col-md-2 col-sm-3 col-6">
+                    <div class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-7">
                         <label class="form-label"><strong>Seleccionar</strong></label>
                         <input [disabled]="itemFiles.invalid" id="SubirArchivos" type="file" #filePicker
                             class="form-control form-control-sm" (change)="LeerArchivo($event)" accept=".xlsx">
-                    </div>
-
-                    <!-- Seleccionar archivo -->
-                    <div class="col-xl-1 col-lg-1 col-md-2 col-sm-2 col-6">
-                        <label class="form-label"><strong>Hoja</strong></label>
-                        <select class="form-select" [formControl]="hojaFile" (ngModelChange)="this.cargarInf()">
-                            <option value="" disabled selected>
-                                Seleccione ...
-                            </option>
-                            <option *ngFor="let s of indicesDeHojas" [value]="s">
-                                {{s}}
-                            </option>
-                        </select>
-                    </div>
-
-                    <!-- Botón Descargar -->
-                    <div class="col-auto d-flex align-items-end">
-                        <button type="button" class="btnCancelar btn-sm" (click)="clearFileInput(filePicker)"
-                            data-bs-toggle="tooltip" data-bs-placement="top" title="Limpiar"><i
-                                class="bi bi-x-circle"></i>
-                                Limpiar
-                        </button>
                     </div>
                     
                     <div class="col-xl-1 col-lg-1 col-md-2 col-sm-3 col-6" *ngIf="banderaCartera">
@@ -83,25 +61,7 @@
                             <p>{{ countRows.value === '' ? '-' : countRows.value }}</p>
                         </div>
                     </div>
-                    <div class="col-xl-1 col-lg-1 col-md-2 col-sm-2 col-6">
-                        <label class="form-label"><strong>Filtro</strong></label>
-                        <select class="form-select" [formControl]="filtroMensaje" (ngModelChange)="seleccionFiltro()">
-                            <option value="" disabled selected>
-                                Seleccione ...
-                            </option>
-                            <option *ngFor="let s of listaFiltros" [value]="s">
-                                {{s}}
-                            </option>
-                            <option *ngIf="TipoElemento.length == 0" disabled>Cargando ...</option>
-                        </select>
-                    </div>
-                    
-                    <div class="col-auto d-flex align-items-end">
-                        <button class="btnCancelar btn-sm" (click)="limpiarFiltro()" data-bs-toggle="tooltip"
-                            data-bs-placement="top" title="Limpiar Filtro">
-                            <i class="bi bi-eraser me-1"></i> Limpiar
-                        </button>
-                    </div>
+ 
                     <div class="col-xl-1 col-lg-1 col-md-2 col-sm-2 col-6" *ngIf="banderaMenajeError">
                         <label class="form-label"><strong>Errores:</strong></label>
                         <span title="Cantidad de meses sin gestión"><strong> {{ListaErroresXRow.length}}</strong></span>
@@ -164,18 +124,6 @@
 
                         </div>
                     </div>
-                    <div class="col-xl-2 col-lg-2 col-md-3 col-sm-3 col-4">
-                        <div class="form-group">
-                            <span title="Cantidad de meses sin gestión"><strong></strong></span>
-                            <button [disabled]="isButtonDisabled()" class="btnAceptar" (click)="procesarDatos()"
-                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                title="Procesar los datos del Documento">
-                                <i class="bi bi-zoom-in"></i>
-                                Verificar
-                            </button>
-
-                        </div>
-                    </div>
                     <div class="col-xl-2 col-lg-2 col-md-3 col-sm-3 col-4" *ngIf="banderaGuardar">
                         <div class="form-group">
                             <span title="Cantidad de meses sin gestión"><strong></strong></span>
@@ -219,6 +167,65 @@
                         </div>
                     </div>
 
+                </div>
+
+                <div class="row g-2 align-items-end">
+                    <!-- Seleccionar archivo -->
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-sm-3 col-7">
+                        <label class="form-label"><strong>Hoja</strong></label>
+                        <select class="form-select" [formControl]="hojaFile" (ngModelChange)="this.cargarInf()">
+                            <option value="" disabled selected>
+                                Seleccione ...
+                            </option>
+                            <option *ngFor="let s of indicesDeHojas" [value]="s">
+                                {{s}}
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Botón Descargar -->
+                    <div class="col-auto d-flex align-items-end">
+                        <button type="button" class="btnCancelar btn-sm" (click)="clearFileInput(filePicker)"
+                            data-bs-toggle="tooltip" data-bs-placement="top" title="Limpiar"><i
+                                class="bi bi-x-circle"></i>
+                                Limpiar
+                        </button>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-sm-3 col-7">
+                        <label class="form-label"><strong>Filtro</strong></label>
+                        <select class="form-select" [formControl]="filtroMensaje" (ngModelChange)="seleccionFiltro()">
+                            <option value="" disabled selected>
+                                Seleccione ...
+                            </option>
+                            <option *ngFor="let s of listaFiltros" [value]="s">
+                                {{s}}
+                            </option>
+                            <option *ngIf="TipoElemento.length == 0" disabled>Cargando ...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-auto d-flex align-items-end">
+                        <button class="btnCancelar btn-sm" (click)="limpiarFiltro()" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="Limpiar Filtro">
+                            <i class="bi bi-eraser me-1"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+                <br>
+                <div class="row g-2 align-items-end">
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-sm-3 col-4">
+                        <div class="form-group">
+                            <span title="Cantidad de meses sin gestión"><strong></strong></span>
+                            <button [disabled]="isButtonDisabled()" class="btnAceptar" (click)="procesarDatos()"
+                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                title="Procesar los datos del Documento">
+                                <i class="bi bi-zoom-in"></i>
+                                Verificar
+                            </button>
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
