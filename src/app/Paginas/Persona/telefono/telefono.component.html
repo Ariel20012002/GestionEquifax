@@ -10,8 +10,9 @@
                     <section class="horizontal-center" *ngIf="TituloFormulario == ''">
                         <div class="card-header" style="background-color: var(--color-formulario-primario);">
                             <div class="btn-group" role="group">
-                                <button class="btnHome" (click)="ListarElementos(1)"><i
-                                        class="fa-solid fa-house"></i></button>
+                                <button class="btnHome" (click)="ListarElementos(1)">
+                                    <i class="fa-solid fa-house"></i>
+                                </button>
 
                             </div>
                             <div class="btn-group float-right" role="group">
@@ -435,14 +436,18 @@
                                                     class="BtnNextPrevious" aria-label=""
                                                     style="display: inline-block;"><i
                                                         class="bi bi-arrow-left-circle"></i>
-                                                    Anterior</button>
+                                                    Anterior
+                                                </button>
 
                                                 <button
-                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos||ContadorDatos == RangoDatos"
-                                                    (click)="(InicioPaginacion + RangoPaginacion) == ContadorDatos?BtnNext(0,1):BtnNext(0)"
+                                                    *ngIf="(InicioPaginacion + RangoPaginacion) < ContadorDatos
+                                                    ||ContadorDatos == RangoDatos"
+                                                    (click)="(InicioPaginacion + RangoPaginacion) 
+                                                    == ContadorDatos?BtnNext(0,1):BtnNext(0)"
                                                     type="button" class="BtnNextPrevious ml-2 " aria-label=""
-                                                    style="display: inline-block;">Siguiente <i
-                                                        class="bi bi-arrow-right-circle"></i></button>
+                                                    style="display: inline-block;">Siguiente 
+                                                    <i class="bi bi-arrow-right-circle"></i>
+                                                </button>
                                             </small>
 
                                         </div>
@@ -456,7 +461,6 @@
                 </div>
             </div>
         </section>
-
 
         <router-outlet></router-outlet>
     </div>

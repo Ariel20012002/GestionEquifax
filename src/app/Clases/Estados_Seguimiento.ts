@@ -8,13 +8,13 @@ import { ApiService } from '../service/api.service';
   providedIn: 'root',
 })
 export class Estados_Seguimiento {
-    constructor(
-        private api: ApiService,
-        private alerta: Alertas,
-        public fechas: Fechas
-    ) {}
+  constructor(
+    private api: ApiService,
+    private alerta: Alertas,
+    public fechas: Fechas
+  ) {}
 
-    ListarElementos(fraccion: number, rango: number) {
+  ListarElementos(fraccion: number, rango: number) {
     return this.api.GetEstado_SeguimientoFracionadoTodos(fraccion, rango).pipe(
       map((tracks) => {
         let exito = tracks['exito'];
