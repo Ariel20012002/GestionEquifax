@@ -2612,7 +2612,7 @@ export class ContratoComponent implements OnInit {
             const email = this.contratoRecuperado.cont_correos ?? '-';
             //const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
             const tipoPlan = this.contratoRecuperado.cont_tipo_plan ?? '-';
-            const plan = this.contratoRecuperado.planserv_nombre + '' + 
+            const plan = this.contratoRecuperado.productoNombre + ' # de consultas ' + 
             this.contratoRecuperado.cont_consultas + ' al mes $' 
             + this.contratoRecuperado.cont_precio + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
             const formaPago = this.contratoRecuperado.formaPago ?? '-';
