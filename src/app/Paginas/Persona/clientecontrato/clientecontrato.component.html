@@ -270,10 +270,6 @@
                             <div class="card-footer" style="background-color: var(--color-formulario-terciario);">
                                 <div class="row Centrar ">
                                     <small>
-                                        <!-- <button class="btnAceptar"
-                                            [disabled]="ClienteCForms.invalid||banderaControldeCC===true"
-                                            *ngIf="TituloFormulario != 'Visualizar'" id="btnAgregar"
-                                            (click)="ActDesControles(1);GuardarObjeto(ClienteCForms.value);ActDesControles(0)">Guardar</button> -->
                                         <button class="btnAceptar" *ngIf="TituloFormulario != 'Visualizar'"
                                             id="btnAgregar"
                                             (click)="ActDesControles(1);GuardarObjeto(ClienteCForms.value);ActDesControles(0)">Guardar</button>
@@ -346,7 +342,10 @@
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let datos of DatosCargaMasiva; let i = index"
-                                        [ngClass]="{'fila-verde': esGenerado(datos.ests_descripcion) && esHoy(datos.clicon_fecha_in),'fila-roja': esGenerado(datos.ests_descripcion) && !esHoy(datos.clicon_fecha_in) }">
+                                        [ngClass]="{'fila-verde': esGenerado(datos.ests_descripcion) 
+                                        && esHoy(datos.clicon_fecha_in),'fila-roja': 
+                                        esGenerado(datos.ests_descripcion) 
+                                        && !esHoy(datos.clicon_fecha_in) }">
                                         <td>{{InicioPaginacion + i + 1}}</td>
                                         <td>{{datos.NombreGestor}}</td>
                                         <td class="OcultarMax450px">{{datos.clicon_fecha_in ==
@@ -507,12 +506,12 @@
 
                                 <!-- Importante: el accept dinámico -->
                                 <input #fileInput
-                                        type="file"
-                                        [attr.accept]="acceptForSeleccion"
-                                        (change)="LeerArchivos($event)"
-                                        multiple
-                                        class="form-control"
-                                        style="width: 600px;" />
+                                    type="file"
+                                    [attr.accept]="acceptForSeleccion"
+                                    (change)="LeerArchivos($event)"
+                                    multiple
+                                    class="form-control"
+                                    style="width: 600px;" />
                                 <button type="button" class="btnAceptar" (click)="subirArchivos()" ngbTooltip="Subir Archivos">
                                     <i class="bi bi-upload"></i>
                                 </button>
@@ -734,7 +733,7 @@
                             </Section>
                         </div>
                         <div class="col-md-4">
-                            <label><small>* </small>Observación</label>
+                            <label><small>*</small>Observación</label>
                             <!-- <input type="text" class="form-control" formControlName="cab_doc_observacion" style="width: 400px;"/> -->
                             <textarea type="text" class="form-control" id="cab_doc_observacion"
                                 style="width: 600px;" placeholder=""
@@ -1074,8 +1073,15 @@
 
                                 <div class="row mb-2">
                                     <div class="col-sm-6">
-                                        <strong>Forma de Pago:</strong> <span class="text-muted"> {{
-                                            contrato.cont_formapago == 1 ? 'EFECTIVO' : contrato.cont_formapago == 2 ? 'TARJETA DE CREDITO' : contrato.cont_formapago == 3 ? 'TARJETA DE DEBITO' : contrato.cont_formapago == 4 ? 'TRANS. BANCARIA' : contrato.cont_formapago == 5 ? 'CHEQUE' : contrato.cont_formapago == 6 ? 'PAGO EN LINEA' : 'OTRO' }}</span><br />
+                                        <strong>Forma de Pago:</strong> 
+                                        <span class="text-muted"> {{
+                                            contrato.cont_formapago == 1 ? 'EFECTIVO' : 
+                                            contrato.cont_formapago == 2 ? 'TARJETA DE CREDITO' : 
+                                            contrato.cont_formapago == 3 ? 'TARJETA DE DEBITO' : 
+                                            contrato.cont_formapago == 4 ? 'TRANS. BANCARIA' : 
+                                            contrato.cont_formapago == 5 ? 'CHEQUE' : 
+                                            contrato.cont_formapago == 6 ? 'PAGO EN LINEA' : 'OTRO' }}
+                                        </span><br />
                                         <strong>Gestor que genero el contrato:</strong> <span
                                             class="text-muted"> {{
                                             contrato.gestorquegenera }}</span><br />

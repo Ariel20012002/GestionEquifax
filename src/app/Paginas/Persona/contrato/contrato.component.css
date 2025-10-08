@@ -45,7 +45,7 @@
 }
 
 .input[type=text]:focus {
-    border: 3px solid #555;
+  border: 3px solid #555;
 }
 
 .obs { font-size: 14px; line-height: 1.4; }

@@ -85,8 +85,9 @@ constructor(
   
   objeto = new Encriptacion();
 
-   url: string = 'https://localhost/api/';
-//url: string = 'http://192.168.0.82:8086/api/'; //Vale desde la base el david
+  url: string = 'https://localhost/api/';
+  //url: string = "http://192.168.0.82:8089/api/";
+  //url: string = 'http://192.168.0.82:8086/api/'; //Vale desde la base el david
   //url: string = 'http://192.168.0.83:9082/api/';
   //http:192.168.0.82:8086:http:192.168.0.82:9086
 
@@ -4164,6 +4165,24 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
           );
         }
 
+        throw error;
+      })
+    );
+  }
+
+  GetContratoFiltrarContratoXEstadoSegRecUnico(codigo: string, tipo: number): Observable<ResponseI> {
+    let direccion = this.url + 'Cliente_Contrato/FiltrarContratoUXEstadoSeg' + codigo + ',' + tipo;
+    return this.http.get<any>(direccion).pipe(
+      map((data) => {
+        return JSON.parse(this.objeto.decrypt(data['valor']));
+      }),
+      catchError((error) => {
+        if ([undefined].indexOf(error.status) !== -1) {
+          this.alerta.ErrorAlRecuperarElementosError(
+            'Encriptar-ES8',
+            'Error al desencriptar los datos'
+          );
+        }
         throw error;
       })
     );

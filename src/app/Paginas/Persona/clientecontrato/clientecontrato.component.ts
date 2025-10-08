@@ -434,6 +434,10 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   valorPasar: number = 0;
+  valorText: string;
+  tipoNum: number = 1;
+  contratoRecuperadoSeg: any;
+
   GuardarObjeto(datos: any) {
     datos.ests_id = Number(datos.ests_id);
     datos.clicon_entrega_documentos_coordinador = datos.clicon_entrega_documentos_coordinador.toString();
@@ -477,13 +481,13 @@ export class ClientecontratoComponent implements OnInit {
           map((tracks) => {
             const exito = tracks['exito'];
             if (exito == 1) {
+              const id = tracks['data'];
               this.getBuscarES(this.ClienteCForms.get('ests_id')?.value.toString(), 1)
                 .subscribe((res) => {
                   this.estadoSeguimiento = res['data'];
                   if
                     (
                     this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
-                    || this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN'
                     || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
                     || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
                     || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'
@@ -493,6 +497,70 @@ export class ClientecontratoComponent implements OnInit {
                     this.ocultarEs = 'si';
                     this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
                     this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(Number(this.Usuario.ges_id));
+                  }
+                  if
+                    (
+                    this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN') {
+                    this.ocultarEs = 'si';
+
+                    this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
+                    this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(Number(this.Usuario.ges_id));
+                    
+                    this.api
+                      .GetContratoFiltrarContratoXEstadoSegRecUnico(
+                      id.toString(), this.tipoNum)
+                      .pipe(
+                        map((tracks) => {
+                          this.contratoRecuperadoSeg = tracks['data'];
+                          console.log(this.contratoRecuperadoSeg)
+                          if (this.contratoRecuperadoSeg.ests_descripcion === 'CORREGIR INFORMACIÓN') {            
+                            const calificacion = this.contratoRecuperadoSeg.calif_calificacion ?? '-';
+                            const ruc = this.contratoRecuperadoSeg.cont_ruc ?? '-';
+                            const razonSocial = this.contratoRecuperadoSeg.cont_razonsocial ?? '-';
+                            const representante = this.contratoRecuperadoSeg.infosri_nombrereplegal ?? '-';
+                            const cedulaRep = this.contratoRecuperadoSeg.infosri_cedulareplegal ?? '-';
+                            const actividad = this.contratoRecuperadoSeg.cont_actividadcomercial ?? '-';
+                            const contactos = this.contratoRecuperadoSeg.cont_contactos ?? '-';
+                            const email = this.contratoRecuperadoSeg.cont_correos ?? '-';
+                            //const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
+                            const tipoPlan = this.contratoRecuperadoSeg.cont_tipo_plan ?? '-';
+                            const plan = this.contratoRecuperadoSeg.productoNombre + ' # de consultas ' + 
+                            this.contratoRecuperadoSeg.cont_consultas + ' al mes $' 
+                            + this.contratoRecuperadoSeg.cont_precio + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
+                            const formaPago = this.contratoRecuperadoSeg.formaPago ?? '-';
+                            const lead = this.contratoRecuperadoSeg.lead ?? '-';
+                            const direccion = this.contratoRecuperadoSeg.cont_direccion ?? '-';
+
+                            const mensaje = `
+                              Buenos días, por favor ayúdeme generando un contrato:
+                              Experto con calificación: ${calificacion}
+                              RUC: ${ruc}
+                              Razón social: ${razonSocial}
+                              Representante legal: ${representante}
+                              Cédula rep. legal: ${cedulaRep}
+                              Actividad Comercial: ${actividad}
+                              Contactos: ${contactos}
+                              Email: ${email}
+                              Tipo de Plan: ${tipoPlan}
+                              Plan a contratar: ${plan}
+                              Forma de Pago: ${formaPago}
+                              Dirección: ${direccion}
+                              Lead: ${lead}
+                            `;
+                            
+                            this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
+                          } else {
+
+                          }
+
+                        }),
+                        catchError((error) => {
+                          this.loading = false;
+                          this.alerta.ErrorAlRecuperarElementos();
+                          throw new Error(error);
+                        })
+                      )
+                    .subscribe();
                   }
                   if (
                     this.estadoSeguimiento.ests_descripcion === 'GENERADO'
@@ -1333,15 +1401,25 @@ export class ClientecontratoComponent implements OnInit {
     const modalPreview = document.getElementById('ModalPreview');
 
     if (contid && ruc && perid && gesid) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v)
       this.router.navigate(['/inicio']);
     }
     else if (pnumerico && per && serv && gesidg && idgest) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v)
       this.router.navigate(['/inicio']);
     } else if (contid && gesidg) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v)
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (pnumerico && per && idges) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v)
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (modalPreview) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v)
       modalPreview.classList.remove('modal--show');
     }
     else {
@@ -1352,19 +1430,28 @@ export class ClientecontratoComponent implements OnInit {
   }
 
   cerrarModalesE() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
     let contid = this.route.snapshot.paramMap.get('contid');
-    let gesidg = this.route.snapshot.paramMap.get('gesidg'); 
-    let ruc = this.route.snapshot.paramMap.get('ruc');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
     let perid = this.route.snapshot.paramMap.get('perid');
     let gesid = this.route.snapshot.paramMap.get('gesid');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    let serv = this.route.snapshot.paramMap.get('serv');
 
     const modalPreview = document.getElementById('ModalEditarCabecera');
     if (contid && ruc && perid && gesid) {
       this.router.navigate(['/inicio']);
+    }
+    else if (pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate(['/inicio']);
     } else if (contid && gesidg) {
       this.router.navigate(['/contratos/contratosgenerados']);
-    }
-    else if (modalPreview) {
+    } else if (pnumerico && per && idges) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (modalPreview) {
       modalPreview.classList.remove('modal--show');
     }
     else {
@@ -1610,7 +1697,6 @@ export class ClientecontratoComponent implements OnInit {
           if
             (
             this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
-            || this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN'
             || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
             || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
             || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'
@@ -1620,6 +1706,66 @@ export class ClientecontratoComponent implements OnInit {
             this.ocultarEs = 'si';
             this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
             this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+          }
+          if(this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN') {
+            this.ocultarEs = 'si';
+            this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
+            this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+            this.api
+              .GetContratoFiltrarContratoXEstadoSegRecUnico(
+                this.ClienteCForms.get('cli_con_id')?.value.toString(), this.tipoNum)
+              .pipe(
+                map((tracks) => {
+                  this.contratoRecuperadoSeg = tracks['data'];
+                  console.log(this.contratoRecuperadoSeg)
+                  if (this.contratoRecuperadoSeg.ests_descripcion === 'CORREGIR INFORMACIÓN') {            
+                    const calificacion = this.contratoRecuperadoSeg.calif_calificacion ?? '-';
+                    const ruc = this.contratoRecuperadoSeg.cont_ruc ?? '-';
+                    const razonSocial = this.contratoRecuperadoSeg.cont_razonsocial ?? '-';
+                    const representante = this.contratoRecuperadoSeg.infosri_nombrereplegal ?? '-';
+                    const cedulaRep = this.contratoRecuperadoSeg.infosri_cedulareplegal ?? '-';
+                    const actividad = this.contratoRecuperadoSeg.cont_actividadcomercial ?? '-';
+                    const contactos = this.contratoRecuperadoSeg.cont_contactos ?? '-';
+                    const email = this.contratoRecuperadoSeg.cont_correos ?? '-';
+                    //const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
+                    const tipoPlan = this.contratoRecuperadoSeg.cont_tipo_plan ?? '-';
+                    const plan = this.contratoRecuperadoSeg.productoNombre + ' # de consultas ' + 
+                    this.contratoRecuperadoSeg.cont_consultas + ' al mes $' 
+                    + this.contratoRecuperadoSeg.cont_precio + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
+                    const formaPago = this.contratoRecuperadoSeg.formaPago ?? '-';
+                    const lead = this.contratoRecuperadoSeg.lead ?? '-';
+                    const direccion = this.contratoRecuperadoSeg.cont_direccion ?? '-';
+
+                    const mensaje = `
+                      Buenos días, por favor ayúdeme generando un contrato:
+                      Experto con calificación: ${calificacion}
+                      RUC: ${ruc}
+                      Razón social: ${razonSocial}
+                      Representante legal: ${representante}
+                      Cédula rep. legal: ${cedulaRep}
+                      Actividad Comercial: ${actividad}
+                      Contactos: ${contactos}
+                      Email: ${email}
+                      Tipo de Plan: ${tipoPlan}
+                      Plan a contratar: ${plan}
+                      Forma de Pago: ${formaPago}
+                      Dirección: ${direccion}
+                      Lead: ${lead}
+                    `;
+                    
+                    this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
+                  } else {
+
+                  }
+
+                }),
+                catchError((error) => {
+                  this.loading = false;
+                  this.alerta.ErrorAlRecuperarElementos();
+                  throw new Error(error);
+                })
+              )
+            .subscribe();
           }
           if (
             this.estadoSeguimiento.ests_descripcion === 'GENERADO'
@@ -1650,7 +1796,6 @@ export class ClientecontratoComponent implements OnInit {
           if
             (
             this.estadoSeguimiento.ests_descripcion === 'SIN GENERAR'
-            || this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN'
             || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS INCORRECTOS'
             || this.estadoSeguimiento.ests_descripcion === 'FALTA DOCUMENTOS'
             || this.estadoSeguimiento.ests_descripcion === 'DOCUMENTOS ENVIADOS'
@@ -1660,6 +1805,67 @@ export class ClientecontratoComponent implements OnInit {
             this.ocultarEs = 'si';
             this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
             this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+          }
+          if(this.estadoSeguimiento.ests_descripcion === 'CORREGIR INFORMACIÓN') {
+            this.ocultarEs = 'si';
+            this.CabeceraForms.get('cab_doc_tipoSelecionado')?.patchValue('NINGUNO');
+            this.CabeceraForms.get('cab_doc_gestorsubeid')?.patchValue(valor.ges_id_interactua);
+
+                        this.api
+              .GetContratoFiltrarContratoXEstadoSegRecUnico(
+                this.ClienteCForms.get('cli_con_id')?.value.toString(), this.tipoNum)
+              .pipe(
+                map((tracks) => {
+                  this.contratoRecuperadoSeg = tracks['data'];
+                  console.log(this.contratoRecuperadoSeg)
+                  if (this.contratoRecuperadoSeg.ests_descripcion === 'CORREGIR INFORMACIÓN') {            
+                    const calificacion = this.contratoRecuperadoSeg.calif_calificacion ?? '-';
+                    const ruc = this.contratoRecuperadoSeg.cont_ruc ?? '-';
+                    const razonSocial = this.contratoRecuperadoSeg.cont_razonsocial ?? '-';
+                    const representante = this.contratoRecuperadoSeg.infosri_nombrereplegal ?? '-';
+                    const cedulaRep = this.contratoRecuperadoSeg.infosri_cedulareplegal ?? '-';
+                    const actividad = this.contratoRecuperadoSeg.cont_actividadcomercial ?? '-';
+                    const contactos = this.contratoRecuperadoSeg.cont_contactos ?? '-';
+                    const email = this.contratoRecuperadoSeg.cont_correos ?? '-';
+                    //const tipoPlan = this.contratoRecuperado.planserv_descripcion ?? '-';
+                    const tipoPlan = this.contratoRecuperadoSeg.cont_tipo_plan ?? '-';
+                    const plan = this.contratoRecuperadoSeg.productoNombre + ' # de consultas ' + 
+                    this.contratoRecuperadoSeg.cont_consultas + ' al mes $' 
+                    + this.contratoRecuperadoSeg.cont_precio + ' + IVA' + ' EXCEPCIÓN DE ZONA APROBADA POR MIGUEL ARCOS';
+                    const formaPago = this.contratoRecuperadoSeg.formaPago ?? '-';
+                    const lead = this.contratoRecuperadoSeg.lead ?? '-';
+                    const direccion = this.contratoRecuperadoSeg.cont_direccion ?? '-';
+
+                    const mensaje = `
+                      Buenos días, por favor ayúdeme generando un contrato:
+                      Experto con calificación: ${calificacion}
+                      RUC: ${ruc}
+                      Razón social: ${razonSocial}
+                      Representante legal: ${representante}
+                      Cédula rep. legal: ${cedulaRep}
+                      Actividad Comercial: ${actividad}
+                      Contactos: ${contactos}
+                      Email: ${email}
+                      Tipo de Plan: ${tipoPlan}
+                      Plan a contratar: ${plan}
+                      Forma de Pago: ${formaPago}
+                      Direccion: ${direccion}
+                      Lead: ${lead}
+                    `;
+                    
+                    this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
+                  } else {
+
+                  }
+
+                }),
+                catchError((error) => {
+                  this.loading = false;
+                  this.alerta.ErrorAlRecuperarElementos();
+                  throw new Error(error);
+                })
+              )
+            .subscribe();
           }
           if (
             this.estadoSeguimiento.ests_descripcion === 'GENERADO'
