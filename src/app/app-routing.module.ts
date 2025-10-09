@@ -43,6 +43,8 @@ import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-esta
 import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
 import { ContratovendidoComponent } from './Paginas/Persona/contratovendido/contratovendido.component';
 import { CargaComponent } from './Paginas/Independientes/carga/carga.component';
+import { LeadsComponent } from './Paginas/Persona/leads/leads.component';
+import { BasedatosComponent } from './Paginas/Persona/basedatos/basedatos.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -58,6 +60,8 @@ const routes: Routes = [
   { path: 'gestores', component: GestoresComponent, canActivate: [TokenGuard] },
   { path: 'roles', component: RolesComponent, canActivate: [TokenGuard] },
   { path: 'servicio', component: ServicioComponent, canActivate: [TokenGuard] },
+  { path: 'leads', component: LeadsComponent, canActivate: [TokenGuard] },
+  { path: 'basedatos', component: BasedatosComponent, canActivate: [TokenGuard] },
   { path: 'usuarios', component: UsuariosComponent, canActivate: [TokenGuard] },
   { path: 'direccion', component: DireccionComponent, canActivate: [TokenGuard] },
   { path: 'estado', component: EstadoComponent, canActivate: [TokenGuard] },
