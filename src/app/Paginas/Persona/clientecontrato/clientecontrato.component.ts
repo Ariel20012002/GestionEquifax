@@ -545,8 +545,7 @@ Tipo de Plan: ${tipoPlan}
 Plan a contratar: ${plan}
 Forma de Pago: ${formaPago}
 Dirección: ${direccion}
-Lead: ${lead}`;
-                            
+Lead: ${lead}`;      
                             this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
                           } else {
 
@@ -1175,7 +1174,7 @@ Lead: ${lead}`;
         map((tracks) => {
           const exito = tracks['exito'];
           if (exito == 1) {
-            this.CerrarModales();
+            this.CerrarModalesGuardar();
             this.ListarElementos(1);
             this.CerrarAgregarEditarElemento();
             this.EncerarComponentes();
@@ -1426,6 +1425,77 @@ Lead: ${lead}`;
       this.TextoFiltro.patchValue('');
     }
     
+  }
+
+  CerrarModalesGuardar() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
+    let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    let perid = this.route.snapshot.paramMap.get('perid');
+    let gesid = this.route.snapshot.paramMap.get('gesid');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    let serv = this.route.snapshot.paramMap.get('serv');
+
+    if (this.CabeceraForms.invalid === true) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v);
+
+    } else {
+
+    }
+    const modalPreview = document.getElementById('ModalPreview');
+
+    if (contid && ruc && perid && gesid) {
+      this.router.navigate(['/inicio']);
+    }
+    else if (pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate(['/inicio']);
+    } else if (contid && gesidg) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (pnumerico && per && idges) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (modalPreview) {
+      modalPreview.classList.remove('modal--show');
+    }
+    else {
+      this.CerrarAgregarEditarElemento();
+      this.TextoFiltro.patchValue('');
+    }
+    
+  }
+
+  cerrarModalesEGuardar() {
+    let pnumerico = this.route.snapshot.paramMap.get('pnumerico');
+    let per = this.route.snapshot.paramMap.get('per');
+    let idges = this.route.snapshot.paramMap.get('idges');
+    let contid = this.route.snapshot.paramMap.get('contid');
+    let gesidg = this.route.snapshot.paramMap.get('gesidg');
+    let perid = this.route.snapshot.paramMap.get('perid');
+    let gesid = this.route.snapshot.paramMap.get('gesid');
+    let idgest = this.route.snapshot.paramMap.get('idgest');
+    let ruc = this.route.snapshot.paramMap.get('ruc');
+    let serv = this.route.snapshot.paramMap.get('serv');
+
+    const modalPreview = document.getElementById('ModalEditarCabecera');
+    if (contid && ruc && perid && gesid) {
+      this.router.navigate(['/inicio']);
+    }
+    else if (pnumerico && per && serv && gesidg && idgest) {
+      this.router.navigate(['/inicio']);
+    } else if (contid && gesidg) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (pnumerico && per && idges) {
+      this.router.navigate(['/contratos/contratosgenerados']);
+    } else if (modalPreview) {
+      modalPreview.classList.remove('modal--show');
+    }
+    else {
+      this.CerrarAgregarEditarElemento();
+      this.TextoFiltro.patchValue('');
+    }
   }
 
   cerrarModalesE() {
