@@ -335,40 +335,40 @@ export class ClientecontratoComponent implements OnInit {
 
   ActDesControles(num: number) {
     if (num === 0) { //inactivos
-      this.ClienteCForms.get('cli_con_id')?.disable()
-      this.ClienteCForms.get('cont_id')?.disable()
-      this.ClienteCForms.get('ests_id')?.disable()
-      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.disable()
-      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.disable()
-      this.ClienteCForms.get('ges_id_interactua')?.disable()
-      this.ClienteCForms.get('clicon_fecha_act')?.disable()
-      this.ClienteCForms.get('clicon_fecha_desact')?.disable()
-      this.ClienteCForms.get('clicon_fecha_in')?.disable()
-      this.ClienteCForms.get('clicon_fecha_mod')?.disable()
-      this.ClienteCForms.get('clicon_esactivo')?.disable()
+      this.ClienteCForms.get('cli_con_id')?.disable();
+      this.ClienteCForms.get('cont_id')?.disable();
+      this.ClienteCForms.get('ests_id')?.disable();
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.disable();
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.disable();
+      this.ClienteCForms.get('ges_id_interactua')?.disable();
+      this.ClienteCForms.get('clicon_fecha_act')?.disable();
+      this.ClienteCForms.get('clicon_fecha_desact')?.disable();
+      this.ClienteCForms.get('clicon_fecha_in')?.disable();
+      this.ClienteCForms.get('clicon_fecha_mod')?.disable();
+      this.ClienteCForms.get('clicon_esactivo')?.disable();
       this.CabeceraInfoForms.get('observacion')?.disable();
     }
     if (num === 1) { //activos
-      this.ClienteCForms.get('cli_con_id')?.enable()
-      this.ClienteCForms.get('cont_id')?.enable()
-      this.ClienteCForms.get('ests_id')?.enable()
-      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.enable()
-      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.enable()
-      this.ClienteCForms.get('ges_id_interactua')?.enable()
-      this.ClienteCForms.get('clicon_fecha_act')?.enable()
-      this.ClienteCForms.get('clicon_fecha_desact')?.enable()
-      this.ClienteCForms.get('clicon_fecha_in')?.enable()
-      this.ClienteCForms.get('clicon_fecha_mod')?.enable()
-      this.ClienteCForms.get('clicon_esactivo')?.enable()
+      this.ClienteCForms.get('cli_con_id')?.enable();
+      this.ClienteCForms.get('cont_id')?.enable();
+      this.ClienteCForms.get('ests_id')?.enable();
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.enable();
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.enable();
+      this.ClienteCForms.get('ges_id_interactua')?.enable();
+      this.ClienteCForms.get('clicon_fecha_act')?.enable();
+      this.ClienteCForms.get('clicon_fecha_desact')?.enable();
+      this.ClienteCForms.get('clicon_fecha_in')?.enable();
+      this.ClienteCForms.get('clicon_fecha_mod')?.enable();
+      this.ClienteCForms.get('clicon_esactivo')?.enable();
     }
     if (num === 2) { //edicion
-      this.ClienteCForms.get('cli_con_id')?.enable()
-      this.ClienteCForms.get('cont_id')?.enable()
-      this.ClienteCForms.get('ests_id')?.enable()
-      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.enable()
-      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.enable()
-      this.ClienteCForms.get('ges_id_interactua')?.enable()
-      this.ClienteCForms.get('clicon_esactivo')?.enable()
+      this.ClienteCForms.get('cli_con_id')?.enable();
+      this.ClienteCForms.get('cont_id')?.enable();
+      this.ClienteCForms.get('ests_id')?.enable();
+      this.ClienteCForms.get('clicon_entrega_documentos_gestor')?.enable();
+      this.ClienteCForms.get('clicon_entrega_documentos_coordinador')?.enable();
+      this.ClienteCForms.get('ges_id_interactua')?.enable();
+      this.ClienteCForms.get('clicon_esactivo')?.enable();
     }
   }
 

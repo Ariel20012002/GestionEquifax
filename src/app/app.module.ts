@@ -50,6 +50,8 @@ import { RolEstadoComponent } from './Paginas/Administracion/rol-estado/rol-esta
 import { RolEstadoSeguimientoComponent } from './Paginas/Administracion/rol-estado-seguimiento/rol-estado-seguimiento.component';
 import { CargaComponent } from './Paginas/Independientes/carga/carga.component';
 import { SafeHtmlPipe } from './Control/safe-html.pipe';
+import { LeadsComponent } from './Paginas/Persona/leads/leads.component';
+import { BasedatosComponent } from './Paginas/Persona/basedatos/basedatos.component';
 
 registerLocaleData(localeEs);
 @NgModule({
@@ -94,7 +96,9 @@ registerLocaleData(localeEs);
     RolEstadoComponent,
     RolEstadoSeguimientoComponent,
     CargaComponent,
-    SafeHtmlPipe
+    SafeHtmlPipe,
+    LeadsComponent,
+    BasedatosComponent
   ],
   imports: [
     BrowserModule,

@@ -20,6 +20,12 @@ tr.fila-roja > th {
   background: #fff;
 }
 
+.obs { font-size: 14px; line-height: 1.4; }
+.obs-title { text-align: center; margin: 0 0 .75rem; }
+.obs-row { display: flex; align-items: flex-start; margin: .15rem 0; }
+.obs-label { width: 240px; font-weight: 600; }
+.obs-value { flex: 1; text-align: justify; }
+
 /* Intro */
 .obs-intro {
   margin: 0 0 .75rem 0;
