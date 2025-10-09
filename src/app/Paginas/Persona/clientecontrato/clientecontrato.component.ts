@@ -532,21 +532,20 @@ export class ClientecontratoComponent implements OnInit {
                             const direccion = this.contratoRecuperadoSeg.cont_direccion ?? '-';
 
                             const mensaje = `
-                              Buenos días, por favor ayúdeme generando un contrato:
-                              Experto con calificación: ${calificacion}
-                              RUC: ${ruc}
-                              Razón social: ${razonSocial}
-                              Representante legal: ${representante}
-                              Cédula rep. legal: ${cedulaRep}
-                              Actividad Comercial: ${actividad}
-                              Contactos: ${contactos}
-                              Email: ${email}
-                              Tipo de Plan: ${tipoPlan}
-                              Plan a contratar: ${plan}
-                              Forma de Pago: ${formaPago}
-                              Dirección: ${direccion}
-                              Lead: ${lead}
-                            `;
+Buenos días, por favor ayúdeme generando un contrato:
+Experto con calificación: ${calificacion}
+RUC: ${ruc}
+Razón social: ${razonSocial}
+Representante legal: ${representante}
+Cédula rep. legal: ${cedulaRep}
+Actividad Comercial: ${actividad}
+Contactos: ${contactos}
+Email: ${email}
+Tipo de Plan: ${tipoPlan}
+Plan a contratar: ${plan}
+Forma de Pago: ${formaPago}
+Dirección: ${direccion}
+Lead: ${lead}`;
                             
                             this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
                           } else {
@@ -1393,7 +1392,7 @@ export class ClientecontratoComponent implements OnInit {
 
     if (this.CabeceraForms.invalid === true) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
-      this.buscarCCE(v)
+      this.buscarCCE(v);
 
     } else {
 
@@ -1402,24 +1401,24 @@ export class ClientecontratoComponent implements OnInit {
 
     if (contid && ruc && perid && gesid) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
-      this.buscarCCE(v)
+      this.buscarCCE(v);
       this.router.navigate(['/inicio']);
     }
     else if (pnumerico && per && serv && gesidg && idgest) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
-      this.buscarCCE(v)
+      this.buscarCCE(v);
       this.router.navigate(['/inicio']);
     } else if (contid && gesidg) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
-      this.buscarCCE(v)
+      this.buscarCCE(v);
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (pnumerico && per && idges) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
-      this.buscarCCE(v)
+      this.buscarCCE(v);
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (modalPreview) {
       const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
-      this.buscarCCE(v)
+      this.buscarCCE(v);
       modalPreview.classList.remove('modal--show');
     }
     else {
@@ -1443,15 +1442,25 @@ export class ClientecontratoComponent implements OnInit {
 
     const modalPreview = document.getElementById('ModalEditarCabecera');
     if (contid && ruc && perid && gesid) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v)
       this.router.navigate(['/inicio']);
     }
     else if (pnumerico && per && serv && gesidg && idgest) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v);
       this.router.navigate(['/inicio']);
     } else if (contid && gesidg) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v);
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (pnumerico && per && idges) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v);
       this.router.navigate(['/contratos/contratosgenerados']);
     } else if (modalPreview) {
+      const v = Number(this.CabeceraForms.get('cli_con_id')?.value);
+      this.buscarCCE(v);
       modalPreview.classList.remove('modal--show');
     }
     else {
