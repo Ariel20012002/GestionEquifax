@@ -580,8 +580,8 @@ Lead: ${lead}`;
                   setTimeout(() => {
                     this.AbrirModalAgregarEditar(1);
                   }, 0);
-                });
-
+                }
+              );
               // this.ListarElementos(1);
               // this.CerrarAgregarEditarElemento();
               // this.EncerarComponentes();
@@ -1589,7 +1589,8 @@ Lead: ${lead}`;
 
     // Fecha actual formateada
     const hoy = new Date();
-    const hoyFormateada = `${hoy.getDate().toString().padStart(2, '0')}-${meses[hoy.getMonth()]}-${hoy.getFullYear()}`;
+    const hoyFormateada = `${hoy.getDate().toString().padStart(2, '0')}
+    -${meses[hoy.getMonth()]}-${hoy.getFullYear()}`;
 
     return fechaFormateada === hoyFormateada;
   }
