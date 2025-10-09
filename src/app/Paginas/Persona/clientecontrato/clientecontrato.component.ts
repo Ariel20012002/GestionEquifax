@@ -1817,20 +1817,20 @@ Lead: ${lead}`;
                     const direccion = this.contratoRecuperadoSeg.cont_direccion ?? '-';
 
                     const mensaje = `
-                      Buenos días, por favor ayúdeme generando un contrato:
-                      Experto con calificación: ${calificacion}
-                      RUC: ${ruc}
-                      Razón social: ${razonSocial}
-                      Representante legal: ${representante}
-                      Cédula rep. legal: ${cedulaRep}
-                      Actividad Comercial: ${actividad}
-                      Contactos: ${contactos}
-                      Email: ${email}
-                      Tipo de Plan: ${tipoPlan}
-                      Plan a contratar: ${plan}
-                      Forma de Pago: ${formaPago}
-                      Dirección: ${direccion}
-                      Lead: ${lead}
+Buenos días, por favor ayúdeme generando un contrato:
+Experto con calificación: ${calificacion}
+RUC: ${ruc}
+Razón social: ${razonSocial}
+Representante legal: ${representante}
+Cédula rep. legal: ${cedulaRep}
+Actividad Comercial: ${actividad}
+Contactos: ${contactos}
+Email: ${email}
+Tipo de Plan: ${tipoPlan}
+Plan a contratar: ${plan}
+Forma de Pago: ${formaPago}
+Dirección: ${direccion}
+Lead: ${lead}
                     `;
                     
                     this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
@@ -1917,20 +1917,20 @@ Lead: ${lead}`;
                     const direccion = this.contratoRecuperadoSeg.cont_direccion ?? '-';
 
                     const mensaje = `
-                      Buenos días, por favor ayúdeme generando un contrato:
-                      Experto con calificación: ${calificacion}
-                      RUC: ${ruc}
-                      Razón social: ${razonSocial}
-                      Representante legal: ${representante}
-                      Cédula rep. legal: ${cedulaRep}
-                      Actividad Comercial: ${actividad}
-                      Contactos: ${contactos}
-                      Email: ${email}
-                      Tipo de Plan: ${tipoPlan}
-                      Plan a contratar: ${plan}
-                      Forma de Pago: ${formaPago}
-                      Direccion: ${direccion}
-                      Lead: ${lead}
+Buenos días, por favor ayúdeme generando un contrato:
+Experto con calificación: ${calificacion}
+RUC: ${ruc}
+Razón social: ${razonSocial}
+Representante legal: ${representante}
+Cédula rep. legal: ${cedulaRep}
+Actividad Comercial: ${actividad}
+Contactos: ${contactos}
+Email: ${email}
+Tipo de Plan: ${tipoPlan}
+Plan a contratar: ${plan}
+Forma de Pago: ${formaPago}
+Direccion: ${direccion}
+Lead: ${lead}
                     `;
                     
                     this.CabeceraForms.get('cab_doc_observacion')?.patchValue(mensaje);
