@@ -1,10 +1,691 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Injectable } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
+import { ResultadoGestorI, ResultadoMenuI, ResultadoPermisosI, ResultadoServicioI 
+} from 'src/app/Modelos/login.interface';
+import { ApiService } from 'src/app/service/api.service';
+import { Alertas } from 'src/app/Control/Alerts';
+import { Fechas } from 'src/app/Control/Fechas';
+import { PermisosAcceso } from 'src/app/Control/Permisos';
+import { catchError, map, timeout } from 'rxjs';
+import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { EstadoI, 
+  FiltroAsignacionesGestoresGestion, 
+  FiltroCompuesto, 
+  FiltroGestion, 
+  GestorI 
+} from 'src/app/Modelos/response.interface';
+import { Estados } from 'src/app/Clases/Estados';
+
+@Injectable({
+  providedIn: 'root',
+})
 
 @Component({
   selector: 'app-leads',
   templateUrl: './leads.component.html',
   styleUrl: './leads.component.css'
 })
-export class LeadsComponent {
 
+export class LeadsComponent implements OnInit {
+
+  constructor(
+    private api: ApiService,
+    private P_Acceso: PermisosAcceso,
+    private alerta: Alertas,
+    public fechas: Fechas,
+    private router: Router,
+    private cookeService: CookieService,
+    private route: ActivatedRoute,
+    private Estados: Estados
+  ) { }
+
+  permisos: ResultadoPermisosI = JSON.parse(localStorage.getItem('usuario')!);
+  Usuario: ResultadoGestorI = this.permisos.gestor;
+  Rol: string = this.Usuario.ges_rol;
+  MenuAcceso: ResultadoMenuI[] = this.permisos.menu;
+  PaginaActual: ResultadoMenuI = this.MenuAcceso.find((elemento) => {
+    return elemento.men_url === 'leads';
+  }) as ResultadoMenuI;
+  LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
+
+  valor: any[] = [];
+  ListaEstadosRecuperados: any[] = [];
+  DatosTemporalesBusquedaM: any[] = [];
+
+  ngOnInit(): void {
+    let id = this.route.snapshot.paramMap.get('id');
+    let val = this.route.snapshot.paramMap.get('val');
+
+    if (id == null && val == null) {
+      this.selectToday();
+    } else {
+      let select = {
+        IdServicio: id,
+        Servicio: val,
+      };
+    }
+
+    this.ListarEstado();
+    this.ServiciosGestor();
+    this.cargarEstadosXRol(this.Usuario.ges_rol);
+    this.llamarSinGestionar2();
+  }
+
+  cargarEstadosXRol(valor: string) {
+    this.api
+      .GetRolEstadosFracionadoFiltro(valor, 1)
+      .pipe(
+        map((tracks) => {
+          this.valor = tracks['data'][0].detalle;
+          this.ListadoEstados(this.valor);
+          this.GetFiltrarElemento(this.BuscarForms.value);
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  ListadoEstados(
+    detalle: Array<{ est_id: number; rol_estado_id?: number; rol_id?: number; rol_est_observacion?: string }> = []
+  ) {
+    // Limpia listas
+    this.ListaEstadosRecuperados = [];
+    this.DatosTemporalesBusquedaM = [];
+    this.Estados.ListarElementos(0, 0)
+      .pipe(
+        map((resp: any) => {
+          const datos: Array<{ est_id: number; est_descripcion?: string; ests_descripcion?: string }> =
+            Array.isArray(resp) ? resp : (resp?.data ?? []);
+
+          // Indices por ID (numéricos)
+          const idsDetalle = new Set<number>((detalle ?? []).map(d => Number(d.est_id)));
+          const detById = new Map<number, any>((detalle ?? []).map(d => [Number(d.est_id), d]));
+
+          // SOLO los estados cuyo est_id esté en 'detalle'
+          const base = datos.filter(d => idsDetalle.has(Number(d.est_id)));
+
+          // Mapea manteniendo la descripción del catálogo y los datos del detalle
+          this.ListaEstadosRecuperados = base.map(d => {
+            const id = Number(d.est_id);
+            const det = detById.get(id);
+            return {
+              est_id: id,
+              est_descripcion: d.est_descripcion ?? d.ests_descripcion ?? ''
+            };
+          });
+          // (si necesitas la copia temporal)
+          this.DatosTemporalesBusquedaM = this.ListaEstadosRecuperados.map(x => ({ ...x }));
+          return this.ListaEstadosRecuperados;
+        })
+      )
+    .subscribe();
+  }
+
+  ConstanteFraccion: number = Number(this.Usuario.usr_fraccion_datos);
+  RangoDatos: number = Number(this.Usuario.usr_rango_datos);
+  // LecturaEscritura: number = Number(this.PaginaActual.men_lectura);
+  // PaginaNombre: string = this.PaginaActual.men_descripcion;
+  loading: boolean = false;
+
+  /////////////////////////////////////// CONTROLES //////////////////////////////////////////////////
+  ServicioGestor: any[] = [];
+  TodasServicios: number[] = [];
+  Servicio: ResultadoServicioI[] = this.permisos.servicio;
+
+  FechaCalendario: any;
+  onDateSelection(date: NgbDateStruct) {
+    console.log('Selected date:', date);
+  }
+
+  selectToday() {
+    const today = new Date();
+    this.FechaCalendario = {
+      year: today.getFullYear(),
+      month: today.getMonth() + 1,
+      day: today.getDate(),
+    };
+  }
+
+  public generateDayWiseTimeSeries(baseval: any, count: any, yrange: any) {
+    var i = 0;
+    var series = [];
+    while (i < count) {
+      var y =
+        Math.floor(Math.random() * (yrange.max - yrange.min + 1)) + yrange.min;
+
+      series.push([baseval, y]);
+      baseval += 86400000;
+      i++;
+    }
+    return series;
+  }
+
+  /////////////////////////////////////// BARRA FILTROS //////////////////////////////////////////////////
+  BuscarForms = new FormGroup({
+    gestor: new FormControl('0', Validators.required),
+    estado: new FormControl('0', Validators.required),
+    servicio: new FormControl(0, Validators.required),
+    fecha_inicial: new FormControl('', Validators.required),
+    fecha_final: new FormControl('', Validators.required),
+    todas: new FormControl(false, Validators.required),
+  });
+
+  ResetBuscarForms() {
+    this.BuscarForms.reset({
+      gestor: '0',
+      estado: '0',
+      servicio: 0,
+      fecha_inicial: '',
+      fecha_final: '',
+      todas: false,
+    });
+    this.ListaGestionXEstados = [];
+    this.ListaGestion = [];
+    this.GetFiltrarElemento(this.BuscarForms.value);
+  }
+
+  // ****************************************** PAGINACION *****************************************************************
+  DatosCargaMasiva!: any[];
+  DatosTemporales: any[] = [];
+  ContadorDatos: number = 0;
+  RangoPaginacion: number = 0;
+  InicioPaginacion: number = 0;
+  FinalPaginacion: number = 0;
+
+  EncerarVariablesPaginacion() {
+    this.ContadorDatos = 0;
+    this.RangoPaginacion = 0;
+    this.InicioPaginacion = 0;
+    this.FinalPaginacion = 0;
+    this.DatosTemporales = [];
+  }
+
+  FraccionarValores(datos?: any, rango?: number) {
+    if (rango != null && datos != null) {
+      this.EncerarVariablesPaginacion();
+      this.ContadorDatos = datos.length;
+      this.DatosTemporales = datos;
+      this.RangoPaginacion = rango;
+      this.FinalPaginacion = rango;
+      this.DatosCargaMasiva = datos.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    } else {
+      this.DatosCargaMasiva = this.DatosTemporales.slice(
+        this.InicioPaginacion,
+        this.FinalPaginacion
+      );
+    }
+  }
+
+  ServiciosGestor() {
+    for (let datos of this.Servicio) {
+      let servicio: any = {
+        serv_id: Number(datos.serv_id),
+        serv_descripcion: datos.serv_descripcion,
+        serv_nombre: datos.serv_nombre,
+        tippserv_nombre: datos.tippserv_nombre,
+      };
+      this.ServicioGestor.push(servicio);
+      this.TodasServicios.push(servicio.serv_id);
+    }
+  }
+
+  // ****************************************** ADMINISTRADORES  *****************************************************************
+  ServicioSelect: string = '';
+  // InicioDatosAdmin: any | null = null;
+
+  EncerarVariables() {
+    let id = this.route.snapshot.paramMap.get('id');
+    let val = this.route.snapshot.paramMap.get('val');
+
+    if (id == null && val == null) {
+      this.ServicioSelect = '';
+      this.ResetBuscarForms();
+    } else {
+      this.router.navigate(['/inicio']);
+    }
+  }
+
+  ListaGestion: any[] = [];
+  ListaGestionXEstados: any[] = [];
+  DatosTemporalesBusqueda: any[] = [];
+  FraccionDatos: number = 0;
+  ContadorDatosGeneral: number = 0;
+
+  GetFiltrarElemento(datos: any) {
+    let filtro: FiltroGestion = {
+      tipo: 1,
+      identificacion: ('0')!,
+      nombres_persona: ('0'),
+      servicio: datos.servicio == '0' ? this.TodasServicios : [Number(datos.servicio)],
+      gestor: datos.gestor,
+      estado: (datos.estado == 0 ? 0 : Number(datos.estado)),
+      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
+      fecha_final: datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
+      ultima_gestion: '1',
+    };
+    datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
+    this.ListaGestion = [];
+    this.ListaGestionar = [];
+    this.loading = true;
+    this.api
+      .GetGestionFracionadoMensual(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestion = tracks['data'];
+          console.log(this.ListaGestion)
+          this.DatosTemporalesBusqueda = tracks['data'];
+          this.buildEstadosConConteo();
+          if (this.ListaGestion.length === 0) {
+            this.loading = false;
+            //this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestion.length;
+            this.FraccionarValores(this.ListaGestion, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  ListaEstado: EstadoI[] = [];
+  ListarEstado() {
+    this.ListaEstado = [];
+    this.api
+      .GetEstadoFracionado(0, 0)
+      .pipe(
+        map((tracks) => {
+          this.ListaEstado = tracks['data'];
+          this.buildEstadosConConteo();
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  estadosConConteo: Array<EstadoI & { cantidad: number }> = [];
+  EstadosConConteo: ConteoEstado[] = [];
+
+  correcionDashboard() {
+    for (const item of this.ListaEstadosRecuperados) {
+      this.ejecutar(item.est_id, item.est_descripcion);
+    }
+    console.log(this.EstadosConConteo)
+  }
+
+  TituloDasjboard!:string;
+  ejecutar(valor: number, descripcion: string) {
+    let filtro: FiltroGestion = {
+      tipo: 1,
+      identificacion: ('0')!,
+      nombres_persona: ('0'),
+      servicio: this.TodasServicios,
+      gestor: 0,
+      estado: Number(valor),
+      fecha_inicial: this.fechas.fechaMinDate(),
+      fecha_final: this.fechas.fechaMinDate(),
+      ultima_gestion: '1',
+    };
+    this.ListaGestion = [];
+    this.ListaGestionar = [];
+    this.loading = true;
+    this.api
+      .GetGestionFracionadoMensual(filtro)
+      .pipe(
+        map((tracks) => {
+          let cv: ConteoEstado;
+          if (descripcion === "SIN GESTIONAR") {
+            cv = {
+              est_id: valor,
+              valor: this.listaGestionarinit.length ?? 0,
+              descripcion: descripcion
+            };
+          } else {
+            cv = {
+              est_id: valor,
+              valor: tracks['data'].length ?? 0,
+              descripcion: descripcion
+            };
+          }
+          const i = this.EstadosConConteo.findIndex(x => x.est_id === valor);
+          if (i >= 0) {
+            this.EstadosConConteo[i] = cv;
+          } else {
+            this.EstadosConConteo.push(cv);
+          }
+
+          if (this.ListaGestion.length === 0) {
+            this.loading = false;
+          } else {
+            this.loading = false;
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  buildEstadosConConteo() {
+    this.correcionDashboard();
+  }
+
+  colorIconById: Record<number, IconCfg> = {
+    // Ajusta a tus est_id reales
+    1: { color: '#6c757d', icon: 'bi-dash-circle' },              // NO DESEA
+    2: { color: '#dc3545', icon: 'bi-x-circle' },                 // NO CALIFICA
+    3: { color: '#0d6efd', icon: 'bi-telephone' },                // CONTESTA
+    4: { color: '#6c757d', icon: 'bi-telephone-x' },              // NO CONTESTA
+    5: { color: '#0dcaf0', icon: 'bi-clock-history' },            // SEGUIMIENTO
+    6: { color: '#20c997', icon: 'bi-graph-up' },                 // NEGOCIACIÓN
+    7: { color: '#6610f2', icon: 'bi-send-check' },               // ENVIADO A GENERAR
+    8: { color: '#198754', icon: 'bi-file-earmark-text' },        // CONTRATO GENERADO
+    9: { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },  // CONTRATO INGRESADO
+    10: { color: '#ffc107', icon: 'bi-mortarboard' },             // CAPACITACIÓN
+    11: { color: '#198754', icon: 'bi-bag-check' },               // VENDIDO
+  };
+
+  colorIconByName: Record<string, IconCfg> = {
+    'NO DESEA': { color: '#6c757d', icon: 'bi-dash-circle' },
+    'NO CALIFICA': { color: '#dc3545', icon: 'bi-x-circle' },
+    'CONTESTA': { color: '#0d6efd', icon: 'bi-telephone' },
+    'NO CONTESTA': { color: '#6c757d', icon: 'bi-telephone-x' },
+    'SEGUIMIENTO': { color: '#0dcaf0', icon: 'bi-clock-history' },
+    'NEGOCIACIÓN': { color: '#20c997', icon: 'bi-graph-up' },
+    'ENVIADO A GENERAR': { color: '#6610f2', icon: 'bi-send-check' },
+    'CONTRATO GENERADO': { color: '#198754', icon: 'bi-file-earmark-text' },
+    'CONTRATO INGRESADO': { color: '#0d6efd', icon: 'bi-file-earmark-arrow-down' },
+    'CAPACITACIÓN': { color: '#ffc107', icon: 'bi-mortarboard' },
+    'VENDIDO': { color: '#198754', icon: 'bi-bag-check' },
+    'VOLVER A LLAMAR': { color: '#c61d06ff', icon: 'bi-telephone-inbound' },
+    'SIN GESTIONAR': { color: '#630702ff', icon: 'bi-telephone-outbound' },
+  };
+
+  getCfg(e: any): IconCfg {
+    const byId = this.colorIconById?.[Number(e?.est_id)];
+    if (byId) return byId;
+    const name = (e?.descripcion ?? '').toString().trim().toUpperCase();
+    return this.colorIconByName?.[name] ?? { color: '#6c757d', icon: 'bi-circle' };
+  }
+
+  buscarGestiones(est_id: number) {
+    console.log(est_id);
+    this.buscarXEstado(String(est_id));
+  }
+
+  estado!: EstadoI;
+  buscarXEstado(valor: string) {
+    this.ListarEstado();
+    this.BuscarForms.get('estado')!.setValue(valor);
+    this.ListaEstado = [];
+    this.api
+      .GetEstadoFracionadoFiltro(valor, 2)
+      .pipe(
+        map((tracks) => {
+          this.estado = tracks['data'][0];
+          this.TituloDasjboard=this.estado?.est_descripcion!;
+          if (this.estado.est_descripcion === 'SIN GESTIONAR') {
+            this.banderaSinGestion = 'S';
+            let buscar: any = {
+              identificacion: '0',
+              nombres_persona: '0',
+              servicio: 0,
+              gestor: this.Usuario.ges_id,
+            };
+            this.llamarSinGestionar(buscar);
+          }
+          else {
+            this.banderaSinGestion = 'N';
+            console.log(this.BuscarForms.value)
+            this.GetFiltrarElemento2(this.BuscarForms.value);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          //this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+  
+  buscarXEstadoDashboard(valor: string) {
+    this.GetFiltrarElemento2(this.BuscarForms.value);
+  }
+
+  ListarElementos(valor: number) {
+    this.TituloDasjboard='';
+    if (valor > 0) {
+      this.GetFiltrarElemento(this.BuscarForms.value);
+    }
+  }
+
+  ListaGestores: GestorI[] = [];
+  ListarGestoresObj() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  ListarGestores() {
+    this.ListaGestores = [];
+    this.api
+      .GetGestoresFracionadoFiltro('g', 20)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestores = tracks['data'];
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+    BuscarInfPersona(dato: any, valor: number) {
+    console.log(dato.identificacion + ' ' + valor)
+    this.router.navigate([
+      '/gestiones',
+      dato.per_id,
+      dato.serv_id,
+      dato.ges_id,
+      dato.identificacion
+    ]);
+  }
+
+  GetFiltrarElemento2(datos: any) {
+    let filtro: FiltroGestion = {
+      tipo: 1,
+      identificacion: ('0')!,
+      nombres_persona: ('0'),
+      servicio: this.TodasServicios,
+      gestor: datos.gestor,
+      estado: datos.estado,
+      fecha_inicial: datos.fecha_inicial == '' ? this.fechas.fechaMinDate() : datos.fecha_inicial,
+      fecha_final: datos.fecha_final == '' ? this.fechas.fechaMinDate() : datos.fecha_final,
+      ultima_gestion: '1',
+    };
+
+    datos.ultima_gestion = datos.ultima_gestion == true ? '1' : '0';
+    this.ListaGestionXEstados = [];
+    this.loading = true;
+    this.DatosTemporalesBusqueda = [];
+    this.api
+      .GetGestionFracionadoMensual(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestionXEstados = tracks['data'];
+          this.BuscarForms.get('estado')!.patchValue(datos.estado);
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaGestionXEstados.length === 0) {
+            this.loading = false;
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestionXEstados.length;
+            this.FraccionarValores(this.ListaGestionXEstados, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  BtnNextUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos + this.RangoDatos;
+      //this.ListarElementos(2);
+    }
+    this.InicioPaginacion = this.InicioPaginacion + this.RangoPaginacion;
+    this.FinalPaginacion = this.FinalPaginacion + this.RangoPaginacion;
+    this.FraccionarValores();
+  }
+
+  BtnPreviousUser(rango?: number) {
+    if (rango != null) {
+      this.FraccionDatos = this.FraccionDatos - this.RangoDatos;
+      //this.ListarElementos(2);
+    }
+
+    if (this.InicioPaginacion >= this.RangoPaginacion) {
+      this.InicioPaginacion = this.InicioPaginacion - this.RangoPaginacion;
+      this.FinalPaginacion = this.FinalPaginacion - this.RangoPaginacion;
+      this.FraccionarValores();
+    }
+  }
+
+  onGestionar(row: any, event?: MouseEvent) {
+    event?.stopPropagation();
+    console.log(row);
+    this.router.navigate([
+      '/gestiones',
+      row.Gestion.Persona.per_identificacion,
+      row.Gestion.serv_id,
+      row.Gestion.gest_id,
+    ]);
+  }
+
+  clickRuc(ruc: string, event?: MouseEvent) {
+    event?.stopPropagation();
+    console.log('hola' + ruc);
+  }
+
+  ListaGestionar: any[] = [];
+  banderaSinGestion: string = '';
+
+  llamarSinGestionar(datos: any) {
+    let filtro: FiltroAsignacionesGestoresGestion = {
+      identificacion: (datos.identificacion == ''
+        ? '0'
+        : datos.identificacion)!,
+      nombres_persona: (datos.nombres_persona == ''
+        ? '0'
+        : datos.nombres_persona)!,
+      servicio:
+        datos.servicio == 0 ? this.TodasServicios : [Number(datos.servicio)],
+      gestor: datos.gestor!,
+      tipo: 0,
+    }
+    //this.loading = true;
+    this.ListaGestionar = [];
+    this.api
+      .GetAsignacionGestorFiltroSinGestion(filtro)
+      .pipe(
+        map((tracks) => {
+          this.ListaGestionar = tracks['data'];
+          this.DatosTemporalesBusqueda = tracks['data'];
+          if (this.ListaGestionar.length === 0) {
+            this.loading = false;
+            //this.alerta.NoExistenDatos();
+          } else {
+            this.loading = false;
+            this.ContadorDatosGeneral = this.ListaGestionar.length;
+            this.FraccionarValores(this.ListaGestionar, this.ConstanteFraccion);
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          console.error('Error capturado:', error);
+          //this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
+
+  listaGestionarinit: any[] = [];
+  llamarSinGestionar2() {
+    let filtro: FiltroAsignacionesGestoresGestion = {
+      identificacion: '0',
+      nombres_persona: '0',
+      servicio: this.TodasServicios,
+      gestor: Number(this.Usuario.ges_id.toString()),
+      tipo: 0,
+    }
+    this.listaGestionarinit = [];
+    this.api
+      .GetAsignacionGestorFiltroSinGestion(filtro)
+      .pipe(
+        map((tracks) => {
+          this.listaGestionarinit = tracks['data'];
+          if (this.listaGestionarinit.length === 0) {
+            this.loading = false;
+            //this.alerta.NoExistenDatos();
+          } else {
+          }
+        }),
+        catchError((error) => {
+          this.loading = false;
+          console.error('Error capturado:', error);
+          this.alerta.ErrorAlRecuperarElementos();
+          throw new Error(error);
+        })
+      )
+    .subscribe();
+  }
 }
+
+type IconCfg = { color: string; icon: string };
+interface ConteoEstado {
+  est_id: number;
+  valor: number;
+  descripcion?: string;
+}
+

@@ -72,6 +72,7 @@ export class SidebarComponent implements OnInit {
 
   MenuAdminitCount!: number;
   MenuClienteCount!: number;
+  MenuGestionCount!: number;
   MenuGestionarExiste: boolean = false;
 
   async SubMenus() {
@@ -108,12 +109,13 @@ export class SidebarComponent implements OnInit {
         elemento.men_url === 'correo' ||
         elemento.men_url === 'direccion' ||
         elemento.men_url === 'gestionllamada' ||
+        //elemento.men_url === 'leads' ||
+        //elemento.men_url === 'basedatos' ||
         elemento.men_url === 'persona' ||
         elemento.men_url === 'telefono' ||
         elemento.men_url === 'contrato' ||
         elemento.men_url === 'informacionsri'||
         elemento.men_url === 'cargar'
-
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
 
@@ -126,8 +128,18 @@ export class SidebarComponent implements OnInit {
           men_descripcion: 'GESTIONAR',
           men_icono: elemento.men_icono || 'fas fa-handshake',
           submenus: [
-            {men_icono:'fa-solid fa-bars-progress', men_descripcion: 'POR GESTIONAR', men_url: 'gestionar/gestiones' },
-            {men_icono:'fa-solid fa-plus', men_descripcion: 'NUEVA GESTION', men_url: 'gestionar/nuevaGestion' }
+            { men_icono:'fa-solid fa-database', men_descripcion: 'BASE DE DATOS', 
+              men_url: 'gestionar/basedatos' 
+            },
+            { men_icono:'fa-solid fa-book', men_descripcion: 'LEADS', 
+              men_url: 'gestionar/leads' 
+            },
+            { men_icono:'fa-solid fa-bars-progress', men_descripcion: 'POR GESTIONAR', 
+              men_url: 'gestionar/gestiones' 
+            },
+            { men_icono:'fa-solid fa-plus', men_descripcion: 'NUEVA GESTION', 
+              men_url: 'gestionar/nuevaGestion' 
+            }
           ]
         });
       }
@@ -139,7 +151,7 @@ export class SidebarComponent implements OnInit {
       return (
         //elemento.men_url === 'contratogenerado' ||
         elemento.men_url === 'gestionesrealizadas'||
-        elemento.men_url==='cargar'
+        elemento.men_url === 'cargar'
       );
     }).sort((a: any, b: any) => a.men_url.localeCompare(b.men_url));
     
@@ -151,15 +163,28 @@ export class SidebarComponent implements OnInit {
           men_descripcion: 'CONTRATOS',
           men_icono: elemento.men_icono || 'fa-solid fa-file-contract',
           submenus: [
-            { men_icono:'fa-solid fa-file-signature', men_descripcion: 'CONT. GENERADOS', men_url: 'contratos/contratosgenerados' },
-            { men_icono: 'fa-solid fa-file-circle-plus', men_descripcion: 'C. POR GENERAR', men_url: 'contratos/contratosporgenerar'},
-            { men_icono:'fa-solid fa-dollar-sign', men_descripcion: 'CONT. VENDIDOS', men_url: 'contratos/contratovendido' }
+            { 
+              men_icono:'fa-solid fa-file-signature', 
+              men_descripcion: 'CONT. GENERADOS', 
+              men_url: 'contratos/contratosgenerados' 
+            },
+            { 
+              men_icono: 'fa-solid fa-file-circle-plus', 
+              men_descripcion: 'C. POR GENERAR', 
+              men_url: 'contratos/contratosporgenerar'
+            },
+            { 
+              men_icono:'fa-solid fa-dollar-sign', 
+              men_descripcion: 'CONT. VENDIDOS', 
+              men_url: 'contratos/contratovendido' 
+            }
           ]
         });
       }
 
       return acc;
     }, []).sort((a: any, b: any) => a.men_descripcion.localeCompare(b.men_descripcion));
+
     // this.Menus1.unshift({
     //   men_descripcion: 'GESTIONAR',
     //   men_icono: 'fas fa-handshake',

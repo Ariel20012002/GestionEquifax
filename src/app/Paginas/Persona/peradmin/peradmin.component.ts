@@ -8,6 +8,7 @@ import { ResultadoMenuI, ResultadoPermisosI } from '../../../Modelos/login.inter
   templateUrl: './peradmin.component.html',
   styleUrl: './peradmin.component.css'
 })
+
 export class PeradminComponent implements OnInit {
   constructor(
     private router: Router,
@@ -38,9 +39,11 @@ export class PeradminComponent implements OnInit {
         elemento.men_url === 'gestionllamada' ||
         elemento.men_url === 'persona' ||
         elemento.men_url === 'telefono' ||
+        //elemento.men_url === 'leads' ||
+        //elemento.men_url === 'basedatos' ||
         elemento.men_url === 'contrato' ||
         elemento.men_url === 'informacionsri'||
-         elemento.men_url === 'cargar'
+        elemento.men_url === 'cargar'
         /*
         ||
         elemento.men_url === 'clientecontrato'
