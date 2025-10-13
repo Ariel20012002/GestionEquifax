@@ -641,7 +641,7 @@ constructor(
     );
   }
 
-  PostEliminarArchivoSubido(elemento:ArchivoEliminar): Observable<any> {
+  PostEliminarArchivoSubido(elemento: ArchivoEliminar): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -726,6 +726,7 @@ constructor(
     );
 
   }
+
   PutCD(elemento: Cabercera_DocumentosI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -922,8 +923,8 @@ constructor(
     );
   }
 
-/**********************************ROLES-ESTADOS******************************** */
-GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
+  /**********************************ROLES-ESTADOS******************************** */
+  GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Roles/GetRolesEstadoT' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
       map((data) => {
@@ -987,7 +988,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  PutRolEstados(elemento:RolEI): Observable<any> {
+  PutRolEstados(elemento: RolEI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -1008,7 +1009,8 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
-  /********************************ROL-ESTADO-SEGUIMIENTO******************************************* */
+
+  /******************************** ROL-ESTADO-SEGUIMIENTO ******************************************* */
   GetRolEstadoSeguimientoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     let direccion = this.url + 'Roles/GetRolesEstadoSeguimienTodos' + codigo + ',' + rango;
     return this.http.get<any>(direccion).pipe(
@@ -1073,7 +1075,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  PutRolEstadoSeguimiento(elemento:RolESI): Observable<any> {
+  PutRolEstadoSeguimiento(elemento: RolESI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -1094,6 +1096,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   //********************* TIPO SERVICIO *********************** */
   GetTipoServicioFracionado(
     codigo: number,
@@ -1228,6 +1231,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   //********************* TIPO_GESTION *********************** */
   GetTipoGestionFracionado(
     codigo: number,
@@ -1250,6 +1254,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   GetTipoGestionFracionadoDesactivos(
     codigo: number,
     rango: number
@@ -1295,6 +1300,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   PostTipoGestion(elemento: Tipo_GestionI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -1338,6 +1344,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   //********************* MEDIO_CONTACTADO *********************** */
   GetMedioCFracionado(
     codigo: number,
@@ -1360,6 +1367,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   GetMedioCFracionadoDesactivos(
     codigo: number,
     rango: number
@@ -1405,6 +1413,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   PostMedioC(elemento: Medio_ContactadoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
@@ -1448,6 +1457,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   //********************* ACTIVIDAD_COMERCIAL *********************** */
   GetACFracionado(
     codigo: number,
@@ -1470,6 +1480,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   GetACFracionadoDesactivos(
     codigo: number,
     rango: number
@@ -1899,7 +1910,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  PostTipo_Correo(elemento:Tipo_CorreoI): Observable<any> {
+  PostTipo_Correo(elemento: Tipo_CorreoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -1943,7 +1954,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  //********************* TTIPO_TELEFONO *********************** */
+  //********************* TIPO_TELEFONO *********************** */
   GetTipo_TelefonoFracionado(
     codigo: number,
     rango: number
@@ -2012,7 +2023,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  PostTipo_Telefono(elemento:Tipo_TelefonoI): Observable<any> {
+  PostTipo_Telefono(elemento: Tipo_TelefonoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -2125,7 +2136,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  PostTipo_Direccion(elemento:Tipo_DireccionI): Observable<any> {
+  PostTipo_Direccion(elemento: Tipo_DireccionI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -2238,7 +2249,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
     );
   }
 
-  PostTipo_Lead(elemento:Tipo_LeadI): Observable<any> {
+  PostTipo_Lead(elemento: Tipo_LeadI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -3246,7 +3257,8 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
-  PutContratoVendido(elemento:Contrato_VendidoI): Observable<any> {
+
+  PutContratoVendido(elemento: Contrato_VendidoI): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
@@ -3890,6 +3902,7 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
+
   GetBusquedaApi(
     identificacion: string
   ): Observable<ResponseI> {
@@ -3910,7 +3923,6 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
       })
     );
   }
-
 
   //********************* GESTIONAR *********************** */
   GetGestionarFracionadoFiltro(filtro: GestionarPropio): Observable<ResponseI> {
@@ -4654,8 +4666,9 @@ GetRolEstadoFracionado(codigo: number, rango: number): Observable<ResponseI> {
   GetEnvioMensaje(message: string, user: string, tipo: number) {
     return this.http.get(`${this.url}/notificacion?message=${message}&user=${user}&tipo=${tipo}`);
   }
+
   //********************* CargaMasiva *********************** */
-   PostCargaMasiva(elemento: cargaMasiva): Observable<any> {
+  PostCargaMasiva(elemento: cargaMasiva): Observable<any> {
     let Encryptado: EntidadEncriptado = {
       valor: this.objeto.encriptarAES(elemento),
     };
